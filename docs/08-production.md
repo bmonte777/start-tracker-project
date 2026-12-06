@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-6 Dec 2026 · Bruno · Fourth instalment (production cost model; sealed USB-C proposal)
+6 Dec 2026 · Bruno · Fifth instalment (D105–D107 applied: production ST-501 rev B and ST-315 rev D; assembly line and end-of-line test)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -24,6 +24,8 @@ The main finding: at the current cost (landed EUR 1,097 per head at 1,000), the 
 No prices have been quoted to us yet. Every price below is either a list price with the date it was read or an estimate.
 
 **6 Dec 2026 (fourth instalment).** Still nothing ordered, measured or quoted. Done since the third instalment: the production parts list and cost model (deliverable 11) and a proposal for the sealed USB-C sockets (D89, Q82). With today's list prices, the landed cost at 1,000 heads is **EUR 1,051** with component sets (case 1) and **EUR 1,260** with housed units (case 2). Case 1 is EUR 251 above the EUR 800 the working retail figure needs; the gap is almost all in the reducer component sets and their bearings, which no maker publishes. New questions Q82–Q84 are at the end of section "Production cost model".
+
+**6 Dec 2026, night (fifth instalment).** Still nothing ordered, measured or quoted. You approved Q82–Q84 (D105–D107). Done: the production mainboard **ST-501 rev B** with the sealed GCT USB4725 sockets (footprint, six parts moved, both sockets re-tracked, routed and checked: ERC clean, DRC 0 errors and 0 unconnected, all 17 power paths wide enough; fab files wait for your approval of the routed-board picture), the production bezel **ST-315 rev D** (openings, seal lands, plug recess; drawing), the TMC2209 number C2150710 in the P0 files and order plan (D106), and **deliverable 8, part 1**: the assembly line for you and one helper, the end-of-line test and a factory-test mode in the firmware, tested in the simulator. The timed labour (2.44 h per head at 500) is now in the cost model: landed **EUR 1,066** at 1,000 heads with component sets, **EUR 1,275** with housed units. New questions Q85–Q87 are at the end of section "Assembly line and end-of-line test".
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -123,7 +125,7 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 2. The production design is applied: D87 component sets with crossed-roller bearings (case 1) or housed units (case 2); D88 CNC cartridge housings, MJF body and tower, covers MJF at 100 and moulded at 1,000; D89 sealed USB-C (priced as the Q82 recommendation); D98 O-ring cord gaskets; heat-set inserts kept, because the body and tower stay MJF.
 3. Prices step with the quantity actually bought: quantity per head × heads (300 TMC2209 drivers at 100 heads, 3,000 at 1,000).
 4. Exchange rates are the ECB's of 4 Dec 2026: EUR 1 = USD 1.0801 = GBP 0.83413, so USD 1 = EUR 0.926 (the spec used 0.91).
-5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour is the spec's 3 h at EUR 25 (100), 2 h at EUR 24 (500) and 1.5 h at EUR 22 (1,000) until deliverable 8 times the build. Each column is a separate run of that size, so its tooling is paid in full.
+5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour since 6 Dec (night) comes from the deliverable 8 line model: 3.17 h at EUR 25 (100), 2.44 h at EUR 24 (500) and 2.19 h at EUR 22 (1,000) (it was the spec's 3 / 2 / 1.5 h). Each column is a separate run of that size, so its tooling is paid in full.
 
 **Landed cost per head (EUR, before VAT; list prices and estimates, nothing quoted):**
 
@@ -131,32 +133,33 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 | --- | --- | --- | --- |
 | Case 1 materials (component sets) | 1,144 | 965 | 890 |
 | of which the three sets + three bearings | 486 | 449 | 411 |
-| + scrap, freight, duty (11 %) and labour | 201 | 154 | 131 |
+| + scrap, freight, duty (11 %) and labour | 205 | 165 | 146 |
 | + tooling per head | 65 | 59 | 30 |
-| **Case 1 landed** | **1,410** | **1,178** | **1,051** |
-| **Case 2 landed (housed units)** | **1,703** | **1,429** | **1,260** |
+| **Case 1 landed** | **1,414** | **1,189** | **1,066** |
+| **Case 2 landed (housed units)** | **1,707** | **1,440** | **1,275** |
 
 Tooling: USD 7,000 of fixtures, board jigs and the test station at every volume (EUR 6,481), plus six aluminium moulds (USD 24,000) and a packaging die (EUR 800) from 500 heads: EUR 29,500 in all.
 
 Case 1 materials by group at 1,000 heads: axis cartridges EUR 566, structure and covers EUR 209, electronics EUR 66, battery pack EUR 29, fasteners and seals EUR 15, accessories and packaging EUR 5.
 
-**Why case 1 is EUR 1,051 and not the EUR 782 of the third instalment.**
+**Why case 1 is EUR 1,066 and not the EUR 782 of the third instalment.**
 
 1. The EUR 782 rested on the spec's assumption of USD 95 per component set (9.3), with no bearing. On 6 Dec no maker published a price for a hollow component set. The nearest listing is Homwing's non-hollow size-17 set at USD 111.11 (MOQ 1), so the model uses USD 140 for a hollow size 17 and USD 125 for a size 14, less 10 % at 500 and 20 % at 1,000 (Laifual's published LSS tiers). A Chinese P5 crossed-roller bearing of the right size lists at USD 38–43, without tiers. Three sets + three bearings: EUR 411 per head at 1,000.
 2. Smaller bought parts came in above the old estimates at 1,000 heads: Gates belts +EUR 19, the clamp +EUR 17, body and tower +EUR 16 (MJF at JLC3DP's unchanged USD 0.275/g, at every volume), V-rings +EUR 8 (FKM prices: NBR is cheaper but could not be read live).
 3. Freight and duty are now counted separately (6 %) on top of the 5 % scrap.
+4. Labour is the timed figure from deliverable 8: 2.19 h at 1,000 instead of 1.5 h (+EUR 15).
 
-**What it would take to reach the EUR 800 the working figure needs.** At 1,000 heads, landed must fall EUR 251, so materials must fall 251 ÷ 1.11 = EUR 226. From the reducer line alone that means three sets + three bearings for **EUR 185** per head or less (today EUR 411). If the body and tower are moulded as well (D88 re-quote: MJF EUR 94 → about EUR 10 moulded, plus two moulds of USD 40,000 = EUR 37 per head over 1,000), the saving is (94 − 10) × 1.11 − 37 = EUR 56, and the reducer line may be up to **EUR 236**. That is about the spec's original USD 95 per set with the bearings included. CAN-RFQ-001 decides it.
+**What it would take to reach the EUR 800 the working figure needs.** At 1,000 heads, landed must fall EUR 266, so materials must fall 266 ÷ 1.11 = EUR 239. From the reducer line alone that means three sets + three bearings for **EUR 172** per head or less (today EUR 411). If the body and tower are moulded as well (D88 re-quote: MJF EUR 94 → about EUR 10 moulded, plus two moulds of USD 40,000 = EUR 37 per head over 1,000), the saving is (94 − 10) × 1.11 − 37 = EUR 56, and the reducer line may be up to **EUR 222**. That is about the spec's original USD 95 per set with the bearings included. CAN-RFQ-001 decides it.
 
 **Retail before VAT, landed × markup (spec 9.3):**
 
 | Case, 1,000 heads | Landed | 2.0× | 2.5× | 3.5× |
 | --- | --- | --- | --- | --- |
-| Case 1, component sets | 1,051 | 2,101 | 2,627 | 3,677 |
-| Case 2, housed units | 1,260 | 2,521 | 3,151 | 4,411 |
+| Case 1, component sets | 1,066 | 2,132 | 2,665 | 3,730 |
+| Case 2, housed units | 1,275 | 2,551 | 3,189 | 4,464 |
 | Working figure (needs landed ≤ 800) | 800 | 1,600 | 2,000 | 2,800 |
 
-With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,585 and at 2.5× EUR 3,231. At 100 heads case 1 is EUR 2,819 at 2.0×.
+With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,622 and at 2.5× EUR 3,277. At 100 heads case 1 is EUR 2,828 at 2.0×.
 
 **The market this week (read 6 Dec 2026; Market sheet):**
 
@@ -169,9 +172,9 @@ With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,585 and at 2.5× EUR 3,231. A
 **Recommended retail price: still not set — wait for CAN-RFQ-001.** My recommendation, for you to decide:
 
 1. Keep **EUR 1,700 before VAT** (EUR 2,091 with VAT) as the target. It sits just above an AM3N in the EU (EUR 1,504 ex VAT) and at 1.6× a Polaris in the EU, for a head that carries 7 kg on three harmonic axes with output encoders.
-2. It is only sound at 2.0× or more, so it needs landed ≤ EUR 850, ideally ≤ EUR 800: reducer sets + bearings ≤ EUR 185–236 per head, as worked out above.
-3. If the reducer replies come back near today's estimate (EUR 411), the honest direct price is about EUR 2,100 before VAT (2.0×), EUR 2,585 with VAT: above the AM3N and twice the Polaris. In that case I would look again at the volume (moulded body and tower), generic belts and an own-design clamp before launch rather than sell below 2.0×.
-4. Housed units (case 2) cannot reach the target at any volume: EUR 2,521 at 2.0×. They stay for P0, P1 and P2 only (D87).
+2. It is only sound at 2.0× or more, so it needs landed ≤ EUR 850, ideally ≤ EUR 800: reducer sets + bearings ≤ EUR 172–222 per head, as worked out above.
+3. If the reducer replies come back near today's estimate (EUR 411), the honest direct price is about EUR 2,130 before VAT (2.0×), EUR 2,622 with VAT: above the AM3N and twice the Polaris. In that case I would look again at the volume (moulded body and tower), generic belts and an own-design clamp before launch rather than sell below 2.0×.
+4. Housed units (case 2) cannot reach the target at any volume: EUR 2,551 at 2.0×. They stay for P0, P1 and P2 only (D87).
 
 **Findings from the price research (6 Dec).**
 
@@ -181,7 +184,7 @@ With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,585 and at 2.5× EUR 3,231. A
 - **Sunwayfoto DDC-60i (ST-314, D35):** no longer in Sunwayfoto's own store; dealers still sell it. It goes into the clamp RFQ with the SSC-60 as a question, not a change.
 - **Sites that block scripted reading:** NKON, Alibaba, Mouser, Farnell, RS, Newegg, B&H, Agena, Astroshop.eu. Their prices are from the last successful read where used.
 
-**Questions (batched; recommended answer first, carried on as "pending approval").**
+**Questions (batched; recommended answer first).** All three approved on 6 Dec 2026 ("Approve"): Q82 → D105, Q83 → D106, Q84 → D107.
 
 | # | Question | Recommendation | Why | Customer-handled parts (D13) |
 | --- | --- | --- | --- | --- |
@@ -189,9 +192,9 @@ With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,585 and at 2.5× EUR 3,231. A
 | Q83 | Change the TMC2209 LCSC number in the BOMs from C465949 to C2150710 (same chip, TMC2209-LA-T on reel) for the P0 order and production | Yes, in both BOM copies and `catalog.py`; no layout change | 11,466 in stock against 21; USD 1.73 at 100 | None |
 | Q84 | At 500 heads, mould the covers (aluminium tools) as at 1,000 (D88 only says 100 and 1,000) | Yes: the model's 500 column assumes it | Break-even with aluminium tools is 407 heads | None |
 
-## Sealed USB-C sockets (D89, Q82): proposal, nothing changed yet
+## Sealed USB-C sockets (D89, D105): done on the production board and bezel
 
-D89 calls for sealed USB-C sockets on the production ST-501; P0 and P1 keep the open GT-USB-7051A (D49). Nothing on the board or the bezel has been changed: this is the change I propose, shown before it is made.
+D89 calls for sealed USB-C sockets on the production ST-501; P0 and P1 keep the open GT-USB-7051A (D49). You approved the proposal below on 6 Dec (D105); section "As built (6 Dec, night)" at the end of this section says what was done and where it differs from the proposal.
 
 ![ST-501 front face around J3/J4 with today's socket, the recommended GCT USB4725 and the SHOU HAN alternative, and a section through the bezel](img/08-usbc-fit.png)
 
@@ -203,7 +206,7 @@ D89 calls for sealed USB-C sockets on the production ST-501; P0 and P1 keep the 
 
 | Part | Stock and price | Rating and seal | Height, footprint | Rating |
 | --- | --- | --- | --- | --- |
-| **GCT USB4725-03-C + gasket USBTJ-04** (recommended) | [DigiKey](https://www.digikey.ie/en/products/detail/gct/USB4725-03-C/25576397) 3,347; EUR 2.05 / 1.4834 (100) / 1.3072 (600) / 1.2448 (1,200). Gasket [6,888, EUR 0.0856](https://www.digikey.ie/en/products/detail/gct/USBTJ-04/16669071) | IP67, 100 % tested; sealed inside; 1.50 mm silicone gasket on a shoulder 5.05 mm up, pressed by the panel (≥ 0.45 mm, 30–40 % suggested) | 6.55 ± 0.15 mm. 24 pads 0.30 × 0.90 at 0.50 pitch, rows 2.60 apart; 4 plated shell slots at ±2.40 × ±2.15 and 2 NPTH pegs Ø0.55 at ±3.75 — **the same slot and peg positions as the GT-USB-7051A** | 5 A, 48 V, 20,000 cycles ([GCT drawing](https://www1.futureelectronics.com/doc/GCT/USB4725-03-C.pdf), sheets 1–2, checked) |
+| **GCT USB4725-03-C + gasket USBTJ-04** (recommended) | [DigiKey](https://www.digikey.ie/en/products/detail/gct/USB4725-03-C/25576397) 3,347; EUR 2.05 / 1.4834 (100) / 1.3072 (600) / 1.2448 (1,200). Gasket [6,888, EUR 0.0856](https://www.digikey.ie/en/products/detail/gct/USBTJ-04/16669071) | IP67, 100 % tested; sealed inside; 1.50 mm silicone gasket on a shoulder 5.05 mm up, pressed by the panel (≥ 0.45 mm, 30–40 % suggested) | 6.55 ± 0.15 mm. 24 pads 0.30 × 0.90 at 0.50 pitch, rows 1.70 apart centre to centre (2.60 over the pad ends); 4 plated shell slots at ±2.40 × ±2.15 and 2 NPTH pegs Ø0.55 at ±3.75 — **the same slot and peg positions as the GT-USB-7051A** | 5 A, 48 V, 20,000 cycles ([GCT drawing](https://www1.futureelectronics.com/doc/GCT/USB4725-03-C.pdf), sheets 1–2, checked) |
 | Amphenol LTW UC-00PFFT-QF7001 | [DigiKey](https://www.digikey.ie/en/products/detail/amphenol-ltw/UC-00PFFT-QF7001/24391277) 5,633; EUR 1.7178 (100) | IP67, ring included | 6.50 mm, same footprint | 5 A, 20 V, only 1,000 cycles |
 | Stewart SS-52400-012 | [DigiKey](https://www.digikey.ie/en/products/detail/stewart-connector/SS-52400-012/27511516) 379; EUR 1.46 (100) | IP67 | 6.55 mm, same footprint | 5 A, 20 V, 10,000 cycles |
 | Kycon KUSBV67X-SMT-CS-24-BTR | DigiKey 1,200, reel of 600, EUR 2.56 | IP67, gasket included | 6.55 mm, same footprint | Drawing "preliminary" |
@@ -214,13 +217,68 @@ Mouser could not be read from here (it blocks scripts); its stock is not confirm
 
 **Why the GCT part.** It keeps today's shell slots and pegs, so the board's inner face and the holes do not change; only the pad rows change. Its gasket shoulder lands right under the bezel: shoulder 5.05 + gasket 1.50 = 6.55, against the inner face at 6.0, so the gasket is pressed 0.55 mm (37 %) with no change to the board's standoffs. It has the highest rating (5 A, 48 V, 20,000 cycles) and three makers build the same footprint. Against it: it is not stocked by LCSC, so JLCPCB places it from global sourcing or consigned parts; and its shell tails (0.85 mm) are drawn for a 1.0 mm board, so on our 1.6 mm board they end inside the plated slots — JLCPCB confirms the paste-in-slot joint at the order.
 
-**Changes, if you approve Q82 (production revision only):**
+**Changes proposed with Q82 (production revision only; as built below):**
 
 1. **ST-501 (board):** J3 and J4 get the GCT footprint (24 pads; the eight SuperSpeed pins A2, A3, A10, A11, B2, B3, B10, B11 are left open). Two front-face parts move out of the 11.4 × 5.6 body: D4 (PESD24VS1UB on A_CC1) about 0.6 mm east, R21 (3k3 on PDA_SCLC) about 0.2 mm north. The VBUS, D+/D−, CC and SBU hand-laid tracks at both sockets (`HAND_TRACKS` in `mainboard/design.py`) are redrawn for the 0.50 mm pitch and the 2.60 mm row spacing, then the board is re-routed and checked to the Phase 4 standard (ERC, DRC, power-path widths). KiCad is not installed in this container: I will install it here or use the "Phase 4 electronics build" workflow.
 2. **ST-315 (bezel):** the two 10.0 × 4.6 openings become 9.14 × 3.36, R1.43 (GCT's panel spec). The gasket seals on the flat inner face; a 0.1–0.3 mm raised seal land around each opening sets the squeeze, its height fixed from the first P2 parts. Reason: on today's tolerances (socket ± 0.15, gasket ± 0.10, MJF boss ± 0.20, solder ± 0.05) the squeeze is 0.55 ± 0.27 mm (RSS), and GCT asks for at least 0.45. A 1.0 mm deep recess, about 27 × 7.5 mm, around both ports in the outer face, so plug overmoulds reach full insertion: the socket face sits 2.45 mm below the outer face, about 0.8 mm deeper than GCT's own panel (my figure from their mating view).
-3. **Parts list:** ST-517 becomes the GCT pair, EUR 1.57 / 1.39 / 1.33 per socket at 100 / 500 / 1,000 heads (in the cost model now, marked pending Q82).
+3. **Parts list:** ST-517 becomes the GCT pair, EUR 1.57 / 1.39 / 1.33 per socket at 100 / 500 / 1,000 heads (in the cost model, D105).
 
 Nothing changes for the customer (D13): the same cables, the same two ports, no new tool. IPX6 is still tested on the first production sample (D89).
+
+### As built (6 Dec 2026, night)
+
+**ST-501 rev B, production** (`hardware/electronics/mainboard-prod/`). The P0/P1 board (rev A, `hardware/electronics/mainboard/`) is unchanged and still the one ordered for P0 and P1.
+
+- Built from the rev A design with three text changes (board name, revision, the socket's catalogue entry `USBC_SEALED`), so the schematic cannot drift from P0's. New footprint `USB_C_Receptacle_GCT_USB4725-03-C` from GCT's drawing (`tools/stfp.py`): 24 pads 0.30 × 0.90 at 0.50 pitch, rows at ±0.85 mm, the shell slots and pegs where the GT-USB-7051A had them.
+- **385 of 391 parts keep their rev A position exactly** (read from the rev A board). Six small parts beside the wider socket body moved — the proposal named only D4 and R21; four test points had to move as well: D4 1.3 mm north-east (onto the CC1 via it already used), R21 0.2 mm north, TP12 to the inner face over its VBUS_A via, TP15, TP20 and TP21 to the nearest free spot beside copper of their own net.
+- At both sockets every data pin now runs out of the pin field to a via just beyond it (the 0.50 mm pitch leaves no room for vias in the pads): D+ is joined under the socket on the inner face, D− on inner layer 2, VBUS straight up into the copper pads as before. The rest of rev A's routing is kept, with the corrections listed in `route_fixes.py`.
+- Checks to the Phase 4 standard: **ERC clean; DRC 0 errors, 0 unconnected items**, 14 warnings of the same kinds as rev A (silkscreen overlaps and two library-mismatch notes); **all 17 power nets pass the path-width check** (VBUS_A and VBUS_B neck at about 1.5 mm at the socket, as on rev A). One fix outside the sockets: the 3.3 V converter's switch-node copper and the system-rail copper overlapped at equal priority, so the fill depended on file order and left a 0.09 mm² island; the switch node is now one priority lower, as rev A's fill happened to give.
+- **Fab files: not made yet.** You asked to see the routed board first: `docs/img/08-st501-prod-board.png` (whole board, both faces) and `docs/img/08-st501-prod-usbc.png` (both sockets, rev A against rev B, moved parts in purple). They are made once you approve. The GCT socket is not stocked by LCSC: JLCPCB places it from global sourcing or consigned parts; the gaskets are fitted at assembly (station S4), not by JLCPCB.
+
+![ST-501 rev A and rev B around the two USB-C sockets](img/08-st501-prod-usbc.png)
+
+**ST-315 rev D, production bezel** (`build_bezel(prod=True)` in `hardware/cad/stcad/parts_misc.py`; drawing `hardware/production/drawings/ST-315-rev-D.pdf`, STEP beside it; generator `tools/production/bezel_prod.py`). P1's ST-315 stays at rev C in the P1 drawing set.
+
+- Openings 9.14 × 3.36 R1.43, +0 / −0.04 (GCT's panel spec).
+- A seal land round each opening on the inner face, out to GCT's gasket-pocket size 11.00 × 5.50 R1.60, **0.15 mm high** (a parameter). The tool is cut steel-safe at 0.10 and raised to 0.10–0.30 from the first P2 squeeze test.
+- Gasket squeeze = 0.55 + land height: 0.70 mm nominal (47 % of the 1.50 gasket). On moulded tolerances (boss ±0.10 instead of MJF's ±0.20) the RSS band is 0.49–0.91, all above GCT's 0.45 minimum.
+- Plug recess 27 × 7.5 R2.5, 1.0 deep, round both ports on the outer face; the socket face sits 2.45 mm below the outer face (1.45 below the recess floor).
+- Material at the moulding RFQ: PC/ABS or ASA (UV), D107. Mass 26 g in PC/ABS.
+
+![Section through port A: bezel rev D, socket and gasket](img/08-st315-prod.png)
+
+
+## Assembly line and end-of-line test (deliverable 8, part 1, 6 Dec 2026)
+
+Full plan: `hardware/production/assembly/assembly-line-plan.md` (stations, equipment, in-process checks, test steps and limits, rework). Model: `tools/production/assembly_line.py` (self-tested; screw counts from the CAD joint table, test time from the simulator). **Nothing here has been timed on a real head**: the standard times are estimates until the P1 build ("Numbers pending P1", row 16).
+
+**The line.** Six stations on one U-shaped bench, two people (D92):
+
+| Station | Who | Minutes per head (with 15 % allowance) |
+| --- | --- | --- |
+| S1 Kit check, 34 heat-set inserts, battery pack | helper | 20.9 (+ 90 min on the charger rack) |
+| S2 Three cartridges: component sets, belts, encoders | Bruno | 57.6 |
+| S3 Head mechanics: body, tower, arm, roll, wedge, harnesses | helper | 42.8 |
+| S4 Electronics, covers, firmware and serial | Bruno | 10.5 |
+| S5 End-of-line test | Bruno | 6.3 (+ 12.8 min the head runs alone) |
+| S6 Box and ship | helper | 8.0 |
+| **Total** | | **146 person-minutes: Bruno 74, helper 72** |
+
+![Line balance](img/08-line-balance.png)
+
+**Labour per head, now in the cost model:** 3.17 h at 100 heads (learning), 2.44 h at 500, 2.19 h at 1,000 (fixtures, electric torque driver). The spec guessed 3 / 2 / 1.5 h. The two people make 4.3, 5.6 and 6.3 heads a day at those paces: 23, 89 and 159 working days a year for 100, 500 and 1,000 heads. At 1,000 they are busy three days in four. 42 % of the operator time is driving the 201 screws, 127 of them in the cartridges and on the reducer outputs.
+
+**End-of-line test.** The head tests itself. A factory-test mode is now part of the firmware (WebSocket API 1.2: `factory.start`, `factory.status`, `factory.confirm`, `factory.abort`, `factory.limits`; `docs/05-firmware.md` 6.3), driven by a station app on a laptop that shows the prompts and keeps one report per serial. Fourteen steps: power and rails, charger, six operator prompts (buttons, display, LED, port B, shutter, radio), encoder noise, the encoder map on all three axes, full travel at 8°/s, raw lost motion, 60 s of tracking, park. **12.8 min of head time, 6 min of operator time.** 24 limits, 11 of them pending P1 (encoder noise, map residual, non-linearity, following error, StallGuard, lost motion, tracking, cell balance); the table is in the plan and in `hardware/production/assembly/eol-limits.csv`, read from the firmware.
+
+Tested in the simulator (33 of 33 firmware tests; app 40/40, API check 47/47, protocol 18/18, source checks 40/40): a new head passes every item; an altitude reducer with 60″ wind-up fails at `lost_motion.alt`; a roll encoder with 30″ noise and an operator's "no" both fail; the test refuses to start while tracking and aborts cleanly. The simulator also found a real point: a roll encoder map made over one payload's roll travel left the axis slipping beyond it, so the test now runs with a factory envelope (no payload: the widest roll travel any payload allows) and puts the customer settings back afterwards.
+
+**Questions (batched; recommended answer first, carried on as "pending approval").**
+
+| # | Question | Recommendation | Why | Customer-handled parts (D13) |
+| --- | --- | --- | --- | --- |
+| Q85 | Station equipment: the list in the plan, section 2 (insert press, spot welder and cell tester, pack charger rack, two preset torque screwdrivers, arbor press, two test stands, laptop and label printer) | Approve the list; price it at an equipment RFQ next session; buy at the P2 gate, not now | The line times assume it; the cost model's EUR 6,481 fixtures-and-test-station line gets checked against real prices | None |
+| Q86 | Battery packs: build them ourselves (spot welding at S1) or buy finished packs from a pack assembler | Build them ourselves for P2 and the first 100; send an RFQ to two EU pack assemblers for 500 and up | The pack is 7 min of operator time per head (6 % of the line) plus a spot welder, a cell tester and the rack; a bought pack saves that at 1,000 heads if its price is right. Cells, board and shell stay our design either way | None: the pack stays tool-free and sealed (D13) |
+| Q87 | PEC: trained at the factory or by the customer with the app | At the factory: an unattended 30 min run-in after the test, recording PEC on all three axes at once at a constant rate, saved on the head | The spec's tracking figures assume PEC trained on each head; the run-in also catches early failures. Needs a firmware change (PEC while jogging, three axes at once): next session if approved | None; the customer can still retrain it with the app |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -309,16 +367,16 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90); sealed USB-C proposal made (6 Dec, Q82): GCT USB4725 + bezel change, shown before changing the board | Q82 answer, then the ST-501 footprint and routing change |
+| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105, 6 Dec): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), ST-315 rev D drawn | Your approval of the routed-board picture, then the rev B fab files |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Folders made; reducer and pack packages written | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Not started | CAD revisions |
-| 8 Assembly line, end-of-line test, factory-test firmware | Not started | Limits pending P1 |
+| 8 Assembly line, end-of-line test, factory-test firmware | Part 1 done (6 Dec): line plan, timings in the cost model, factory-test mode in the firmware with 4 simulator tests. Part 2: station app, equipment RFQ, PEC run-in (Q85–Q87) | Q85–Q87; P1 build times; 11 limits pending P1 |
 | 9 Pack production | Assemblers found, RFQ written | Quotes |
 | 10 Packaging | Not started | — |
-| 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes; Q84 |
+| 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Not started | P1 report |
-| 13 Phase 8 report | This doc is its first instalment | All of the above |
+| 13 Phase 8 report | This doc, fifth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -326,10 +384,12 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q67–Q72 (approved 24 Nov: D87–D92).
 - [x] Answer Q73–Q76 (approved 24 Nov: D93–D99).
 - [ ] Carry on with the Phase 7 wave-1 orders: TPS25751DREFR first (0 in stock everywhere on 6 Dec: buy the day any franchised stock appears), then the Laifual quote. ST-303 for P0 goes in as drawn (D93); for P1 order `hardware/fab/cnc/ST-303.step` + `.pdf` rev D and ST-313 rev D.
-- [ ] Answer Q82–Q84 (section "Production cost model").
+- [x] Answer Q82–Q84 (approved 6 Dec: D105–D107).
+- [ ] Look at the routed production board (`docs/img/08-st501-prod-board.png`, `08-st501-prod-usbc.png`) and approve it, so I make its fab files.
+- [ ] Answer Q85–Q87 (section "Assembly line and end-of-line test").
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
 
-**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec, Q82–Q84 open); next the ST-501/ST-315 change once Q82 is answered, then deliverable 8 (assembly line and end-of-line test) and the CAD revisions as the reducer drawings arrive.
+**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night; Q85–Q87 open); next the ST-501 rev B fab files once the picture is approved, deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive.
 
 ## Sources
 

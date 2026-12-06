@@ -25,6 +25,8 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# deliverable 8: assembly and end-of-line test time per head (run tools/production/assembly_line.py first)
+_LINE = json.load(open(os.path.join(ROOT, "hardware", "production", "assembly", "line.json"), encoding="utf-8"))
 MASTER = os.path.join(ROOT, "hardware", "bom", "master-parts-list.csv")
 CSV_OUT = os.path.join(ROOT, "hardware", "bom", "production-parts-list.csv")
 OUT_DIR = os.path.join(ROOT, "hardware", "production", "cost")
@@ -46,7 +48,11 @@ INPUTS = {
     "duty": (0.02, "of materials", "est: average EU import duty on the non-EU share (most electronic parts and "
              "connectors 0 %, aluminium parts and reducers up to about 2.7-4.5 %)"),
     "labour_rate": ((25.0, 24.0, 22.0), "EUR per hour", "est: spec 9.1 (EUR 25 at 100, EUR 22 at 1,000); Portugal, Bruno + one helper (D92)"),
-    "labour_hours": ((3.0, 2.0, 1.5), "hours per head", "est: assembly + end-of-line test, spec 9.1; replaced by deliverable 8 timings"),
+    "labour_hours": (tuple(_LINE["labour_hours"][k] for k in ("100", "500", "1000")), "hours per head",
+                     "est: deliverable 8 line model (tools/production/assembly_line.py, 6 Dec 2026): "
+                     f"{_LINE['operator_min_per_head']} operator min per head from the CAD joint table and the simulator's "
+                     f"end-of-line run, +{int(_LINE['allowance'] * 100)} % allowance, x1.3 / 1.0 / 0.9 learning at 100 / 500 / 1,000; "
+                     "component-set case (housed units: about 0.4 h less). Pending P1 build times"),
     "markups": ((2.0, 2.5, 3.5), "x landed", "spec 9.3: 2.0 lean direct, 2.5 direct with support and warranty, 3.5 through dealers"),
 }
 

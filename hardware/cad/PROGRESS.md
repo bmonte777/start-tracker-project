@@ -2,6 +2,10 @@
 
 Branch `phase-3-mechanical-design`. Rev C, 22 Nov 2026. Read this first if you pick the work up in a new chat.
 
+## 6 Dec 2026, night (Phase 8, D105)
+
+ST-315 production revision D: `build_bezel(prod=True)` in `stcad/parts_misc.py` (constants `USB_PROD_*`): openings 9.14 × 3.36 R1.43 for the sealed GCT USB4725, 0.15 mm seal lands 11.00 × 5.50 on the inner face (gasket squeeze 0.55 mm), 1.0 mm recess 27.0 × 7.5 around both ports for plug overmoulds. Drawing, STEP and pictures from `tools/production/bezel_prod.py` into `hardware/production/drawings/` (moulded PC/ABS or ASA, ISO 20457 TG5). `build_bezel()` with no argument still builds rev C, so the P1 set is unchanged.
+
 ## 6 Dec 2026 (Phase 8, D104)
 
 ST-312 rev D: altitude V-ring VA-80 replaced by V-65A on a Ø65 h11 seat ring around the output flange with a 1.0 mm back-face pocket (`params.ALT_SEAL*`); assembly item "V-ring VA-65 (altitude)"; checks rerun clean (head alone 6.227 kg). ST-312 drawing, drawing set and CNC fab files rebuilt; only those were committed. Rebuilt with build123d 0.14: STEP/STL of unchanged parts differ only in timestamps and were not committed.

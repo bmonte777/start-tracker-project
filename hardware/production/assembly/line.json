@@ -1,0 +1,157 @@
+{
+ "operator_min_per_head": 127.2,
+ "with_allowance_min": 146.3,
+ "per_station_min": {
+  "S1": 18.2,
+  "S2": 50.1,
+  "S3": 37.2,
+  "S4": 9.1,
+  "S5": 5.5,
+  "S6": 7.0
+ },
+ "per_person_min": {
+  "Bruno": 74.4,
+  "helper": 71.9
+ },
+ "eol_machine_min": 12.8,
+ "eol_steps_s": {
+  "power": 1.1,
+  "charge": 2.0,
+  "buttons": 1.0,
+  "display": 1.0,
+  "led": 1.0,
+  "port_b": 1.0,
+  "shutter": 1.0,
+  "radio": 1.0,
+  "encoders": 5.9,
+  "calibration": 424.9,
+  "range": 180.6,
+  "lost_motion": 51.9,
+  "tracking": 70.3,
+  "park": 24.7
+ },
+ "pack_machine_min": 90.0,
+ "allowance": 0.15,
+ "learning": {
+  "100": 1.3,
+  "500": 1.0,
+  "1000": 0.9
+ },
+ "labour_hours": {
+  "100": 3.17,
+  "500": 2.44,
+  "1000": 2.19
+ },
+ "bottleneck": "Bruno",
+ "heads_per_day": {
+  "100": 4.3,
+  "500": 5.6,
+  "1000": 6.3
+ },
+ "days_per_year_needed": {
+  "100": 23.0,
+  "500": 89.0,
+  "1000": 159.0
+ },
+ "work_days": 220,
+ "eol_limits": 24,
+ "eol_limits_pending": 11,
+ "times": {
+  "screw": {
+   "seconds": 14,
+   "basis": "pick, start, run down, torque one screw (preset torque screwdriver)"
+  },
+  "screw_thumb": {
+   "seconds": 8,
+   "basis": "thumb screw or knob, finger tight"
+  },
+  "loctite": {
+   "seconds": 3,
+   "basis": "one drop of Loctite 243 on a screw"
+  },
+  "pattern": {
+   "seconds": 2,
+   "basis": "final criss-cross pass, per screw"
+  },
+  "press": {
+   "seconds": 40,
+   "basis": "press-fit with the arbor press, Loctite 638 where used (bushing, dowel)"
+  },
+  "insert": {
+   "seconds": 10,
+   "basis": "brass heat-set insert in an MJF part, insert press with a depth stop"
+  },
+  "component_set": {
+   "seconds": 420,
+   "basis": "strain-wave component set + crossed-roller bearing into the CNC housing, greased (D87); per cartridge"
+  },
+  "belt": {
+   "seconds": 90,
+   "basis": "fit belt, set tension to 290 Hz with the tuner app, lock the plate"
+  },
+  "harness": {
+   "seconds": 120,
+   "basis": "route one axis harness through the guides, mate both ends"
+  },
+  "connector": {
+   "seconds": 6,
+   "basis": "mate one board connector"
+  },
+  "gasket": {
+   "seconds": 30,
+   "basis": "fit one flat or cord gasket"
+  },
+  "oring": {
+   "seconds": 20,
+   "basis": "fit one O-ring"
+  },
+  "label": {
+   "seconds": 20,
+   "basis": "print and fit one label (serial, QR)"
+  },
+  "flash": {
+   "seconds": 60,
+   "basis": "connect USB, start the station script that writes both chips and the serial; operator time only"
+  },
+  "inspect": {
+   "seconds": 60,
+   "basis": "visual check against the step picture"
+  },
+  "kit_check": {
+   "seconds": 300,
+   "basis": "open the kit, scan every bag against the list, report shortages"
+  },
+  "cell_check": {
+   "seconds": 10,
+   "basis": "cell voltage and resistance check, one cell"
+  },
+  "spot_weld": {
+   "seconds": 5,
+   "basis": "one spot weld (nickel strip)"
+  },
+  "solder_joint": {
+   "seconds": 20,
+   "basis": "one hand-soldered joint (pack board to strip)"
+  },
+  "pack_test_op": {
+   "seconds": 120,
+   "basis": "pack on the charger/tester, read the gauge, label; machine time runs in parallel"
+  },
+  "box": {
+   "seconds": 420,
+   "basis": "foam, head, wedge, pack, charger lead, quick guide, box, label (deliverable 10)"
+  },
+  "eol_connect": {
+   "seconds": 120,
+   "basis": "head on the test stand, charger and test plugs in, start the test with the serial"
+  },
+  "eol_prompts": {
+   "seconds": 150,
+   "basis": "answer the six operator prompts (buttons, display, LED, port B, shutter, radio)"
+  },
+  "eol_close": {
+   "seconds": 60,
+   "basis": "save the report, disconnect, pass label or rework tag"
+  }
+ }
+}

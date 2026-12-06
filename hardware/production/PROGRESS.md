@@ -2,6 +2,20 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `claude/phase-8-prompt.md`). Document: `docs/08-production.md` (Project copy `claude/09-production.md`; Docs version "Phase 8 — Design for mass production", https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M).
 
+## State (6 Dec 2026, night — third Claude Code session)
+
+- **Still on hold for P0.** Bruno, 6 Dec (night): nothing ordered, arrived or measured; no supplier reply; no quote. Q82–Q84 approved → D105–D107.
+- **Repo:** work on branch `claude/eloquent-mendel-9iphde` from `main` (after PR 17).
+- **D105 sealed USB-C, done in design:** ST-501 rev B in `hardware/electronics/mainboard-prod/` (`design.py` runs the rev A design with replacements; GCT USB4725-03-C at J3/J4; D4, R21, TP12, TP15, TP20, TP21 moved; hand tracks redrawn; re-routed; ERC clean, DRC 0 errors, every power path at width). Pictures `docs/img/08-st501-prod-usbc.png` (rev A vs rev B) and `docs/img/08-st501-prod-board.png` (render) were shown to Bruno. **Fab files (`fab/st-501-prod/`) not made yet — waiting for his OK on the routed board** (his rule: picture first). USB4725-03-C has no LCSC number: JLCPCB global sourcing or consigned. ST-315 rev D (production bezel: openings 9.14 × 3.36 R1.43, seal lands 11.00 × 5.50 × 0.15, plug recess 27.0 × 7.5 × 1.0) in `hardware/production/drawings/ST-315-rev-D.*` (`tools/production/bezel_prod.py`, figure `docs/img/08-st315-prod.png`); P1 keeps rev C.
+- **D106:** TMC2209 → C2150710 in the P0 order files, the order plan and the parts list. The claude.ai order-plan Sheet artifact still shows the old number until it is republished.
+- **D107:** covers moulded from 500 in the cost model.
+- **Deliverable 8 part 1 done:**
+  - Factory-test mode in the portable firmware (`st_factory.h`, `factory.cpp`; API 1.2 ops `factory.start/status/confirm/abort/limits`), 14 steps, 24 limits (11 pending P1), customer settings saved and put back. 4 new simulator tests; firmware unit 33/33, protocol 18/18, app 40/40, check-api 47/47, check_all 40/40. EOL machine time 12.8 min (calibration 7.1 min of it).
+  - Assembly line plan `hardware/production/assembly/assembly-line-plan.md`, generator `tools/production/assembly_line.py` → `operations.csv`, `stations.csv`, `line.json`, `eol-limits.csv`, figure `docs/img/08-line-balance.png`. Six stations S1–S6 for Bruno and one helper; 127.2 operator min per head (146.3 with 15 % allowance); Bruno 74.4 min, helper 71.9 min (balanced); labour 3.17 / 2.44 / 2.19 h per head at 100 / 500 / 1,000; 4.3 / 5.6 / 6.3 heads per day.
+  - Cost model now reads its labour hours from `line.json`. Landed per head, case 1 sets: EUR 1,414 / 1,189 / 1,066 at 100 / 500 / 1,000 (was 1,410 / 1,178 / 1,051); case 2 housed: 1,707 / 1,440 / 1,275.
+- **Open questions:** Q85 (station equipment list), Q86 (who builds the battery packs), Q87 (PEC trained at the factory run-in). Next question **Q88**, next decision **D108**.
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-5-prompt.md`.
+
 ## State (6 Dec 2026, second Claude Code session)
 
 - **Still on hold.** Bruno, 6 Dec (evening): nothing ordered, arrived or measured; no supplier reply; no quote. Only the two pre-P0 tasks of `docs/prompts/phase-8-continue-3-prompt.md` were done.
@@ -38,14 +52,14 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 1 Process per part | done (doc section 3, D88) |
 | 2 DFM revisions, STEP, drawings, GD&T | not started; build123d 0.13 installs here (`pip install --break-system-packages build123d`) and `build_all.py --only parts,assembly,checks` reproduces Phase 3 (6 min); waits on reducer drawings (D87) and the Laifual drawing (D85) |
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
-| 4 Production board revisions | sourcing plan done (D90); sealed USB-C proposal (Q82, 6 Dec); panel/jig changes not started |
+| 4 Production board revisions | sourcing plan done (D90); sealed USB-C done: ST-501 rev B routed and checked, ST-315 rev D (D105, 6 Dec night); rev B fab files wait for Bruno's OK; panel/jig changes not started |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |
 | 6 RFQ folders | skeleton in `hardware/production/rfq/` with a README per package; reducer package complete (PDF, Excel form, message, steps) |
 | 7 Tooling and fixtures ST-9xx | not started |
-| 8 Assembly, end-of-line test, factory-test firmware | not started |
+| 8 Assembly, end-of-line test, factory-test firmware | part 1 done 6 Dec night: line plan, station list, timings, EOL limits, factory-test mode + 4 simulator tests; part 2 (station app, equipment RFQ, PEC run-in) next |
 | 9 Pack production | assemblers found; not started |
 | 10 Packaging | not started |
-| 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; price recommendation waits for CAN-RFQ-001 |
+| 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; labour from the line plan (6 Dec night); price recommendation waits for CAN-RFQ-001 |
 | 12 P2 pilot plan | not started |
 | 13 Phase 8 report | the doc is its first instalment |
 
