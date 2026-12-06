@@ -1,0 +1,564 @@
+"""Canopus - Phase 8 deliverable 11: production parts list and cost model at 100 / 500 / 1,000 heads.
+
+Writes:
+  hardware/bom/production-parts-list.csv              one row per part, unit and line prices at 100 / 500 / 1,000 heads (EUR)
+  hardware/production/cost/canopus-cost-model.xlsx    the live model (formulas): Inputs, Parts, Tooling, Summary, Market, Sources
+  hardware/production/cost/cost_model.json            the same totals, for the docs
+
+Starting point: hardware/bom/master-parts-list.csv (Phase 2-4 prices at 1 / 100 / 1,000, EUR at USD 1 = EUR 0.91).
+Production changes (D87-D99) and prices read on 6 Dec 2026 are applied on top, line by line, in PROD below.
+A line not in PROD keeps its master-list price; its 500-head price is interpolated on a log-log line between
+100 and 1,000 (p500 = p100 * (p1000 / p100) ** log10(5)), labelled "est (interpolated)".
+
+Two reducer cases (D87): "sets" = strain-wave component sets in our own CNC housings with a bought crossed-roller
+bearing (the production design), "housed" = housed LHT-class units as on P0/P1. Lines carry case "all", "sets" or "housed".
+
+Price labels: "quoted" (none yet), "list price <date>" (read from a supplier page), "est" (estimate, with basis).
+
+Run:  python3 tools/production/cost_model.py   (openpyxl).  Self-check: python3 tools/production/cost_model.py --check
+"""
+import csv
+import json
+import math
+import os
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+MASTER = os.path.join(ROOT, "hardware", "bom", "master-parts-list.csv")
+CSV_OUT = os.path.join(ROOT, "hardware", "bom", "production-parts-list.csv")
+OUT_DIR = os.path.join(ROOT, "hardware", "production", "cost")
+XLSX_OUT = os.path.join(OUT_DIR, "canopus-cost-model.xlsx")
+JSON_OUT = os.path.join(OUT_DIR, "cost_model.json")
+
+DATE = "6 Dec 2026"
+VOL = (100, 500, 1000)
+
+# ----------------------------------------------------------------------------------------------- inputs
+INPUTS = {
+    "usd_eur": (round(1 / 1.0801, 4), "EUR per USD", "ECB reference rate 4 Dec 2026: EUR 1 = USD 1.0801 "
+                "(https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)"),
+    "master_usd_eur": (0.91, "EUR per USD", "rate the master parts list (Phase 2-4) was converted at; its EUR prices are kept as they are"),
+    "vat": (0.23, "", "Portugal standard VAT, for comparing with shop prices only"),
+    "scrap": (0.05, "of materials", "est: scrap, rework and spares (spec 9.1 used 5 %)"),
+    "freight": (0.04, "of materials", "est: inbound freight to Portugal (sea at 500-1,000, air at 100), D92"),
+    "duty": (0.02, "of materials", "est: average EU import duty on the non-EU share (most electronic parts and "
+             "connectors 0 %, aluminium parts and reducers up to about 2.7-4.5 %)"),
+    "labour_rate": ((25.0, 24.0, 22.0), "EUR per hour", "est: spec 9.1 (EUR 25 at 100, EUR 22 at 1,000); Portugal, Bruno + one helper (D92)"),
+    "labour_hours": ((3.0, 2.0, 1.5), "hours per head", "est: assembly + end-of-line test, spec 9.1; replaced by deliverable 8 timings"),
+    "markups": ((2.0, 2.5, 3.5), "x landed", "spec 9.3: 2.0 lean direct, 2.5 direct with support and warranty, 3.5 through dealers"),
+}
+
+# Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
+TOOLING = [
+    # name, amount, currency, from volume, label, basis
+    ("Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
+     24000.0, "USD", 500, "est", "D88: moulded from aluminium tools; 6 x USD 4,000 (doc section 3). At 500 heads moulding is "
+     "already cheaper than MJF (break-even 407 heads) - pending approval (Q84)"),
+    ("Assembly fixtures ST-9xx (cartridge press and alignment, belt tension gauge, encoder gap gauge)", 3000.0, "USD", 100, "est",
+     "spec 9.2 put fixtures + board jig at USD 7,000; split here pending deliverable 7"),
+    ("Board test and programming jigs (pogo-pin, ST-501 / ST-520 / ST-602)", 3000.0, "USD", 100, "est", "spec 9.2 (deliverable 4)"),
+    ("End-of-line test station (head on a tilt plate, PC, power, camera mount)", 1000.0, "USD", 100, "est", "spec 9.2 (deliverable 8)"),
+    ("Packaging foam cutting die and box print plate", 800.0, "EUR", 500, "est", "deliverable 10; at 100 the foam is CNC-cut without a die"),
+]
+
+# ----------------------------------------------------------------------------------------------- production lines
+# id -> dict of overrides. Prices: "p" = (p100, p500, p1000) in "cur" (EUR or USD). Missing keys keep the master value.
+# "case": all / sets / housed. "group": override of the ST-xyy group.
+MJF_USD_G = 0.275           # JLC3DP MJF PA12, USD per gram (spec 8, read 20 Nov; rechecked below if the research gives a new figure)
+MOULD_USD = (2.40, 2.00)    # moulded cover piece at 500 / 1,000, USD (doc section 3: USD 2.00, band 0.60-4.00)
+MOULD_SMALL_USD = (0.95, 0.80)
+
+
+def mjf(g):
+    return g * MJF_USD_G
+
+
+PROD = {}
+DROP = {"ST-000", "ST-010", "ST-020", "ST-030", "ST-040", "ST-050"}   # assemblies: no price of their own
+
+
+def put(pid, **kw):
+    PROD.setdefault(pid, {}).update(kw)
+
+
+# Reducers (D87): housed units for the "housed" case, component sets + crossed-roller bearings for the "sets" case.
+# Filled in from the research of 6 Dec (see RESEARCH below); the spec's USD 95 per set stays until a price is found.
+NEW_LINES = []  # (id, name, qty, make/buy, supplier, process100, process1000, case, group)
+
+# covers and printed parts: (id, grams printed, moulded piece class or None)
+MJF_PARTS = {
+    "ST-212": (7, "small"), "ST-216": (7, "small"), "ST-217": (111, "cover"),
+    "ST-315": (24, "cover"), "ST-317": (17, "cover"), "ST-318": (15, "cover"), "ST-319": (26, "cover"),
+    "ST-605": (30, "cover"), "ST-606": (2, "small"), "ST-612": (32, "cover"), "ST-611": (2, "small"),
+}
+TPU_PARTS = {"ST-316": 0.5, "ST-320": 2, "ST-322": 0.2}   # stay printed TPU (D88): JLC3DP TPU, priced as MJF per gram + handling
+CORD_MM = {"ST-323": 360, "ST-324": 410, "ST-325": 340, "ST-327": 380, "ST-328": 280, "ST-610": 306}  # O-ring cord (D98), length est
+CORD_EUR_M = (0.60, 0.45, 0.35)    # est: 3.0 mm NBR/EPDM O-ring cord per metre incl. cut and bond, at 100 / 500 / 1,000
+
+
+# ----------------------------------------------------------------------------------------------- production changes and prices
+def ladder(steps, n):
+    """Price for buying n pieces from a price ladder {min qty: unit price}: the highest step <= n."""
+    best = None
+    for q in sorted(steps):
+        if q <= n:
+            best = steps[q]
+    return best if best is not None else steps[min(steps)]
+
+
+def by_ladder(steps, qty):
+    return [ladder(steps, qty * v) for v in VOL]
+
+
+LCSC = {  # LCSC number -> (MPN, stock on 6 Dec, ladder in USD). Read with the LCSC product API on 6 Dec 2026.
+    "C2913202": ("ESP32-S3-WROOM-1-N16R8", 34482, {1: 5.5093, 10: 4.8343, 30: 4.3049, 100: 3.845, 650: 3.6779, 1300: 3.6084}),
+    "C41378174": ("RP2354A", 7610, {1: 1.264, 10: 1.2392, 30: 1.2227, 100: 1.2061, 500: 1.1995, 1000: 1.1962}),
+    "C2150710": ("TMC2209-LA-T", 11466, {1: 2.7974, 10: 2.4653, 30: 2.2307, 100: 1.7251, 500: 1.6276, 1000: 1.5863}),
+    "C2862876": ("BQ25792RQMR", 5626, {1: 2.1161, 10: 1.7988, 30: 1.5998, 100: 1.396, 500: 1.3039, 1000: 1.2644}),
+    "C30169739": ("TPS25751DREFR", 0, {1: 2.3406, 10: 2.2976, 30: 2.2679, 100: 2.2382}),
+    "C2864583": ("TPS55288RPMR", 3535, {1: 2.1778, 10: 2.0225, 30: 1.925, 100: 1.8242, 500: 1.7796, 1000: 1.7598}),
+    "C5219223": ("TPS61288RQQR", 6878, {1: 1.9794, 10: 1.6672, 30: 1.4706, 100: 1.2805, 500: 1.1897, 1000: 1.1517}),
+    "C3032935": ("TPS62932DRLR", 9074, {1: 0.7371, 10: 0.5979, 30: 0.5284, 100: 0.4605, 500: 0.4191, 1000: 0.3975}),
+    "C3019759": ("RV-3028-C7-32.768kHz-1ppm-TA-QC", 0, {1: 2.7017, 10: 2.3361, 30: 2.1078, 100: 1.8729, 500: 1.767, 1000: 1.7207}),
+    "C5267399": ("LSM6DSVTR", 4272, {1: 5.0447, 10: 4.3004, 30: 3.8571, 100: 3.4106, 500: 3.2038, 1000: 3.1095}),
+    "C404329": ("MMC5983MA", 0, {1: 1.9973, 10: 1.7542, 30: 1.5823, 100: 1.4269, 500: 1.3326, 1000: 1.3029}),
+    "C318884": ("TS-1187A-B-A-B", 189660, {20: 0.0198, 200: 0.0151, 600: 0.013, 4000: 0.0112, 8000: 0.0106, 20000: 0.0102}),
+    "C2932578": ("MT6835GT-STD-R", 0, {1: 4.9132, 10: 4.315, 30: 3.9332, 100: 3.5628}),
+    "C2845123": ("BQ40Z50RSMR-R2", 9052, {1: 1.8277, 10: 1.5333, 30: 1.348, 100: 1.1595, 500: 1.0735, 1000: 1.0371}),
+    "C414622": ("BQ294700DSGR", 1021, {1: 0.6244, 10: 0.5234, 30: 0.4787, 100: 0.424, 500: 0.3644, 1000: 0.3512}),
+    "C2843970": ("GT-USB-7051A", 6742, {1: 0.4093, 10: 0.334, 30: 0.2964, 450: 0.2682, 900: 0.2343, 1800: 0.2305}),
+}
+
+
+def lcsc(pid, code, qty, extra_usd=0.0, note=""):
+    mpn, stock, steps = LCSC[code]
+    p = [x + extra_usd for x in by_ladder(steps, qty)]
+    st = f"{stock:,} in stock" if stock else "0 in stock on 6 Dec (D90: buffer buy when stock returns)"
+    put(pid, cur="USD", p=p, label=f"list price {DATE} (LCSC ladder for {qty:g} x heads)",
+        source=f"https://www.lcsc.com/product-detail/{code}.html", date=DATE,
+        note=(f"{mpn}, LCSC {code}, {st}. " + note).strip())
+
+
+def apply_production():
+    # --- electronics: LCSC ladders read 6 Dec 2026 (USD), bought quantity = qty per head x heads
+    lcsc("ST-502", "C2913202", 1)
+    lcsc("ST-503", "C41378174", 1)
+    lcsc("ST-504", "C2150710", 3, note="Reel part C2150710 has stock; the BOM's C465949 had 21 (Q83)")
+    lcsc("ST-505", "C2862876", 1)
+    lcsc("ST-506", "C30169739", 1, note="Price ladder stops at 100")
+    lcsc("ST-508", "C2864583", 1)
+    lcsc("ST-509", "C5219223", 1)
+    lcsc("ST-510", "C3032935", 1)
+    lcsc("ST-513", "C3019759", 1, extra_usd=0.60, note="JLCPCB stock C3019759 (D90). + MS621FE backup cell, est USD 0.60")
+    lcsc("ST-514", "C5267399", 1)
+    lcsc("ST-515", "C404329", 1)
+    lcsc("ST-518", "C318884", 4)
+    lcsc("ST-521", "C2932578", 3, note="Price ladder stops at 100")
+    lcsc("ST-603", "C2845123", 1)
+    # --- motors: StepperOnline list prices read 6 Dec 2026 (USD); no published tier above 100 pieces
+    put("ST-203", cur="USD", p=[4.02, 4.02, 4.02], label=f"list price {DATE} (100+ tier; OEM quote to come)",
+        source="https://www.omc-stepperonline.com/e-series-nema-17-bipolar-42ncm-59-49oz-in-1-5a-42x42x38mm-4-wires-w-1m-cable-connector-17he15-1504s",
+        date=DATE, note="17HE15-1504S: USD 4.72 one, 4.02 at 100+")
+    put("ST-214", cur="USD", p=[8.03, 8.03, 8.03], label=f"list price {DATE} (100+ tier; OEM quote to come)",
+        source="https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1",
+        date=DATE, note="17HS19-2004S1: USD 9.62 one, 8.03 at 100+ (D32)")
+    # --- housings and printed parts (D88)
+    for pid in ("ST-310", "ST-311"):
+        put(pid, cur="USD", p=[mjf(184)] * 3, process="MJF PA12, dyed black (D88); moulding re-quoted with the 1,000 order",
+            label="est: 184 g x JLC3DP MJF rate", source="JLC3DP MJF PA12 price basis (see Notes)", date=DATE,
+            note="Same process at every volume in this model (D88). Heat-set inserts ST-760-762 stay")
+    for pid, (g, cls) in MJF_PARTS.items():
+        mould = MOULD_USD if cls == "cover" else MOULD_SMALL_USD
+        put(pid, cur="USD", p=[mjf(g), mould[0], mould[1]],
+            process="MJF PA12 at 100; injection-moulded, aluminium tool, at 500 and 1,000 (D88; 500 pending Q84)",
+            label="est: MJF g x rate at 100; moulded piece price at 500/1,000", source="doc section 3 (MJF vs moulding)",
+            date=DATE, note=f"{g:g} g as printed; moulded piece USD {mould[0]:.2f} / {mould[1]:.2f} (band USD 0.60-4.00)")
+    for pid, g in TPU_PARTS.items():
+        put(pid, cur="USD", p=[max(0.50, g * 0.30)] * 3, process="TPU 95A printed (D88)",
+            label="est: JLC3DP TPU, USD 0.30 / g, USD 0.50 minimum per piece", source="JLC3DP", date=DATE, note=f"{g:g} g")
+    for pid, mm in CORD_MM.items():
+        put(pid, cur="EUR", p=[mm / 1000 * x for x in CORD_EUR_M], process="3.0 mm O-ring cord in a 2.15 mm groove (D98)",
+            label="est: cord length x price per metre", source="D98; length from the CAD outline", date=DATE,
+            note=f"about {mm} mm of cord, cut and bonded")
+    for pid in ("ST-210", "ST-211"):
+        put(pid, process="aluminium 6061-T6 CNC, anodised (D88); carries the crossed-roller bearing in case 1 (D87)")
+    for pid, p in (("ST-760", (0.04, 0.03, 0.025)), ("ST-761", (0.07, 0.055, 0.045)), ("ST-762", (0.11, 0.09, 0.075))):
+        put(pid, cur="EUR", p=list(p), process="brass heat-set (MJF parts) or ultrasonic (moulded parts) insert",
+            label="est: Phase 3 pack price, bulk at 500/1,000", note="kept in production: body and tower stay MJF (D88)")
+    for pid in ("ST-201", "ST-202"):
+        put(pid, case="housed")
+
+
+def load_master():
+    rows = []
+    with open(MASTER, newline="") as f:
+        for r in csv.DictReader(f):
+            q = float(r["Qty per head"])
+            if q <= 0:
+                continue
+            rows.append(r)
+    return rows
+
+
+def interp500(p100, p1000):
+    if p100 <= 0 or p1000 <= 0:
+        return round((p100 + p1000) / 2, 4)
+    return p100 * (p1000 / p100) ** math.log10(5)
+
+
+def group_of(pid):
+    n = int(pid.split("-")[1])
+    return {2: "Axis cartridges (ST-2xx)", 3: "Structure, wedge, clamp, covers (ST-3xx)", 5: "Electronics (ST-5xx)",
+            6: "Battery pack (ST-6xx)", 7: "Fasteners, seals, consumables (ST-7xx)", 8: "Accessories and packaging (ST-8xx)"}[n // 100]
+
+
+# ----------------------------------------------------------------------------------------------- build the line list
+def build_lines():
+    """Returns a list of dicts: id, name, group, qty, process, make, supplier, cur, p (3 unit prices in cur),
+    eur (3 unit prices EUR), label, source, date, case, note, customer (D13 customer-handled part)."""
+    fx = INPUTS["usd_eur"][0]
+    lines = []
+    for r in load_master():
+        pid = r["ID"]
+        if pid in DROP:
+            continue
+        p100, p1000 = float(r["Unit price EUR @100"]), float(r["Unit price EUR @1000"])
+        d = dict(id=pid, name=r["Name"], group=group_of(pid), qty=float(r["Qty per head"]),
+                 process=r["Material (production)"], make=r["Make/Buy"], supplier=r["Supplier"], cur="EUR",
+                 p=[p100, interp500(p100, p1000), p1000], label=r["Price source"] + "; 500 interpolated",
+                 source="master-parts-list.csv (Phase 2-4)", date="20-24 Nov 2026", case="all", note=r["Note"])
+        lines.append(d)
+    for nl in NEW_LINES:
+        lines.append(dict(nl))
+    by = {d["id"]: d for d in lines}
+    for pid, kw in PROD.items():
+        if pid not in by:
+            raise KeyError(f"PROD names {pid}, which is not in the master list or NEW_LINES")
+        by[pid].update(kw)
+    for d in lines:
+        d["p"] = [round(float(x), 4) for x in d["p"]]
+        k = fx if d["cur"] == "USD" else 1.0
+        d["eur"] = [round(x * k, 4) for x in d["p"]]
+        d["line"] = [round(d["qty"] * x, 4) for x in d["eur"]]
+    lines.sort(key=lambda d: (int(d["id"].split("-")[1]), d["id"]))
+    return lines
+
+
+def totals(lines):
+    fx = INPUTS["usd_eur"][0]
+    res = {}
+    for case in ("sets", "housed"):
+        mat = [sum(d["line"][i] for d in lines if d["case"] in ("all", case)) for i in range(3)]
+        groups = {}
+        for d in lines:
+            if d["case"] in ("all", case):
+                g = groups.setdefault(d["group"], [0.0, 0.0, 0.0])
+                for i in range(3):
+                    g[i] += d["line"][i]
+        red = [sum(d["line"][i] for d in lines if d["case"] == case) for i in range(3)]
+        rows = {}
+        for i, v in enumerate(VOL):
+            m = mat[i]
+            scrap = m * INPUTS["scrap"][0]
+            freight = m * INPUTS["freight"][0]
+            duty = m * INPUTS["duty"][0]
+            labour = INPUTS["labour_rate"][0][i] * INPUTS["labour_hours"][0][i]
+            tool = sum((a * (fx if c == "USD" else 1.0)) for _, a, c, f, _, _ in TOOLING if v >= f)
+            cogs = m + scrap + freight + duty + labour
+            landed = cogs + tool / v
+            rows[v] = dict(materials=round(m, 2), scrap=round(scrap, 2), freight=round(freight, 2), duty=round(duty, 2),
+                           labour=round(labour, 2), cogs=round(cogs, 2), tooling_total=round(tool, 2),
+                           tooling_per_head=round(tool / v, 2), landed=round(landed, 2), reducers=round(red[i], 2),
+                           retail={f"{k:.1f}x": round(landed * k, 0) for k in INPUTS["markups"][0]},
+                           retail_vat={f"{k:.1f}x": round(landed * k * (1 + INPUTS["vat"][0]), 0) for k in INPUTS["markups"][0]})
+        res[case] = dict(by_volume=rows, groups={g: [round(x, 2) for x in v] for g, v in groups.items()})
+    return res
+
+
+# ----------------------------------------------------------------------------------------------- market (filled from research)
+MARKET = []   # (product, price, currency, incl. VAT?, where, url, date, note)
+
+
+# ----------------------------------------------------------------------------------------------- Excel
+def build_xlsx(lines, tot, path):
+    from openpyxl import Workbook
+    from openpyxl.comments import Comment
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from openpyxl.utils import get_column_letter as L
+
+    F = "Arial"
+    BLUE, GREEN = "0000FF", "008000"
+    HEAD = PatternFill("solid", fgColor="0B1020")
+    KEY = PatternFill("solid", fgColor="FFFF00")
+    SUB = PatternFill("solid", fgColor="EDE6D8")
+    thin = Side(style="thin", color="BBBBBB")
+    eur = '#,##0.00;(#,##0.00);"-"'
+    eur0 = '#,##0;(#,##0);"-"'
+
+    def head(ws, row, names, widths=None):
+        for j, n in enumerate(names, 1):
+            c = ws.cell(row=row, column=j, value=n)
+            c.font = Font(name=F, bold=True, color="EDE6D8")
+            c.fill = HEAD
+            c.alignment = Alignment(wrap_text=True, vertical="center")
+        if widths:
+            for j, w in enumerate(widths, 1):
+                ws.column_dimensions[L(j)].width = w
+
+    def font_all(ws):
+        for row in ws.iter_rows():
+            for c in row:
+                if c.font is None or c.font.name != F:
+                    c.font = Font(name=F, bold=c.font.bold if c.font else False,
+                                  color=c.font.color if c.font and c.font.color else None,
+                                  size=c.font.size if c.font and c.font.size else 10)
+
+    wb = Workbook()
+    # ---------------------------------------------------------------- Inputs
+    wi = wb.active
+    wi.title = "Inputs"
+    wi["A1"] = "Canopus - production cost model: inputs"
+    wi["A1"].font = Font(name=F, bold=True, size=14)
+    wi["A2"] = (f"Built {DATE} by tools/production/cost_model.py. Blue cells are inputs: change them and every sheet "
+                "recalculates. Yellow = key assumption. EUR without VAT unless stated.")
+    head(wi, 4, ["Input", "100 heads", "500 heads", "1,000 heads", "Unit", "Source / basis"], [34, 12, 12, 12, 16, 110])
+    REF = {}
+    r = 5
+    for key, label in (("usd_eur", "Exchange rate"), ("master_usd_eur", "Rate of the master list"), ("vat", "VAT (Portugal)"),
+                       ("scrap", "Scrap, rework, spares"), ("freight", "Inbound freight"), ("duty", "Import duty"),
+                       ("labour_rate", "Labour rate"), ("labour_hours", "Assembly + test time"), ("markups", "Retail markups")):
+        val, unit, src = INPUTS[key]
+        wi.cell(row=r, column=1, value=label)
+        if isinstance(val, tuple):
+            for j, v in enumerate(val):
+                c = wi.cell(row=r, column=2 + j, value=v)
+                c.font = Font(name=F, color=BLUE)
+            REF[key] = [f"Inputs!${L(2 + j)}${r}" for j in range(3)]
+        else:
+            c = wi.cell(row=r, column=2, value=val)
+            c.font = Font(name=F, color=BLUE)
+            REF[key] = f"Inputs!$B${r}"
+        if key in ("vat", "scrap", "freight", "duty"):
+            wi.cell(row=r, column=2).number_format = "0.0%"
+        if key in ("scrap", "freight", "duty", "labour_hours", "usd_eur"):
+            for j in range(3 if isinstance(val, tuple) else 1):
+                wi.cell(row=r, column=2 + j).fill = KEY
+        if key == "markups":
+            for j in range(3):
+                wi.cell(row=r, column=2 + j).number_format = '0.0"x"'
+            wi.cell(row=4 + 0, column=1)
+        wi.cell(row=r, column=5, value=unit)
+        wi.cell(row=r, column=6, value=src).alignment = Alignment(wrap_text=True)
+        r += 1
+    wi.cell(row=r + 1, column=1, value="Markups apply to all three volumes: columns B-D of that row are 2.0x, 2.5x and 3.5x, "
+            "not volumes.").font = Font(name=F, italic=True)
+    wi.cell(row=r + 2, column=1, value="Price labels in Parts: quoted = supplier quote (none yet); list price = read from the "
+            "supplier page on the date shown; est = estimate, basis in the note.").font = Font(name=F, italic=True)
+
+    # ---------------------------------------------------------------- Parts
+    wp = wb.create_sheet("Parts")
+    cols = ["ID", "Name", "Group", "Case", "Qty per head", "Production process / material", "Make/Buy", "Supplier",
+            "Price currency", "Unit @100", "Unit @500", "Unit @1000", "EUR per unit of currency",
+            "Unit EUR @100", "Unit EUR @500", "Unit EUR @1000", "Line EUR @100", "Line EUR @500", "Line EUR @1000",
+            "Price label", "Source", "Date read", "Note"]
+    head(wp, 1, cols, [9, 52, 22, 8, 7, 30, 8, 30, 8, 10, 10, 10, 9, 10, 10, 10, 11, 11, 11, 28, 50, 12, 60])
+    wp.freeze_panes = "C2"
+    for i, d in enumerate(lines, 2):
+        vals = [d["id"], d["name"], d["group"], d["case"], d["qty"], d["process"], d["make"], d["supplier"], d["cur"],
+                d["p"][0], d["p"][1], d["p"][2]]
+        for j, v in enumerate(vals, 1):
+            c = wp.cell(row=i, column=j, value=v)
+            if j in (5, 10, 11, 12):
+                c.font = Font(name=F, color=BLUE)
+            if j in (10, 11, 12):
+                c.number_format = "#,##0.0000"
+        wp.cell(row=i, column=13, value=f'=IF(I{i}="USD",{REF["usd_eur"]},1)').number_format = "0.0000"
+        for j, src in enumerate("JKL"):
+            wp.cell(row=i, column=14 + j, value=f"={src}{i}*$M{i}").number_format = eur
+            wp.cell(row=i, column=17 + j, value=f"=$E{i}*{L(14 + j)}{i}").number_format = eur
+        wp.cell(row=i, column=20, value=d["label"])
+        wp.cell(row=i, column=21, value=d["source"])
+        wp.cell(row=i, column=22, value=d["date"])
+        wp.cell(row=i, column=23, value=d["note"])
+    last = len(lines) + 1
+    tr = last + 2
+    wp.cell(row=tr, column=2, value="Sum of every line (both reducer cases, so not a head cost: see Summary)").font = Font(name=F, italic=True)
+    for j in range(3):
+        c = wp.cell(row=tr, column=17 + j, value=f"=SUM({L(17 + j)}2:{L(17 + j)}{last})")
+        c.number_format = eur
+    wp.auto_filter.ref = f"A1:{L(len(cols))}{last}"
+
+    # ---------------------------------------------------------------- Tooling
+    wt = wb.create_sheet("Tooling")
+    head(wt, 1, ["Tooling item", "Amount", "Currency", "EUR", "Paid from (heads)", "Label", "Basis"], [70, 12, 9, 12, 10, 8, 100])
+    for i, (n, a, c, f, lab, basis) in enumerate(TOOLING, 2):
+        wt.cell(row=i, column=1, value=n).alignment = Alignment(wrap_text=True)
+        wt.cell(row=i, column=2, value=a).font = Font(name=F, color=BLUE)
+        wt.cell(row=i, column=2).number_format = eur0
+        wt.cell(row=i, column=3, value=c)
+        wt.cell(row=i, column=4, value=f'=B{i}*IF(C{i}="USD",{REF["usd_eur"]},1)').number_format = eur0
+        wt.cell(row=i, column=5, value=f).font = Font(name=F, color=BLUE)
+        wt.cell(row=i, column=6, value=lab)
+        wt.cell(row=i, column=7, value=basis).alignment = Alignment(wrap_text=True)
+    tl = len(TOOLING) + 1
+    TOOL_EUR, TOOL_FROM = f"Tooling!$D$2:$D${tl}", f"Tooling!$E$2:$E${tl}"
+
+    # ---------------------------------------------------------------- Summary
+    ws = wb.create_sheet("Summary", 0)
+    ws["A1"] = "Canopus - landed cost per head and retail price (EUR, without VAT)"
+    ws["A1"].font = Font(name=F, bold=True, size=14)
+    ws["A2"] = ("Two reducer cases (D87). 'Component sets' is the production design: strain-wave sets in our own CNC housings "
+                "with bought crossed-roller bearings. 'Housed units' keeps the P0/P1 LHT-class reducers. No supplier has quoted yet: "
+                "every figure is a list price or an estimate (labels in Parts).")
+    ws["A2"].alignment = Alignment(wrap_text=True)
+    ws.merge_cells("A2:H2")
+    ws.row_dimensions[2].height = 42
+    ws.column_dimensions["A"].width = 46
+    for c in "BCDEFGH":
+        ws.column_dimensions[c].width = 13
+    row = 4
+    PQ = "Parts!$D$2:$D$%d" % last
+    SUMREF = {}
+    for case, title in (("sets", "Case 1 - component sets (production design, D87)"), ("housed", "Case 2 - housed units (as P0/P1)")):
+        ws.cell(row=row, column=1, value=title).font = Font(name=F, bold=True, size=12)
+        row += 1
+        head(ws, row, ["Per head", "100 heads", "500 heads", "1,000 heads"])
+        row += 1
+        top = row
+        items = ["Materials (parts list)", "Scrap, rework, spares", "Inbound freight", "Import duty", "Assembly and test labour",
+                 "Cost of goods", "Tooling paid at this volume (total)", "Tooling per head", "Landed cost per head",
+                 "of which the three reducers (+ bearings)"]
+        for k, name in enumerate(items):
+            ws.cell(row=row + k, column=1, value=name)
+        for j in range(3):
+            col = L(2 + j)
+            lc = L(17 + j)
+            rng = f"Parts!${lc}$2:${lc}${last}"
+            vol = VOL[j]
+            ws[f"{col}{row}"] = f'=SUMIFS({rng},{PQ},"all")+SUMIFS({rng},{PQ},"{case}")'
+            ws[f"{col}{row + 1}"] = f"={col}{row}*{REF['scrap']}"
+            ws[f"{col}{row + 2}"] = f"={col}{row}*{REF['freight']}"
+            ws[f"{col}{row + 3}"] = f"={col}{row}*{REF['duty']}"
+            ws[f"{col}{row + 4}"] = f"={REF['labour_rate'][j]}*{REF['labour_hours'][j]}"
+            ws[f"{col}{row + 5}"] = f"=SUM({col}{row}:{col}{row + 4})"
+            ws[f"{col}{row + 6}"] = f'=SUMIFS({TOOL_EUR},{TOOL_FROM},"<="&{vol})'
+            ws[f"{col}{row + 7}"] = f"={col}{row + 6}/{vol}"
+            ws[f"{col}{row + 8}"] = f"={col}{row + 5}+{col}{row + 7}"
+            ws[f"{col}{row + 9}"] = f'=SUMIFS({rng},{PQ},"{case}")'
+            for k in range(10):
+                ws[f"{col}{row + k}"].number_format = eur
+            for k in (5, 8):
+                ws[f"{col}{row + k}"].font = Font(name=F, bold=True)
+        for k in (5, 8):
+            ws.cell(row=row + k, column=1).font = Font(name=F, bold=True)
+            for j in range(4):
+                ws.cell(row=row + k, column=1 + j).fill = SUB
+        landed_row = row + 8
+        SUMREF[case] = landed_row
+        row += 11
+        head(ws, row, ["Retail before VAT", "100 heads", "500 heads", "1,000 heads", "with 23 % VAT @100", "@500", "@1000"])
+        row += 1
+        for m in range(3):
+            ws.cell(row=row, column=1, value=f"=TEXT({REF['markups'][m]},\"0.0\")&\"x landed\"")
+            for j in range(3):
+                col = L(2 + j)
+                c = ws[f"{col}{row}"]
+                c.value = f"={col}{landed_row}*{REF['markups'][m]}"
+                c.number_format = eur0
+                c2 = ws.cell(row=row, column=5 + j, value=f"={col}{row}*(1+{REF['vat']})")
+                c2.number_format = eur0
+            row += 1
+        row += 1
+        ws.cell(row=row, column=1, value="Materials by group").font = Font(name=F, bold=True)
+        row += 1
+        groups = sorted({d["group"] for d in lines}, key=lambda g: g[-6:])
+        for g in groups:
+            ws.cell(row=row, column=1, value=g)
+            for j in range(3):
+                lc = L(17 + j)
+                rng = f"Parts!${lc}$2:${lc}${last}"
+                gq = f"Parts!$C$2:$C${last}"
+                c = ws.cell(row=row, column=2 + j,
+                            value=f'=SUMIFS({rng},{gq},$A{row},{PQ},"all")+SUMIFS({rng},{gq},$A{row},{PQ},"{case}")')
+                c.number_format = eur
+            row += 1
+        row += 2
+
+    # target check
+    ws.cell(row=row, column=1, value="Working retail figure (docs/08-production.md)").font = Font(name=F, bold=True)
+    row += 1
+    ws.cell(row=row, column=1, value="Working retail before VAT")
+    ws.cell(row=row, column=2, value=1700).font = Font(name=F, color=BLUE)
+    ws.cell(row=row, column=2).number_format = eur0
+    wr = row
+    row += 1
+    ws.cell(row=row, column=1, value="Landed-cost ceiling it was set against")
+    ws.cell(row=row, column=2, value=800).font = Font(name=F, color=BLUE)
+    ws.cell(row=row, column=2).number_format = eur0
+    ceil_row = row
+    row += 1
+    ws.cell(row=row, column=1, value="Markup it gives on case 1 at 1,000 heads")
+    ws.cell(row=row, column=2, value=f"=B{wr}/D{SUMREF['sets']}").number_format = '0.00"x"'
+    row += 1
+    ws.cell(row=row, column=1, value="Case 1 at 1,000 heads within the ceiling?")
+    ws.cell(row=row, column=2, value=f'=IF(D{SUMREF["sets"]}<=B{ceil_row},"yes","no")')
+    row += 1
+    ws.cell(row=row, column=1, value="Case 1 at 1,000 heads: gap to the ceiling")
+    ws.cell(row=row, column=2, value=f"=D{SUMREF['sets']}-B{ceil_row}").number_format = eur
+
+    # ---------------------------------------------------------------- Market
+    wm = wb.create_sheet("Market")
+    head(wm, 1, ["Product", "Price", "Currency", "VAT", "Where", "Read", "Note", "URL"], [26, 10, 9, 14, 30, 12, 60, 70])
+    for i, m in enumerate(MARKET, 2):
+        for j, v in enumerate(m, 1):
+            c = wm.cell(row=i, column=j, value=v)
+            if j == 2:
+                c.number_format = "#,##0.00"
+                c.font = Font(name=F, color=BLUE)
+
+    # ---------------------------------------------------------------- Sources
+    wsrc = wb.create_sheet("Notes")
+    wsrc.column_dimensions["A"].width = 150
+    for i, t in enumerate(NOTES, 1):
+        wsrc.cell(row=i, column=1, value=t).alignment = Alignment(wrap_text=True)
+
+    for w in wb.worksheets:
+        font_all(w)
+    wb.save(path)
+
+
+NOTES = []
+
+
+def write_csv(lines, path):
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["ID", "Name", "Group", "Case", "Qty per head", "Production process / material", "Make/Buy", "Supplier",
+                    "Price currency", "Unit @100", "Unit @500", "Unit @1000", "Unit EUR @100", "Unit EUR @500", "Unit EUR @1000",
+                    "Line EUR @100", "Line EUR @500", "Line EUR @1000", "Price label", "Source", "Date read", "Note"])
+        for d in lines:
+            w.writerow([d["id"], d["name"], d["group"], d["case"], f"{d['qty']:g}", d["process"], d["make"], d["supplier"], d["cur"]] +
+                       [f"{x:.4f}" for x in d["p"]] + [f"{x:.2f}" for x in d["eur"]] + [f"{x:.2f}" for x in d["line"]] +
+                       [d["label"], d["source"], d["date"], d["note"]])
+
+
+def main():
+    apply_production()
+    lines = build_lines()
+    tot = totals(lines)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    write_csv(lines, CSV_OUT)
+    build_xlsx(lines, tot, XLSX_OUT)
+    with open(JSON_OUT, "w") as f:
+        json.dump(dict(date=DATE, inputs={k: v[0] for k, v in INPUTS.items()}, totals=tot, lines=len(lines),
+                       tooling=[dict(name=t[0], amount=t[1], currency=t[2], from_heads=t[3]) for t in TOOLING]), f, indent=1)
+    for case in ("sets", "housed"):
+        for v in VOL:
+            t = tot[case]["by_volume"][v]
+            print(f"{case:7s} {v:5d}: materials {t['materials']:8.2f}  cogs {t['cogs']:8.2f}  tooling/head {t['tooling_per_head']:7.2f}  "
+                  f"landed {t['landed']:8.2f}  reducers {t['reducers']:7.2f}")
+    return lines, tot
+
+
+if __name__ == "__main__":
+    main()

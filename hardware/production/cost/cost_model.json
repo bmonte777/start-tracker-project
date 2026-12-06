@@ -1,0 +1,265 @@
+{
+ "date": "6 Dec 2026",
+ "inputs": {
+  "usd_eur": 0.9258,
+  "master_usd_eur": 0.91,
+  "vat": 0.23,
+  "scrap": 0.05,
+  "freight": 0.04,
+  "duty": 0.02,
+  "labour_rate": [
+   25.0,
+   24.0,
+   22.0
+  ],
+  "labour_hours": [
+   3.0,
+   2.0,
+   1.5
+  ],
+  "markups": [
+   2.0,
+   2.5,
+   3.5
+  ]
+ },
+ "totals": {
+  "sets": {
+   "by_volume": {
+    "100": {
+     "materials": 617.98,
+     "scrap": 30.9,
+     "freight": 24.72,
+     "duty": 12.36,
+     "labour": 75.0,
+     "cogs": 760.96,
+     "tooling_total": 6480.6,
+     "tooling_per_head": 64.81,
+     "landed": 825.76,
+     "reducers": 0,
+     "retail": {
+      "2.0x": 1652.0,
+      "2.5x": 2064.0,
+      "3.5x": 2890.0
+     },
+     "retail_vat": {
+      "2.0x": 2031.0,
+      "2.5x": 2539.0,
+      "3.5x": 3555.0
+     }
+    },
+    "500": {
+     "materials": 473.29,
+     "scrap": 23.66,
+     "freight": 18.93,
+     "duty": 9.47,
+     "labour": 48.0,
+     "cogs": 573.35,
+     "tooling_total": 29499.8,
+     "tooling_per_head": 59.0,
+     "landed": 632.35,
+     "reducers": 0,
+     "retail": {
+      "2.0x": 1265.0,
+      "2.5x": 1581.0,
+      "3.5x": 2213.0
+     },
+     "retail_vat": {
+      "2.0x": 1556.0,
+      "2.5x": 1944.0,
+      "3.5x": 2722.0
+     }
+    },
+    "1000": {
+     "materials": 437.35,
+     "scrap": 21.87,
+     "freight": 17.49,
+     "duty": 8.75,
+     "labour": 33.0,
+     "cogs": 518.46,
+     "tooling_total": 29499.8,
+     "tooling_per_head": 29.5,
+     "landed": 547.96,
+     "reducers": 0,
+     "retail": {
+      "2.0x": 1096.0,
+      "2.5x": 1370.0,
+      "3.5x": 1918.0
+     },
+     "retail_vat": {
+      "2.0x": 1348.0,
+      "2.5x": 1685.0,
+      "3.5x": 2359.0
+     }
+    }
+   },
+   "groups": {
+    "Axis cartridges (ST-2xx)": [
+     193.74,
+     137.96,
+     127.69
+    ],
+    "Structure, wedge, clamp, covers (ST-3xx)": [
+     262.52,
+     208.13,
+     192.44
+    ],
+    "Electronics (ST-5xx)": [
+     82.58,
+     71.83,
+     67.88
+    ],
+    "Battery pack (ST-6xx)": [
+     45.39,
+     31.47,
+     28.88
+    ],
+    "Fasteners, seals, consumables (ST-7xx)": [
+     26.29,
+     18.02,
+     15.13
+    ],
+    "Accessories and packaging (ST-8xx)": [
+     7.45,
+     5.88,
+     5.32
+    ]
+   }
+  },
+  "housed": {
+   "by_volume": {
+    "100": {
+     "materials": 1309.58,
+     "scrap": 65.48,
+     "freight": 52.38,
+     "duty": 26.19,
+     "labour": 75.0,
+     "cogs": 1528.63,
+     "tooling_total": 6480.6,
+     "tooling_per_head": 64.81,
+     "landed": 1593.44,
+     "reducers": 691.6,
+     "retail": {
+      "2.0x": 3187.0,
+      "2.5x": 3984.0,
+      "3.5x": 5577.0
+     },
+     "retail_vat": {
+      "2.0x": 3920.0,
+      "2.5x": 4900.0,
+      "3.5x": 6860.0
+     }
+    },
+    "500": {
+     "materials": 1069.76,
+     "scrap": 53.49,
+     "freight": 42.79,
+     "duty": 21.4,
+     "labour": 48.0,
+     "cogs": 1235.43,
+     "tooling_total": 29499.8,
+     "tooling_per_head": 59.0,
+     "landed": 1294.43,
+     "reducers": 596.47,
+     "retail": {
+      "2.0x": 2589.0,
+      "2.5x": 3236.0,
+      "3.5x": 4531.0
+     },
+     "retail_vat": {
+      "2.0x": 3184.0,
+      "2.5x": 3980.0,
+      "3.5x": 5573.0
+     }
+    },
+    "1000": {
+     "materials": 997.0,
+     "scrap": 49.85,
+     "freight": 39.88,
+     "duty": 19.94,
+     "labour": 33.0,
+     "cogs": 1139.67,
+     "tooling_total": 29499.8,
+     "tooling_per_head": 29.5,
+     "landed": 1169.17,
+     "reducers": 559.65,
+     "retail": {
+      "2.0x": 2338.0,
+      "2.5x": 2923.0,
+      "3.5x": 4092.0
+     },
+     "retail_vat": {
+      "2.0x": 2876.0,
+      "2.5x": 3595.0,
+      "3.5x": 5033.0
+     }
+    }
+   },
+   "groups": {
+    "Axis cartridges (ST-2xx)": [
+     885.34,
+     734.43,
+     687.34
+    ],
+    "Structure, wedge, clamp, covers (ST-3xx)": [
+     262.52,
+     208.13,
+     192.44
+    ],
+    "Electronics (ST-5xx)": [
+     82.58,
+     71.83,
+     67.88
+    ],
+    "Battery pack (ST-6xx)": [
+     45.39,
+     31.47,
+     28.88
+    ],
+    "Fasteners, seals, consumables (ST-7xx)": [
+     26.29,
+     18.02,
+     15.13
+    ],
+    "Accessories and packaging (ST-8xx)": [
+     7.45,
+     5.88,
+     5.32
+    ]
+   }
+  }
+ },
+ "lines": 118,
+ "tooling": [
+  {
+   "name": "Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
+   "amount": 24000.0,
+   "currency": "USD",
+   "from_heads": 500
+  },
+  {
+   "name": "Assembly fixtures ST-9xx (cartridge press and alignment, belt tension gauge, encoder gap gauge)",
+   "amount": 3000.0,
+   "currency": "USD",
+   "from_heads": 100
+  },
+  {
+   "name": "Board test and programming jigs (pogo-pin, ST-501 / ST-520 / ST-602)",
+   "amount": 3000.0,
+   "currency": "USD",
+   "from_heads": 100
+  },
+  {
+   "name": "End-of-line test station (head on a tilt plate, PC, power, camera mount)",
+   "amount": 1000.0,
+   "currency": "USD",
+   "from_heads": 100
+  },
+  {
+   "name": "Packaging foam cutting die and box print plate",
+   "amount": 800.0,
+   "currency": "EUR",
+   "from_heads": 500
+  }
+ ]
+}
