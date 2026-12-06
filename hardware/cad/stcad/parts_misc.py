@@ -25,7 +25,20 @@ BOARD_HOLES = [(YC + y, BOARD_ZC + dz) for y in (-46.0, 46.0) for dz in (-26.0, 
 
 
 # ============================================================================== ST-315 bezel
-def build_bezel():
+# Production revision D (D105): sealed USB-C sockets GCT USB4725-03-C with the silicone gasket USBTJ-04 on the
+# production mainboard ST-501 rev B. Openings to GCT's panel drawing (9.14 x 3.36 R1.43, +0/-0.04); on the inner face a
+# raised land round each opening, out to GCT's gasket pocket size (11.00 x 5.50 R1.60), presses the gasket; on the outer
+# face a 1.0 mm recess round both ports lets the plug bodies sit deeper. P1 (rev C) keeps the plain 10 x 4.6 openings
+# for the open GT-USB-7051A (D49). The land height is set from the first P2 parts (0.10-0.30); the gasket squeeze is
+# 0.55 (gasket top, 6.55 above the board, stands 0.55 past the inner face plane) + land height: 0.70 nominal of the
+# 1.50 gasket, 0.49-0.91 on moulded tolerances (RSS; GCT asks for 0.45 minimum).
+USB_PROD_OPEN = (9.14, 3.36, 1.43)
+USB_PROD_LAND = (11.00, 5.50, 1.60)
+USB_PROD_LAND_H = 0.15
+USB_PROD_RECESS = (27.0, 7.5, 2.5, 1.0)          # length, height, corner radius, depth
+
+
+def build_bezel(prod=False):
     f = RectangleRounded(2 * BY, BZ[1] - BZ[0], 6)
     s = plate_yz(Pos(YC, (BZ[0] + BZ[1]) / 2) * f, XB0, 3.0)
     s -= plate_yz(Pos(YC, BOARD_ZC + 16) * Rectangle(34, 18), XB0 - 1, 5)
@@ -34,9 +47,25 @@ def build_bezel():
     for y in BTN_Y:
         s -= cyl(4.25, 6, XB0 - 1, y, BTN_Z, "X")
     feat("thru", "8.5", (XB0, BTN_Y[0], BTN_Z), "X", None, "4x buttons, pitch 11", 4)
-    for (y, z) in (USB_A, USB_B):
-        s -= plate_yz(Pos(y, z) * RectangleRounded(10.0, 4.6, 2.2), XB0 - 1, 5)
-    feat("opening", "10 x 4.6", (XB0, USB_A[0], USB_A[1]), "X", None, "2x USB-C (A charge / B camera)", 2)
+    if not prod:
+        for (y, z) in (USB_A, USB_B):
+            s -= plate_yz(Pos(y, z) * RectangleRounded(10.0, 4.6, 2.2), XB0 - 1, 5)
+        feat("opening", "10 x 4.6", (XB0, USB_A[0], USB_A[1]), "X", None, "2x USB-C (A charge / B camera)", 2)
+    else:
+        ow, oh, orr = USB_PROD_OPEN
+        lw, lh, lr = USB_PROD_LAND
+        rl, rh, rr, rd = USB_PROD_RECESS
+        yr = (USB_A[0] + USB_B[0]) / 2
+        for (y, z) in (USB_A, USB_B):
+            s += plate_yz(Pos(y, z) * RectangleRounded(lw, lh, lr), XB1 - 0.01, USB_PROD_LAND_H + 0.01)
+        s -= plate_yz(Pos(yr, USB_A[1]) * RectangleRounded(rl, rh, rr), XB0 - 0.01, rd + 0.01)
+        for (y, z) in (USB_A, USB_B):
+            s -= plate_yz(Pos(y, z) * RectangleRounded(ow, oh, orr), XB0 - 1, 6)
+        feat("opening", "9.14 x 3.36 R1.43", (XB0, USB_A[0], USB_A[1]), "X", None,
+             "2x USB-C (A charge / B camera), +0/-0.04 (GCT panel spec); B at Y +13", 2)
+        feat("pad", "11.00 x 5.50 R1.60", (XB1, USB_A[0], USB_A[1]), "X", USB_PROD_LAND_H,
+             "2x gasket seal land, flat within 0.05; height 0.10-0.30 set at P2", 2)
+        feat("pocket", f"{rl:.0f} x {rh} R{rr}", (XB0, yr, USB_A[1]), "X", rd, "plug recess round both ports, outer face")
     s -= cyl(3.25, 6, XB0 - 1, JACK[0], JACK[1], "X")
     feat("thru", "6.5", (XB0, JACK[0], JACK[1]), "X", None, "2.5 mm shutter jack")
     s -= cyl(1.6, 6, XB0 - 1, LED[0], LED[1], "X")
