@@ -93,12 +93,12 @@ def camera_swing():
     return out
 
 
-JOINT = ("Reducer size 17 (altitude)", "Encoder tube (altitude)", "Encoder magnet (altitude)", "V-ring VA-80 (altitude)")
+JOINT = ("Reducer size 17 (altitude)", "Encoder tube (altitude)", "Encoder magnet (altitude)", "V-ring VA-65 (altitude)")
 
 
 def arm_swing():
     """Arm, roll cartridge and enclosure vs body/tower/wedge, alt -15..+100 (bumper to bumper).
-    The altitude output joint (reducer flange, tube, V-ring on the tower pad) is excluded: it touches by design."""
+    The altitude output joint (reducer flange, tube, V-ring on the reducer face) is excluded: it touches by design."""
     out = []
     mov = [it for it in A.items() if it.stage == "alt" and it.name not in JOINT]
     fix = [it for it in A.items() if head_fixed(it) and it.name not in JOINT]

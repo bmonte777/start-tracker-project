@@ -8,7 +8,7 @@
   "MOULD": "Protolabs: tool +/-0.076 mm plus resin >= 0.002 mm/mm",
   "PCB": "JLCPCB: finished thickness +/-10 % (1.6 -> 1.44-1.76 mm)",
   "MT6835": "MT6835 datasheet rev 1.3: TSSOP-16 A <= 1.20, A1 0.05-0.15, A2 0.80-1.00; sensing centre X 2.45-2.55, Y 2.15-2.25; air gap 1.0-3.0 mm; off-axis DISP <= 0.3 mm",
-  "VRING": "V-ring type A tables (Hennlich 2017; NAK VA80; SKF 80 VAV): VA-65 fitted width B1 7.0 +/- 1.0, VA-70...VA-100 9.0 +/- 1.2",
+  "VRING": "V-ring type A tables (Hennlich 2017; NAK VA80; SKF 80 VAV; Trelleborg/Forsheda V-Ring type A table XL, edition April 2007): VA-40...VA-65 fitted width B1 7.0 +/- 1.0 (A 5.5, c 5.0, d3 min d1 + 15), VA-70...VA-100 9.0 +/- 1.2",
   "ORING": "Static face-seal squeeze: Parker ORD 5700 about 15-25 %, Marco 20-30 %, ISO 3601 13-30 %; window used here 15-30 %",
   "BELT": "Synchronous belt misalignment <= 1/4 deg angular (Gates/Pfeifer; Fenner: 1/4 deg or 5 mm/m parallel)",
   "OLED": "1.3 in 128 x 64 SH1106 panels: active area 29.42 x 14.70 mm (DisplayModule DM-OLED13-637); module drawing general tolerance +/-0.3 (Tailor Pixels TOJMD013C)",
@@ -2564,7 +2564,7 @@
    },
    {
     "axis": "altitude",
-    "rev": "rev C/D",
+    "rev": "rev C",
     "seal": "VA-80 (ST-218)",
     "available": 2.5,
     "B1": 9.0,
@@ -2584,7 +2584,7 @@
       0.2
      ]
     ],
-    "fix": "D95: smaller seal on a smaller arm seat (e.g. VA-65 size), lip on the reducer face inside the tower opening (6.0 mm); being chosen",
+    "fix": "replaced in ST-312 rev D (D95), next row",
     "wc": [
      1.9,
      3.1
@@ -2596,6 +2596,37 @@
     "pass_nominal": false,
     "pass_wc": false,
     "over_compression_mm": 5.3
+   },
+   {
+    "axis": "altitude",
+    "rev": "rev D (D104)",
+    "seal": "VA-65 (ST-218)",
+    "available": 7.0,
+    "B1": 7.0,
+    "tol": 1.0,
+    "chain": "arm ST-312 pocket floor X 47.0 -> reducer fixed front face X 40.0",
+    "contrib": [
+     [
+      "Reducer flange, output face to housing face",
+      0.1
+     ],
+     [
+      "Arm pocket depth (CNC, called out)",
+      0.05
+     ]
+    ],
+    "fix": "D104: 1.0 mm pocket in the arm face; counterface d3 >= 80 inside the reducer's 84 face",
+    "wc": [
+     6.85,
+     7.15
+    ],
+    "window": [
+     6.0,
+     8.0
+    ],
+    "pass_nominal": true,
+    "pass_wc": true,
+    "over_compression_mm": 0.0
    },
    {
     "axis": "roll",

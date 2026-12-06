@@ -18,7 +18,8 @@ import os
 REV = "C"
 DATE = "2026-11-22"
 # Parts revised after rev C (Phase 8): pid -> (rev, date). D94: V-ring fitted widths, wedge dowel slot.
-PART_REV = {"ST-303": ("D", "2026-11-24"), "ST-313": ("D", "2026-11-24")}
+# D104 (Q81, approved 6 Dec 2026): altitude seal V-65A on a 65 seat ring of the arm -> ST-312 rev D.
+PART_REV = {"ST-303": ("D", "2026-11-24"), "ST-313": ("D", "2026-11-24"), "ST-312": ("D", "2026-12-06")}
 
 # ---------------------------------------------------------------------------------------------
 # Layout (spec section 2.3); roll offset from the D31 study (D34)
@@ -70,7 +71,7 @@ GASKET_T = 1.0                       # flat TPU gaskets under tower, cover, beze
 # Altitude arm ST-312 (6061) - L-bracket: hub plate (YZ) + roll pad plate (XZ)
 ALT_OUT_X = 46.0                     # altitude reducer output face (faces +X)
 ARM_T = 8.0                          # plate thickness
-ARM_HUB_R = 42.0                     # covers the VA-80 V-ring seat ring
+ARM_HUB_R = 42.0                     # hub disc R42 (labyrinth face to the tower pad, 2.5 mm gap)
 ARM_PAD_R = 60.0                     # pad outline radius about the roll axis
 SHELF_CANT = 30.0                    # D37: roll output face to clamp centre (spec 75)
 ROLL_OUT_Y = -22.0                   # roll reducer output face (faces +Y)
@@ -239,3 +240,12 @@ PLATE_XY = (340.0, 320.0)
 VRING_AZ_SHOULDER = 37.5        # VA-75 back face on ST-303 (rev C: 39.8); body floor Z 46.5 -> 9.0 (B1 9.0 +/- 1.2)
 VRING_ROLL_RECESS = 0.0         # a 1 mm recess would put the VA-65 into the clamp overhang (clamp end = shelf face): 6.0 kept
 VRING_ROLL_SUPPORT_R = 36.0     # axial support >= d1 + 0.5 c = 67.5 dia (V-ring installation guides); clipped at the shelf top
+
+# D104 (applies D95, approved 6 Dec 2026): altitude seal. Trelleborg (Forsheda) V-ring type A table, V-65A / TWVA00650:
+# shaft d1 63-68, d 58, c 5.0, A 5.5, B 9.0, d2 max d1+2, d3 min d1+15, fitted width B1 7.0 +/- 1.0 (same seal as ST-219).
+# Seat ring on the arm hub around the reducer output flange (R31); lip on the reducer's fixed front face, which lies
+# L_flange = 6.0 below the arm face; a 1.0 mm pocket in the arm face brings the fitted width to 7.0.
+ALT_SEAL = dict(name="V-65A (VA-65)", seat_d=65.0, d=58.0, c=5.0, A=5.5, B=9.0, B1=7.0, B1_tol=1.0, d3_add=15.0, d2_add=2.0)
+ALT_SEAL_POCKET = 1.0           # pocket depth in the arm face (V-ring back face at X 47)
+ALT_SEAL_POCKET_R = 38.5        # pocket outer radius: V-ring body OD about 75 (seat 65 + 2c) + 1 mm radial air
+ALT_SEAL_RING_ID = 62.4         # seat ring bore: 0.2 mm radial air over the 62 output flange (both turn with the arm)

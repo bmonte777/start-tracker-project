@@ -256,7 +256,7 @@
    "mount_center_y": 13.0,
    "alt_residual_Nm": 0.03,
    "alt_offbalance_Nm": 1.15,
-   "alt_dz_mm": -34.7,
+   "alt_dz_mm": -34.8,
    "roll_r_mm": 102.2,
    "roll_torque_90_Nm": 1.55,
    "camera_swing": [
@@ -414,7 +414,7 @@
    "mount_center_y": 18.0,
    "alt_residual_Nm": 0.57,
    "alt_offbalance_Nm": 0.98,
-   "alt_dz_mm": -21.5,
+   "alt_dz_mm": -21.6,
    "roll_r_mm": 115.9,
    "roll_torque_90_Nm": 2.22,
    "camera_swing": [
@@ -730,7 +730,7 @@
    "mount_center_y": 78.0,
    "alt_residual_Nm": 0.0,
    "alt_offbalance_Nm": 0.42,
-   "alt_dz_mm": -9.5,
+   "alt_dz_mm": -9.6,
    "roll_r_mm": 120.0,
    "roll_torque_90_Nm": 3.18,
    "camera_swing": [
@@ -1042,14 +1042,14 @@
   }
  },
  "mass": {
-  "total_kg": 6.857,
+  "total_kg": 6.846,
   "cog_mm": [
    22.6,
    -7.0,
-   128.0
+   127.9
   ],
   "wedge_kg": 0.619,
-  "head_only_kg": 6.238,
+  "head_only_kg": 6.227,
   "groups": {
    "Reducers": 2.71,
    "Stepper motors": 0.95,
@@ -1057,9 +1057,9 @@
    "Battery pack": 0.381,
    "Electronics and harness": 0.127,
    "Housings and covers (printed)": 0.921,
-   "Aluminium parts and clamp": 1.248,
+   "Aluminium parts and clamp": 1.239,
    "Encoder tubes, magnets": 0.044,
-   "Fasteners, inserts, seals": 0.353
+   "Fasteners, inserts, seals": 0.351
   },
   "spec_groups": {
    "Reducers": 2.7,
@@ -1159,8 +1159,8 @@
     "qty": 1
    },
    "ST-218": {
-    "name": "V-ring VA-80",
-    "kg": 0.005,
+    "name": "V-ring VA-65",
+    "kg": 0.003,
     "qty": 1
    },
    "ST-219": {
@@ -1210,7 +1210,7 @@
    },
    "ST-312": {
     "name": "Altitude arm",
-    "kg": 0.2499,
+    "kg": 0.2415,
     "qty": 1
    },
    "ST-313": {
@@ -1370,9 +1370,9 @@
    }
   },
   "alt_group": {
-   "kg": 5.572,
+   "kg": 5.562,
    "cg": [
-    132.0,
+    132.2,
     -0.0,
     235.2
    ],
@@ -1397,6 +1397,6 @@
    ]
   }
  },
- "seconds": 337.3,
+ "seconds": 350.7,
  "x_roll": 135.5
 }

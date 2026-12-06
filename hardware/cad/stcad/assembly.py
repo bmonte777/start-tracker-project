@@ -167,8 +167,9 @@ def items():
         u, v = 62 * math.cos(math.radians(a)), 62 * math.sin(math.radians(a))
         I(f"Bumper {k + 1}", "ST-322", "az", Pos(P.TOWER_X_MAX, u, P.Z_ALT + v) * Rot(0, 90, 0), None,
           color=g["ST-322"].color, explode=(40, 0, 260))
-    I("V-ring VA-80 (altitude)", "ST-218", "alt", Pos(P.ALT_OUT_X, 0, P.Z_ALT) * Rot(0, -90, 0) * Pos(0, 0, -0.0),
-      lambda: B.vring(80.0, 6.0, 2.5), mass=0.005, color=(0.08, 0.08, 0.08), explode=(80, 0, 260))
+    I("V-ring VA-65 (altitude)", "ST-218", "alt", Pos(P.ALT_OUT_X + P.ALT_SEAL_POCKET, 0, P.Z_ALT) * Rot(0, -90, 0),
+      lambda: B.vring(P.ALT_SEAL["seat_d"], P.ALT_SEAL["c"], P.ALT_SEAL["B1"]), mass=0.003, color=(0.08, 0.08, 0.08),
+      explode=(80, 0, 260))     # D104: back face X 47, lip on the reducer face X 40
     # ---------------------------------------------------------------- alt stage
     I("Altitude arm", "ST-312", "alt", ident, None, color=g["ST-312"].color, explode=G_ARM)
     I("Cable guide (arm)", "ST-320", "alt", Location(Plane(origin=(P.ALT_OUT_X + P.ARM_T, -30, 196),

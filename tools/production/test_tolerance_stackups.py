@@ -34,6 +34,9 @@ check("vring az", abs(r["single"]["vrings"][0]["available"] - 6.7) < 1e-6)
 # 7 V-ring altitude: 46 - 43.5
 check("vring alt", abs(r["single"]["vrings"][2]["available"] - 2.5) < 1e-6)
 check("vring az rev D", abs(r["single"]["vrings"][1]["available"] - 9.0) < 1e-6)
+# 7b D95 altitude rev D: 6.0 flange + 1.0 pocket = 7.0, passes worst case in 6.0-8.0
+_a = r["single"]["vrings"][3]
+check("vring alt rev D (D95)", abs(_a["available"] - 7.0) < 1e-6 and _a["pass_wc"])
 # 8 H7/m6 clearance for 4 mm: H7 0/+12, m6 +4/+12 um
 check("dowel", r["single"]["S8"]["as_designed"]["clearance"] == [-0.012, 0.008])
 # 9 O-ring 3.0 squeeze inside 15-30 % in the FIX case
@@ -42,4 +45,4 @@ check("oring", r["cases"]["FIX"]["S12b"]["pass_wc"])
 check("oled", abs(r["cases"]["P1"]["S10"]["vertical"]["nominal"] - 1.65) < 1e-6)
 # 11 pulley budget: 0.071 TIR -> 0.26 * 0.071 / 0.04
 check("runout", abs(r["cases"]["P1"]["S6"]["extra"]["belt_term_rms_arcsec"] - 0.26 * 0.071 / 0.04) < 1e-3)
-print(f"{ok}/12 checks passed")
+print(f"{ok}/13 checks passed")

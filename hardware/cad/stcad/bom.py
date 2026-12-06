@@ -136,8 +136,8 @@ def build_parts():
                 "make", "JLCCNC", (round(CNC_USD["ST-215"] * USD, 2), 2.73, 1.36), "est (JLCCNC class)", ""))
     printed("ST-216", name="Cartridge rear cover / encoder-board carrier, size 14", qty=1, mq="PA66-GF30 moulded")
     printed("ST-217", name="Roll cartridge enclosure", qty=1, mq="PC/ABS moulded", note="IPX4: the roll cartridge sits outside the body")
-    new("ST-218", "V-ring VA-80, NBR (altitude, on the arm hub)", 1, "NBR", "NBR", "buy", "SKF / Simply Bearings",
-        E(2.60, 1.15, 0.75), "est", "")
+    new("ST-218", "V-ring VA-65, NBR (altitude, on the arm seat ring; same seal as ST-219, D95)", 1, "NBR", "NBR", "buy",
+        "SKF / Simply Bearings", E(2.40, 1.05, 0.65), "est", "")
     new("ST-219", "V-ring VA-65, NBR (roll, on the shelf)", 1, "NBR", "NBR", "buy", "SKF / Simply Bearings",
         E(2.40, 1.05, 0.65), "est", "")
     # ---- 3xx

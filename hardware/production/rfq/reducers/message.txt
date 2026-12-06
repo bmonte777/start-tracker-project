@@ -1,0 +1,17 @@
+Subject: RFQ CAN-RFQ-001 - hollow strain-wave reducers, size 17 and 14, ratio 100 (Canopus)
+
+Hello,
+
+Please quote hollow-shaft strain-wave reducers, ratio 100, for our 3-axis motorised camera head Canopus:
+size 17 (2 per head) and size 14 (1 per head), both as housed units with crossed-roller output bearing and as
+hollow component sets (circular spline, flexspline, wave generator) for our own housing.
+Quantities: 100, 500 and 1,000 heads, plus samples for one head.
+
+The attached PDF gives the requirements (torque, stiffness, backlash <= 20 arcsec, transmission error <= +/-20 arcsec,
+-20 to +40 C), the mounting envelope and the documents we need; the attached Excel form is for your prices.
+Please include drawings and STEP models, lead times, MOQ, shipping DAP Lisbon (Portugal), and whether each unit
+can ship with its measured transmission-error curve.
+
+Reply by 8 January 2027 if possible. Thank you.
+
+Canopus

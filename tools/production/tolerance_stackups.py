@@ -37,7 +37,8 @@ SOURCES = {
     "PCB": "JLCPCB: finished thickness +/-10 % (1.6 -> 1.44-1.76 mm)",
     "MT6835": "MT6835 datasheet rev 1.3: TSSOP-16 A <= 1.20, A1 0.05-0.15, A2 0.80-1.00; sensing centre "
               "X 2.45-2.55, Y 2.15-2.25; air gap 1.0-3.0 mm; off-axis DISP <= 0.3 mm",
-    "VRING": "V-ring type A tables (Hennlich 2017; NAK VA80; SKF 80 VAV): VA-65 fitted width B1 7.0 +/- 1.0, "
+    "VRING": "V-ring type A tables (Hennlich 2017; NAK VA80; SKF 80 VAV; Trelleborg/Forsheda V-Ring type A table XL, "
+             "edition April 2007): VA-40...VA-65 fitted width B1 7.0 +/- 1.0 (A 5.5, c 5.0, d3 min d1 + 15), "
              "VA-70...VA-100 9.0 +/- 1.2",
     "ORING": "Static face-seal squeeze: Parker ORD 5700 about 15-25 %, Marco 20-30 %, ISO 3601 13-30 %; "
              "window used here 15-30 %",
@@ -332,11 +333,18 @@ def vrings():
                                   ("Body ear boss height to floor (MJF, Z)", 0.30), ("Body floor flatness R42-R48 (MJF)", 0.20)],
                          fix="done in rev D: shoulder 2.3 mm lower" if sh != 39.8 else ""))
     # altitude: V-ring back on the arm face X 46, counterface = tower pad face X 43.5 (1 mm proud of 42.5)
-    rows.append(dict(axis="altitude", rev="rev C/D", seal="VA-80 (ST-218)", available=round(P.ALT_OUT_X - (P.TOWER_X_MAX + 1.0), 2),
+    rows.append(dict(axis="altitude", rev="rev C", seal="VA-80 (ST-218)", available=round(P.ALT_OUT_X - (P.TOWER_X_MAX + 1.0), 2),
                      B1=9.0, tol=1.2, chain="arm ST-312 hub face X 46 -> tower ST-311 counterface pad X 43.5",
                      contrib=[("Reducer flange, output face to housing face", 0.10), ("Tower wall / pad (MJF)", 0.30),
                               ("Cartridge ear seat in the tower (MJF)", 0.20)],
-                     fix="D95: smaller seal on a smaller arm seat (e.g. VA-65 size), lip on the reducer face inside the tower opening (6.0 mm); being chosen"))
+                     fix="replaced in ST-312 rev D (D95), next row"))
+    # D104: V-65A on a 65 seat ring of the arm; back face in a pocket of the arm face, lip on the
+    # reducer's fixed front face L_flange below the arm face (the arm face sits on the output face)
+    rows.append(dict(axis="altitude", rev="rev D (D104)", seal="VA-65 (ST-218)",
+                     available=round(P.RED[17]["L_flange"] + P.ALT_SEAL_POCKET, 2), B1=P.ALT_SEAL["B1"], tol=P.ALT_SEAL["B1_tol"],
+                     chain=f"arm ST-312 pocket floor X {P.ALT_OUT_X + P.ALT_SEAL_POCKET} -> reducer fixed front face X {P.ALT_OUT_X - P.RED[17]['L_flange']}",
+                     contrib=[("Reducer flange, output face to housing face", 0.10), ("Arm pocket depth (CNC, called out)", 0.05)],
+                     fix="D104: 1.0 mm pocket in the arm face; counterface d3 >= 80 inside the reducer's 84 face"))
     # roll: V-ring back on the shelf face (output face), counterface = reducer / housing front face at z = L_flange
     rows.append(dict(axis="roll", rev="rev C/D", seal="VA-65 (ST-219)", available=round(P.RED[14]["L_flange"] + P.VRING_ROLL_RECESS, 2),
                      B1=7.0, tol=1.0, chain="shelf ST-313 face (output face) -> reducer and housing front face",

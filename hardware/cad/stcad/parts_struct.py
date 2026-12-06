@@ -313,7 +313,7 @@ def build_tower():
     s -= box(P.TOWER_X_MAX - w - 2, P.TOWER_X_MAX - 2.5, P.TOWER_Y_MIN + w, P.TOWER_Y_MAX - w, z0 + 1, z1 - w)
     s -= cyl(42.0, 20, 30, 0, P.Z_ALT, "X")
     s += cyl(50.0, 1.0, P.TOWER_X_MAX, 0, P.Z_ALT, "X") - cyl(42.0, 3, P.TOWER_X_MAX - 1, 0, P.Z_ALT, "X")
-    feat("bore", "84", (P.TOWER_X_MAX, 0, P.Z_ALT), "-X", None, "altitude opening; V-ring VA-80 counterface pad R42-R50, 1 mm proud, sand flat")
+    feat("bore", "84", (P.TOWER_X_MAX, 0, P.Z_ALT), "-X", None, "altitude opening; labyrinth pad R42-R50, 1 mm proud (2.5 mm to the arm hub); the seal runs inside on the reducer face (D95)")
     for (u, v) in polar(4, P.CART[17]["ear_pcd"] / 2, 45):
         s -= cyl(P.CLEAR["M4"] / 2, 10, P.TOWER_X_MAX - 6, u, P.Z_ALT + v, "X")
     feat("thru", "4.5", (P.TOWER_X_MAX, 38.2, P.Z_ALT - 38.2), "-X", None, "4x on PCD 108 at 45 deg steps; alt cartridge M4x12 ISO 7380", 4)
@@ -357,8 +357,15 @@ def build_arm():
         s -= cyl(P.CLEAR["M3"] / 2, 20, xr + 54 * math.cos(math.radians(a)), ypad + 1, zr + 54 * math.sin(math.radians(a)), "-Y")
     feat("thru", "3.4", (xr + 54, ypad, zr), "-Y", None, "3x at R54, 0/180/270 deg; roll enclosure M3x12", 3)
     # hub details
-    s += cyl(40.0, -2.5, xa, 0, P.Z_ALT, "X") - cyl(35.0, -5, xa + 1, 0, P.Z_ALT, "X")
-    feat("pin", "80 h9 / 70", (xa, 0, P.Z_ALT), "-X", 2.5, "V-ring VA-80 seat ring (ST-218)")
+    # D104: V-65A seat ring around the output flange + 1 mm back-face pocket; lip on the reducer face
+    sd, xb = P.ALT_SEAL["seat_d"], xa + P.ALT_SEAL_POCKET                    # V-ring back face X 47
+    s -= cyl(P.ALT_SEAL_POCKET_R, P.ALT_SEAL_POCKET + 0.01, xa - 0.01, 0, P.Z_ALT, "X") - cyl(sd / 2, 3, xa - 1, 0, P.Z_ALT, "X")
+    feat("pocket", f"{2 * P.ALT_SEAL_POCKET_R:.0f} / {sd:.0f}", (xa, 0, P.Z_ALT), "X", P.ALT_SEAL_POCKET,
+         f"V-ring back-face pocket R{sd / 2:.1f}-R{P.ALT_SEAL_POCKET_R}, {P.ALT_SEAL_POCKET:.2f} +/-0.05 deep, flat")
+    s += cyl(sd / 2, -P.ALT_SEAL["A"], xb, 0, P.Z_ALT, "X") - cyl(P.ALT_SEAL_RING_ID / 2, -P.ALT_SEAL["A"] - 2, xb + 1, 0, P.Z_ALT, "X")
+    feat("pin", f"{sd:.0f} h11 / {P.ALT_SEAL_RING_ID}", (xb, 0, P.Z_ALT), "-X", P.ALT_SEAL["A"],
+         f"V-ring V-65A seat ring (ST-218), {P.ALT_SEAL['A']} long from the pocket floor; Ra <= 3.2, 15 deg lead-in chamfer; "
+         f"fitted width {P.ALT_SEAL['B1']} to the reducer front face")
     s -= cyl(22.5, 2.5, xa - 0.01, 0, P.Z_ALT, "X")
     feat("bore", "45 H7", (xa, 0, P.Z_ALT), "X", 2.5, "altitude reducer output pilot")
     s -= cyl(P.ENC_TUBE["flange_d"] / 2 + 0.1, 3.0, xa + 2.5, 0, P.Z_ALT, "X")

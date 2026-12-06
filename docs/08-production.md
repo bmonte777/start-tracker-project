@@ -175,7 +175,7 @@ The full report, with every contributor and its source, is `hardware/production/
 | 60T pulley run-out | ≤ 0.03 mm TIR | 0.071: **fail** (EQ budget 2.19 → 2.22″, still < 3″) | same | 0.030: pass |
 | Component-set concentricity (D87) | ≤ 0.015 mm (estimate) | – | two set-ups: **fail** | one set-up: WC 0.020, RSS 0.012 |
 | V-ring azimuth VA-75 | fitted width 9.0 ± 1.2 | 6.7: **fail** | same | rev D: 9.0 (WC 8.3–9.7) |
-| V-ring altitude VA-80 | 9.0 ± 1.2 | 2.5: **fail** | same | D95: smaller seal on a smaller arm seat, lip on the reducer face (6.0 mm), being chosen |
+| V-ring altitude VA-80 → VA-65 (D95) | 9.0 ± 1.2 → 7.0 ± 1.0 | rev C 2.5: **fail**; ST-312 rev D 7.0 (WC 6.85–7.15) | same | rev D: V-65A on a Ø65 seat ring of the arm, lip on the reducer face, 1 mm pocket (D104) |
 | V-ring roll VA-65 | 7.0 ± 1.0 | 6.0 (WC 5.85–6.15) | same | kept; back support added |
 | Wedge dowels | head drops on by hand | H7/m6 −0.012…+0.008 mm: **fail** | same | 4 E7 hole + slot: 0.008–0.028 mm |
 | Clamp seat (D20) | 45 ± 0.5 mm | pass | pass | pass |
@@ -185,7 +185,7 @@ The full report, with every contributor and its source, is `hardware/production/
 
 **What the stack-ups found, in order of importance.**
 
-1. **V-ring fitted widths (Phase 3 error, affects P1).** A V-ring only seals at its catalogue fitted width B1 (VA-75 and VA-80: 9.0 ± 1.2 mm; VA-65: 7.0 ± 1.0 mm). The Phase 3 geometry gives 6.7 mm on azimuth, 2.5 mm on altitude and 6.0 mm on roll. ST-303 rev D moves the azimuth shoulder down 2.3 mm (D94). On roll a 1 mm recess would put the seal into the clamp's overhang (the clamp end sits on the shelf face), so 6.0 stays: inside the window at nominal, 0.15 mm under at worst case. Rev D adds the back support the seal was missing (support diameter ≥ d1 + 0.5c = 67.5 mm). The altitude joint needs a smaller seal on a smaller arm seat, with its lip on the reducer's fixed face inside the tower's Ø84 opening, 6.0 mm away (D95, next).
+1. **V-ring fitted widths (Phase 3 error, affects P1).** A V-ring only seals at its catalogue fitted width B1 (VA-75 and VA-80: 9.0 ± 1.2 mm; VA-65: 7.0 ± 1.0 mm). The Phase 3 geometry gives 6.7 mm on azimuth, 2.5 mm on altitude and 6.0 mm on roll. ST-303 rev D moves the azimuth shoulder down 2.3 mm (D94). On roll a 1 mm recess would put the seal into the clamp's overhang (the clamp end sits on the shelf face), so 6.0 stays: inside the window at nominal, 0.15 mm under at worst case. Rev D adds the back support the seal was missing (support diameter ≥ d1 + 0.5c = 67.5 mm). The altitude joint needs a smaller seal on a smaller arm seat, with its lip on the reducer's fixed face inside the tower's Ø84 opening, 6.0 mm away (D95). **Chosen 6 Dec, approved as D104:** a V-ring type A **V-65A** (shaft 63–68, d 58, c 5.0, A 5.5, B 9.0, fitted width B1 7.0 ± 1.0, counterface needed to d1 + 15 = Ø80; Trelleborg/Forsheda table XL, the same values on the Simply Bearings VA65 listing), the same seal as roll ST-219. It sits on a Ø65 h11 seat ring machined on the arm hub (bore Ø62.4, 0.2 mm air over the Ø62 output flange, which turns with the arm), its back face in a 1.0 mm pocket (R32.5–R38.5) in the arm face, so the fitted width to the reducer's front face is 6.0 + 1.0 = **7.0 mm (worst case 6.85–7.15)**. The lip runs at about Ø65–Ø80 on the fixed Ø62–Ø84 face, 2 mm inside the tower opening. The tower is not changed: its pad stays as a 2.5 mm labyrinth in front of the seal. The reducer face's flatness and finish are asked in the reducer RFQ (CAN-RFQ-001). ST-312 becomes rev D; about 8 g lighter.
 2. **Wedge dowels (affects P1).** H7 holes on m6 dowels give −0.012…+0.008 mm, and two round holes must also take the ±0.3 mm pin-spacing tolerance of ISO 2768-m. Rev D has one 4 E7 round hole and one 4 E7 × 6 radial slot: 0.008–0.028 mm clearance, ≤ 175″ yaw play. Yaw on the wedge is harmless: the encoder and the pointing model take it.
 3. **Encoder gap.** With the typical package height (A = A1 + A2 = 1.00 mm) the P1 gap is 1.03 mm nominal, not the 0.81 mm of D48, which used the 1.20 mm maximum. The worst case still reaches contact (−0.49 mm). The main terms are the board thickness (±0.16, because the board is located by its top face), the 80 mm tube length at ISO 2768-m (±0.3) and the printed carrier. RSS gives 0.45–1.61 mm, about 10 ppm below 0.2 mm, so P1 is fine on a bench check, as D48 planned. In production the board sits chip-side down on three pads in the CNC housing, located by two pins (D96): 1.50 mm, worst case 1.08–1.92.
 4. **Encoder off-axis offset.** The datasheet allows 0.3 mm, for a 10 mm magnet; ours is 6 mm. P1 reaches 1.61 mm worst case: the carrier floats on its screws and the tube flange has up to 0.3 mm of play. Most of the resulting error is first-harmonic and the per-unit `cal.encoder` map removes it, but the production fix (pins, 28 h7/H7 flange) brings it to 0.32 mm worst case and 0.11 mm RSS.
@@ -229,9 +229,9 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | --- | --- | --- |
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
-| 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); rerun when the reducer drawings arrive | Altitude seal choice (D95) |
+| 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
 | 4 Production board revisions | Sourcing plan done (D90); sealed USB-C (D89) not started | Sealed socket choice |
-| 5 Reducer and bought-part quotes | Prices found, RFQ text ready (section 5) | Suppliers' replies |
+| 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Folders made; reducer and pack packages written | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Not started | CAD revisions |
 | 8 Assembly line, end-of-line test, factory-test firmware | Not started | Limits pending P1 |
@@ -247,7 +247,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q67–Q72 (approved 24 Nov: D87–D92).
 - [x] Answer Q73–Q76 (approved 24 Nov: D93–D99).
 - [ ] Carry on with the Phase 7 wave-1 orders: TPS25751DREFR first, then the Laifual quote. ST-303 for P0 goes in as drawn (D93); for P1 order `hardware/fab/cnc/ST-303.step` + `.pdf` rev D and ST-313 rev D.
-- [ ] When you send the Laifual message, also send the production RFQ text from section 5 to Laifual and the other five makers.
+- [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
 
 **For me (repo attached 24 Nov):** branch `phase-8-production` made from the Phase 7 branch; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); next the altitude seal (D95), the sealed USB-C choice for ST-501, the production parts list (Sheet + CSV), then the CAD revisions as the reducer drawings arrive.
 
