@@ -37,6 +37,7 @@ VOL = (100, 500, 1000)
 INPUTS = {
     "usd_eur": (round(1 / 1.0801, 4), "EUR per USD", "ECB reference rate 4 Dec 2026: EUR 1 = USD 1.0801 "
                 "(https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)"),
+    "gbp_eur": (round(1 / 0.83413, 4), "EUR per GBP", "ECB reference rate 4 Dec 2026: EUR 1 = GBP 0.83413"),
     "master_usd_eur": (0.91, "EUR per USD", "rate the master parts list (Phase 2-4) was converted at; its EUR prices are kept as they are"),
     "vat": (0.23, "", "Portugal standard VAT, for comparing with shop prices only"),
     "scrap": (0.05, "of materials", "est: scrap, rework and spares (spec 9.1 used 5 %)"),
@@ -64,7 +65,7 @@ TOOLING = [
 # ----------------------------------------------------------------------------------------------- production lines
 # id -> dict of overrides. Prices: "p" = (p100, p500, p1000) in "cur" (EUR or USD). Missing keys keep the master value.
 # "case": all / sets / housed. "group": override of the ST-xyy group.
-MJF_USD_G = 0.275           # JLC3DP MJF PA12, USD per gram (spec 8, read 20 Nov; rechecked below if the research gives a new figure)
+MJF_USD_G = 0.275           # JLC3DP MJF PA12, USD per gram since 13 Aug 2025 (jlc3dp.com blog, rechecked 6 Dec 2026)
 MOULD_USD = (2.40, 2.00)    # moulded cover piece at 500 / 1,000, USD (doc section 3: USD 2.00, band 0.60-4.00)
 MOULD_SMALL_USD = (0.95, 0.80)
 
@@ -185,8 +186,89 @@ def apply_production():
     for pid, p in (("ST-760", (0.04, 0.03, 0.025)), ("ST-761", (0.07, 0.055, 0.045)), ("ST-762", (0.11, 0.09, 0.075))):
         put(pid, cur="EUR", p=list(p), process="brass heat-set (MJF parts) or ultrasonic (moulded parts) insert",
             label="est: Phase 3 pack price, bulk at 500/1,000", note="kept in production: body and tower stay MJF (D88)")
+
+    # --- reducers (D87). Read 6 Dec 2026. No maker publishes volume prices for hollow component sets or crossed-roller
+    #     bearings: those lines stay estimates until CAN-RFQ-001 is answered.
+    RED_TAPER = (1.0, 0.90, 0.80)   # Laifual's published LSS tiers (Alibaba, read 24 Nov): -10 % at 500, -20 % at 1,000
     for pid in ("ST-201", "ST-202"):
-        put(pid, case="housed")
+        put(pid, case="housed", cur="USD", p=[270.0 * t for t in RED_TAPER], supplier="Laifual LHT-17/14-100-U-III (AIFit Lab list)",
+            process="housed hollow strain-wave unit (as P0/P1, D18, D82)",
+            label=f"list price {DATE} (USD 270, all sizes) x Laifual LSS taper (est)",
+            source="https://aifitlab.com/products/laifual-lht-%E2%85%B2-series-reducer", date=DATE,
+            note="AIFit Lab (US reseller) lists every LHT-III size at USD 270, no tiers. Honpine FHG-III-17 USD 625 at ozrobotics; "
+                 "Homwing HST 17-100 USD 266.67 FOB (Made-in-China)")
+    NEW_LINES.extend([
+        dict(id="ST-221", name="Strain-wave component set, hollow, size 17, 100:1 (circular spline, flexspline, wave generator)",
+             group=group_of("ST-221"), qty=2, process="bought component set in our CNC housing ST-211 (D87)", make="buy",
+             supplier="Laifual / Leaderdrive / Homwing / Fenghua (CAN-RFQ-001)", cur="USD", p=[140.0 * t for t in RED_TAPER],
+             label="est: Homwing non-hollow set USD 111.11 + 25 % for the hollow type, x LSS taper", case="sets", date=DATE,
+             source="https://homwing.en.made-in-china.com/product/OwotUKFbfEGu/China-Harmonic-Drive-Reducer-Component.html",
+             note="Low confidence. Fenghua CSD-17-100 hollow: USD 534 (100-499) / 445 (500+) FOB, above a housed unit, not used. "
+                  "Spec 9.3 had assumed USD 95"),
+        dict(id="ST-222", name="Strain-wave component set, hollow, size 14, 100:1", group=group_of("ST-222"), qty=1,
+             process="bought component set in our CNC housing ST-210 (D87)", make="buy",
+             supplier="Laifual / Leaderdrive / Homwing (CAN-RFQ-001)", cur="USD", p=[125.0 * t for t in RED_TAPER],
+             label="est: size 17 estimate - 10 %", case="sets", date=DATE, source="no published price found (6 Dec 2026)",
+             note="Low confidence; first number to replace from CAN-RFQ-001"),
+        dict(id="ST-223", name="Crossed-roller output bearing, size 17 set (about 40 x 65 x 10, RB4010 class, P5)",
+             group=group_of("ST-223"), qty=2, process="bought, pressed into ST-211 (D87)", make="buy",
+             supplier="Yogie / HIWIN / IKO class", cur="USD", p=[40.0, 40.0, 40.0],
+             label=f"list price {DATE} (FOB, MOQ 1, no tiers)", case="sets", date=DATE,
+             source="https://yogieindustry.en.made-in-china.com/product/AtkpcGiHvQhO/China-P5-P4-P2-Rb4010-Crossed-Roller-Bearing-Factory-Price-Bearing.html",
+             note="USD 38-43. Must reach 6.4 x 10^4 N.m/rad moment stiffness (D87). IKO CRBH3010 USD 307 at VXB (branded reference)"),
+        dict(id="ST-224", name="Crossed-roller output bearing, size 14 set (about 30 x 55 x 10, RB3010 class, P5)",
+             group=group_of("ST-224"), qty=1, process="bought, pressed into ST-210 (D87)", make="buy",
+             supplier="Yogie / HIWIN / IKO class", cur="USD", p=[40.0, 40.0, 40.0],
+             label="est: priced as the size 17 bearing", case="sets", date=DATE, source="as ST-223",
+             note="Must reach 3.6 x 10^4 N.m/rad (D87)"),
+    ])
+    # --- other bought parts, read 6 Dec 2026
+    put("ST-511", cur="EUR", p=[9.90, 8.089, 8.089], label=f"list price {DATE} (DigiKey PT, 1 and 500 reel)",
+        source="https://www.digikey.pt/en/products/detail/u-blox/MAX-M10S-00B/15712906", date=DATE,
+        note="MAX-M10S-00B: 0 in stock, 500 due 8 Dec 2026, 20 weeks; LCSC C4153167 USD 10.89, 213 in stock. "
+             "Alternate MAX-M10M-00B EUR 6.98 / 5.70 (D90)")
+    put("ST-507", cur="EUR", p=[1.4421, 1.3310, round(1.274 * INPUTS["usd_eur"][0], 4)],
+        label=f"list price {DATE} (DigiKey PT at 100 / 500; TI store 1k USD 1.274)",
+        source="https://www.ti.com/product/TPS25752A/part-details/TPS25752ASRSMR", date=DATE,
+        note="TPS25752ASRSMR: TI 41,382 in stock, DigiKey 917")
+    put("ST-506", cur="EUR", p=[1.8638, 1.7426, round(1.475 * INPUTS["usd_eur"][0], 4)],
+        label=f"list price {DATE} (DigiKey PT at 100 / 500; TI store 1k USD 1.475)",
+        source="https://www.digikey.pt/en/products/detail/texas-instruments/TPS25751DREFR/23028775", date=DATE,
+        note="TPS25751DREFR: 0 in stock at TI, DigiKey and LCSC on 6 Dec; DigiKey's next 3,000 due 7 Oct 2027 (D90 risk is worse)")
+    bq = [x * INPUTS["usd_eur"][0] for x in by_ladder(LCSC["C414622"][2], 1)]
+    fuse = [2.775, 2.2964, 2.2436]
+    put("ST-604", cur="EUR", p=[a + b for a, b in zip(bq, fuse)],
+        label=f"list price {DATE} (LCSC ladder + DigiKey PT fuse)",
+        source="https://www.lcsc.com/product-detail/C414622.html ; https://www.digikey.pt/en/products/detail/littelfuse-inc/ITV4030L0815NR/11618306",
+        date=DATE, note="BQ294700DSGR (LCSC C414622, 1,021 in stock) + ITV4030L0815NR fuse EUR 2.78 / 2.30 / 2.24 (DigiKey, 274 in stock)")
+    put("ST-601", cur="EUR", p=[4.49, 4.20, 3.90], label=f"list price {DATE} at 100 (net); 500/1,000 est by a US tier taper",
+        source="https://thebatteryshop.eu/Molicel-INR21700-P50B-Li-Ion-battery-cell", date=DATE,
+        note="EUR 4.49 net (out of stock to 21 Dec 2026); taper -14 % from 100 to 1,000 as 18650 Battery Store (USD 7.25 / 6.25). "
+             "NKON blocked from here")
+    put("ST-314", cur="EUR", p=[28.0, 26.0, 24.0], label=f"est from Sunwayfoto's own 60 mm screw clamps {DATE} (USD 28.95-29.95)",
+        source="https://sunwayfoto.com/collections/qr-clamps", date=DATE,
+        note="DDC-60i (D35) is no longer in Sunwayfoto's own store; still at dealers (tanotis INR 6,350, photogear NZD 64). "
+             "OEM quote in the motors/clamp RFQ")
+    put("ST-206", cur="USD", p=[10.19, 10.19, 10.19], label=f"list price {DATE} (Gates 200-2MGT-09, no tiers)",
+        source="https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/", date=DATE,
+        note="GoVets USD 13.99 special / 19.59 regular. Generic belts not verified")
+    put("ST-204", cur="USD", p=[1.80, 0.98, 0.98], label=f"list price {DATE} (generic GT2 20T 5 mm bore, FOB)",
+        source="https://ycgear.en.made-in-china.com/product/LslEtmQjOgkv/China-20-Teeth-5mm-Bore-Gt2-Timing-Belt-Pulley-Aluminum-Synchronous-Pulley.html",
+        date=DATE, note="USD 1.80 at 100+ (YC Gear); USD 0.98 at 400+ (Alibaba listing, search result). TIR <= 0.03 and 2 x M4 set "
+                        "screws to be specified in the pulley RFQ")
+    put("ST-218", cur="GBP", p=by_ladder({1: 3.11, 5: 3.08, 10: 2.95, 20: 2.89, 50: 2.80, 100: 2.74, 500: 2.58, 1000: 2.18}, 1),
+        label=f"list price {DATE} (Simply Bearings VA65 FKM ladder; NBR cheaper)",
+        source="https://simplybearings.co.uk/shop/p515245/VA65-FKM-Rubber-V-Ring-For-Shafts-63-68mm/product_info.html", date=DATE,
+        note="FKM price as an upper bound; NBR V-rings not readable live (123bearing VA75 NBR USD 2.78 at 100, search result)")
+    put("ST-219", cur="GBP", p=by_ladder({1: 3.11, 5: 3.08, 10: 2.95, 20: 2.89, 50: 2.80, 100: 2.74, 500: 2.58, 1000: 2.18}, 1),
+        label=PROD["ST-218"]["label"], source=PROD["ST-218"]["source"], date=DATE, note=PROD["ST-218"]["note"])
+    put("ST-213", cur="GBP", p=by_ladder({1: 5.51, 5: 5.45, 10: 5.23, 20: 5.12, 50: 4.96, 100: 4.85, 500: 4.57, 1000: 3.86}, 1),
+        label=f"list price {DATE} (Simply Bearings VA75 FKM ladder; NBR cheaper)",
+        source="https://simplybearings.co.uk/shop/p515247/VA75-FKM-Rubber-V-Ring-For-Shafts-73-78mm/product_info.html", date=DATE,
+        note="FKM price as an upper bound")
+    put("ST-516", cur="USD", p=[3.20, 3.15, 3.10], label=f"list price {DATE} (FOB, tiers 2-499 / 500-999 / 1,000+)",
+        source="https://tcclcd.en.made-in-china.com/product/RSjxoIAhXsrD/China-4-Pin-128X64-White-OLED-Module-Sh1106-Driver-1-3-Inch-Graphic-LCD-Display.html",
+        date=DATE, note="4-pin I2C SH1106 module; pin order VCC-GND-SCL-SDA to confirm with the supplier")
 
 
 def load_master():
@@ -237,7 +319,7 @@ def build_lines():
         by[pid].update(kw)
     for d in lines:
         d["p"] = [round(float(x), 4) for x in d["p"]]
-        k = fx if d["cur"] == "USD" else 1.0
+        k = {"USD": fx, "GBP": INPUTS["gbp_eur"][0], "EUR": 1.0}[d["cur"]]
         d["eur"] = [round(x * k, 4) for x in d["p"]]
         d["line"] = [round(d["qty"] * x, 4) for x in d["eur"]]
     lines.sort(key=lambda d: (int(d["id"].split("-")[1]), d["id"]))
@@ -346,7 +428,7 @@ def build_xlsx(lines, tot, path):
     head(wi, 4, ["Input", "100 heads", "500 heads", "1,000 heads", "Unit", "Source / basis"], [34, 12, 12, 12, 16, 110])
     REF = {}
     r = 5
-    for key, label in (("usd_eur", "Exchange rate"), ("master_usd_eur", "Rate of the master list"), ("vat", "VAT (Portugal)"),
+    for key, label in (("usd_eur", "Exchange rate USD"), ("gbp_eur", "Exchange rate GBP"), ("master_usd_eur", "Rate of the master list"), ("vat", "VAT (Portugal)"),
                        ("scrap", "Scrap, rework, spares"), ("freight", "Inbound freight"), ("duty", "Import duty"),
                        ("labour_rate", "Labour rate"), ("labour_hours", "Assembly + test time"), ("markups", "Retail markups")):
         val, unit, src = INPUTS[key]
@@ -362,7 +444,7 @@ def build_xlsx(lines, tot, path):
             REF[key] = f"Inputs!$B${r}"
         if key in ("vat", "scrap", "freight", "duty"):
             wi.cell(row=r, column=2).number_format = "0.0%"
-        if key in ("scrap", "freight", "duty", "labour_hours", "usd_eur"):
+        if key in ("scrap", "freight", "duty", "labour_hours", "usd_eur", "gbp_eur"):
             for j in range(3 if isinstance(val, tuple) else 1):
                 wi.cell(row=r, column=2 + j).fill = KEY
         if key == "markups":
@@ -394,7 +476,7 @@ def build_xlsx(lines, tot, path):
                 c.font = Font(name=F, color=BLUE)
             if j in (10, 11, 12):
                 c.number_format = "#,##0.0000"
-        wp.cell(row=i, column=13, value=f'=IF(I{i}="USD",{REF["usd_eur"]},1)').number_format = "0.0000"
+        wp.cell(row=i, column=13, value=f'=IF(I{i}="USD",{REF["usd_eur"]},IF(I{i}="GBP",{REF["gbp_eur"]},1))').number_format = "0.0000"
         for j, src in enumerate("JKL"):
             wp.cell(row=i, column=14 + j, value=f"={src}{i}*$M{i}").number_format = eur
             wp.cell(row=i, column=17 + j, value=f"=$E{i}*{L(14 + j)}{i}").number_format = eur
@@ -549,7 +631,28 @@ def build_xlsx(lines, tot, path):
     wb.save(path)
 
 
-NOTES = []
+NOTES = [
+    "Canopus production cost model - notes (Phase 8 deliverable 11, built 6 Dec 2026 by tools/production/cost_model.py)",
+    "",
+    "Status: no supplier has quoted yet (CAN-RFQ-001 sent date pending). Every price is a list price read on the date shown or an "
+    "estimate with its basis. P0 and P1 have not been built or measured, so labour hours and scrap are estimates too.",
+    "Starting point: hardware/bom/master-parts-list.csv (Phase 2-4). Lines not refreshed keep that price; their 500-head price is "
+    "interpolated on a log-log line between 100 and 1,000.",
+    "Production design applied: D87 (component sets + crossed-roller bearings, case 1), D88 (CNC cartridge housings; body and tower "
+    "MJF; covers MJF at 100 and moulded from aluminium tools at 1,000 - and at 500 in this model, pending Q84), D89 (sealed USB-C, "
+    "ST-517 - priced once the socket is chosen, Q82), D90 (scarce chips), D92 (assembly in Portugal), D98 (O-ring cord gaskets).",
+    "Bought quantity per price step = quantity per head x heads (e.g. TMC2209 at 100 heads = 300 pieces).",
+    "Exchange rates: ECB reference rates of 4 Dec 2026 (EUR 1 = USD 1.0801 = GBP 0.83413). The master list used USD 1 = EUR 0.91.",
+    "Landed cost = materials x (1 + scrap + freight + duty) + labour + tooling / heads. Tooling is paid again for each column "
+    "(each column is a separate run of that size, not a cumulative total).",
+    "Retail = landed x markup (spec 9.3). VAT 23 % (Portugal) only for comparing with shop prices.",
+    "Market prices were read on 6 Dec 2026 from the pages listed in the Market sheet; several big shops block scripted reading "
+    "(Newegg, B&H, Agena, Astroshop.eu, Wex, Amazon).",
+    "Sites that blocked price reading on 6 Dec: NKON, Alibaba (captcha), Mouser, Farnell, RS, DigiKey (curl; DigiKey PT read through "
+    "a browser fetch). Their figures are from the last successful read where used.",
+    "Reducer component-set and crossed-roller bearing prices are the weakest numbers (no maker publishes them): replace them from "
+    "CAN-RFQ-001 first.",
+]
 
 
 def write_csv(lines, path):
