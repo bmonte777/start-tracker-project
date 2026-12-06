@@ -2,6 +2,17 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `claude/phase-8-prompt.md`). Document: `docs/08-production.md` (Project copy `claude/09-production.md`; Docs version "Phase 8 — Design for mass production", https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M).
 
+## State (6 Dec 2026, second Claude Code session)
+
+- **Still on hold.** Bruno, 6 Dec (evening): nothing ordered, arrived or measured; no supplier reply; no quote. Only the two pre-P0 tasks of `docs/prompts/phase-8-continue-3-prompt.md` were done.
+- **Repo:** PR 16 merged into `main` (6 Dec 11:01 UTC). Work on branch `claude/focused-mayer-fibvkf` from `main`.
+- **Sealed USB-C (D89) → proposal Q82, nothing changed on the board or bezel.** Recommended GCT USB4725-03-C + gasket USBTJ-04 (IP67, 6.55 ± 0.15 mm, 24 pads at 0.50 pitch, rows 2.60 apart, shell slots and pegs at the GT-USB-7051A positions; 5 A, 48 V, 20,000 cycles; DigiKey 3,347; same footprint from Amphenol LTW, Stewart, Kycon). Gasket shoulder 5.05 + 1.50 vs bezel inner face 6.0 → squeeze 0.55 (37 %), RSS ± 0.27 → bezel seal land set from P2 parts. Bezel: openings 9.14 × 3.36 R1.43, 1.0 mm recess around both ports for plug overmoulds (face 2.45 below the outer face). Board: footprint swap, D4 ~0.6 mm east, R21 ~0.2 mm north, redo the hand tracks at J3/J4, re-route, ERC/DRC/pathwidth. Figure `docs/img/08-usbc-fit.png` (`tools/production/usbc_fit.py`). GCT drawing sheets 1–2 checked by eye. Not at LCSC (JLCPCB global sourcing / consigned). Alternatives: SHOU HAN C3020055 (LCSC, 3.0 A only), Same Sky UJ20-…-X7.
+- **Deliverable 11 done on list prices:** `hardware/production/cost/canopus-cost-model.xlsx` (formulas, recalc clean, 1,003 formulas), `hardware/bom/production-parts-list.csv` (122 lines), `cost_model.json`; generator `tools/production/cost_model.py` (needs openpyxl; recalc with the xlsx skill's `recalc.py` after regenerating). Landed per head, case 1 component sets: EUR 1,410 / 1,178 / 1,051 at 100 / 500 / 1,000; case 2 housed: 1,703 / 1,429 / 1,260. Case 1 needs sets + bearings ≤ EUR 185 per head (≤ 236 with moulded body/tower) to reach the EUR 800 the working retail figure needs. Market 6 Dec: Polaris Astro USD 999 (EU RRP EUR 1,270 incl. VAT), AM3N USD 1,499 list / 1,349 sale (EU EUR 1,790 incl. VAT), Asterra Z+ USD 699. Recommended price: wait for CAN-RFQ-001; keep EUR 1,700 before VAT as the target.
+- **Findings:** TPS25751DREFR 0 at TI, DigiKey, LCSC (DigiKey next 7 Oct 2027); TMC2209-LA-T reel C2150710 11,466 in stock (BOM's C465949: 21) → Q83; MAX-M10S/M10M 0 at DigiKey; Sunwayfoto DDC-60i gone from Sunwayfoto's store.
+- **Open questions:** Q82 (sealed USB-C + bezel), Q83 (TMC2209 LCSC number), Q84 (moulded covers at 500). Carried on as "pending approval" in the model.
+- **Blocked sites from this container:** NKON, Alibaba (captcha), Mouser, Farnell, RS, DigiKey (curl; WebFetch on digikey.pt/.ie works), Newegg, B&H, Agena, Astroshop.eu. LCSC product API and jlcsearch.tscircuit.com work; LCSC search API does not.
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-4-prompt.md`.
+
 ## State (6 Dec 2026, first Claude Code session)
 
 - **Still on hold.** Bruno, 6 Dec: nothing ordered, nothing arrived or measured, no supplier reply, no quote. Only the two pre-P0 tasks were done.
@@ -27,14 +38,14 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 1 Process per part | done (doc section 3, D88) |
 | 2 DFM revisions, STEP, drawings, GD&T | not started; build123d 0.13 installs here (`pip install --break-system-packages build123d`) and `build_all.py --only parts,assembly,checks` reproduces Phase 3 (6 min); waits on reducer drawings (D87) and the Laifual drawing (D85) |
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
-| 4 Production board revisions | sourcing plan done (D90); sealed USB-C (D89) and panel/jig changes not started |
+| 4 Production board revisions | sourcing plan done (D90); sealed USB-C proposal (Q82, 6 Dec); panel/jig changes not started |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |
 | 6 RFQ folders | skeleton in `hardware/production/rfq/` with a README per package; reducer package complete (PDF, Excel form, message, steps) |
 | 7 Tooling and fixtures ST-9xx | not started |
 | 8 Assembly, end-of-line test, factory-test firmware | not started |
 | 9 Pack production | assemblers found; not started |
 | 10 Packaging | not started |
-| 11 Production parts list (Sheet + CSV), retail price | preliminary figures in the doc; Sheet not built |
+| 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; price recommendation waits for CAN-RFQ-001 |
 | 12 P2 pilot plan | not started |
 | 13 Phase 8 report | the doc is its first instalment |
 

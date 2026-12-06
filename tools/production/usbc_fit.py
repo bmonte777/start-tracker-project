@@ -28,7 +28,29 @@ BEZEL_OPENING = (10.0, 4.6, 2.2)     # w, h, corner radius (ST-315 rev C)
 
 # Candidate receptacles: name -> dict(court=(w, h) courtyard on the board, body=(w, h) seal outline seen from the front,
 # height above board, pads=[(x, y, w, h)], holes=[(x, y, d)], colour). Filled from the datasheets read on 6 Dec 2026.
-CANDIDATES = {}
+def _gct_pads():
+    pads = [(-2.75 + 0.5 * k, -1.30, 0.30, 0.90) for k in range(12)] + [(-2.75 + 0.5 * k, 1.30, 0.30, 0.90) for k in range(12)]
+    pads += [(sx * 2.40, sy * 2.15, 1.35, 1.10) for sx in (-1, 1) for sy in (-1, 1)]        # plated shell slots (copper)
+    return pads
+
+
+def _shouhan_pads():
+    pads = [(-3.0 + 0.8 * k, -0.80, 0.35, 1.10) for k in range(8)] + [(-2.6 + 0.8 * k, 0.80, 0.35, 1.10) for k in range(8)]
+    pads += [(sx * 4.90, 0.0, 0.90, 1.70) for sx in (-1, 1)]
+    return pads
+
+
+CANDIDATES = {
+    "Recommended: GCT USB4725-03-C + gasket USBTJ-04 (IP67, 6.55 mm)": dict(
+        court=(11.90, 6.10), pads=_gct_pads(), holes=[(-3.75, 0.0, 0.55), (3.75, 0.0, 0.55)], colour="#1e8449",
+        opening=(9.14, 3.36, 1.43),
+        caption="Same shell slots and pegs as today's socket; 24 pads at 0.50\npitch (rows 2.60 apart) instead of 16 at 0.79. "
+                "Body 11.40 x 5.60.\nSame footprint: Amphenol LTW UC-00PFFT-QF7001, Kycon\nKUSBV67X-SMT-CS-24-BTR, Stewart SS-52400-012"),
+    "Alternative: SHOU HAN TYPE-C 16PFS LTH7.45 IPX8 (LCSC C3020055, 7.45 mm)": dict(
+        court=(10.60, 5.00), pads=_shouhan_pads(), colour="#7d3c98", opening=(10.0, 4.2, 2.0),
+        caption="16 pads at 0.80 pitch, 2 slots on 9.80 centres. Radial ring\n10.04 x 4.26 seals in a bezel bore (size not given).\n"
+                "Rated 3.0 A: no margin on port A. Body outline not\ngiven: ring outline + 0.3 mm shown"),
+}
 
 
 def footprints():
@@ -64,15 +86,47 @@ def footprints():
     return out
 
 
+def section(ax):
+    """Side section through one port: board face at height 0, bezel inner face at 6.0, outer face at 9.0."""
+    ax.set_title("GCT USB4725 in the bezel: section (heights above the board face;\ntoday's socket is 10.5 tall, 1.5 proud of the bezel)", fontsize=8)
+    inner, outer = BOARD_FACE_TO_BEZEL_OUT - BEZEL_T, BOARD_FACE_TO_BEZEL_OUT
+    ax.add_patch(Rectangle((-14, -1.6), 28, 1.6, color="#2e7d32", alpha=0.5))
+    ax.text(-13.5, -0.8, "ST-501 (1.6 mm)", fontsize=6, va="center")
+    # bezel with the production opening, the plug counterbore and the seal face
+    for x0, x1 in ((-14, -4.57), (4.57, 14)):
+        ax.add_patch(Rectangle((x0, inner), x1 - x0, outer - inner - 1.0, color="#999", alpha=0.6))
+    for x0, x1 in ((-14, -7.0), (7.0, 14)):
+        ax.add_patch(Rectangle((x0, outer - 1.0), x1 - x0, 1.0, color="#999", alpha=0.6))
+    ax.text(9.5, inner + 0.9, "ST-315 bezel\n3.0 mm", fontsize=6)
+    ax.annotate("1.0 deep plug counterbore\n(proposed)", xy=(-5.5, outer - 0.5), xytext=(-13.5, outer + 1.8), fontsize=6,
+                arrowprops=dict(arrowstyle="->", lw=0.6))
+    # GCT USB4725: body to the shoulder at 5.05, nose 8.94 wide to 6.55, gasket 1.50 on the shoulder compressed to 0.95
+    ax.add_patch(Rectangle((-5.70, 0), 11.40, 5.05, fill=False, ec="#1e8449", lw=1.2))
+    ax.add_patch(Rectangle((-4.47, 5.05), 8.94, 1.50, fill=False, ec="#1e8449", lw=1.2))
+    for x0 in (-5.32, 4.47):
+        ax.add_patch(Rectangle((x0, 5.05), 0.85, inner - 5.05, color="#e8a23a"))
+    ax.annotate("gasket USBTJ-04, 1.50 free,\npressed to 0.95 by the bezel\ninner face (0.55 = 37 %)", xy=(5.0, 5.5),
+                xytext=(6.0, 2.0), fontsize=6, arrowprops=dict(arrowstyle="->", lw=0.6))
+    ax.annotate("", xy=(0, 6.55), xytext=(0, outer), arrowprops=dict(arrowstyle="<->", lw=0.6))
+    ax.text(0.3, 7.7, "2.45 recess", fontsize=6)
+    for h, lab in ((inner, "6.0 inner face"), (outer, "9.0 outer face"), (5.05, "5.05 shoulder")):
+        ax.axhline(h, color="#bbb", lw=0.4, ls=":")
+        ax.text(14.2, h, lab, fontsize=5, va="center")
+    ax.set_xlim(-14, 19)
+    ax.set_ylim(-2, 13)
+    ax.set_aspect("equal")
+    ax.tick_params(labelsize=6)
+    ax.set_xlabel("mm across the port", fontsize=6)
+
+
 def main():
     fps = footprints()
     j = {f["ref"]: f for f in fps}
     jx = [(j["J3"]["x"], j["J3"]["y"], "J3 port A"), (j["J4"]["x"], j["J4"]["y"], "J4 port B")]
     names = list(CANDIDATES)
     n = max(1, len(names))
-    fig, axes = plt.subplots(1, n + 1, figsize=(5.2 * (n + 1), 6.2), dpi=150)
-    if n + 1 == 1:
-        axes = [axes]
+    fig, axes = plt.subplots(1, n + 2, figsize=(5.0 * (n + 2), 6.4), dpi=150,
+                             gridspec_kw=dict(width_ratios=[1] * (n + 1) + [0.8]))
     win = (53.0, 85.0, 105.0, 131.0)    # x0, x1, y0, y1 in board coordinates (board edge at y = 130)
 
     def base(ax, title):
@@ -125,6 +179,7 @@ def main():
             ax.text(cx, cy - h / 2 - 0.6, lab, fontsize=6, ha="center", color=c["colour"])
         if c.get("caption"):
             ax.text(win[0] + 0.5, win[3] - 0.5, c["caption"], fontsize=6, va="bottom", wrap=True)
+    section(axes[-1])
     fig.suptitle("ST-501 front face around the USB-C sockets: courtyards from st-501.kicad_pcb (blue = front face, grey dashed = "
                  "inner face); dotted amber = bezel opening", fontsize=8)
     fig.tight_layout()

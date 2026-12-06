@@ -15,7 +15,8 @@ bearing (the production design), "housed" = housed LHT-class units as on P0/P1. 
 
 Price labels: "quoted" (none yet), "list price <date>" (read from a supplier page), "est" (estimate, with basis).
 
-Run:  python3 tools/production/cost_model.py   (openpyxl).  Self-check: python3 tools/production/cost_model.py --check
+Run:  python3 tools/production/cost_model.py   (openpyxl), then recalculate the workbook (xlsx skill recalc.py, LibreOffice)
+      so its cells carry values for viewers that do not compute formulas.
 """
 import csv
 import json
@@ -182,7 +183,8 @@ def apply_production():
             label="est: cord length x price per metre", source="D98; length from the CAD outline", date=DATE,
             note=f"about {mm} mm of cord, cut and bonded")
     for pid in ("ST-210", "ST-211"):
-        put(pid, process="aluminium 6061-T6 CNC, anodised (D88); carries the crossed-roller bearing in case 1 (D87)")
+        put(pid, process="aluminium 6061-T6 CNC, anodised (D88); carries the crossed-roller bearing in case 1 (D87)",
+            label="est (JLCCNC class, spec 9.1 production column); 500 interpolated", supplier="JLCCNC (Xometry Europe backup)")
     for pid, p in (("ST-760", (0.04, 0.03, 0.025)), ("ST-761", (0.07, 0.055, 0.045)), ("ST-762", (0.11, 0.09, 0.075))):
         put(pid, cur="EUR", p=list(p), process="brass heat-set (MJF parts) or ultrasonic (moulded parts) insert",
             label="est: Phase 3 pack price, bulk at 500/1,000", note="kept in production: body and tower stay MJF (D88)")
@@ -266,6 +268,13 @@ def apply_production():
         label=f"list price {DATE} (Simply Bearings VA75 FKM ladder; NBR cheaper)",
         source="https://simplybearings.co.uk/shop/p515247/VA75-FKM-Rubber-V-Ring-For-Shafts-73-78mm/product_info.html", date=DATE,
         note="FKM price as an upper bound")
+    put("ST-517", name="USB-C receptacle, vertical SMT, sealed IP67: GCT USB4725-03-C + silicone gasket USBTJ-04 (D89; pending Q82)",
+        cur="EUR", p=[1.4834 + 0.0856, 1.30720 + 0.0856, 1.24483 + 0.0856], supplier="GCT via DigiKey (2nd sources: Amphenol LTW "
+        "UC-00PFFT-QF7001, Stewart SS-52400-012, Kycon KUSBV67X-SMT-CS-24-BTR)", process="bought; gasket fitted after reflow",
+        label=f"list price {DATE} (DigiKey IE ladder for 2 x heads: 100 / 600 / 1,200 steps)",
+        source="https://www.digikey.ie/en/products/detail/gct/USB4725-03-C/25576397 ; https://www.digikey.ie/en/products/detail/gct/USBTJ-04/16669071",
+        date=DATE, note="3,347 connectors and 6,888 gaskets in stock at DigiKey. Not at LCSC: JLCPCB global sourcing or consigned parts. "
+                        "P0/P1 keep GT-USB-7051A (D49)")
     put("ST-516", cur="USD", p=[3.20, 3.15, 3.10], label=f"list price {DATE} (FOB, tiers 2-499 / 500-999 / 1,000+)",
         source="https://tcclcd.en.made-in-china.com/product/RSjxoIAhXsrD/China-4-Pin-128X64-White-OLED-Module-Sh1106-Driver-1-3-Inch-Graphic-LCD-Display.html",
         date=DATE, note="4-pin I2C SH1106 module; pin order VCC-GND-SCL-SDA to confirm with the supplier")
