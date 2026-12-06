@@ -71,7 +71,7 @@ def panel(rev_d):
     text(tw + 1.4, R1 - 1.5, "tower ST-311", "start", "small")
     text(xf, R0 + 0.8, f"X {xf:.0f}", "middle", "small")
     text(xa, R0 + 0.8, f"X {xa:.0f}", "middle", "small")
-    title = "ST-312 rev D (D95, pending approval)" if rev_d else "Rev C (as in Phase 3)"
+    title = "ST-312 rev D (D104)" if rev_d else "Rev C (as in Phase 3)"
     return (f'<figure><figcaption>{title}</figcaption><svg viewBox="0 0 {W:.0f} {H:.0f}" role="img" '
             f'aria-label="{title}">' + "".join(out) + "</svg></figure>")
 

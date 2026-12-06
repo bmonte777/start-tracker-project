@@ -2599,7 +2599,7 @@
    },
    {
     "axis": "altitude",
-    "rev": "rev D (D95)",
+    "rev": "rev D (D104)",
     "seal": "VA-65 (ST-218)",
     "available": 7.0,
     "B1": 7.0,
@@ -2615,7 +2615,7 @@
       0.05
      ]
     ],
-    "fix": "D95 (pending approval): 1.0 mm pocket in the arm face; counterface d3 >= 80 inside the reducer's 84 face",
+    "fix": "D104: 1.0 mm pocket in the arm face; counterface d3 >= 80 inside the reducer's 84 face",
     "wc": [
      6.85,
      7.15

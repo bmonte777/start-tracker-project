@@ -357,7 +357,7 @@ def build_arm():
         s -= cyl(P.CLEAR["M3"] / 2, 20, xr + 54 * math.cos(math.radians(a)), ypad + 1, zr + 54 * math.sin(math.radians(a)), "-Y")
     feat("thru", "3.4", (xr + 54, ypad, zr), "-Y", None, "3x at R54, 0/180/270 deg; roll enclosure M3x12", 3)
     # hub details
-    # D95 (pending approval): V-65A seat ring around the output flange + 1 mm back-face pocket; lip on the reducer face
+    # D104: V-65A seat ring around the output flange + 1 mm back-face pocket; lip on the reducer face
     sd, xb = P.ALT_SEAL["seat_d"], xa + P.ALT_SEAL_POCKET                    # V-ring back face X 47
     s -= cyl(P.ALT_SEAL_POCKET_R, P.ALT_SEAL_POCKET + 0.01, xa - 0.01, 0, P.Z_ALT, "X") - cyl(sd / 2, 3, xa - 1, 0, P.Z_ALT, "X")
     feat("pocket", f"{2 * P.ALT_SEAL_POCKET_R:.0f} / {sd:.0f}", (xa, 0, P.Z_ALT), "X", P.ALT_SEAL_POCKET,

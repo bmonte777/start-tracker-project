@@ -18,7 +18,7 @@ import os
 REV = "C"
 DATE = "2026-11-22"
 # Parts revised after rev C (Phase 8): pid -> (rev, date). D94: V-ring fitted widths, wedge dowel slot.
-# D95 (pending approval, 6 Dec 2026): altitude seal V-65A on a 65 seat ring of the arm -> ST-312 rev D.
+# D104 (Q81, approved 6 Dec 2026): altitude seal V-65A on a 65 seat ring of the arm -> ST-312 rev D.
 PART_REV = {"ST-303": ("D", "2026-11-24"), "ST-313": ("D", "2026-11-24"), "ST-312": ("D", "2026-12-06")}
 
 # ---------------------------------------------------------------------------------------------
@@ -241,7 +241,7 @@ VRING_AZ_SHOULDER = 37.5        # VA-75 back face on ST-303 (rev C: 39.8); body 
 VRING_ROLL_RECESS = 0.0         # a 1 mm recess would put the VA-65 into the clamp overhang (clamp end = shelf face): 6.0 kept
 VRING_ROLL_SUPPORT_R = 36.0     # axial support >= d1 + 0.5 c = 67.5 dia (V-ring installation guides); clipped at the shelf top
 
-# D95 (pending approval, 6 Dec 2026): altitude seal. Trelleborg (Forsheda) V-ring type A table, V-65A / TWVA00650:
+# D104 (applies D95, approved 6 Dec 2026): altitude seal. Trelleborg (Forsheda) V-ring type A table, V-65A / TWVA00650:
 # shaft d1 63-68, d 58, c 5.0, A 5.5, B 9.0, d2 max d1+2, d3 min d1+15, fitted width B1 7.0 +/- 1.0 (same seal as ST-219).
 # Seat ring on the arm hub around the reducer output flange (R31); lip on the reducer's fixed front face, which lies
 # L_flange = 6.0 below the arm face; a 1.0 mm pocket in the arm face brings the fitted width to 7.0.

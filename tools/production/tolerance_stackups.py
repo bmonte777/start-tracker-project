@@ -338,13 +338,13 @@ def vrings():
                      contrib=[("Reducer flange, output face to housing face", 0.10), ("Tower wall / pad (MJF)", 0.30),
                               ("Cartridge ear seat in the tower (MJF)", 0.20)],
                      fix="replaced in ST-312 rev D (D95), next row"))
-    # D95 (pending approval): V-65A on a 65 seat ring of the arm; back face in a pocket of the arm face, lip on the
+    # D104: V-65A on a 65 seat ring of the arm; back face in a pocket of the arm face, lip on the
     # reducer's fixed front face L_flange below the arm face (the arm face sits on the output face)
-    rows.append(dict(axis="altitude", rev="rev D (D95)", seal="VA-65 (ST-218)",
+    rows.append(dict(axis="altitude", rev="rev D (D104)", seal="VA-65 (ST-218)",
                      available=round(P.RED[17]["L_flange"] + P.ALT_SEAL_POCKET, 2), B1=P.ALT_SEAL["B1"], tol=P.ALT_SEAL["B1_tol"],
                      chain=f"arm ST-312 pocket floor X {P.ALT_OUT_X + P.ALT_SEAL_POCKET} -> reducer fixed front face X {P.ALT_OUT_X - P.RED[17]['L_flange']}",
                      contrib=[("Reducer flange, output face to housing face", 0.10), ("Arm pocket depth (CNC, called out)", 0.05)],
-                     fix="D95 (pending approval): 1.0 mm pocket in the arm face; counterface d3 >= 80 inside the reducer's 84 face"))
+                     fix="D104: 1.0 mm pocket in the arm face; counterface d3 >= 80 inside the reducer's 84 face"))
     # roll: V-ring back on the shelf face (output face), counterface = reducer / housing front face at z = L_flange
     rows.append(dict(axis="roll", rev="rev C/D", seal="VA-65 (ST-219)", available=round(P.RED[14]["L_flange"] + P.VRING_ROLL_RECESS, 2),
                      B1=7.0, tol=1.0, chain="shelf ST-313 face (output face) -> reducer and housing front face",
