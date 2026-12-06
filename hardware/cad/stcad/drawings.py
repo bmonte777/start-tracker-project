@@ -289,7 +289,7 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
         yy = y0 - i * 4.85
         ax.text(rx, yy, lab, fontsize=5, color="0.35")
         ax.text(rx + 12, yy, val, fontsize=6.4)
-    ax.text(TB[0] + 2, TB[1] + 1.4, "Star Tracker Project  -  github.com/bmonte777/start-tracker-project  -  drawn by Claude for Bruno",
+    ax.text(TB[0] + 2, TB[1] + 1.4, "Canopus  -  github.com/bmonte777/start-tracker-project  -  drawn by Claude for Bruno",
             fontsize=4.6, color="0.3")
     for xx in (TB[0] + 126,):
         ax.plot([xx, xx], [TB[1] + 4, TB[3]], color="k", lw=0.3)
