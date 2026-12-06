@@ -117,7 +117,7 @@ Round, 30 mm, two layers, 1.6 mm. Two M3 holes on a 23 mm circle. The MT6835 sit
 | Layout | Motor phases 0.6 mm wide, kept in pairs down the two sides, at least 4 mm from the encoder; SPI and 3.3 V routed by hand straight from the plug to the chip; ground poured on both sides and stitched. DRC (all severities, with schematic parity): clean |
 | Protection | 33 Ω in series with MISO (the line shared by three boards), 10 k pull-up on chip select, 100 nF + 1 µF + 10 µF at the chip. ESD protection for this harness is on the mainboard end (SRV05 arrays), where the cable enters the body |
 | Test pads | 9 on the top face: 3.3 V, ground, CS, SCK, MOSI, MISO, NTC, CAL_EN, PWM out. Probe them before the board is screwed to its carrier |
-| Parts | 9 BOM lines, all with a confirmed LCSC number. The MT6835GT (C2984637) was out of stock at LCSC on 22 November: see section 8.3 |
+| Parts | 9 BOM lines, all with a confirmed LCSC number. The MT6835GT-STD-R is C2932578 (D84, 24 November); the first number, C2984637, now lists the A10K variant |
 
 ![ST-520 top](img/04-st-520-top.png)
 ![ST-520 underside](img/04-st-520-bottom.png)
@@ -283,7 +283,7 @@ The three cartridge harness lengths are measured along the cable route in the CA
 
 | Board | Value | Part | How to get it on the board |
 |---|---|---|---|
-| ST-520 | MT6835GT-STD | MT6835GT-STD (C2984637) | in the library, 0 in stock on the check date: pre-order through JLCPCB Parts Manager |
+| ST-520 | MT6835GT-STD | MT6835GT-STD-R (C2932578) | 850 in stock at LCSC on 24 November (D84; the old number C2984637 now lists the A10K variant) |
 | ST-501 | TMC2209-LA-T | TMC2209-LA-T (C465949) | 21 in stock, 15 needed for five sets: buy into your JLCPCB parts account before ordering |
 | ST-501 | 0R01 | 0.010 ohm 1 % 1 W current sense | generic: pick a 10 mΩ 1 % 1206 current-sense resistor in the matcher |
 | ST-501 | 0R15 | 0.15 ohm 1 % 0.5 W current sense | generic: pick a 0.15 Ω 1 % 1206 resistor rated 0.5 W or more in the matcher |
@@ -302,7 +302,7 @@ The three cartridge harness lengths are measured along the cable route in the CA
 | ST-501 | PESD24VS1UB | PESD24VS1UB | number not confirmed: pick a 24 V SOD-323 ESD diode in the matcher |
 | ST-501 | RV-3028-C7 | RV-3028-C7 32.768kHz 1ppm TA QC | not in the library: Global sourcing |
 | ST-501 | TPS25751DREFR | TPS25751DREFR | not in JLCPCB's library (the S variant, C22460852, is: different package): buy through Parts Manager → Global sourcing |
-| ST-501 | TPS25752ARSMR | TPS25752ARSMR | not in the library: Global sourcing |
+| ST-501 | TPS25752ASRSMR | TPS25752ASRSMR | not in the library: Global sourcing |
 | ST-501 | TPS55288RPMR | TPS55288RPMR | not in the library: Global sourcing |
 | ST-602 | ITV4030L0815NR | Littelfuse three-terminal fuse, 2-cell, 15 A | not at LCSC: buy from DigiKey or Mouser, consign it to JLCPCB or fit it by hand with hot air |
 
@@ -331,7 +331,7 @@ These are estimates built from JLCPCB's public fee structure (assembly set-up ab
 | Tag-Connect TC2030-IDC-NL cable (6-pin, no legs) | Plugs onto the two programming pad sets J5 and J6 | <https://www.tag-connect.com/product/tc2030-idc-nl> |
 | USB-to-serial adapter, 3.3 V | ESP32 console and first load through J5 if USB does not enumerate | any CP2102 / CH343 adapter |
 | Oscilloscope, 2 channels, 50 MHz or more | Rail ripple, step pulses, SPI | any |
-| Electronic load or power resistors (10 Ω 50 W, 3.3 Ω 10 W) | Loading the rails and port B | any |
+| Electronic load or power resistors (10 Ω 50 W; two 3.3 Ω 50 W, Phase 7 F10) and a USB-C PD trigger board | Loading the rails and port B | any |
 | Crimp tool for JST GH / PH (Engineer PA-09) and fine tweezers | Roll harness, motor plugs | any |
 | Soldering iron with a fine tip, hot-air station, flux, 0.3 mm solder | Hand-fitted parts, thermistor leads | any |
 | Diametric magnet 6 × 2.5 mm and a NEMA 17 motor | Cartridge board test before the cartridges exist | spare from the parts list |
@@ -493,8 +493,8 @@ Work through the stages in order; do not skip ahead after a failed check. Bench 
 
 1. Look at the board under a magnifier: no solder bridges on the encoder chip's pins.
 2. Multimeter on continuity: `+3V3` pad to ground pad must **not** beep.
-3. Bench supply 3.3 V, limit 50 mA, on the `+3V3` and `GND` test pads. Expected current: 15–25 mA.
-4. Hold the 6 mm magnet 1–2 mm under the chip and turn it. The PWM test pad (TP9) shows a square wave on the oscilloscope whose duty follows the angle.
+3. Bench supply 3.3 V, limit 50 mA, on the `+3V3` and `GND` test pads (TP1, TP2). Expected current: 15–28 mA (MT6835 datasheet: 22 mA typical, 15–28 mA).
+4. Hold the 6 mm magnet 1–2 mm under the chip and turn it. The PWM test pad **TP8** shows a 994 Hz square wave on the oscilloscope whose duty follows the angle. *(Corrected in Phase 7, finding F6: this step said TP9, which is the NTC pad; the pads are TP1 3.3 V, TP2 GND, TP3 CS, TP4 SCK, TP5 MISO, TP6 MOSI, TP7 CAL_EN, TP8 PWM, TP9 NTC.)*
 
 ### Stage B — mainboard, no motors
 
@@ -510,9 +510,9 @@ Work through the stages in order; do not skip ahead after a failed check. Bench 
 ### Stage C — power paths
 
 1. Bench supply limit 3 A. From the RP2354A console: motor switch on, boost on. TP30 reads 10.0 V; with `VM_SEL` high, 16.0 V. Ripple on the oscilloscope under 100 mV peak-to-peak.
-2. Load `VMOT` with 10 Ω (1.6 A at 16 V) for one minute: the voltage holds within 0.2 V, the inductor L5 stays below 70 °C to the touch-thermometer.
+2. Load `VMOT` with 10 Ω (1.6 A at 16 V) for one minute: the voltage holds within 0.2 V, the inductor L5 stays below 70 °C to the touch-thermometer. *(Phase 7, finding F9: connect the resistor to the ends of the bulk capacitor C77, not to TP30, which is a 1 mm pad on one via; and raise the supply limit to 4.5 A for this step, since 26 W out of the boost is about 3.9 A from a 7.4 V supply.)*
 3. USB-C charger on port A with the PD tester in line: the tester shows 15 V or 20 V negotiated; TP4 `VBUS_CHG` follows. With the real pack the charge current ramps to the set value.
-4. Port B: enable from the ESP32 console, PD tester + load: 5 V and 9 V each hold at 3 A for one minute.
+4. Port B: enable from the ESP32 console, PD tester + load: 5 V and 9 V each hold at 3 A for one minute. *(Phase 7: the load is a USB-C PD trigger board with two 3.3 Ω 50 W resistors in parallel at 5 V, one at 9 V (2.7 A), or an electronic load.)*
 5. Buttons: each of the four reads low when pressed. LEDs: red, green, blue each light.
 6. Shutter port: with a multimeter on continuity across tip–sleeve of the jack, the meter beeps while the shutter output is on; the same for ring–sleeve and focus.
 

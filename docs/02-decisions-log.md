@@ -165,3 +165,55 @@ Q44–Q51 in the same reply confirm D64–D71 above. The app reasoning is in `do
 |---|---|---|
 | D78 | Persistent head data (Q58) | The fault log, the three PEC tables and the three encoder maps are kept in files in the ESP32's `storage` partition (LittleFS) instead of NVS or RAM, so they survive a restart; settings stay in NVS. `faults.get` reports `persistent: true` on the head |
 | D79 | Battery health to the apps (Q59) | The power task passes the gauge's cycle count, state of health and both cell voltages to the Head; `health.get` reports them (`battery.cycles`, `soh_pct`, `cells_v`) and the Health screen shows them |
+
+## 24 Nov 2026 — Phase 7 order decisions (Bruno's answers to Q60–Q66)
+
+The reasoning is in `docs/07-prototype.md`, sections "Questions" and "Findings".
+
+| # | Topic | Decision |
+|---|---|---|
+| D80 | Printed parts (Q60, changes D15 and D29) | No printer is bought: every printed part of P0 and P1 is ordered from JLC3DP. The cartridge housings ST-210 and ST-211 are FDM PA12-CF (JLC3DP's nearest material to the PAHT-CF of D35); the body, tower, bezel and carriers are MJF PA12. Materials for the parts drawn in ASA, TPU and PETG are chosen at the P1 order. Bruno: "No, I will outsource this job" |
+| D81 | P0 bench rig (Q61) | P0 is built in the real azimuth body ST-310 as P1 assembly steps 2–4, standing on a tripod or a 3/8"-16 bolt through ST-303's socket. Body, motor and mainboard (on the bezel ST-315) turn together; only the bench-supply and USB leads leave the axis. No new fixture. Approved: "Go as recommended" |
+| D82 | Reducers for P0 (Q62) | Two LHT-17-100-U-III are bought now and both measured on P0; the better unit goes on azimuth, the other on altitude. The LHT-14 is bought after P0 test T2. Approved: "OK" |
+| D83 | First board order (Q63) | ST-501: 5 bare, 2 assembled; ST-520: 5 assembled (P0 1, P1 3, spare 1); ST-602: 2 assembled, in the P1 order. If the clock U23 or the GNSS U24 is out of stock at upload, those pads stay empty and the parts are fitted by hand later. Approved: "OK" |
+| D84 | Part numbers in the board order files (Q64) | ST-520 U1: LCSC C2984637 (now listed as the MT6835GT-A10K variant) → C2932578, MPN MT6835GT-STD-R. ST-501 U6: TPS25752ARSMR (not orderable) → TPS25752ASRSMR, the only orderable TPS25752A, in the same 32-pin RSM package; pins checked one by one against the datasheet table. No layout change. Applied in the BOMs, models, `design.py`, `catalog.py`, `costs.py` and the Phase 4 doc. Approved: "Approved" |
+| D85 | 60T pulley ST-205 (Q65) | Laifual's LHT-17/14-100-U-III drawing is asked for with the quote; ST-205's bolt pattern is then corrected from it (shown to Bruno first) and the pulley ordered as a configured GT2 pulley or from JLCCNC. Approved: "OK" |
+| D86 | Bench tools (Q66) | Bruno owns none: the tools wave of the order plan buys the whole bench kit (supply, multimeter, scope, soldering and hot-air station, PD tester, Debug Probe, TC2030 cable, USB-UART adapter, crimper, torque drivers, dial indicator and base). Answer: "None" |
+
+## 24 Nov 2026 — Phase 8 production decisions (Bruno: "Q67-Q72 - Approved recommendations")
+
+The reasoning and numbers are in `docs/08-production.md`, sections "Decisions", "Production process per part" and "Weight and spec budgets".
+
+| # | Topic | Decision |
+|---|---|---|
+| D87 | Reducers in production (Q67, refines D18 for production) | The production cartridges are designed for hollow strain-wave component sets (circular spline, flexspline, wave generator) in our own CNC housings with a bought crossed-roller output bearing. Quotes are asked for both these sets and the housed LHT units (Laifual, Leaderdrive, Honpine, KOFON, Hansheng, Goldgun; 100 / 500 / 1,000 sets). The choice is confirmed at the P2 gate from the measured periodic error. The bearing must reach the housed units' moment stiffness (6.4 × 10⁴ N·m/rad size 17, 3.6 × 10⁴ size 14, spec 3.4). The customer interface of a cartridge (4 + 4 screws, one plug, D13) does not change. P0/P1 keep the housed LHT units (D18, D82) |
+| D88 | Production processes (Q68) | Cartridge housings ST-210/211 in CNC 6061 from P2 on, at every volume. Body and tower ST-310/311 in MJF PA12 at 100 heads; MJF, CNC and moulded PA66-GF30 re-quoted with the 1,000 order. Bezel, tray, door, top cover, pack shells, roll enclosure, carriers and cell holders in MJF PA12 at 100 and injection-moulded from aluminium tools at 1,000 (PC/ABS or ASA for covers, PA66-GF30 for carriers and cell holders, clear PC for the light pipe). TPU buttons, guides and bumpers stay printed. Gaskets become die-cut silicone/EPDM or O-ring cord (groove changes). Metal parts stay CNC 6061 up to 1,000 heads |
+| D89 | Sealing in production (Q69, confirms D9, changes D49 for production) | Design for IPX6; IPX4 signed off on P2; IPX6 tested on the first production sample. ST-501 gets sealed USB-C receptacles in its production revision (footprint change); P0/P1 keep the open GT-USB-7051A of D49 |
+| D90 | Scarce chips (Q70) | No board change. TPS25751DREFR: buffer stock of 110 for the first 100 heads as soon as a franchised distributor has stock, a scheduled order ≥ 12 weeks ahead for 1,000, no brokers; TPS25750 only as an emergency fallback after checking its charger list for the BQ25792. GNSS alternate MAX-M10M-00B (same MAX footprint; the active antenna of D54 supplies the LNA), after a pin-table and antenna-bias check. Clock RV-3028-C7 bought from JLCPCB stock (C3019759), QA grade as alternate. TMC2209-LA and MT6835GT-STD-R get a stock check and buffer buy with the board RFQ |
+| D91 | Production weight target (Q71, changes D28) | Production head alone ≤ 5.1 kg; the removable wedge (0.62 kg) is extra, ≤ 5.75 kg together. Estimate with D87: 5.11 kg head alone, 5.73 kg with the wedge |
+| D92 | Final assembly (Q72) | Heads are assembled and tested in Portugal by Bruno and one helper, from kits of finished parts and boards; the cost model uses Portugal as the landing point |
+
+## 24 Nov 2026 — Phase 8 tolerance stack-up decisions (Bruno: "Recommend and implement")
+
+Questions Q73–Q76 came from the stack-ups in `hardware/production/tolerances/stackups.md` (`tools/production/tolerance_stackups.py`). Bruno answered on 24 Nov: ST-303 "order as drawn for P0"; the part and production fixes "recommend and implement"; altitude seal "narrower seal on housing face".
+
+| # | Topic | Decision |
+|---|---|---|
+| D93 | ST-303 in the P0 order (Q73) | The P0 ST-303 is ordered as drawn (rev C): the bench uses neither the V-ring nor the wedge dowels. The P1 order takes ST-303 rev D |
+| D94 | V-ring fitted widths and wedge dowels, P1 and production (Q74) | ST-303 rev D: V-ring shoulder at Z 37.5 (was 39.8), VA-75 fitted width 9.0 (B1 9.0 ± 1.2). Dowel holes: one 4 E7 round hole at 11.25° and one 4 E7 × 6 radial slot at 191.25° (were 2 × 4 H7 on 4 m6 dowels, −0.012…+0.008 mm). ST-313 rev D: VA-65 back support widened to R36 (axial support ≥ d1 + 0.5c); the 1 mm seat recess that was approved could not be made, because the clamp's end sits on the shelf face, so the roll fitted width stays 6.0 (inside 7.0 ± 1.0 at nominal, 0.15 mm under at worst case). ST-313 +28 g |
+| D95 | Altitude seal (Q75) | The VA-80 cannot fit the 2.5 mm between arm and tower, and a seal on the 80 mm seat cannot get past the tower's Ø84 opening (R42). The fix: a smaller seal on a new, smaller seat on the arm hub (for example a VA-65 size on a 65 mm seat, outside the R31 output flange). Its lip runs on the reducer's fixed front face inside the opening, 6.0 mm from the arm face. The seal is chosen from a supplier table and shown to Bruno before the arm (ST-312) or tower (ST-311) changes |
+| D96 | Encoder in production (Q76) | Encoder board seated chip-side down on three pads machined in the CNC housing and located by two pins; nominal chip-to-magnet gap 1.5 mm (worst case 1.08–1.92); tube flange 28 h7 in a 28 H7 seat; magnet seat 6.00 +0.02/0; tube length and seat depth called out ±0.03/±0.05. P1 keeps D48 |
+| D97 | 60T pulley in production (Q76) | Pulley bore a light press on the wave-generator stub (run-out ≤ 0.03 mm, spec 3.5) |
+| D98 | Housing seals in production (Q76, details D88/D89) | 3.0 mm O-ring cord in 2.15 mm deep grooves with hard stops, screws ≤ 40 mm apart, instead of the 1 mm flat gaskets (squeeze 15–30 % worst case). The customer can still open covers with the hex keys; the cord stays in its groove |
+| D99 | Bezel window in production (Q76) | 45° chamfer through the 3 mm bezel around the OLED window, so the edge that limits the view is 2 mm from the glass instead of 5 mm: every pixel reads from 39° off-axis at nominal and 18° at worst case (without it: 18° and 6°) |
+
+## 24 Nov 2026 — Phase 9a decisions (Bruno's answers to Q77–Q80)
+
+Bruno's direction for the name: no names tied to Portugal; the name must come from space or astronomy.
+
+| # | Topic | Decision |
+|---|---|---|
+| D100 | How far the new name goes in the code (Q78) | Visible names only, changed together in one firmware + app release once the name is chosen: app name, OLED splash, Wi-Fi access point and BLE name prefix, head name, mDNS host name, update file name. The app id `pt.brunomonte.startracker` (D77), the API paths `/startracker/v1/…` (D75, D76) and the mDNS service type `_startracker._tcp` stay. The change is shown to Bruno before it is made. Approved: "Visible names only" |
+| D101 | Website look (Q79) | "Night observatory": near-black navy #0B1020, warm white #EDE6D8, one amber accent #E8A23A, serif headings (Georgia / Iowan Old Style), system sans body text, CAD renders on dark. Night mode is red #FF3B30 on black and nothing else (D7). Approved: "Night observatory" |
+| D102 | Product name (Q77) | **Canopus** — the second-brightest star and the guide star spacecraft star trackers lock onto. Chosen from round 3 of the shortlist (`docs/09a-name-shortlist.md`) after Bruno set the rule: space or astronomy names only, nothing tied to Portugal. Domain checks are Bruno's, after the choice. Approved: "Canopus" |
+| D103 | Canopus in the firmware and apps (Q80, applies D100) | App name, Windows window and installer "Canopus"; OLED splash "Canopus"; Wi-Fi access point and BLE name "Canopus-XXXX" (apps look for the prefix `Canopus-`); head name "Canopus"; mDNS `canopus.local`; LX200 product name "Canopus"; Alpaca server "Canopus", devices "Canopus head" and "Canopus roll axis"; update file `canopus-update.stfw`, release artifact `canopus-release`; photo, shot-log and data folders "Canopus"; simulator "Canopus-SIM". Unchanged: app id `pt.brunomonte.startracker`, API paths `/startracker/v1/…`, mDNS service `_startracker._tcp`, code comments, package and build names, and the P0 bring-up firmware banner. Tests after the change: firmware 29/29, protocol 18/18, app 40/40, Windows backend 36 passed. Approved: "Yes, apply it now" |
