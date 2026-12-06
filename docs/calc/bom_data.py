@@ -46,7 +46,7 @@ PARTS = [
     ('ST-215', 'Encoder reference tube, size 14 (roll)', 1, 'aluminium 6061 turned', 'aluminium 6061 turned', 'make', 'JLCCNC', (10.01, 2.73, 1.36), 'est (JLCCNC class)', ''),
     ('ST-216', 'Cartridge rear cover / encoder-board carrier, size 14', 1, 'ASA printed', 'PA66-GF30 moulded', 'make', 'own printer (H2S)', (0.16, 0.4, 0.1), 'filament', '7 g printed'),
     ('ST-217', 'Roll cartridge enclosure', 1, 'ASA printed', 'PC/ABS moulded', 'make', 'own printer (H2S)', (2.59, 6.47, 1.55), 'filament', 'IPX4: the roll cartridge sits outside the body; 111 g printed'),
-    ('ST-218', 'V-ring VA-80, NBR (altitude, on the arm hub)', 1, 'NBR', 'NBR', 'buy', 'SKF / Simply Bearings', (2.6, 1.15, 0.75), 'est', ''),
+    ('ST-218', 'V-ring VA-65, NBR (altitude, on the arm seat ring; same seal as ST-219, D95)', 1, 'NBR', 'NBR', 'buy', 'SKF / Simply Bearings', (2.4, 1.05, 0.65), 'est', ''),
     ('ST-219', 'V-ring VA-65, NBR (roll, on the shelf)', 1, 'NBR', 'NBR', 'buy', 'SKF / Simply Bearings', (2.4, 1.05, 0.65), 'est', ''),
     ('ST-301', 'Base plate with 3/8in-16 socket', 1, 'aluminium 6061 CNC', 'aluminium 6061 CNC, hard anodised', 'make', 'JLCCNC', (32.76, 13.65, 8.19), 'est (JLCCNC class)', ''),
     ('ST-302', 'Wedge lower plate with azimuth fine adjust', 1, 'aluminium 6061 CNC', 'aluminium 6061 CNC', 'make', 'JLCCNC', (72.8, 16.38, 10.01), 'est (JLCCNC class)', ''),

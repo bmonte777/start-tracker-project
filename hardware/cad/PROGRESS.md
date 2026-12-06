@@ -2,6 +2,10 @@
 
 Branch `phase-3-mechanical-design`. Rev C, 22 Nov 2026. Read this first if you pick the work up in a new chat.
 
+## 6 Dec 2026 (Phase 8, D95 pending Q81)
+
+ST-312 rev D: altitude V-ring VA-80 replaced by V-65A on a Ø65 h11 seat ring around the output flange with a 1.0 mm back-face pocket (`params.ALT_SEAL*`); assembly item "V-ring VA-65 (altitude)"; checks rerun clean (head alone 6.227 kg). Drawings and fab files not rebuilt yet. Rebuilt with build123d 0.14: STEP/STL of unchanged parts differ only in timestamps and were not committed.
+
 ## Status by stage
 
 | Stage | Status | Where |
