@@ -10,9 +10,9 @@ Read this first in every session. It replaces the claude.ai Project "Star Tracke
 
 ## 1. Read before any work
 
-1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D103 are fixed unless Bruno changes them. New questions are numbered from **Q81**, new decisions from **D104**.
+1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D103 are fixed unless Bruno changes them. New questions are numbered from **Q82** (Q81, the altitude seal, was asked on 6 Dec), new decisions from **D104**.
 2. The progress notes for the area you touch: `PROGRESS.md` (Phase 7), `hardware/production/PROGRESS.md` (Phase 8), `docs/PROGRESS-phase-9a.md`, `hardware/cad/PROGRESS.md`, `hardware/electronics/PROGRESS.md`, `firmware/PROGRESS.md`, `app/PROGRESS.md`.
-3. The newest hand-off prompt: `docs/prompts/phase-8-continue-2-prompt.md` (then `docs/prompts/claude-code-start-prompt.md` if it is there — written for the first Claude Code session).
+3. The newest hand-off prompt: `docs/prompts/phase-8-continue-3-prompt.md` (6 Dec 2026, after the first Claude Code session).
 
 ## 2. Bruno's working rules (follow in every session)
 
@@ -79,6 +79,8 @@ Live claude.ai artifacts named in the docs (Docs, Sheets, viewers, guides, the w
 - **Phase 9a done:** name Canopus (D102, D103), user guide operating chapters (`docs/09-user-guide.md`, 22 pending-P1 items), website design study (`docs/website/`).
 - **Branches:** `main` holds Phases 1–6. Stacked draft PRs hold the rest: PR 13 `phase-7-prototype` → `main`, PR 14 `phase-8-production` → `phase-7-prototype`, PR 15 `phase-9a-launch` → `phase-8-production`. `phase-9a-launch` contains everything. Bruno approved merging PR 15 into `phase-8-production`. If the PRs have already been merged into `main` (see the move guide), work from `main`.
 - **Next:** `docs/prompts/phase-8-continue-2-prompt.md` — first ask Bruno what has been ordered/arrived/measured and whether any quote is back; if nothing, do only the altitude seal (D95) and the reducer RFQ package, then stop.
+
+**Update 6 Dec 2026 (first Claude Code session):** PRs 13–15 are merged into `main`. Still nothing ordered or measured. Done: altitude seal V-65A on ST-312 rev D (pending Q81) and the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`, ready for Bruno to send). Use the cloud environment `start-tracker-project` (it allows the supplier sites). Next: `docs/prompts/phase-8-continue-3-prompt.md`.
 
 ## 6. Checks to run after changes
 
