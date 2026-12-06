@@ -1,0 +1,625 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T11:20:54Z",
+  "title": "Design System: Canopus",
+  "extensions": {
+    "colorMeta": {
+      "dusk-amber": {
+        "role": "primary",
+        "displayName": "Dusk Amber",
+        "canonical": "#ffb43d",
+        "tonalRamp": [
+          "#442d08",
+          "#875300",
+          "#c17600",
+          "#fb9a00",
+          "#ffb237",
+          "#ffc871",
+          "#f7ddb3",
+          "#f9f4eb"
+        ]
+      },
+      "amber-ink": {
+        "role": "neutral",
+        "displayName": "Amber Ink",
+        "canonical": "#1d1406",
+        "tonalRamp": [
+          "#3a2b13",
+          "#704d17",
+          "#a06e21",
+          "#d0902b",
+          "#dda959",
+          "#e7c289",
+          "#ebdabf",
+          "#f7f3ee"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f1f4f9",
+        "tonalRamp": [
+          "#1a2332",
+          "#283d5e",
+          "#3a5787",
+          "#4b71b0",
+          "#7391c3",
+          "#9cb1d4",
+          "#c8d2e3",
+          "#eff2f5"
+        ]
+      },
+      "slate-mist": {
+        "role": "neutral",
+        "displayName": "Slate Mist",
+        "canonical": "#a6b1c4",
+        "tonalRamp": [
+          "#20252c",
+          "#364051",
+          "#4d5b74",
+          "#647797",
+          "#8795af",
+          "#aab4c6",
+          "#ced3dc",
+          "#f1f2f4"
+        ]
+      },
+      "slate-haze": {
+        "role": "neutral",
+        "displayName": "Slate Haze",
+        "canonical": "#7b879b",
+        "tonalRamp": [
+          "#22252a",
+          "#3a414d",
+          "#535d6e",
+          "#6c798f",
+          "#8d97a9",
+          "#aeb6c2",
+          "#d0d4da",
+          "#f1f2f3"
+        ]
+      },
+      "sky-deep": {
+        "role": "neutral",
+        "displayName": "Sky Deep",
+        "canonical": "#0f1a2e",
+        "tonalRamp": [
+          "#172235",
+          "#213966",
+          "#2f5292",
+          "#3e6bbe",
+          "#688cce",
+          "#94addc",
+          "#c4d0e6",
+          "#eff1f6"
+        ]
+      },
+      "dusk-slate": {
+        "role": "neutral",
+        "displayName": "Dusk Slate",
+        "canonical": "#2b4366",
+        "tonalRamp": [
+          "#1a2432",
+          "#283e5f",
+          "#395988",
+          "#4b74b1",
+          "#7293c4",
+          "#9bb3d5",
+          "#c7d3e3",
+          "#eff2f5"
+        ]
+      },
+      "horizon-haze": {
+        "role": "neutral",
+        "displayName": "Horizon Haze",
+        "canonical": "#6d84a6",
+        "tonalRamp": [
+          "#1f252d",
+          "#334054",
+          "#495c78",
+          "#5f789c",
+          "#8396b3",
+          "#a7b5c9",
+          "#cdd4dd",
+          "#f1f2f4"
+        ]
+      },
+      "horizon-glow": {
+        "role": "tertiary",
+        "displayName": "Horizon Glow",
+        "canonical": "#f2b36b",
+        "tonalRamp": [
+          "#3f280d",
+          "#7c470b",
+          "#b16610",
+          "#e78514",
+          "#efa047",
+          "#f4bc7c",
+          "#f2d7b9",
+          "#f8f3ec"
+        ]
+      },
+      "well-black": {
+        "role": "neutral",
+        "displayName": "Well Black",
+        "canonical": "#05070d",
+        "tonalRamp": [
+          "#192034",
+          "#253461",
+          "#364b8b",
+          "#4662b6",
+          "#6e85c7",
+          "#98a8d8",
+          "#c6cee4",
+          "#eff1f5"
+        ]
+      },
+      "signal-green": {
+        "role": "secondary",
+        "displayName": "Signal Green",
+        "canonical": "#5ee6a0",
+        "tonalRamp": [
+          "#103c26",
+          "#127542",
+          "#1aa75e",
+          "#22da7b",
+          "#52e499",
+          "#84ecb6",
+          "#bceed4",
+          "#edf7f2"
+        ]
+      },
+      "signal-coral": {
+        "role": "secondary",
+        "displayName": "Signal Coral",
+        "canonical": "#ff7a7a",
+        "tonalRamp": [
+          "#440808",
+          "#870000",
+          "#c10000",
+          "#fb0000",
+          "#ff3737",
+          "#ff7171",
+          "#f7b3b3",
+          "#f9ebeb"
+        ]
+      },
+      "red-veil": {
+        "role": "neutral",
+        "displayName": "Red Veil",
+        "canonical": "#b80000",
+        "tonalRamp": [
+          "#440808",
+          "#870000",
+          "#c10000",
+          "#fb0000",
+          "#ff3737",
+          "#ff7171",
+          "#f7b3b3",
+          "#f9ebeb"
+        ]
+      },
+      "day-sky": {
+        "role": "neutral",
+        "displayName": "Day Sky",
+        "canonical": "#5f8fc4",
+        "tonalRamp": [
+          "#182634",
+          "#244262",
+          "#345e8d",
+          "#447bb8",
+          "#6d99c9",
+          "#97b6d9",
+          "#c5d4e5",
+          "#eff2f6"
+        ]
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "#14202f",
+        "tonalRamp": [
+          "#1a2532",
+          "#28405f",
+          "#3a5c87",
+          "#4b78b0",
+          "#7296c3",
+          "#9bb5d5",
+          "#c7d4e3",
+          "#eff2f5"
+        ]
+      },
+      "day-muted": {
+        "role": "neutral",
+        "displayName": "Day Muted",
+        "canonical": "#55657d",
+        "tonalRamp": [
+          "#21252c",
+          "#374150",
+          "#4e5d73",
+          "#667996",
+          "#8897ae",
+          "#aab5c5",
+          "#cfd4dc",
+          "#f1f2f4"
+        ]
+      },
+      "day-amber": {
+        "role": "primary",
+        "displayName": "Day Amber",
+        "canonical": "#f29a00",
+        "tonalRamp": [
+          "#442e08",
+          "#875600",
+          "#c17b00",
+          "#fba000",
+          "#ffb637",
+          "#ffcb71",
+          "#f7deb3",
+          "#f9f4eb"
+        ]
+      },
+      "day-green": {
+        "role": "secondary",
+        "displayName": "Day Green",
+        "canonical": "#14965f",
+        "tonalRamp": [
+          "#0f3d2a",
+          "#10774b",
+          "#17aa6c",
+          "#1ede8c",
+          "#4ee7a7",
+          "#82eec0",
+          "#bbefd9",
+          "#edf8f3"
+        ]
+      },
+      "day-coral": {
+        "role": "secondary",
+        "displayName": "Day Coral",
+        "canonical": "#d23c3c",
+        "tonalRamp": [
+          "#391414",
+          "#6e1919",
+          "#9d2424",
+          "#cc2f2f",
+          "#d95c5c",
+          "#e48c8c",
+          "#eac0c0",
+          "#f7eeee"
+        ]
+      },
+      "site-navy": {
+        "role": "neutral",
+        "displayName": "Site Navy",
+        "canonical": "#0B1020",
+        "tonalRamp": [
+          "#181f35",
+          "#223264",
+          "#314890",
+          "#405ebb",
+          "#6a81cc",
+          "#95a6db",
+          "#c5cce6",
+          "#eff0f6"
+        ]
+      },
+      "site-ink": {
+        "role": "neutral",
+        "displayName": "Site Ink",
+        "canonical": "#EDE6D8",
+        "tonalRamp": [
+          "#312a1b",
+          "#5c4c2b",
+          "#846c3d",
+          "#ac8d4f",
+          "#c0a776",
+          "#d2c19e",
+          "#e2d9c9",
+          "#f5f3f0"
+        ]
+      },
+      "site-amber": {
+        "role": "primary",
+        "displayName": "Site Amber",
+        "canonical": "#E8A23A",
+        "tonalRamp": [
+          "#3e2b0f",
+          "#794e0e",
+          "#ad6f14",
+          "#e1911a",
+          "#eaaa4c",
+          "#f0c380",
+          "#f0daba",
+          "#f8f3ed"
+        ]
+      },
+      "site-panel": {
+        "role": "neutral",
+        "displayName": "Site Panel",
+        "canonical": "#121933",
+        "tonalRamp": [
+          "#181e35",
+          "#233164",
+          "#32468f",
+          "#425bba",
+          "#6b7fcb",
+          "#96a4da",
+          "#c5cce5",
+          "#eff0f6"
+        ]
+      },
+      "site-line": {
+        "role": "neutral",
+        "displayName": "Site Line",
+        "canonical": "#2A3560",
+        "tonalRamp": [
+          "#1b1f32",
+          "#29345e",
+          "#3b4a86",
+          "#4d61af",
+          "#7484c2",
+          "#9ca7d4",
+          "#c8cde2",
+          "#eff1f5"
+        ]
+      },
+      "site-red": {
+        "role": "primary",
+        "displayName": "Site Night Red",
+        "canonical": "#FF3B30",
+        "tonalRamp": [
+          "#440c08",
+          "#870700",
+          "#c10a00",
+          "#fb0d00",
+          "#ff4137",
+          "#ff7871",
+          "#f7b7b3",
+          "#f9eceb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title, one per screen."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The big state line with its status dot."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card item titles, tile names, button text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Short instructions and messages."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase card headings, eyebrows, table headers, axis names."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Live axis angles in JetBrains Mono."
+      },
+      "readout-small": {
+        "displayName": "Readout Small",
+        "purpose": "Encoder values, table values, secondary numbers."
+      },
+      "site-display": {
+        "displayName": "Site Display",
+        "purpose": "Website headings only (Iowan Old Style / Georgia)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-lift",
+        "value": "0 18px 50px rgba(5,10,20,0.35)",
+        "purpose": "Every card, notice, app-bar pill and menu (night). Day: 0 18px 50px rgba(30,60,100,0.16)."
+      },
+      {
+        "name": "accent-glow",
+        "value": "0 6px 20px rgba(255,180,61,0.35)",
+        "purpose": "Primary button; smaller (0 4px 14-16px) on active nav pill and selected segment."
+      },
+      {
+        "name": "status-glow",
+        "value": "0 0 8px currentColor",
+        "purpose": "Status dots: connected, warning, fault."
+      },
+      {
+        "name": "inset-well",
+        "value": "inset 0 2px 18px rgba(0,0,0,0.18)",
+        "purpose": "Joystick pad."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "150ms background, 50ms transform",
+        "purpose": "Hover and press on buttons and nav pills; press scales to 0.98."
+      },
+      {
+        "name": "progress",
+        "value": "400ms width; 600ms stroke-dasharray on rings",
+        "purpose": "Progress bars and the mount ring."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "480px"
+      },
+      {
+        "name": "readout-2col",
+        "value": "700px"
+      },
+      {
+        "name": "axes-1col",
+        "value": "760px"
+      },
+      {
+        "name": "tabbar",
+        "value": "820px"
+      },
+      {
+        "name": "nav-brand-short",
+        "value": "1100px"
+      },
+      {
+        "name": "grid-3col",
+        "value": "1180px"
+      },
+      {
+        "name": "nav-icons",
+        "value": "1250px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a card: amber pill with a soft amber glow.",
+      "html": "<button class=\"ds-btn-primary\">Start tracking</button>",
+      "css": ".ds-btn-primary{font:600 14.5px Inter,system-ui,sans-serif;background:#ffb43d;color:#1d1406;border:1px solid transparent;border-radius:999px;padding:12px 18px;min-height:46px;cursor:pointer;box-shadow:0 6px 20px rgba(255,180,61,.35);transition:background .15s,transform .05s}.ds-btn-primary:hover{filter:brightness(1.05)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:2px solid #ffb43d;outline-offset:1px}"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Everyday action: faint white pill on glass.",
+      "html": "<button class=\"ds-btn\">Park</button>",
+      "css": ".ds-btn{font:600 14.5px Inter,system-ui,sans-serif;color:#f1f4f9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:12px 18px;min-height:46px;cursor:pointer;transition:background .15s,transform .05s}.ds-btn:hover{background:rgba(255,255,255,.13)}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:2px solid #ffb43d;outline-offset:1px}"
+    },
+    {
+      "name": "Stop Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Jog-pad stop: solid coral, always visible.",
+      "html": "<button class=\"ds-stop\">STOP</button>",
+      "css": ".ds-stop{font:600 13px Inter,system-ui,sans-serif;width:64px;height:64px;border-radius:14px;background:#ff7a7a;color:#fff;border:1px solid transparent;cursor:pointer}.ds-stop:focus-visible{outline:2px solid #ffb43d;outline-offset:1px}"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Frosted panel that carries one topic; the lead card adds a fading amber line on top.",
+      "html": "<section class=\"ds-card\"><h2>Tracking</h2><p>Sidereal rate. Alt-az mode.</p></section>",
+      "css": ".ds-card{background:rgba(26,36,54,.66);border:1px solid rgba(255,255,255,.10);backdrop-filter:saturate(150%) blur(20px);-webkit-backdrop-filter:saturate(150%) blur(20px);box-shadow:0 18px 50px rgba(5,10,20,.35);color:#f1f4f9;border-radius:22px;padding:20px 22px;font-family:Inter,system-ui,sans-serif;position:relative}.ds-card h2{margin:0 0 12px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#a6b1c4}.ds-card p{margin:0;font-size:14px;line-height:1.55}"
+    },
+    {
+      "name": "Axis Readout Tile",
+      "kind": "custom",
+      "refersTo": "tile",
+      "description": "Axis name in small caps, angle in mono.",
+      "html": "<div class=\"ds-axis\"><div class=\"ds-n\">Azimuth</div><div class=\"ds-a\">123°45′12″</div><div class=\"ds-e\">enc 123.7533°</div></div>",
+      "css": ".ds-axis{padding:14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);color:#f1f4f9;font-family:Inter,system-ui,sans-serif;min-width:180px}.ds-n{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a6b1c4}.ds-a{font:500 26px/1.1 'JetBrains Mono',ui-monospace,monospace;margin:6px 0 2px;white-space:nowrap}.ds-e{font:500 13px 'JetBrains Mono',ui-monospace,monospace;color:#a6b1c4}"
+    },
+    {
+      "name": "Selectable Tile",
+      "kind": "custom",
+      "refersTo": "tile",
+      "description": "A choice inside a card; selected gets an amber outline and soft amber fill.",
+      "html": "<div class=\"ds-tile on\"><b>P2</b><span>70–200 f/2.8 on collar</span></div>",
+      "css": ".ds-tile{display:block;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);cursor:pointer;color:#f1f4f9;font-family:Inter,system-ui,sans-serif}.ds-tile b{display:block;font-size:14.5px;font-weight:650}.ds-tile span{display:block;font-size:12.5px;color:#a6b1c4;margin-top:2px}.ds-tile:hover{background:rgba(255,255,255,.13)}.ds-tile.on{border-color:#ffb43d;background:rgba(255,180,61,.14);box-shadow:inset 0 0 0 1px #ffb43d}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Dark translucent 44px field with an amber focus ring.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Search objects\" aria-label=\"Search objects\">",
+      "css": ".ds-field{min-height:44px;width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:rgba(8,14,26,.55);color:#f1f4f9;padding:0 12px;font:500 15px Inter,system-ui,sans-serif}.ds-field::placeholder{color:#7b879b}.ds-field:focus{outline:2px solid #ffb43d;outline-offset:1px}"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Small pill with a glowing status dot.",
+      "html": "<span class=\"ds-chip\"><i></i>Connected</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);font:600 12.5px Inter,system-ui,sans-serif;color:#f1f4f9}.ds-chip i{width:7px;height:7px;border-radius:50%;background:#5ee6a0;box-shadow:0 0 8px #5ee6a0}"
+    },
+    {
+      "name": "Navigation Pill",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Floating app-bar pill; the active screen is amber.",
+      "html": "<nav class=\"ds-nav\"><a class=\"on\" href=\"#\">Dashboard</a><a href=\"#\">Sky</a><a href=\"#\">Night</a></nav>",
+      "css": ".ds-nav{display:inline-flex;gap:4px;padding:6px;border-radius:999px;background:rgba(26,36,54,.66);border:1px solid rgba(255,255,255,.10);backdrop-filter:saturate(150%) blur(20px);-webkit-backdrop-filter:saturate(150%) blur(20px);box-shadow:0 18px 50px rgba(5,10,20,.35);font-family:Inter,system-ui,sans-serif}.ds-nav a{padding:10px 18px;border-radius:999px;color:#f1f4f9;text-decoration:none;font-weight:600;font-size:15px;transition:background .15s}.ds-nav a:hover{background:rgba(255,255,255,.07)}.ds-nav a.on{background:#ffb43d;color:#1d1406;box-shadow:0 4px 16px rgba(255,180,61,.35)}"
+    },
+    {
+      "name": "Display Mode Toggle",
+      "kind": "custom",
+      "refersTo": "nav-active",
+      "description": "Day / Night / Red switch, remembered between visits.",
+      "html": "<div class=\"ds-mode\" role=\"group\" aria-label=\"Display mode\"><button aria-pressed=\"false\">Day</button><button aria-pressed=\"true\">Night</button><button aria-pressed=\"false\">Red</button></div>",
+      "css": ".ds-mode{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.07)}.ds-mode button{all:unset;padding:8px 13px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;color:#a6b1c4;cursor:pointer}.ds-mode button[aria-pressed=true]{background:rgba(44,56,78,.94);color:#f1f4f9;box-shadow:0 1px 0 rgba(255,255,255,.08)}.ds-mode button:focus-visible{outline:2px solid #ffb43d}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dusk Instrument",
+    "overview": "Canopus is used outdoors, in the dark, with cold hands, so the interface behaves like a field instrument glowing at blue hour. Behind every screen sits a quiet scene: slate-blue sky, layered mountain ridges, a thin band of horizon glow. On it float frosted-glass panels that carry the work: axis angles, target lists, camera controls. One amber signal says \"this is the thing to press\" or \"this is where you are\". Everything else is slate, mist and white.\n\nThe system is calm and tactile. Surfaces are soft and rounded, controls are big enough for gloves (44–46 px tall at minimum), and numbers are set in a monospaced face so digits do not jitter as they update. Scenery supports the mood but never competes with live readouts. Night is the default; Day exists for set-up in sunlight; Red is the operating mode for dark-adapted eyes and keeps the night layout exactly.\n\nThis DESIGN.md documents the shipped app UI (`app/ui/`). The unpublished website study has its own look and is recorded briefly under *Sibling surface* below.",
+    "keyCharacteristics": [
+      "Frosted glass panels floating on a blue-hour mountain scene (stars and Milky Way at night only).",
+      "One amber accent; green, amber and coral appear only as status signals.",
+      "Pill-shaped controls, 14–22 px rounded containers, no sharp corners.",
+      "Inter for text, JetBrains Mono for every number that updates.",
+      "Three display modes: Night (default), Day, Red (night layout multiplied by dim red).",
+      "Glove-friendly: touch targets of 44 px and up; labels in small uppercase caps with wide tracking."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Amber is the only accent. If a second colour is needed it must mean status (green ok, coral fault) and be tied to a dot, glow or text colour, never a fill behind a paragraph.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is Total Rule",
+        "body": "In Red mode nothing escapes the veil: live view, pictures, charts and status colours are all multiplied. Never add a bright element that bypasses it, and never rely on hue to carry meaning in Red mode; use shape, label and position as well.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Stays Dark Rule",
+        "body": "Live view, charts and logs sit on Well Black in every mode. Day mode must not flood them with white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Numbers Rule",
+        "body": "Any value that updates live, or that a person compares digit by digit (angles, RA/Dec, exposure, battery), is set in JetBrains Mono. Prose around it stays Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Caps Rule",
+        "body": "Uppercase with wide tracking is for small labels only (11–12px). Never uppercase a sentence or a button.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glow Means Action Rule",
+        "body": "Amber glow marks the primary action or the active selection. It is never decoration on a label or a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Dusk Amber for the one primary action or active state in a view, and Amber Ink for text on it.",
+      "**Do** set every live number in JetBrains Mono and right-align values in tables.",
+      "**Do** keep touch targets at 44 px or more and give fields and buttons the 2 px amber focus outline.",
+      "**Do** build any new element from the existing variables (`--glass`, `--tile`, `--accent`, `--muted`, `--r*`) so Day, Night and Red all work without extra rules.",
+      "**Do** use tiles (7% white, 14 px) for groups inside a card rather than another glass panel.",
+      "**Do** keep a status colour paired with a shape or label, so Red mode and colour-blind users can still read it.",
+      "**Do** keep the Day/Night/Red toggle on every screen, and a Day/Night toggle on every HTML page."
+    ],
+    "donts": [
+      "**Don't** add a second accent colour; green and coral are status only.",
+      "**Don't** use pure white panels or large bright areas in Night or Red; they ruin dark adaptation.",
+      "**Don't** put text directly on the scene; text lives on glass, tiles or wells.",
+      "**Don't** add decorative glows, gradients or icons beside labels; glow is reserved for action and status.",
+      "**Don't** hard-code colours in a screen's JavaScript or CSS; use variables so the red veil and Day palette apply.",
+      "**Don't** use the website's serif or its #E8A23A inside the app, or Inter and #ffb43d on the website."
+    ]
+  }
+}
