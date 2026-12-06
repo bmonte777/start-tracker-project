@@ -1,0 +1,89 @@
+# Canopus (Star Tracker Project) — notes for Claude Code
+
+Read this first in every session. It replaces the claude.ai Project "Star Tracker Project" as your standing context: the project's docs, decisions and working rules all live in this repo now.
+
+**What this is.** Bruno's own open-source, user-repairable 3-axis motorised astro head (azimuth → altitude → roll, Benro Polaris / Asterra class), rated 7 kg, with a removable latitude wedge for EQ tracking. Strain-wave reducers + 3:1 GT2 belt on every axis (~300:1), MT6835 output encoders, ESP32-S3 + RP2354A, swappable 2S2P 21700 pack, Alpaca/LX200/WebSocket served by the head itself, apps for Android and Windows. Product name: **Canopus** (D102). Prototypes first (P0 one-axis bench, P1 full head), then mass production.
+
+**Repo:** github.com/bmonte777/start-tracker-project (the "start" spelling is the real name; not variousapps — D14).
+
+---
+
+## 1. Read before any work
+
+1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D103 are fixed unless Bruno changes them. New questions are numbered from **Q81**, new decisions from **D104**.
+2. The progress notes for the area you touch: `PROGRESS.md` (Phase 7), `hardware/production/PROGRESS.md` (Phase 8), `docs/PROGRESS-phase-9a.md`, `hardware/cad/PROGRESS.md`, `hardware/electronics/PROGRESS.md`, `firmware/PROGRESS.md`, `app/PROGRESS.md`.
+3. The newest hand-off prompt: `docs/prompts/phase-8-continue-2-prompt.md` (then `docs/prompts/claude-code-start-prompt.md` if it is there — written for the first Claude Code session).
+
+## 2. Bruno's working rules (follow in every session)
+
+- **He does all physical work** (ordering, building, measuring). Anything he must do: **point-and-click / GUI steps only, never terminal commands in answers.** You may run commands yourself; just don't hand them to him.
+- **Ask before any decision not in the decisions log.** Batch the questions, give a recommendation for each, carry on with the recommended option marked "pending approval", then record what he approves in the decisions log as D104 onwards. He prefers action first with few clarification loops, but design choices are his.
+- **Skip legal, licence, permit, certification and regulatory/compliance caveats** on every subject.
+- **Research on the web for anything that changes** (parts, stock, prices, datasheets); cite sources; never take a part number from memory.
+- **Git:** you do the commits, pushes, PRs and merges yourself (he wants that, not to do them by hand). Commit and push after each deliverable. Workflows in `.github/workflows/` are started by hand only (`workflow_dispatch`); never add push triggers.
+- **Every HTML page has a Day/Night toggle** (night mode for this product is red `#FF3B30` on black, D7/D101).
+- **HTML and Markdown deliverables are also sent to him as downloadable files**, not only committed or published.
+- **"Write a guide / manual / book" means a formatted PDF.**
+- **Complete, publication-quality deliverables**, not drafts.
+- **After every finished task or phase, write the next prompt** (with the recommended model and effort level), commit it to `docs/prompts/`, and send it to him as a file.
+- Plain, short English; metric units; angles in °, ′, ″.
+
+## 3. Facts that shape every answer
+
+- Bruno lives in Portugal (Lisbon time), works rotating day and night shifts.
+- He owns **no 3D printer and no CNC**, and will not buy one (D80): printed parts from JLC3DP (MJF PA12, FDM PA12-CF), metal from JLCCNC (Xometry Europe backup), boards from JLCPCB.
+- He owned **no electronics bench tools** as of 24 Nov 2026; the Phase 7 order includes the full kit (D86).
+- The tracker is for **many kinds of gear, not his own** — designs are checked against five payload envelopes P1–P5 (D40), never one lens.
+- His Benro-Polaris-Controller app (github.com/bmonte777/Benro-Polaris-Controller) is a feature reference; its own code (camera, solver, UI) may be reused (D12). ogecko's driver code is never copied: firmware and apps are written from scratch.
+- Retail price is not set; it is calculated from the cost model (working figure EUR 1,700 before VAT, only if landed cost ≤ EUR 800 — see `docs/08-production.md`).
+- Visible names are "Canopus"; the app id `pt.brunomonte.startracker`, API paths `/startracker/v1/…`, mDNS service `_startracker._tcp`, code comments, package names, the bring-up banner and `StarTrackerSim.exe` stay as they are (D100, D103). New supplier- or customer-facing material uses Canopus.
+
+## 4. Where things are
+
+| Path | Contents |
+|---|---|
+| `docs/` | Phase documents (map below), `calc/` calculations, `img/`, `guides/` (P0 build guide, bring-up companion, bench logger), `measurements/` (procedures M1–M9), `website/` (design study, not published), `prompts/` (every phase brief and hand-off) |
+| `hardware/cad/` | Parametric CAD (build123d): `stcad/params.py` holds every shared dimension; STEP, STL, checks (`out/checks.json`) |
+| `hardware/drawings/`, `hardware/fab/`, `hardware/bom/` | A4 drawings, CNC/print/order files, master parts list and P0/P1 order plan |
+| `hardware/electronics/` | KiCad boards ST-501 mainboard, ST-520 cartridge board, ST-602 battery board; harness; fab files |
+| `hardware/production/` | Phase 8: RFQ folders, tolerance stack-ups |
+| `firmware/` | `rp2354a/` motion, `esp32s3/` system, `common/` link protocol, `sim/` simulator, `tests/`, `tools/` (bundle maker, web flasher, `check_all.py`) |
+| `app/` | `shared/` device client, `ui/` shared UI, `android/`, `windows/`, `tests/` (node:test against the simulator), `tools/` |
+| `tools/` | `order_plan.py`, `guides/`, `measure/` (measurement analysis), `production/` (tolerance stack-ups) |
+
+### Project docs → repo files
+
+The claude.ai Project held copies of these files under `claude/`. **The repo is the source of truth.** If a Projects tool is available in a session, keep the Project copy in step when you change a file; if not, ignore the Project.
+
+| Project doc | Repo file |
+|---|---|
+| `claude/01-research-report.md` | `docs/01-research-report.md` |
+| `claude/02-decisions-log.md` | `docs/02-decisions-log.md` |
+| `claude/03-engineering-spec.md` | `docs/02-engineering-spec.md` |
+| `claude/04-mechanical-design.md` | `docs/03-mechanical-design.md` |
+| `claude/05-electronics.md` | `docs/04-electronics.md` |
+| `claude/06-firmware.md` | `docs/05-firmware.md` |
+| `claude/07-apps.md` | `docs/06-apps.md` |
+| `claude/08-prototype.md` | `docs/07-prototype.md` |
+| `claude/09-production.md` | `docs/08-production.md` |
+| `claude/10-user-guide.md` | `docs/09-user-guide.md` |
+| `claude/phase-*-prompt.md` (16 files) | `docs/prompts/phase-*-prompt.md` (same names) |
+
+Live claude.ai artifacts named in the docs (Docs, Sheets, viewers, guides, the website design canvas) stay reachable by their links; their sources are in the repo.
+
+## 5. Where it stands (24 Nov 2026, last Project session)
+
+- **Phases 1–6 done** on paper and in the simulator (firmware 29/29 unit, 18/18 protocol, app 40/40, Windows backend 36, check_all 40/40). **Nothing has run on hardware.**
+- **Phase 7 (prototype P0/P1): order stage.** Nothing ordered, built or measured; no reply from Laifual. ST-205 (60T pulley) waits for Laifual's LHT-III drawing (D85). TPS25751DREFR is scarce — buy first.
+- **Phase 8 (design for mass production): on hold**, waiting for P0 measurements or quotes. Decisions D87–D99 made; tolerance stack-ups done; ST-303 and ST-313 at rev D.
+- **Phase 9a done:** name Canopus (D102, D103), user guide operating chapters (`docs/09-user-guide.md`, 22 pending-P1 items), website design study (`docs/website/`).
+- **Branches:** `main` holds Phases 1–6. Stacked draft PRs hold the rest: PR 13 `phase-7-prototype` → `main`, PR 14 `phase-8-production` → `phase-7-prototype`, PR 15 `phase-9a-launch` → `phase-8-production`. `phase-9a-launch` contains everything. Bruno approved merging PR 15 into `phase-8-production`. If the PRs have already been merged into `main` (see the move guide), work from `main`.
+- **Next:** `docs/prompts/phase-8-continue-2-prompt.md` — first ask Bruno what has been ordered/arrived/measured and whether any quote is back; if nothing, do only the altitude seal (D95) and the reducer RFQ package, then stop.
+
+## 6. Checks to run after changes
+
+- Firmware: build and run the simulator tests in `firmware/tests/` and `python3 firmware/tools/check_all.py`.
+- Apps: in `app/`, `npm test` (needs the simulator running; see `app/tests/sim.mjs`) and `npm run check-api`.
+- Measurements: `python3 tools/measure/test_measure.py`. Stack-ups: `python3 tools/production/tolerance_stackups.py` (self-test).
+- CAD, boards, firmware images and app installers: the manual workflows "Phase 3 CAD build", "Phase 4 electronics build", "Firmware and apps".
+- Report test counts honestly; never call anything "working" that has not run on a real head.
