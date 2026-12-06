@@ -138,6 +138,50 @@ for _lib, _name, _model in (("Connector_JST", "JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.
     if _d:
         FPS.append(_d)
 
+
+def _gct_usb4725():
+    """GCT USB4725-03-C: USB-C receptacle, vertical SMT, IP67 with the silicone gasket USBTJ-04 (D105, production ST-501).
+    From GCT's drawing USB4725-03-C (rev. of 15 Nov 2024, sheet 1, "Recommended PCB Layout", tolerance +-0.05 mm): 24 pads
+    0.30 x 0.90 at 0.50 pitch in two rows whose outer edges are 2.60 apart (row centres +-0.85), four plated shell slots
+    0.85 x 0.60 in pads 1.35 x 1.10 at +-2.40 / +-2.15, a round peg hole 0.55 at -3.75 and an oval one 0.75 x 0.55 at +3.75.
+    Body outline 11.40 x 5.60; courtyard 0.25 mm beyond it. Top row A1..A12 from left to right seen from above, as the
+    GT-USB-7051A footprint it replaces (same slot and peg positions)."""
+    name = "USB_C_Receptacle_GCT_USB4725-03-C"
+    descr = ("USB Type-C receptacle, vertical SMT, IP67 with gasket USBTJ-04, 24 pins, GCT USB4725-03-C, "
+             "https://gct.co/files/drawings/usb4725.pdf")
+    q = lambda s: '"' + s + '"'  # noqa: E731
+    out = [f'(footprint {q(name)}', '\t(version 20241229)', '\t(generator "st_stfp")', '\t(generator_version "9.0")', '\t(layer "F.Cu")',
+           f'\t(descr {q(descr)})', '\t(tags "USB C Type-C receptacle vertical IP67 USB4725")',
+           '\t(property "Reference" "REF**" (at 0 -3.9 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))',
+           f'\t(property "Value" {q(name)} (at 0 3.9 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))',
+           '\t(property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))',
+           f'\t(property "Description" {q(descr)} (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 0.8 0.8) (thickness 0.12))))',
+           '\t(attr smd)']
+    bx, by = 5.70, 2.80
+    out.append(f'\t(fp_rect (start {-bx} {-by}) (end {bx} {by}) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))')
+    out.append(f'\t(fp_rect (start {-bx - 0.25} {-by - 0.25}) (end {bx + 0.25} {by + 0.25}) (stroke (width 0.05) (type solid)) (fill no) '
+               f'(layer "F.CrtYd"))')
+    sx, sy = bx + 0.11, by + 0.11
+    for a, b in (((-sx, -sy), (-sx, sy)), ((sx, -sy), (sx, sy)), ((-sx, -sy), (-3.2, -sy)), ((3.2, -sy), (sx, -sy)),
+                 ((-sx, sy), (-3.2, sy)), ((3.2, sy), (sx, sy)), ((-3.3, -1.6), (-3.3, -1.1))):
+        out.append(f'\t(fp_line (start {a[0]:.2f} {a[1]:.2f}) (end {b[0]:.2f} {b[1]:.2f}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))')
+    out.append('\t(fp_text user "${REFERENCE}" (at 0 0 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))')
+    out.append('\t(pad "" np_thru_hole circle (at -3.75 0) (size 0.55 0.55) (drill 0.55) (layers "F&B.Cu" "*.Mask"))')
+    out.append('\t(pad "" np_thru_hole oval (at 3.75 0) (size 0.75 0.55) (drill oval 0.75 0.55) (layers "F&B.Cu" "*.Mask"))')
+    for i in range(12):
+        x = round(-2.75 + 0.5 * i, 2)
+        for num, y in ((f"A{i + 1}", -0.85), (f"B{12 - i}", 0.85)):
+            out.append(f'\t(pad "{num}" smd roundrect (at {x} {y}) (size 0.3 0.9) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))')
+    for x in (-2.4, 2.4):
+        for y in (-2.15, 2.15):
+            out.append(f'\t(pad "S1" thru_hole oval (at {x} {y}) (size 1.35 1.1) (drill oval 0.85 0.6) (layers "*.Cu" "*.Mask" "F.Paste") '
+                       '(remove_unused_layers no))')
+    out.append(')')
+    return name, "\n".join(out) + "\n"
+
+
+FPS.append(_gct_usb4725())
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "ST.pretty")
     os.makedirs(out, exist_ok=True)

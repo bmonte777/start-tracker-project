@@ -284,7 +284,7 @@ The three cartridge harness lengths are measured along the cable route in the CA
 | Board | Value | Part | How to get it on the board |
 |---|---|---|---|
 | ST-520 | MT6835GT-STD | MT6835GT-STD-R (C2932578) | 850 in stock at LCSC on 24 November (D84; the old number C2984637 now lists the A10K variant) |
-| ST-501 | TMC2209-LA-T | TMC2209-LA-T (C465949) | 21 in stock, 15 needed for five sets: buy into your JLCPCB parts account before ordering |
+| ST-501 | TMC2209-LA-T | TMC2209-LA-T (C2150710, reel; was C465949, D106) | 11,089 at LCSC on 6 Dec 2026: buy into your JLCPCB parts account before ordering |
 | ST-501 | 0R01 | 0.010 ohm 1 % 1 W current sense | generic: pick a 10 mΩ 1 % 1206 current-sense resistor in the matcher |
 | ST-501 | 0R15 | 0.15 ohm 1 % 0.5 W current sense | generic: pick a 0.15 Ω 1 % 1206 resistor rated 0.5 W or more in the matcher |
 | ST-501 | 100u 10V | 100 uF 10 V polymer | generic: pick in the matcher for the 6.3 × 5.8 footprint |

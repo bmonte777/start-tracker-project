@@ -43,7 +43,7 @@ PART = {  # active parts, connectors, magnetics
     "TPS563201": ("Package_TO_SOT_SMD:TSOT-23-6", "TPS563201DDCR", "C116592"),
     "ESP32": ("ST:ESP32-S3-WROOM-1_BodyCourtyard", "ESP32-S3-WROOM-1-N16R8", "C2913202"),
     "RP2354A": (None, "RP2354A", "C41378174"),
-    "TMC2209": ("Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias", "TMC2209-LA-T", "C465949"),
+    "TMC2209": ("Package_DFN_QFN:VQFN-28-1EP_5x5mm_P0.5mm_EP3.7x3.7mm_ThermalVias", "TMC2209-LA-T", "C2150710"),
     "MT6835": (None, "MT6835GT-STD-R", "C2932578"),
     "LSM6DSV": ("Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", "LSM6DSVTR", ""),
     "MMC5983MA": (None, "MMC5983MA", "C404329"),
@@ -76,6 +76,9 @@ PART = {  # active parts, connectors, magnetics
     "LED_B": ("LED_SMD:LED_0603_1608Metric", "19-217/BHC-ZL1M2RY/3T", "C72041"),
     "TACT": ("Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", "TS-1187A-B-A-B", "C318884"),
     "USBC": ("Connector_USB:USB_C_Receptacle_G-Switch_GT-USB-7051x", "GT-USB-7051A", "C2843970"),
+    # production ST-501 only (D105): sealed IP67 socket, not stocked by LCSC (JLCPCB global sourcing or consigned); its gasket
+    # USBTJ-04 is bought with it and fitted at assembly, it is not a board part
+    "USBC_SEALED": ("ST:USB_C_Receptacle_GCT_USB4725-03-C", "USB4725-03-C", ""),
     "GH15H": ("Connector_JST:JST_GH_SM15B-GHS-TB_1x15-1MP_P1.25mm_Horizontal", "SM15B-GHS-TB(LF)(SN)", "C265027"),
     "GH15V": ("ST:JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical_3D", "BM15B-GHS-TBT(LF)(SN)", "C5305069"),
     "GH4H": ("Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal", "SM04B-GHS-TB(LF)(SN)", "C189895"),

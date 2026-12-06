@@ -47,7 +47,7 @@ def main():
         for value, mpn in T[name + "_stats"]["no_lcsc"]:
             nol.append((name.upper(), value, mpn, S["no_stock_how"].get(mpn, S["no_stock_how"].get(value, "pick in JLCPCB's parts matcher at upload"))))
     nol = [("ST-520", "MT6835GT-STD", "MT6835GT-STD-R (C2932578)", "850 in stock at LCSC on 24 November (D84; the old number C2984637 now lists the A10K variant)"),
-           ("ST-501", "TMC2209-LA-T", "TMC2209-LA-T (C465949)", "21 in stock, 15 needed for five sets: buy into your JLCPCB parts account before ordering")] + nol + [
+           ("ST-501", "TMC2209-LA-T", "TMC2209-LA-T (C2150710, reel; D106)", "11,089 at LCSC and 20,095 in the JLCPCB parts library on 6 Dec 2026: buy into your JLCPCB parts account before ordering")] + nol + [
            ("ST-602", "ITV4030L0815NR", "Littelfuse three-terminal fuse, 2-cell, 15 A", "not at LCSC: buy from DigiKey or Mouser, consign it to JLCPCB or fit it by hand with hot air")]
     no_stock = table(["Board", "Value", "Part", "How to get it on the board"], nol)
 

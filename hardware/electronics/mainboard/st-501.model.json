@@ -4894,7 +4894,7 @@
    "owner": "U15",
    "fields": {
     "MPN": "TMC2209-LA-T",
-    "LCSC": "C465949"
+    "LCSC": "C2150710"
    },
    "sheet": "drivers",
    "pins": {
@@ -5347,7 +5347,7 @@
    "owner": "U17",
    "fields": {
     "MPN": "TMC2209-LA-T",
-    "LCSC": "C465949"
+    "LCSC": "C2150710"
    },
    "sheet": "drivers",
    "pins": {
@@ -5800,7 +5800,7 @@
    "owner": "U19",
    "fields": {
     "MPN": "TMC2209-LA-T",
-    "LCSC": "C465949"
+    "LCSC": "C2150710"
    },
    "sheet": "drivers",
    "pins": {

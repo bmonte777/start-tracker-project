@@ -1,0 +1,314 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-06T22:54:42+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "schematic_parity": [],
+    "source": "st-501-prod.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D12 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 78.265
+                    },
+                    "uuid": "7bd2d0e3-be89-47e1-9441-80bfe466639c"
+                },
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 63.3,
+                        "y": 79.765
+                    },
+                    "uuid": "c84ffaa6-8edc-4e69-a9fe-c63bb4c6d8f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D12 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 79.735
+                    },
+                    "uuid": "bd2217cc-a45a-4a6a-b392-ecb2211e27ba"
+                },
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 63.3,
+                        "y": 79.765
+                    },
+                    "uuid": "c84ffaa6-8edc-4e69-a9fe-c63bb4c6d8f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 79.765
+                    },
+                    "uuid": "5bea39b7-d471-407d-8319-70bed41aa26c"
+                },
+                {
+                    "description": "Segment of D12 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 78.265
+                    },
+                    "uuid": "7bd2d0e3-be89-47e1-9441-80bfe466639c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 79.765
+                    },
+                    "uuid": "5bea39b7-d471-407d-8319-70bed41aa26c"
+                },
+                {
+                    "description": "Segment of D12 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 79.735
+                    },
+                    "uuid": "bd2217cc-a45a-4a6a-b392-ecb2211e27ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 79.765
+                    },
+                    "uuid": "5bea39b7-d471-407d-8319-70bed41aa26c"
+                },
+                {
+                    "description": "Segment of D13 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 81.265
+                    },
+                    "uuid": "b28a9812-af32-48c2-ac6b-364ebe7333db"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 81.235
+                    },
+                    "uuid": "1435e3b2-453e-4d2c-ab47-f1be709cf946"
+                },
+                {
+                    "description": "Segment of D13 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 81.265
+                    },
+                    "uuid": "b28a9812-af32-48c2-ac6b-364ebe7333db"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 79.765
+                    },
+                    "uuid": "5bea39b7-d471-407d-8319-70bed41aa26c"
+                },
+                {
+                    "description": "Segment of D13 on F.Silkscreen",
+                    "pos": {
+                        "x": 63.3,
+                        "y": 81.265
+                    },
+                    "uuid": "8334efca-4b99-4985-974b-5c565d2f330e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Segment of D11 on F.Silkscreen",
+                    "pos": {
+                        "x": 61.015,
+                        "y": 81.235
+                    },
+                    "uuid": "1435e3b2-453e-4d2c-ab47-f1be709cf946"
+                },
+                {
+                    "description": "Segment of D13 on F.Silkscreen",
+                    "pos": {
+                        "x": 63.3,
+                        "y": 81.265
+                    },
+                    "uuid": "8334efca-4b99-4985-974b-5c565d2f330e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen overlap",
+            "items": [
+                {
+                    "description": "Polygon of U23 on B.Silkscreen",
+                    "pos": {
+                        "x": 89.77,
+                        "y": 93.88
+                    },
+                    "uuid": "a1cdddff-eda9-40d0-9779-455f0c7b4fa4"
+                },
+                {
+                    "description": "Segment of L3 on B.Silkscreen",
+                    "pos": {
+                        "x": 85.49,
+                        "y": 93.61
+                    },
+                    "uuid": "c5618a32-c8ad-469f-b96c-a072b9f9e221"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Polygon of Q5 on B.Silkscreen",
+                    "pos": {
+                        "x": 78.76,
+                        "y": 77.86
+                    },
+                    "uuid": "606ece68-0447-4d50-a009-2ba1ca26cceb"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Footprint 'USB_C_Receptacle_GCT_USB4725-03-C' does not match copy in library 'ST'.",
+            "items": [
+                {
+                    "description": "Footprint J3",
+                    "pos": {
+                        "x": 75.0,
+                        "y": 115.35
+                    },
+                    "uuid": "5c42ccbe-0b6b-4e1e-9712-248eb5b35a3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Footprint 'USB_C_Receptacle_GCT_USB4725-03-C' does not match copy in library 'ST'.",
+            "items": [
+                {
+                    "description": "Footprint J4",
+                    "pos": {
+                        "x": 62.0,
+                        "y": 115.35
+                    },
+                    "uuid": "79ac56b6-aa82-4d43-adb5-f49f40e71eeb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_mismatch"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 130.0
+                    },
+                    "uuid": "46d97235-09f8-4b41-94de-a32f64148061"
+                },
+                {
+                    "description": "Segment of U13 on B.Silkscreen",
+                    "pos": {
+                        "x": 84.8,
+                        "y": 130.1
+                    },
+                    "uuid": "6a2e177d-3ddc-4a8c-bed8-8cd3011bb3f2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 51.0,
+                        "y": 130.0
+                    },
+                    "uuid": "46d97235-09f8-4b41-94de-a32f64148061"
+                },
+                {
+                    "description": "Segment of U13 on B.Silkscreen",
+                    "pos": {
+                        "x": 103.2,
+                        "y": 130.1
+                    },
+                    "uuid": "12833e1d-bbe6-49e8-9ec4-a10406905017"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        }
+    ]
+}

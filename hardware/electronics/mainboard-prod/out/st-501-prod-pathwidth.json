@@ -1,0 +1,207 @@
+[
+ {
+  "net": "VBAT_IN",
+  "terminals": [
+   "J1.1",
+   "Q1.9"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "CHG_SW1",
+  "terminals": [
+   "U2.28",
+   "L1.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "CHG_SW2",
+  "terminals": [
+   "U2.26",
+   "L1.2"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "CHG_PMID",
+  "terminals": [
+   "U2.29",
+   "C9.1",
+   "C10.1",
+   "C11.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 0.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "VBUS_CHG",
+  "terminals": [
+   "U3.20",
+   "U2.2",
+   "U2.3",
+   "C19.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 0.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "VBUS_A",
+  "terminals": [
+   "J3.A4~1.5",
+   "J3.B9~2.9",
+   "U3.23",
+   "U3.32"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 0.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "PB_SW1",
+  "terminals": [
+   "Q4.1",
+   "Q5.9",
+   "L2.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "PB_SW2",
+  "terminals": [
+   "L2.2",
+   "U7.21",
+   "U7.25~1.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "VPB_RAW",
+  "terminals": [
+   "U7.11",
+   "U7.12",
+   "C39.1",
+   "C40.1",
+   "R23.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "VPB",
+  "terminals": [
+   "R23.2",
+   "Q2.1",
+   "C43.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 0.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "PB_MID",
+  "terminals": [
+   "Q2.9",
+   "Q3.9"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "VBUS_B",
+  "terminals": [
+   "Q3.1",
+   "J4.A4~1.5",
+   "J4.B9~2.9",
+   "C50.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 0.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "VM_IN",
+  "terminals": [
+   "Q6.9",
+   "L5.1",
+   "C71.1",
+   "C72.1"
+  ],
+  "wanted": 1.0,
+  "width_one_layer": 0.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "BST_SW",
+  "terminals": [
+   "U12.4",
+   "L5.2"
+  ],
+  "wanted": 0.35,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ },
+ {
+  "net": "SW_5V",
+  "terminals": [
+   "U11.2",
+   "L4.1"
+  ],
+  "wanted": 0.5,
+  "width_one_layer": 0.5,
+  "width_with_vias": 0.5,
+  "ok": true
+ },
+ {
+  "net": "+5V",
+  "terminals": [
+   "L4.2",
+   "C63.1",
+   "U3.34",
+   "U6.28"
+  ],
+  "wanted": 0.5,
+  "width_one_layer": 0.0,
+  "width_with_vias": 0.8,
+  "ok": true
+ },
+ {
+  "net": "SW_3V3",
+  "terminals": [
+   "U10.5",
+   "L3.1"
+  ],
+  "wanted": 0.5,
+  "width_one_layer": 1.0,
+  "width_with_vias": 1.0,
+  "ok": true
+ }
+]

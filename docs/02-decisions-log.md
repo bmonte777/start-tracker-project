@@ -225,3 +225,13 @@ The reasoning and numbers are in `docs/08-production.md` ("What the stack-ups fo
 | # | Topic | Decision |
 |---|---|---|
 | D104 | Altitude seal (Q81, applies D95) | V-ring type A **VA-65** (Trelleborg/Forsheda V-65A: shaft 63–68, d 58, c 5.0, A 5.5, B 9.0, counterface to d1 + 15 = Ø80, fitted width B1 7.0 ± 1.0), the same seal as roll ST-219 (ST-218 is now that part). It sits on a Ø65 h11 seat ring machined on the arm hub around the reducer output flange (bore Ø62.4, 5.5 long), its back face in a 1.0 ± 0.05 mm pocket R32.5–R38.5 in the arm face; the lip runs on the reducer's fixed front face inside the tower's Ø84 opening. Fitted width 7.0 mm (worst case 6.85–7.15). ST-312 becomes rev D (8.4 g lighter); the tower ST-311 is unchanged, its pad now a 2.5 mm labyrinth. The reducer face's flatness and finish are asked in RFQ CAN-RFQ-001. Applies to P1 and production. Approved: "Q81 approved" |
+
+## 6 Dec 2026 (third session) — Phase 8 USB-C, driver part number, covers at 500 (Bruno: Q82–Q84 "Approve")
+
+The reasoning and numbers are in `docs/08-production.md`, sections "Sealed USB-C sockets" and "Production cost model"; figure `docs/img/08-usbc-fit.png`.
+
+| # | Topic | Decision |
+|---|---|---|
+| D105 | Sealed USB-C socket and bezel, production (Q82, applies D89) | **GCT USB4725-03-C + silicone gasket USBTJ-04** (IP67, 6.55 mm, 24 pads at 0.50 pitch, shell slots and pegs at the GT-USB-7051A positions; 5 A, 48 V, 20,000 cycles) at J3 and J4 of the production ST-501. Same-footprint second sources: Amphenol LTW UC-00PFFT-QF7001, Stewart SS-52400-012, Kycon KUSBV67X. Board: new footprint, D4 and R21 moved clear of the body, hand tracks at both sockets redrawn, re-routed and checked (ERC, DRC, power paths) to the Phase 4 standard. Bezel ST-315 (production): openings 9.14 × 3.36 R1.43, a raised seal land around each opening (height set from the first P2 parts), a 1.0 mm recess about 27 × 7.5 around both ports. P0 and P1 keep the GT-USB-7051A (D49). Approved: "Approve" |
+| D106 | TMC2209 part number (Q83) | LCSC **C2150710** (TMC2209-LA-T on reel) replaces C465949 (tray) in the P0 order files, the order plan, the ST-501 BOM, `catalog.py` and the production parts list. Same chip, no layout change. 11,089 at LCSC and 20,095 in the JLCPCB parts library on 6 Dec 2026. Approved: "Approve" |
+| D107 | Covers at 500 heads (Q84, extends D88) | At 500 heads the covers are injection-moulded from aluminium tools, as at 1,000 (break-even 407 heads); MJF PA12 stays at 100. Approved: "Approve" |
