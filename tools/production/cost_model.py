@@ -276,7 +276,29 @@ def totals(lines):
 
 
 # ----------------------------------------------------------------------------------------------- market (filled from research)
-MARKET = []   # (product, price, currency, incl. VAT?, where, url, date, note)
+MARKET = [   # (product, price, currency, VAT, where, read, note, url) - read 6 Dec 2026 from the live pages
+    ("Benro Polaris Astro", 999.00, "USD", "excl. sales tax", "Benro USA (official)", DATE,
+     "3-axis head with Astro module. Out of stock at Benro USA until about 5 Feb 2027", "https://benrousa.com/polaris-astro-edition-3-axis/"),
+    ("Benro Polaris Astro", 999.00, "USD", "excl. sales tax", "Adorama", DATE, "List 1,248.75, '20 % off'; unchanged since 24 Nov",
+     "https://www.adorama.com/bebr209.html"),
+    ("Benro Polaris Astro", 1080.06, "EUR", "incl. 19 % DE VAT (EUR 907.61 ex VAT)", "Calumet (DE)", DATE,
+     "RRP EUR 1,270.00 incl. VAT = EUR 1,067.23 ex VAT; back in stock in 1-3 weeks",
+     "https://www.calumet.de/product/benro-polaris-astro-3-achsen-kopf"),
+    ("Benro Polaris Astro", 1100.00, "GBP", "incl. 20 % UK VAT (GBP 916.67 ex VAT)", "Park Cameras (UK)", DATE, "",
+     "https://www.parkcameras.com/shop/benro-polaris-astro-3-axis-head_6375994k"),
+    ("ZWO AM3N", 1499.00, "USD", "excl. sales tax", "ZWO global store (list price)", DATE,
+     "Holiday sale USD 1,349 incl. a free TC40 tripod until about 3 Jan 2027", "https://www.zwoastro.com/product/am3n/"),
+    ("ZWO AM3N", 1349.00, "USD", "excl. sales tax", "High Point Scientific (sale)", DATE,
+     "Was 1,848 with TC40; sale price valid until 4 Jan 2027", "https://www.highpointscientific.com/zwo-am3-harmonic-drive-equatorial-mount-am3n-2025"),
+    ("ZWO AM3N", 1790.00, "EUR", "incl. 19 % DE VAT (EUR 1,504.20 ex VAT)", "Teleskop-Express (DE), head only", DATE,
+     "RRP EUR 1,990 incl. VAT = EUR 1,672 ex VAT; pre-order, expected 20 Dec 2026",
+     "https://www.teleskop-express.de/en/asi-zwo-129/mounts-equatorial-with-goto-20/zwo-am3-harmonic-equatorial-mount-travelmount-head-19005"),
+    ("ZWO AM3N", 1438.00, "GBP", "incl. 20 % UK VAT (GBP 1,198 ex VAT)", "First Light Optics (UK), head", DATE,
+     "Was 1,599; Christmas sale to 3 Jan 2027", "https://www.firstlightoptics.com/zwo-mounts/zwo-am3n-harmonic-drive-equatorial-mount.html"),
+    ("Asterra Z+", 699.00, "USD", "excl. tax", "The Asterra (official)", DATE,
+     "Single-axis camera star tracker (5 kg, 850 g): a lighter class, not a 3-axis head. No EU retailer found",
+     "https://www.theasterra.com/products/asterra-z-plus"),
+]
 
 
 # ----------------------------------------------------------------------------------------------- Excel
