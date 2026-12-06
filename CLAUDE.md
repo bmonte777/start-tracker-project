@@ -10,9 +10,9 @@ Read this first in every session. It replaces the claude.ai Project "Star Tracke
 
 ## 1. Read before any work
 
-1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D104 are fixed unless Bruno changes them. New questions are numbered from **Q82**, new decisions from **D105**.
+1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D104 are fixed unless Bruno changes them. New questions are numbered from **Q85** (Q82–Q84 open), new decisions from **D105**.
 2. The progress notes for the area you touch: `PROGRESS.md` (Phase 7), `hardware/production/PROGRESS.md` (Phase 8), `docs/PROGRESS-phase-9a.md`, `hardware/cad/PROGRESS.md`, `hardware/electronics/PROGRESS.md`, `firmware/PROGRESS.md`, `app/PROGRESS.md`.
-3. The newest hand-off prompt: `docs/prompts/phase-8-continue-3-prompt.md` (6 Dec 2026, after the first Claude Code session).
+3. The newest hand-off prompt: `docs/prompts/phase-8-continue-4-prompt.md` (6 Dec 2026, after the second Claude Code session).
 
 ## 2. Bruno's working rules (follow in every session)
 
@@ -81,6 +81,8 @@ Live claude.ai artifacts named in the docs (Docs, Sheets, viewers, guides, the w
 - **Next:** `docs/prompts/phase-8-continue-2-prompt.md` — first ask Bruno what has been ordered/arrived/measured and whether any quote is back; if nothing, do only the altitude seal (D95) and the reducer RFQ package, then stop.
 
 **Update 6 Dec 2026 (first Claude Code session):** PRs 13–16 are merged into `main`. Still nothing ordered or measured. Done: altitude seal V-65A on ST-312 rev D (D104) and the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`, ready for Bruno to send). Use the cloud environment `start-tracker-project` (it allows the supplier sites). Next: `docs/prompts/phase-8-continue-3-prompt.md`.
+
+**Update 6 Dec 2026, evening (second Claude Code session):** still nothing ordered or measured. Done: production cost model (deliverable 11: `hardware/production/cost/canopus-cost-model.xlsx`, `hardware/bom/production-parts-list.csv`; landed EUR 1,051 per head at 1,000 with component sets, EUR 1,260 housed) and the sealed USB-C proposal (GCT USB4725, figure `docs/img/08-usbc-fit.png`). Open: Q82–Q84. Next question **Q85**, next decision **D105**. Next prompt: `docs/prompts/phase-8-continue-4-prompt.md`.
 
 ## 6. Checks to run after changes
 

@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-24 Nov 2026 · Bruno · Second instalment (tolerance stack-ups added)
+6 Dec 2026 · Bruno · Fourth instalment (production cost model; sealed USB-C proposal)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -8,7 +8,7 @@ Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/S
 
 Phase 8 has started on paper only. Phase 7 is still at the order stage: on 24 Nov nothing had been ordered, built or measured, and Laifual had not replied. Every number that depends on a measurement is marked *pending P1* and collected in one table near the end.
 
-The repo is attached (the first request was refused; access was fixed on 24 Nov). The work is on branch `phase-8-production`, made from `phase-7-prototype` because Phase 7 is not finished.
+The repo is attached. Phases 1–9a are merged into `main` (6 Dec); Phase 8 work continues on short branches from `main`.
 
 So far this doc holds the work that does not need the measurements:
 
@@ -22,6 +22,8 @@ So far this doc holds the work that does not need the measurements:
 The main finding: at the current cost (landed EUR 1,097 per head at 1,000), the spec's 2.0–3.5× markups give EUR 2,194–3,840 before VAT. A Benro Polaris Astro now sells for USD 999 at US dealers and a ZWO AM3N for USD 1,499 at ZWO's US store. Moving to reducer component sets in our own housings (Q67) is the only change large enough to close most of that gap.
 
 No prices have been quoted to us yet. Every price below is either a list price with the date it was read or an estimate.
+
+**6 Dec 2026 (fourth instalment).** Still nothing ordered, measured or quoted. Done since the third instalment: the production parts list and cost model (deliverable 11) and a proposal for the sealed USB-C sockets (D89, Q82). With today's list prices, the landed cost at 1,000 heads is **EUR 1,051** with component sets (case 1) and **EUR 1,260** with housed units (case 2). Case 1 is EUR 251 above the EUR 800 the working retail figure needs; the gap is almost all in the reducer component sets and their bearings, which no maker publishes. New questions Q82–Q84 are at the end of section "Production cost model".
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -111,37 +113,114 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 
 **How to send the reducer RFQ (point and click).** On Alibaba, open each supplier's store, click **Contact supplier**, and paste: *"Please quote hollow-shaft strain-wave gears, ratio 100, size 17 (2 per set) and size 14 (1 per set), both as housed units with crossed-roller bearing and as component sets (circular spline, flexspline, wave generator) for our own housing. Quantities 100, 500 and 1,000 sets. Please give unit price, MOQ, lead time, shipping to Portugal (DAP), the drawings and STEP models, and whether you can supply a measured transmission-error curve per unit."* Forward each reply to me here; do not pay anything.
 
-## Cost and retail price (preliminary)
+## Production cost model (deliverable 11, 6 Dec 2026)
 
-At today's cost the product cannot be priced near its rivals; with component-set reducers (Q67) it comes within about 15 % of a ZWO AM3N. These figures start from the Phase 4 cost model and will be replaced line by line as quotes arrive. The full production parts list (Sheet + CSV) is rebuilt when the first quotes are in.
+**Files.** Live model with formulas: `hardware/production/cost/canopus-cost-model.xlsx` (sheets Summary, Inputs, Parts, Tooling, Market, Notes; blue cells are inputs). Parts list: `hardware/bom/production-parts-list.csv` (122 lines, unit and line prices at 100 / 500 / 1,000 heads). Generator: `tools/production/cost_model.py`; totals also in `hardware/production/cost/cost_model.json`. The workbook recalculates with no errors (1,003 formulas) and agrees with the generator to the cent.
 
-**Starting point (Phase 4, per head, before VAT):** materials EUR 2,157 / 1,308 / 969 at 1 / 100 / 1,000 heads; cost of goods EUR 2,416 / 1,452 / 1,052. Landed at 1,000 heads: 1,052 + 44,600 tooling ÷ 1,000 = **EUR 1,097**.
+**What it is built from.**
 
-**Three cost cases at 1,000 heads:**
+1. The master parts list (Phase 2–4) is the starting point. Every line that has a fresh price is replaced: 15 chips from the LCSC price ladders, the two motors (StepperOnline), the cells, reducers, bearings, V-rings, clamp, belts, pulleys, OLED, fuse, GNSS and both PD controllers, all read on 6 Dec. Lines without a fresh price keep the master value, and their 500-head price is interpolated on a log-log line between 100 and 1,000.
+2. The production design is applied: D87 component sets with crossed-roller bearings (case 1) or housed units (case 2); D88 CNC cartridge housings, MJF body and tower, covers MJF at 100 and moulded at 1,000; D89 sealed USB-C (priced as the Q82 recommendation); D98 O-ring cord gaskets; heat-set inserts kept, because the body and tower stay MJF.
+3. Prices step with the quantity actually bought: quantity per head × heads (300 TMC2209 drivers at 100 heads, 3,000 at 1,000).
+4. Exchange rates are the ECB's of 4 Dec 2026: EUR 1 = USD 1.0801 = GBP 0.83413, so USD 1 = EUR 0.926 (the spec used 0.91).
+5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour is the spec's 3 h at EUR 25 (100), 2 h at EUR 24 (500) and 1.5 h at EUR 22 (1,000) until deliverable 8 times the build. Each column is a separate run of that size, so its tooling is paid in full.
 
-1. Today: EUR 1,097.
-2. Today with Laifual's published volume tiers instead of the spec's (section 5): 1,097 + 66 = EUR 1,163.
-3. Component sets in our own housings (Q67): the spec's EUR 775 (9.3) plus the EUR 7 the landed cost has grown since Phase 2 (1,097 − 1,090) = EUR 782.
+**Landed cost per head (EUR, before VAT; list prices and estimates, nothing quoted):**
 
-**Retail before VAT, landed cost × markup (the chart in the live doc):**
-
-| Cost case | Landed | 2.0× | 2.5× | 3.5× |
-| --- | --- | --- | --- | --- |
-| Component sets (Q67) | EUR 782 | EUR 1,564 | EUR 1,955 | EUR 2,737 |
-| Today (Phase 4) | EUR 1,097 | EUR 2,194 | EUR 2,743 | EUR 3,840 |
-| Today + reducer tiers | EUR 1,163 | EUR 2,326 | EUR 2,908 | EUR 4,071 |
-
-Prices with Portugal's 23 % VAT, for comparison with shop prices: case 1 at 2.0× is EUR 2,194 × 1.23 = EUR 2,699; case 3 at 2.0× is EUR 1,564 × 1.23 = EUR 1,924, and at 2.5× EUR 1,955 × 1.23 = EUR 2,405.
-
-**The market this week:**
-
-| Product | Price | Where | What it is |
+| | 100 heads | 500 heads | 1,000 heads |
 | --- | --- | --- | --- |
-| [Benro Polaris Astro](https://www.newegg.com/p/0FY-002Z-003T1) | USD 999 (≈ EUR 909); GBP 1,100 at [Park Cameras](https://www.parkcameras.com/shop/benro-polaris-astro-3-axis-head_6375994k) | Adorama via Newegg (US, before sales tax); UK with VAT | 3-axis head, 1.5 kg, 7 kg payload, IPX6. The spec's comparison (USD 1,470) is out of date |
-| [ZWO AM3N](https://us.zwoastro.com/products/am3n-harmonic-equatorial-mount) | USD 1,499 (≈ EUR 1,364; regular 1,699); USD 2,166 at [astroshop.eu](https://www.astroshop.eu/p,87038) | ZWO US store (before sales tax); EU shop with VAT | Harmonic EQ mount, about 4.1 kg, 8 kg without counterweight |
-| [Asterra Z+](https://www.theasterra.com/products/asterra-z-plus) | USD 699 (≈ EUR 636) | Maker's store | Camera star tracker, 850 g, 5 kg; a different, lighter class |
+| Case 1 materials (component sets) | 1,144 | 965 | 890 |
+| of which the three sets + three bearings | 486 | 449 | 411 |
+| + scrap, freight, duty (11 %) and labour | 201 | 154 | 131 |
+| + tooling per head | 65 | 59 | 30 |
+| **Case 1 landed** | **1,410** | **1,178** | **1,051** |
+| **Case 2 landed (housed units)** | **1,703** | **1,429** | **1,260** |
 
-**Recommended retail price: not yet.** Working figure: **EUR 1,700 before VAT (EUR 2,091 with 23 % VAT)**. That is 2.17× the component-set cost, and it holds only if the reducer quotes bring landed cost to EUR 800 or less. Why that level: it sits between the AM3N and the dealer price of a full astro mount, while carrying more than the Polaris (harmonic drives and output encoders on three axes, 7 kg). Selling at 2.0–2.5× on today's cost would put us at 2.4–3.0 times the Polaris price (EUR 2,194–2,743 against EUR 909). I recommend a final figure after the quotes, from the rebuilt cost model.
+Tooling: USD 7,000 of fixtures, board jigs and the test station at every volume (EUR 6,481), plus six aluminium moulds (USD 24,000) and a packaging die (EUR 800) from 500 heads: EUR 29,500 in all.
+
+Case 1 materials by group at 1,000 heads: axis cartridges EUR 566, structure and covers EUR 209, electronics EUR 66, battery pack EUR 29, fasteners and seals EUR 15, accessories and packaging EUR 5.
+
+**Why case 1 is EUR 1,051 and not the EUR 782 of the third instalment.**
+
+1. The EUR 782 rested on the spec's assumption of USD 95 per component set (9.3), with no bearing. On 6 Dec no maker published a price for a hollow component set. The nearest listing is Homwing's non-hollow size-17 set at USD 111.11 (MOQ 1), so the model uses USD 140 for a hollow size 17 and USD 125 for a size 14, less 10 % at 500 and 20 % at 1,000 (Laifual's published LSS tiers). A Chinese P5 crossed-roller bearing of the right size lists at USD 38–43, without tiers. Three sets + three bearings: EUR 411 per head at 1,000.
+2. Smaller bought parts came in above the old estimates at 1,000 heads: Gates belts +EUR 19, the clamp +EUR 17, body and tower +EUR 16 (MJF at JLC3DP's unchanged USD 0.275/g, at every volume), V-rings +EUR 8 (FKM prices: NBR is cheaper but could not be read live).
+3. Freight and duty are now counted separately (6 %) on top of the 5 % scrap.
+
+**What it would take to reach the EUR 800 the working figure needs.** At 1,000 heads, landed must fall EUR 251, so materials must fall 251 ÷ 1.11 = EUR 226. From the reducer line alone that means three sets + three bearings for **EUR 185** per head or less (today EUR 411). If the body and tower are moulded as well (D88 re-quote: MJF EUR 94 → about EUR 10 moulded, plus two moulds of USD 40,000 = EUR 37 per head over 1,000), the saving is (94 − 10) × 1.11 − 37 = EUR 56, and the reducer line may be up to **EUR 236**. That is about the spec's original USD 95 per set with the bearings included. CAN-RFQ-001 decides it.
+
+**Retail before VAT, landed × markup (spec 9.3):**
+
+| Case, 1,000 heads | Landed | 2.0× | 2.5× | 3.5× |
+| --- | --- | --- | --- | --- |
+| Case 1, component sets | 1,051 | 2,101 | 2,627 | 3,677 |
+| Case 2, housed units | 1,260 | 2,521 | 3,151 | 4,411 |
+| Working figure (needs landed ≤ 800) | 800 | 1,600 | 2,000 | 2,800 |
+
+With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,585 and at 2.5× EUR 3,231. At 100 heads case 1 is EUR 2,819 at 2.0×.
+
+**The market this week (read 6 Dec 2026; Market sheet):**
+
+| Product | US price | EU price | What it is |
+| --- | --- | --- | --- |
+| [Benro Polaris Astro](https://benrousa.com/polaris-astro-edition-3-axis/) | USD 999 before tax (Benro USA, Adorama; unchanged). Out of stock at Benro USA until about 5 Feb 2027 | EUR 1,270 RRP incl. 19 % VAT = EUR 1,067 ex VAT; [Calumet DE](https://www.calumet.de/product/benro-polaris-astro-3-achsen-kopf) EUR 1,080 incl. VAT (EUR 908 ex VAT) | 3-axis head, 7 kg, IPX6 |
+| [ZWO AM3N](https://www.zwoastro.com/product/am3n/) | USD 1,499 list; year-end sale USD 1,349 with a free TC40 tripod to about 3 Jan 2027 ([High Point Scientific](https://www.highpointscientific.com/zwo-am3-harmonic-drive-equatorial-mount-am3n-2025)) | [Teleskop-Express](https://www.teleskop-express.de/en/asi-zwo-129/mounts-equatorial-with-goto-20/zwo-am3-harmonic-equatorial-mount-travelmount-head-19005) EUR 1,790 incl. 19 % VAT (EUR 1,504 ex VAT); RRP EUR 1,990 | Harmonic EQ mount, about 4.1 kg |
+| [Asterra Z+](https://www.theasterra.com/products/asterra-z-plus) | USD 699 (unchanged) | No EU seller found | Single-axis camera tracker, 850 g, 5 kg: a lighter class |
+
+**Recommended retail price: still not set — wait for CAN-RFQ-001.** My recommendation, for you to decide:
+
+1. Keep **EUR 1,700 before VAT** (EUR 2,091 with VAT) as the target. It sits just above an AM3N in the EU (EUR 1,504 ex VAT) and at 1.6× a Polaris in the EU, for a head that carries 7 kg on three harmonic axes with output encoders.
+2. It is only sound at 2.0× or more, so it needs landed ≤ EUR 850, ideally ≤ EUR 800: reducer sets + bearings ≤ EUR 185–236 per head, as worked out above.
+3. If the reducer replies come back near today's estimate (EUR 411), the honest direct price is about EUR 2,100 before VAT (2.0×), EUR 2,585 with VAT: above the AM3N and twice the Polaris. In that case I would look again at the volume (moulded body and tower), generic belts and an own-design clamp before launch rather than sell below 2.0×.
+4. Housed units (case 2) cannot reach the target at any volume: EUR 2,521 at 2.0×. They stay for P0, P1 and P2 only (D87).
+
+**Findings from the price research (6 Dec).**
+
+- **TPS25751DREFR (ST-501 U3): 0 in stock at TI, DigiKey and LCSC; DigiKey's next 3,000 arrive on 7 Oct 2027.** That is worse than on 24 Nov. D90 stands (buffer buy when a franchised distributor has stock; TPS25750 only after checking its charger list). I recommend starting that TPS25750 check now, and buying the P0/P1 pieces the day any stock appears.
+- **TMC2209 (U14, U17, U19):** LCSC C465949 (the BOM's number) had 21 in stock; the same part in reel packaging, TMC2209-LA-T, LCSC **C2150710**, has 11,466 (Q83).
+- **MAX-M10S-00B:** 0 at DigiKey (500 due 8 Dec), 213 at LCSC (C4153167). The D90 alternate MAX-M10M-00B is 0 at DigiKey too (500 due 8 Dec).
+- **Sunwayfoto DDC-60i (ST-314, D35):** no longer in Sunwayfoto's own store; dealers still sell it. It goes into the clamp RFQ with the SSC-60 as a question, not a change.
+- **Sites that block scripted reading:** NKON, Alibaba, Mouser, Farnell, RS, Newegg, B&H, Agena, Astroshop.eu. Their prices are from the last successful read where used.
+
+**Questions (batched; recommended answer first, carried on as "pending approval").**
+
+| # | Question | Recommendation | Why | Customer-handled parts (D13) |
+| --- | --- | --- | --- | --- |
+| Q82 | Which sealed USB-C socket for the production ST-501 (D89), and the bezel change that goes with it | GCT USB4725-03-C + gasket USBTJ-04 (IP67), with Amphenol LTW UC-00PFFT-QF7001, Stewart SS-52400-012 and Kycon KUSBV67X as same-footprint second sources. Board and bezel changes as in section "Sealed USB-C sockets" | Same shell holes and pegs as today's socket; fits the 6.0 mm board-to-bezel gap without moving the board; 5 A, 48 V, 20,000 cycles; 3,347 in stock at DigiKey; four makers for one footprint | Cables plug in the same way; the port sits 2.45 mm inside the bezel in a shallow recess |
+| Q83 | Change the TMC2209 LCSC number in the BOMs from C465949 to C2150710 (same chip, TMC2209-LA-T on reel) for the P0 order and production | Yes, in both BOM copies and `catalog.py`; no layout change | 11,466 in stock against 21; USD 1.73 at 100 | None |
+| Q84 | At 500 heads, mould the covers (aluminium tools) as at 1,000 (D88 only says 100 and 1,000) | Yes: the model's 500 column assumes it | Break-even with aluminium tools is 407 heads | None |
+
+## Sealed USB-C sockets (D89, Q82): proposal, nothing changed yet
+
+D89 calls for sealed USB-C sockets on the production ST-501; P0 and P1 keep the open GT-USB-7051A (D49). Nothing on the board or the bezel has been changed: this is the change I propose, shown before it is made.
+
+![ST-501 front face around J3/J4 with today's socket, the recommended GCT USB4725 and the SHOU HAN alternative, and a section through the bezel](img/08-usbc-fit.png)
+
+*Figure: courtyards from `st-501.kicad_pcb` (blue: front face, grey dashed: inner face), sockets drawn from the makers' drawings, bezel opening dotted. Made by `tools/production/usbc_fit.py`.*
+
+**Where the socket must fit.** Today's socket is vertical SMT, 10.5 mm tall (G-Switch drawing). The board's front face is 9.0 mm behind the bezel's outer face: 5 mm to the gasket, 1 mm gasket, 3 mm bezel. So the inner face of the bezel is 6.0 mm above the board. The two sockets are 13 mm apart, 14.65 mm above the board's lower edge; around them are D3, D4, D6, U5, R21, C20 and C47 on the front face.
+
+**Candidates in stock (read 6 Dec 2026):**
+
+| Part | Stock and price | Rating and seal | Height, footprint | Rating |
+| --- | --- | --- | --- | --- |
+| **GCT USB4725-03-C + gasket USBTJ-04** (recommended) | [DigiKey](https://www.digikey.ie/en/products/detail/gct/USB4725-03-C/25576397) 3,347; EUR 2.05 / 1.4834 (100) / 1.3072 (600) / 1.2448 (1,200). Gasket [6,888, EUR 0.0856](https://www.digikey.ie/en/products/detail/gct/USBTJ-04/16669071) | IP67, 100 % tested; sealed inside; 1.50 mm silicone gasket on a shoulder 5.05 mm up, pressed by the panel (≥ 0.45 mm, 30–40 % suggested) | 6.55 ± 0.15 mm. 24 pads 0.30 × 0.90 at 0.50 pitch, rows 2.60 apart; 4 plated shell slots at ±2.40 × ±2.15 and 2 NPTH pegs Ø0.55 at ±3.75 — **the same slot and peg positions as the GT-USB-7051A** | 5 A, 48 V, 20,000 cycles ([GCT drawing](https://www1.futureelectronics.com/doc/GCT/USB4725-03-C.pdf), sheets 1–2, checked) |
+| Amphenol LTW UC-00PFFT-QF7001 | [DigiKey](https://www.digikey.ie/en/products/detail/amphenol-ltw/UC-00PFFT-QF7001/24391277) 5,633; EUR 1.7178 (100) | IP67, ring included | 6.50 mm, same footprint | 5 A, 20 V, only 1,000 cycles |
+| Stewart SS-52400-012 | [DigiKey](https://www.digikey.ie/en/products/detail/stewart-connector/SS-52400-012/27511516) 379; EUR 1.46 (100) | IP67 | 6.55 mm, same footprint | 5 A, 20 V, 10,000 cycles |
+| Kycon KUSBV67X-SMT-CS-24-BTR | DigiKey 1,200, reel of 600, EUR 2.56 | IP67, gasket included | 6.55 mm, same footprint | Drawing "preliminary" |
+| SHOU HAN TYPE-C 16PFS LTH7.45 IPX8 | [LCSC C3020055](https://www.lcsc.com/product-detail/C3020055.html) 1,546; USD 0.5917 (100) | IPX8; radial silicone ring 10.04 × 4.26 in a bezel bore (bore size not given) | 7.45 mm; 16 pads at 0.80 pitch, 2 slots | **3.0 A**: no margin for port A's 3 A |
+| Same Sky UJ20-C-V-G-SMT-18B-P16-TR-X7 | DigiKey 1,500; EUR 1.95 (100) | IPX7, O-ring on a housing step | 7.85 mm; single row of 12 pads | 5 A, 20 V; new part (rev 1.0, Aug 2026) |
+
+Mouser could not be read from here (it blocks scripts); its stock is not confirmed.
+
+**Why the GCT part.** It keeps today's shell slots and pegs, so the board's inner face and the holes do not change; only the pad rows change. Its gasket shoulder lands right under the bezel: shoulder 5.05 + gasket 1.50 = 6.55, against the inner face at 6.0, so the gasket is pressed 0.55 mm (37 %) with no change to the board's standoffs. It has the highest rating (5 A, 48 V, 20,000 cycles) and three makers build the same footprint. Against it: it is not stocked by LCSC, so JLCPCB places it from global sourcing or consigned parts; and its shell tails (0.85 mm) are drawn for a 1.0 mm board, so on our 1.6 mm board they end inside the plated slots — JLCPCB confirms the paste-in-slot joint at the order.
+
+**Changes, if you approve Q82 (production revision only):**
+
+1. **ST-501 (board):** J3 and J4 get the GCT footprint (24 pads; the eight SuperSpeed pins A2, A3, A10, A11, B2, B3, B10, B11 are left open). Two front-face parts move out of the 11.4 × 5.6 body: D4 (PESD24VS1UB on A_CC1) about 0.6 mm east, R21 (3k3 on PDA_SCLC) about 0.2 mm north. The VBUS, D+/D−, CC and SBU hand-laid tracks at both sockets (`HAND_TRACKS` in `mainboard/design.py`) are redrawn for the 0.50 mm pitch and the 2.60 mm row spacing, then the board is re-routed and checked to the Phase 4 standard (ERC, DRC, power-path widths). KiCad is not installed in this container: I will install it here or use the "Phase 4 electronics build" workflow.
+2. **ST-315 (bezel):** the two 10.0 × 4.6 openings become 9.14 × 3.36, R1.43 (GCT's panel spec). The gasket seals on the flat inner face; a 0.1–0.3 mm raised seal land around each opening sets the squeeze, its height fixed from the first P2 parts. Reason: on today's tolerances (socket ± 0.15, gasket ± 0.10, MJF boss ± 0.20, solder ± 0.05) the squeeze is 0.55 ± 0.27 mm (RSS), and GCT asks for at least 0.45. A 1.0 mm deep recess, about 27 × 7.5 mm, around both ports in the outer face, so plug overmoulds reach full insertion: the socket face sits 2.45 mm below the outer face, about 0.8 mm deeper than GCT's own panel (my figure from their mating view).
+3. **Parts list:** ST-517 becomes the GCT pair, EUR 1.57 / 1.39 / 1.33 per socket at 100 / 500 / 1,000 heads (in the cost model now, marked pending Q82).
+
+Nothing changes for the customer (D13): the same cables, the same two ports, no new tool. IPX6 is still tested on the first production sample (D89).
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -230,14 +309,14 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90); sealed USB-C (D89) not started | Sealed socket choice |
+| 4 Production board revisions | Sourcing plan done (D90); sealed USB-C proposal made (6 Dec, Q82): GCT USB4725 + bezel change, shown before changing the board | Q82 answer, then the ST-501 footprint and routing change |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Folders made; reducer and pack packages written | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Not started | CAD revisions |
 | 8 Assembly line, end-of-line test, factory-test firmware | Not started | Limits pending P1 |
 | 9 Pack production | Assemblers found, RFQ written | Quotes |
 | 10 Packaging | Not started | — |
-| 11 Production parts list and retail price | Preliminary (section 6) | Quotes |
+| 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes; Q84 |
 | 12 P2 pilot plan | Not started | P1 report |
 | 13 Phase 8 report | This doc is its first instalment | All of the above |
 
@@ -246,12 +325,22 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Fix GitHub access (done 24 Nov).
 - [x] Answer Q67–Q72 (approved 24 Nov: D87–D92).
 - [x] Answer Q73–Q76 (approved 24 Nov: D93–D99).
-- [ ] Carry on with the Phase 7 wave-1 orders: TPS25751DREFR first, then the Laifual quote. ST-303 for P0 goes in as drawn (D93); for P1 order `hardware/fab/cnc/ST-303.step` + `.pdf` rev D and ST-313 rev D.
+- [ ] Carry on with the Phase 7 wave-1 orders: TPS25751DREFR first (0 in stock everywhere on 6 Dec: buy the day any franchised stock appears), then the Laifual quote. ST-303 for P0 goes in as drawn (D93); for P1 order `hardware/fab/cnc/ST-303.step` + `.pdf` rev D and ST-313 rev D.
+- [ ] Answer Q82–Q84 (section "Production cost model").
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
 
-**For me (repo attached 24 Nov):** branch `phase-8-production` made from the Phase 7 branch; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); next the altitude seal (D95), the sealed USB-C choice for ST-501, the production parts list (Sheet + CSV), then the CAD revisions as the reducer drawings arrive.
+**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec, Q82–Q84 open); next the ST-501/ST-315 change once Q82 is answered, then deliverable 8 (assembly line and end-of-line test) and the CAD revisions as the reducer drawings arrive.
 
 ## Sources
+
+Pages read on 6 Dec 2026 (fourth instalment). USD 1 = EUR 0.926, GBP 1 = EUR 1.199 ([ECB, 4 Dec](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml)).
+
+- Sealed USB-C: [GCT USB4725-03-C drawing](https://www1.futureelectronics.com/doc/GCT/USB4725-03-C.pdf); [GCT USB4725 spec](https://farnell.com/datasheets/4420893.pdf); [DigiKey USB4725-03-C](https://www.digikey.ie/en/products/detail/gct/USB4725-03-C/25576397); [DigiKey USBTJ-04](https://www.digikey.ie/en/products/detail/gct/USBTJ-04/16669071); [Amphenol LTW UC-00PFFT-QF7001](https://www.amphenolltw.com/upload/prod_files/USB/2D/UC-00PFFT-QF7001.pdf); [Kycon KUSBV67X](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8932/KUSBV67X-SMT-CS-24-BTR.pdf); [Stewart IP-rated USB-C](https://www.cinch.com/media/datasheets/products/ethernet-usb/ds-STW-ip-rated-usb-type-c-connector-series.pdf); [Same Sky UJ20-C-V-G-SMT-18B-P16-TR-X7](https://www.sameskydevices.com/product/resource/uj20-c-v-g-smt-18b-p16-tr-x7.pdf); [SHOU HAN LCSC C3020055](https://www.lcsc.com/product-detail/C3020055.html); [G-Switch GT-USB-7051A](https://www.lcsc.com/datasheet/C2843970.pdf)
+- Chips (LCSC product API, 6 Dec): C2913202, C41378174, C2150710, C465949, C2862876, C30169739, C2864583, C5219223, C3032935, C3019759, C5267399, C404329, C318884, C2932578, C2845123, C414622, C2843970 (`https://www.lcsc.com/product-detail/<number>.html`); [TI TPS25752ASRSMR](https://www.ti.com/product/TPS25752A/part-details/TPS25752ASRSMR); [DigiKey TPS25751DREFR](https://www.digikey.pt/en/products/detail/texas-instruments/TPS25751DREFR/23028775); [DigiKey MAX-M10S-00B](https://www.digikey.pt/en/products/detail/u-blox/MAX-M10S-00B/15712906); [DigiKey ITV4030L0815NR](https://www.digikey.pt/en/products/detail/littelfuse-inc/ITV4030L0815NR/11618306)
+- Mechanics: [StepperOnline 17HE15-1504S](https://www.omc-stepperonline.com/e-series-nema-17-bipolar-42ncm-59-49oz-in-1-5a-42x42x38mm-4-wires-w-1m-cable-connector-17he15-1504s); [17HS19-2004S1](https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1); [AIFit Lab Laifual LHT-III](https://aifitlab.com/products/laifual-lht-%E2%85%B2-series-reducer); [Homwing component set](https://homwing.en.made-in-china.com/product/OwotUKFbfEGu/China-Harmonic-Drive-Reducer-Component.html); [Fenghua CSD-17-100](https://3fgearbox.en.made-in-china.com/product/SaJRiqKdLjWo/China-CSD-17-100-2UH-High-Precision-Harmonic-Gear-Reducer-Drive-Servo-Motor.html); [Yogie RB4010](https://yogieindustry.en.made-in-china.com/product/AtkpcGiHvQhO/China-P5-P4-P2-Rb4010-Crossed-Roller-Bearing-Factory-Price-Bearing.html); [JLC3DP MJF price](https://jlc3dp.com/blog/drastic-material-price-cuts-and-adjusted-post-processing-service-fees); [thebatteryshop.eu P50B](https://thebatteryshop.eu/Molicel-INR21700-P50B-Li-Ion-battery-cell); [Sunwayfoto clamps](https://sunwayfoto.com/collections/qr-clamps); [Gates 200-2MGT-09](https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/); [YC Gear GT2 20T](https://ycgear.en.made-in-china.com/product/LslEtmQjOgkv/China-20-Teeth-5mm-Bore-Gt2-Timing-Belt-Pulley-Aluminum-Synchronous-Pulley.html); [Simply Bearings VA65 FKM](https://simplybearings.co.uk/shop/p515245/VA65-FKM-Rubber-V-Ring-For-Shafts-63-68mm/product_info.html); [VA75 FKM](https://simplybearings.co.uk/shop/p515247/VA75-FKM-Rubber-V-Ring-For-Shafts-73-78mm/product_info.html); [TCC OLED 1.3"](https://tcclcd.en.made-in-china.com/product/RSjxoIAhXsrD/China-4-Pin-128X64-White-OLED-Module-Sh1106-Driver-1-3-Inch-Graphic-LCD-Display.html)
+- Market: as linked in the market table above.
+
+Earlier instalments:
 
 Pages read on 24 Nov 2026. USD converted at the spec's USD 1 = EUR 0.91. Project inputs: spec rev C (sections 3, 4, 8, 9), Phase 3 rev C (parts and masses), Phase 4 (cost model), Phase 7 (order state and findings), decisions log D1–D92.
 
