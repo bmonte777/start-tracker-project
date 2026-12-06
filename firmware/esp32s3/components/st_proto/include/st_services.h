@@ -14,7 +14,7 @@
 
 namespace st {
 
-constexpr const char *API_MINOR = "1.1";
+constexpr const char *API_MINOR = "1.2";        // 1.2: factory.* (Phase 8)
 constexpr const char *FW_VERSION = "0.2.0";      // ESP32 system firmware version reported to the apps
 constexpr int PEC_BINS = 1024;                    // MOTION_PEC_N: positions over three motor turns
 constexpr double PEC_PERIOD_DEG = 3.6;            // output degrees per three motor turns (300:1, D2) = one wave-generator turn

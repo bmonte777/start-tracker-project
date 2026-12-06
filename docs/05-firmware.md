@@ -2,7 +2,7 @@
 
 Star Tracker Project · Phase 5 · revision C (Phase 6 additions, 23 Nov 2026) · merged into `main`; revision C on `phase-6-continue`
 
-**Status (23 November 2026):** Docs version: https://claude.ai/artifact/A6iY9Ye6ca5gv9BDEiazDP — stages 1–7 written; all firmware builds; 29 of 29 host tests, 18 of 18 protocol tests against the simulator and 40 of 40 source checks pass. **Nothing has run on a real board yet.** Decisions Q44–Q51 were approved by Bruno on 23 November 2026 and are recorded as D64–D71.
+**Status (23 November 2026):** Docs version: https://claude.ai/artifact/A6iY9Ye6ca5gv9BDEiazDP — stages 1–7 written; all firmware builds; 29 of 29 host tests (33 of 33 since the Phase 8 factory-test mode, 6 Dec 2026), 18 of 18 protocol tests against the simulator and 40 of 40 source checks pass. **Nothing has run on a real board yet.** Decisions Q44–Q51 were approved by Bruno on 23 November 2026 and are recorded as D64–D71.
 
 **Revision B (Phase 6):** API 1.1 for the apps (section 6.2: jobs, PEC training, encoder calibration, balance check, limits, health, fault log, `hello`, the HTTP op transport), four fixes found while building the apps (`state` answered without its `id`; `time.set` never reached the head clock; the RP2354A's stale-setpoint flag was always set; the simulator died of SIGPIPE when a client vanished), mDNS and the BLE service UUID. The portable parts are tested in the simulator. The ESP32-only parts (HTTP routes, mDNS, BLE advert) are not compiled in this workspace, but the workflow built the ESP32 images with them on 23 November.
 
@@ -347,6 +347,18 @@ Same request and reply format; a 1.0 app keeps working. Designed with the apps (
 | `cal.balance` | `swing_d` (1–15, default 5) | Rocks altitude ±swing, compares StallGuard load and current each way: `load_up`, `load_down`, `i_up_ma`, `i_down_ma`, `imbalance`, `verdict` |
 | `update.status` | — | `fw`, `api`, `running_slot`, `running_state`, `rollback_possible`, `last_invalid_slot`, `rp_good_copy`, `rp_good_size`, `rp_new_pending`, `esp_build` (simulator: `last_upload`) |
 
+### 6.3 API 1.2 addition: factory-test mode (Phase 8, deliverable 8)
+
+The end-of-line test runs on the head itself (`st_proto/factory.cpp`, so the simulator runs the same code); a station app on a laptop drives it. The plan, stations and limits are in `docs/08-production.md`, section "Assembly line and end-of-line test". `hello` lists these ops and reports `api` "1.2"; the customer apps never send them.
+
+| op | args | Result / effect |
+|---|---|---|
+| `factory.start` | `serial` (1–32 characters), `skip` (step names, for repairs and re-tests) | Refused while tracking, moving, parked or running a job. Sets the factory envelope (no payload: P1 roll travel, pier extension on, alt-az) and runs the steps in order: `power`, `charge`, `buttons`, `display`, `led`, `port_b`, `shutter`, `radio`, `encoders`, `calibration`, `range`, `lost_motion`, `tracking`, `park`. The customer settings are put back when it ends |
+| `factory.status` | — | `state` (idle, running, passed, failed, aborted), `serial`, `step`, `step_no`, `steps`, `prompt` and `needs_answer` (operator steps), `elapsed_s`, `reason` (first failed item), `step_s` (seconds per finished step), `results[{step, item, value, lo, hi, unit, verdict (pass/fail/record), pending_p1, note}]` |
+| `factory.confirm` | `step`, `ok`, `note` | The operator's answer to the current prompt (buttons, display, LED, port B, shutter, radio); 5 min without an answer fails the step |
+| `factory.abort` | — | Stops every axis, turns tracking and the shutter off, puts the encoder correction and the customer settings back |
+| `factory.limits` | — | `limits[{key, lo, hi, unit, source, pending_p1, record_only}]`, `steps` |
+
 **HTTP (1.1):** `GET /startracker/v1/info` on port 80 and on the Alpaca port 32323 (name, model, fw, api, `http_port`, `ws_port`, `ws_path`, `op_path`, `alpaca_port`, `lx200_port`, `platform`), because Alpaca discovery only reports the Alpaca port. `POST /startracker/v1/op`: one request in the body, one reply back, for native code that cannot keep a WebSocket open (Android with the screen off). CORS: `Access-Control-Allow-Origin: *` and `OPTIONS` preflight on `/startracker/v1/*` and `/api/update`. **mDNS:** `startracker.local`, services `_startracker._tcp` (TXT `api`, `ws`, `name`), `_http._tcp`, `_alpaca._tcp`. **BLE:** the scan response carries the 128-bit service UUID.
 
 Alpaca notes: RA/Dec are JNow (`EquatorialSystem` = topocentric); `AlignmentMode` 0 alt-az or 1 polar (wedge); the roll axis is the Rotator, not `MoveAxis(2)`; synchronous slews return when the slew has finished; `SideOfPier`, `FindHome`, `SyncToAltAz` and aperture/focal length are not implemented (allowed for this mount type).
@@ -355,7 +367,7 @@ Alpaca notes: RA/Dec are JNow (`EquatorialSystem` = topocentric); `AlignmentMode
 
 **Simulator** (`firmware/sim`, built by the workflow; `StarTrackerSim.exe` on Windows). It runs the real motion core on three simulated axes (step counting, ±20″ reducer periodic error twice per wave-generator turn, 12″ lost motion, encoder noise 5.4″ RMS), the real link framing between the two halves, the real Head model, and the real Alpaca, LX200, WebSocket and discovery servers. Start it, then point N.I.N.A. (Alpaca discovery), Stellarium (Telescope control → Meade LX200 → TCP localhost:4030), ConformU or the web page (http://localhost:8080) at it. Options: `--speed`, `--eq`, `--lat`, `--lon`, `--payload`, and since Phase 6 `--raw-encoder` (encoders without their map, for `cal.encoder`), `--soc` (battery at start) and `--data DIR` (keeps PEC tables, encoder maps and the fault log in that folder, the same `FileStore` code the head runs on LittleFS). It also answers `/startracker/v1/info`, `/startracker/v1/op` and `/api/update` (checks a bundle exactly as the head does, but does not replace itself).
 
-**Unit and integration tests: 29 of 29 pass** (`firmware/tests/unit_results.txt`).
+**Unit and integration tests: 33 of 33 pass** (`firmware/tests/unit_results.txt`; 29 from Phases 5–6, 4 factory-test tests added in Phase 8 on 6 Dec 2026, see the last rows).
 
 | Test | Result |
 |---|---|
@@ -378,6 +390,10 @@ Alpaca notes: RA/Dec are JNow (`EquatorialSystem` = topocentric); `AlignmentMode
 | Below-horizon go-to and payload roll limit refused | pass |
 | Battery at 4 % | pass: finishes, parks, roll at 0° |
 | Alpaca flow, LX200 Stellarium sequence, WebSocket API (in-process) | pass |
+| Factory test, new head (encoders not mapped): every step through the WebSocket API, prompts answered at once | pass: all 42 checked items within limits; 12.8 min of head time (calibration 7.1 min, range 3.0 min, lost motion 0.9 min, tracking 1.2 min); map residual 15.0 / 15.3 / 14.5″, lost motion 9.6 / 13.8 / 12.3″, tracking 5.5″ RMS; customer settings put back |
+| Factory test, altitude reducer with 60″ wind-up | fails at `lost_motion.alt` (59.0″ against 20″); the other axes pass |
+| Factory test, operator answers "no" at the LED step, roll encoder noise 30″ | fails: LED step and roll holding noise 23.6″ (limit 8″); azimuth and altitude pass |
+| Factory test refusals and abort | refused without a serial, with an unknown step, while tracking; abort mid-calibration stops the axes and restores the settings |
 
 **Protocol tests against the running simulator: 18 of 18 pass** (`firmware/tests/proto_results.md`): Alpaca discovery, connect, transaction IDs, synchronous slew (returns when finished, 0.01″ on target), error 0x401, axis rates, Rotator, HTTP 400 for unknown members; LX200 :GR/:GD formats, :Sr/:Sd, :MS refusal below the horizon, ACK; WebSocket upgrade, `config.get`, state events.
 

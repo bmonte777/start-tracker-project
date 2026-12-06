@@ -17,7 +17,7 @@ after(async () => { c.close(); await sim.stop(); });
 
 describe('connection', () => {
   test('hello reports API 1.1, the simulator, and every op the client knows', () => {
-    assert.equal(c.info.api, '1.1');
+    assert.equal(c.info.api, '1.2');
     assert.equal(c.info.platform, 'simulator');
     for (const op of Object.keys(OPS)) assert.ok(c.info.ops.includes(op), `head lacks ${op}`);
     assert.equal(c.conn, CONN.LIVE);
@@ -121,7 +121,7 @@ describe('queries added in 1.1', () => {
 
   test('update.status answers', async () => {
     const u = await c.updateStatus();
-    assert.equal(u.api, '1.1');
+    assert.equal(u.api, '1.2');
   });
 });
 

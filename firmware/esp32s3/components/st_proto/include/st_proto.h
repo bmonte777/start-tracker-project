@@ -5,6 +5,7 @@
 #include <string>
 #include "st_head.h"
 #include "st_services.h"
+#include "st_factory.h"
 
 namespace st {
 
@@ -61,9 +62,11 @@ public:
     // GET /startracker/v1/info: identity and where the apps connect (API 1.1)
     std::string info_json(int http_port, int alpaca_port, int lx200_port);
     Services &services() { return svc_; }
+    Factory &factory() { return fac_; }
 private:
     Head &head_;
     Services svc_;
+    Factory fac_;
     int64_t boot_us_ = 0;
     uint64_t event_seq() { int64_t n = (int64_t)(head_.now_s() * 1e6); if (!boot_us_ || n < boot_us_) boot_us_ = n; return (uint64_t)((n - boot_us_) / 200000) + 1; }   // one step per 200 ms of head time
 };

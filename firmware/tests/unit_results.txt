@@ -13,6 +13,36 @@ astro_refraction
   PASS
 astro_horizon_round_trip
   PASS
+factory_full_pass_new_head
+    final state passed 
+    results: 42 pass, 6 record
+      step power            1.1 s
+      step charge           2.0 s
+      step buttons          1.0 s
+      step display          1.0 s
+      step led              1.0 s
+      step port_b           1.0 s
+      step shutter          1.0 s
+      step radio            1.0 s
+      step encoders         5.9 s
+      step calibration    424.9 s
+      step range          180.6 s
+      step lost_motion     51.9 s
+      step tracking        70.3 s
+      step park            24.7 s
+      total 767.4 s (12.8 min), operator prompts answered at once
+    encoder map residual az/alt/roll 15.00 / 15.30 / 14.50"; raw p-p az 606"
+    lost motion az/alt/roll 9.6 / 13.8 / 12.3"; tracking RMS az 5.53" alt 5.45"; worst slew following az 68"
+  PASS
+factory_fails_a_reducer_with_too_much_lost_motion
+    final state failed, reason: lost_motion.alt; lost motion alt 59.0"
+  PASS
+factory_operator_says_no_and_noisy_encoder
+    final state failed, reason: led.operator: station test; roll noise 23.6"
+  PASS
+factory_refuses_and_aborts
+    after 30 s: step calibration
+  PASS
 link_crc16_check_value
   PASS
 link_round_trip_random_payloads
@@ -79,7 +109,7 @@ proto_lx200_stellarium_sequence
   PASS
 proto_websocket_api
     below-horizon goto -> {"v":1,"id":18,"ok":false,"err":{"code":"limit","msg":"altitude limit -10"}}
-    state event: 898 bytes
+    state event: 1120 bytes
   PASS
 
-29 passed, 0 failed
+33 passed, 0 failed

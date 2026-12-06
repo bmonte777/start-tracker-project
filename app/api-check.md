@@ -4,7 +4,7 @@
 
 | Check | Result | Detail |
 |---|---|---|
-| every op in models.js is handled by wsapi.cpp | pass | 43 ops |
+| every op in models.js is handled by wsapi.cpp | pass | 48 ops |
 | every op wsapi.cpp handles is known to the apps | pass |  |
 | hello's op list matches what wsapi.cpp handles | pass |  |
 | every op the client and screens send exists | pass | 42 ops used |

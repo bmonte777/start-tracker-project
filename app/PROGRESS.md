@@ -14,7 +14,7 @@ So a new chat can carry on. Brief: `docs/prompts/phase-6-prompt.md`. Document: `
 | 4 Firmware additions | API 1.1, D78 LittleFS storage (`st_proto/filestore.cpp`, `st_app/storage.cpp`), D79 gauge values; ESP32 builds in CI |
 | 5 Android | APK builds in CI; `stars11.bin` asset from the `deep-catalog` job |
 | 6 Windows | installer builds and passes its smoke test in CI; ASTAP (`astap.py`, Settings card) |
-| 7 Tests | node 40/40 (incl. `persist.test.mjs`), backend 36 (3 skipped on Linux), API check 47/47, firmware 29/29 and 18/18 |
+| 7 Tests | node 40/40 (incl. `persist.test.mjs`), backend 36 (3 skipped on Linux), API check 47/47, firmware 29/29 and 18/18; 6 Dec 2026: API 1.2 (`factory.*` in models.js), node 40/40, API check 47/47, firmware 33/33 |
 | 8 Release | `star-tracker-release` artifact |
 
 ## Tests (build the simulator first; `app/package.json` test script; backend: pytest in `app/windows/backend`)

@@ -117,7 +117,7 @@ The head keeps PEC tables, encoder maps and the fault log as files on LittleFS (
 
 ## 4. API 1.1 (designed with the firmware, D76)
 
-The full table is in `docs/05-firmware.md` section 6.2; the apps' models are `app/shared/models.js`. In short: `hello`, `limits.get`, `faults.get` / `faults.clear`, `health.get`, `pec.*` (status, record, stop, play, save, clear, get), `job.*` (start, pause, resume, stop, status, ack), `cal.status`, `cal.encoder.*` (start, apply, abort), `cal.balance`, `update.status`; `seq`, `job`, `pec`, `cal` in the state event; `GET /startracker/v1/info`, `POST /startracker/v1/op`, CORS; mDNS services; the BLE service UUID in the scan response.
+The full table is in `docs/05-firmware.md` section 6.2; the apps' models are `app/shared/models.js`. In short: `hello`, `limits.get`, `faults.get` / `faults.clear`, `health.get`, `pec.*` (status, record, stop, play, save, clear, get), `job.*` (start, pause, resume, stop, status, ack), `cal.status`, `cal.encoder.*` (start, apply, abort), `cal.balance`, `update.status`; since 1.2 (Phase 8) `factory.*` for the end-of-line station only; `seq`, `job`, `pec`, `cal` in the state event; `GET /startracker/v1/info`, `POST /startracker/v1/op`, CORS; mDNS services; the BLE service UUID in the scan response.
 
 **Where the code and the Phase 5 document disagreed (the code wins; reported here):**
 
