@@ -54,3 +54,28 @@ def pictures_dir():
     d = pics / "Canopus"
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def documents_dir():
+    """The user's Documents folder (follows OneDrive redirection on Windows)."""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            guid = ctypes.c_byte * 16
+            # FOLDERID_Documents {FDD39AD0-238F-46AF-ADB4-6C85480369C7}
+            fid = guid(*bytes.fromhex("d09ad3fd8f23af46adb46c85480369c7"))
+            p = ctypes.c_wchar_p()
+            if ctypes.windll.shell32.SHGetKnownFolderPath(fid, 0, None, ctypes.byref(p)) == 0:
+                d = Path(p.value)
+                ctypes.windll.ole32.CoTaskMemFree(p)
+                return d
+        except Exception:
+            pass
+    return Path.home() / "Documents"
+
+
+def factory_dir():
+    """Test-station reports (Phase 8): Documents\\Canopus\\Factory, one folder per serial. CANOPUS_FACTORY_DIR overrides (tests)."""
+    d = Path(os.environ.get("CANOPUS_FACTORY_DIR") or (documents_dir() / "Canopus" / "Factory"))
+    d.mkdir(parents=True, exist_ok=True)
+    return d

@@ -4,7 +4,8 @@
 //   Web + WS    http://localhost:8080   ws://localhost:8080/ws/v1   -> the apps (Phase 6), a test page
 // Options: --speed N (simulated seconds per real second), --lat --lon --elev, --eq (equatorial on the wedge),
 //          --payload 1..5, --raw-encoder (encoders without their map, for cal.encoder), --soc N (battery at start), --data DIR (keep PEC tables,
-//          encoder maps and the fault log in files there, as the head does in flash, D78), --http-port, --alpaca-port, --lx-port, --seconds S (run S simulated seconds and exit).
+//          encoder maps and the fault log in files there, as the head does in flash, D78), --http-port, --alpaca-port, --lx-port, --seconds S (run S simulated seconds and exit),
+//          --station (a simulated test-station operator: plugs the USB-C charger in when the factory test asks for it, Phase 8).
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -23,7 +24,7 @@ int main(int argc, char **argv)
 {
     double speed = 1.0, lat = 38.7223, lon = -9.1393, elev = 50, run_s = -1;   // default site: Lisbon
     int http_port = 8080, alpaca_port = 32323, lx_port = 4030, payload = 3;
-    bool eq = false, raw_enc = false;
+    bool eq = false, raw_enc = false, station = false;
     double soc0 = -1;
     std::string data_dir;
     for (int i = 1; i < argc; i++) {
@@ -42,6 +43,7 @@ int main(int argc, char **argv)
         else if (a == "--alpaca-port") alpaca_port = atoi(next());
         else if (a == "--lx-port") lx_port = atoi(next());
         else if (a == "--seconds") run_s = atof(next());
+        else if (a == "--station") station = true;
         else { printf("unknown option %s\n", a.c_str()); return 2; }
     }
     st::Settings s;
@@ -125,6 +127,16 @@ int main(int argc, char **argv)
             double step = std::fmin(want - simulated, 1.0);
             sim.advance(step);
             simulated += step;
+            if (station) {                               // the simulated operator at the test station
+                std::lock_guard<std::mutex> l(ws_mu);
+                cJSON *o = cJSON_CreateObject();
+                ws.factory().status_json(o);
+                cJSON *stp = cJSON_GetObjectItemCaseSensitive(o, "step"), *stt = cJSON_GetObjectItemCaseSensitive(o, "state");
+                bool running = cJSON_IsString(stt) && std::string(stt->valuestring) == "running";
+                if (running && cJSON_IsString(stp) && std::string(stp->valuestring) == "charge") sim.charger = true;
+                else if (!running) sim.charger = false;
+                cJSON_Delete(o);
+            }
         }
         if (run_s > 0 && simulated >= run_s) break;
     }

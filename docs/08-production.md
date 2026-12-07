@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-6 Dec 2026 · Bruno · Fifth instalment (D105–D107 applied: production ST-501 rev B and ST-315 rev D; assembly line and end-of-line test)
+7 Dec 2026 · Bruno · Sixth instalment (D108–D110 applied: station app, PEC run-in, equipment and pack RFQs, pack build plan, fixtures ST-9xx)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -26,6 +26,8 @@ No prices have been quoted to us yet. Every price below is either a list price w
 **6 Dec 2026 (fourth instalment).** Still nothing ordered, measured or quoted. Done since the third instalment: the production parts list and cost model (deliverable 11) and a proposal for the sealed USB-C sockets (D89, Q82). With today's list prices, the landed cost at 1,000 heads is **EUR 1,051** with component sets (case 1) and **EUR 1,260** with housed units (case 2). Case 1 is EUR 251 above the EUR 800 the working retail figure needs; the gap is almost all in the reducer component sets and their bearings, which no maker publishes. New questions Q82–Q84 are at the end of section "Production cost model".
 
 **6 Dec 2026, night (fifth instalment).** Still nothing ordered, measured or quoted. You approved Q82–Q84 (D105–D107). Done: the production mainboard **ST-501 rev B** with the sealed GCT USB4725 sockets (footprint, six parts moved, both sockets re-tracked, routed and checked: ERC clean, DRC 0 errors and 0 unconnected, all 17 power paths wide enough; fab files made on 7 Dec after you approved the routed-board picture: `hardware/electronics/fab/st-501-prod/`), the production bezel **ST-315 rev D** (openings, seal lands, plug recess; drawing), the TMC2209 number C2150710 in the P0 files and order plan (D106), and **deliverable 8, part 1**: the assembly line for you and one helper, the end-of-line test and a factory-test mode in the firmware, tested in the simulator. The timed labour (2.44 h per head at 500) is now in the cost model: landed **EUR 1,066** at 1,000 heads with component sets, **EUR 1,275** with housed units. You approved Q85–Q87 on 7 Dec (D108–D110): equipment list, packs built by us until 500, PEC trained at the factory.
+
+**7 Dec 2026 (sixth instalment).** Still nothing ordered, measured or quoted. You approved Q85–Q87 (D108–D110). Done, all in the simulator or on paper: the **station app** (a Factory test page in the Windows app: serial, prompts with Pass/Fail, live progress, report as JSON and PDF per serial, 62 × 36 mm serial label with a QR code); the **PEC run-in** in the factory test (D110, 30 min, all three axes at once); the **equipment RFQ** CAN-RFQ-002 (D108, one set EUR 3,986 excl. VAT at list prices); the **pack build plan** and the pack RFQ CAN-RFQ-003 to Jauch and AceOn (D109; our own pack EUR 35.68 at 500 heads); and **deliverable 7**, nine fixtures ST-901 to ST-921 cut from the product CAD, with drawings and STEP/STL (EUR 648). The end-of-line test now takes 42.5 min of head time, labour is 3.22 / 2.48 / 2.23 h per head and landed cost **EUR 1,424 / 1,191 / 1,068** at 100 / 500 / 1,000 heads with component sets. Two new questions, Q88 and Q89, are carried on as "pending approval" (section "Station app, equipment, packs and fixtures").
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -105,12 +107,13 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 
 **What the tiers do to the reducer cost (estimate).** The spec puts an LHT-17 at EUR 273 for one, EUR 241 at 100 and EUR 196 at 1,000: that is 88 % and 72 % of the single price. Laifual's published LSS tiers fall only to 80 % at 1,000. Applied to the spec's single prices (2 × EUR 273 + EUR 237 = EUR 783), the three reducers cost 783 × 0.80 = **EUR 626** at 1,000 heads against the spec's EUR 560: EUR 66 more per head. That is why Q67 matters.
 
-**RFQs to send** (folders in `hardware/production/rfq/`; reducers and battery pack written):
+**RFQs to send** (folders in `hardware/production/rfq/`; reducers, equipment and battery pack written and ready):
 
 | RFQ | Suppliers | Quantities | Acceptance |
 | --- | --- | --- | --- |
 | Hollow reducers, size 17 and 14, ratio 100: housed units and component sets | Laifual, Leaderdrive, [Honpine](https://www.directindustry.com/prod/suzhou-honpine-precision-industry-co-ltd/product-4614476-2802388.html), [KOFON](https://www.directindustry.com/prod/kofon-motion-group/product-181579-2483233.html), [Hansheng](https://www.directindustry.com/prod/hansheng-automation-dongguan-co-ltd/product-4605437-2740892.html), Goldgun | 100, 500, 1,000 sets | Periodic error ≤ ±20″ raw, repeatable within 3″; backlash ≤ 20″ (spec 4, T1, T2). Tightened to the P0 values when measured. One PE curve per unit |
-| Battery pack ST-050 (cells, spot welding, ST-602 fitted, pack test) | [CM Batteries](https://cmbatteries.com/?p=21097) (lists a 2S2P 21700 pack, small batches), [Shenzhen First Power](https://ejfirstpower.en.alibaba.com/videoshow.html?d_type=cv), [Aceon](https://www.aceongroup.com/custom-battery-packs/battery-pack-manufacturing/battery-pack-assembly/) (UK, small runs) | 100, 500, 1,000 | Capacity ≥ 4,850 mAh per cell pair, cell match, gauge learned, pack test log per serial |
+| Battery pack ST-050, CAN-RFQ-003 (7 Dec, D109: cells, spot welding, ST-602 fitted, gauge image, pack test; options A their cells / B our cells) | [Jauch Quartz](https://www.jauch.com/en-INT/consulting/battery_development) (Germany), [AceOn](https://www.aceongroup.com/custom-battery-packs/battery-pack-manufacturing/battery-pack-assembly/) (UK); reserves EDM Tech (Aveiro), Cell Pack Solutions (UK) | 500, 1,000 a year | Capacity ≥ 4,850 mAh per cell pair, cell match, gauge learned, pack test log per serial |
+| Line and test-station equipment, CAN-RFQ-002 (7 Dec, D108): 23 lines + 2 for 1,000 heads | Bechtle Portugal, Bürklin, RS Components, keenlab (welder) | one set | List prices with sources in `equipment-list.csv` |
 | Motors, pulleys, belts, clamp | StepperOnline, a pulley maker, Sunwayfoto (OEM DDC-60i) | 100, 500, 1,000 | Motor winding data within 10 % of datasheet; pulley run-out ≤ 0.03 mm |
 
 **How to send the reducer RFQ (point and click).** On Alibaba, open each supplier's store, click **Contact supplier**, and paste: *"Please quote hollow-shaft strain-wave gears, ratio 100, size 17 (2 per set) and size 14 (1 per set), both as housed units with crossed-roller bearing and as component sets (circular spline, flexspline, wave generator) for our own housing. Quantities 100, 500 and 1,000 sets. Please give unit price, MOQ, lead time, shipping to Portugal (DAP), the drawings and STEP models, and whether you can supply a measured transmission-error curve per unit."* Forward each reply to me here; do not pay anything.
@@ -125,7 +128,7 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 2. The production design is applied: D87 component sets with crossed-roller bearings (case 1) or housed units (case 2); D88 CNC cartridge housings, MJF body and tower, covers MJF at 100 and moulded at 1,000; D89 sealed USB-C (priced as the Q82 recommendation); D98 O-ring cord gaskets; heat-set inserts kept, because the body and tower stay MJF.
 3. Prices step with the quantity actually bought: quantity per head × heads (300 TMC2209 drivers at 100 heads, 3,000 at 1,000).
 4. Exchange rates are the ECB's of 4 Dec 2026: EUR 1 = USD 1.0801 = GBP 0.83413, so USD 1 = EUR 0.926 (the spec used 0.91).
-5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour since 6 Dec (night) comes from the deliverable 8 line model: 3.17 h at EUR 25 (100), 2.44 h at EUR 24 (500) and 2.19 h at EUR 22 (1,000) (it was the spec's 3 / 2 / 1.5 h). Each column is a separate run of that size, so its tooling is paid in full.
+5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour since 6 Dec (night) comes from the deliverable 8 line model: 3.22 h at EUR 25 (100), 2.48 h at EUR 24 (500) and 2.23 h at EUR 22 (1,000) (7 Dec: pack gauge programming added) (it was the spec's 3 / 2 / 1.5 h). Each column is a separate run of that size, so its tooling is paid in full.
 
 **Landed cost per head (EUR, before VAT; list prices and estimates, nothing quoted):**
 
@@ -134,11 +137,11 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 | Case 1 materials (component sets) | 1,144 | 965 | 890 |
 | of which the three sets + three bearings | 486 | 449 | 411 |
 | + scrap, freight, duty (11 %) and labour | 205 | 165 | 146 |
-| + tooling per head | 65 | 59 | 30 |
-| **Case 1 landed** | **1,414** | **1,189** | **1,066** |
-| **Case 2 landed (housed units)** | **1,707** | **1,440** | **1,275** |
+| + tooling per head | 74 | 61 | 31 |
+| **Case 1 landed** | **1,424** | **1,191** | **1,068** |
+| **Case 2 landed (housed units)** | **1,717** | **1,443** | **1,278** |
 
-Tooling: USD 7,000 of fixtures, board jigs and the test station at every volume (EUR 6,481), plus six aluminium moulds (USD 24,000) and a packaging die (EUR 800) from 500 heads: EUR 29,500 in all.
+Tooling (7 Dec): the line equipment at list prices (EUR 3,986, CAN-RFQ-002), the fixtures ST-9xx (EUR 648, deliverable 7) and the board jigs (USD 3,000, estimate) at every volume: EUR 7,411, where the spec guessed USD 7,000 (EUR 6,481). From 500 heads add six aluminium moulds (USD 24,000) and a packaging die (EUR 800); at 1,000 the electric torque driver (EUR 661).
 
 Case 1 materials by group at 1,000 heads: axis cartridges EUR 566, structure and covers EUR 209, electronics EUR 66, battery pack EUR 29, fasteners and seals EUR 15, accessories and packaging EUR 5.
 
@@ -256,17 +259,17 @@ Full plan: `hardware/production/assembly/assembly-line-plan.md` (stations, equip
 
 | Station | Who | Minutes per head (with 15 % allowance) |
 | --- | --- | --- |
-| S1 Kit check, 34 heat-set inserts, battery pack | helper | 20.9 (+ 90 min on the charger rack) |
+| S1 Kit check, 34 heat-set inserts, battery pack | helper | 23.2 (+ 90 min on the charger rack) |
 | S2 Three cartridges: component sets, belts, encoders | Bruno | 57.6 |
 | S3 Head mechanics: body, tower, arm, roll, wedge, harnesses | helper | 42.8 |
 | S4 Electronics, covers, firmware and serial | Bruno | 10.5 |
-| S5 End-of-line test | Bruno | 6.3 (+ 12.8 min the head runs alone) |
+| S5 End-of-line test | Bruno | 6.3 (+ 42.5 min the head runs alone, PEC run-in included) |
 | S6 Box and ship | helper | 8.0 |
-| **Total** | | **146 person-minutes: Bruno 74, helper 72** |
+| **Total** | | **149 person-minutes: Bruno 74, helper 74** |
 
 ![Line balance](img/08-line-balance.png)
 
-**Labour per head, now in the cost model:** 3.17 h at 100 heads (learning), 2.44 h at 500, 2.19 h at 1,000 (fixtures, electric torque driver). The spec guessed 3 / 2 / 1.5 h. The two people make 4.3, 5.6 and 6.3 heads a day at those paces: 23, 89 and 159 working days a year for 100, 500 and 1,000 heads. At 1,000 they are busy three days in four. 42 % of the operator time is driving the 201 screws, 127 of them in the cartridges and on the reducer outputs.
+**Labour per head, now in the cost model:** 3.22 h at 100 heads (learning), 2.48 h at 500, 2.23 h at 1,000 (fixtures, electric torque driver). The spec guessed 3 / 2 / 1.5 h. The two people make 4.3, 5.6 and 6.3 heads a day at those paces: 23, 89 and 159 working days a year for 100, 500 and 1,000 heads. At 1,000 they are busy three days in four. 42 % of the operator time is driving the 201 screws, 127 of them in the cartridges and on the reducer outputs.
 
 **End-of-line test.** The head tests itself. A factory-test mode is now part of the firmware (WebSocket API 1.2: `factory.start`, `factory.status`, `factory.confirm`, `factory.abort`, `factory.limits`; `docs/05-firmware.md` 6.3), driven by a station app on a laptop that shows the prompts and keeps one report per serial. Fourteen steps: power and rails, charger, six operator prompts (buttons, display, LED, port B, shutter, radio), encoder noise, the encoder map on all three axes, full travel at 8°/s, raw lost motion, 60 s of tracking, park. **12.8 min of head time, 6 min of operator time.** 24 limits, 11 of them pending P1 (encoder noise, map residual, non-linearity, following error, StallGuard, lost motion, tracking, cell balance); the table is in the plan and in `hardware/production/assembly/eol-limits.csv`, read from the firmware.
 
@@ -279,6 +282,78 @@ Tested in the simulator (33 of 33 firmware tests; app 40/40, API check 47/47, pr
 | Q85 | Station equipment: the list in the plan, section 2 (insert press, spot welder and cell tester, pack charger rack, two preset torque screwdrivers, arbor press, two test stands, laptop and label printer) | **Approved 7 Dec (D108):** approve the list; price it at an equipment RFQ next session; buy at the P2 gate, not now | The line times assume it; the cost model's EUR 6,481 fixtures-and-test-station line gets checked against real prices | None |
 | Q86 | Battery packs: build them ourselves (spot welding at S1) or buy finished packs from a pack assembler | **Approved 7 Dec (D109):** build them ourselves for P2 and the first 100; send an RFQ to two EU pack assemblers for 500 and up | The pack is 7 min of operator time per head (6 % of the line) plus a spot welder, a cell tester and the rack; a bought pack saves that at 1,000 heads if its price is right. Cells, board and shell stay our design either way | None: the pack stays tool-free and sealed (D13) |
 | Q87 | PEC: trained at the factory or by the customer with the app | **Approved 7 Dec (D110):** at the factory: an unattended 30 min run-in after the test, recording PEC on all three axes at once at a constant rate, saved on the head | The spec's tracking figures assume PEC trained on each head; the run-in also catches early failures. Needs a firmware change (PEC while jogging, three axes at once): next session if approved | None; the customer can still retrain it with the app |
+
+## Station app, equipment, packs and fixtures (deliverables 7, 8 part 2 and 9; 7 Dec 2026)
+
+Everything here ran in the simulator or exists on paper. Nothing has been ordered, built or run on a real head.
+
+**PEC run-in (D110).** A new last step, `pec`, in the firmware's factory test:
+
+1. The head leaves park, moves roll to the middle of its travel and altitude to 30°.
+2. All three axes run at the sidereal rate with PEC and the encoder correction off.
+3. It records two wave-generator turns (2 × 862 s), fits harmonics 1–12 per axis, then saves and plays the three tables.
+4. The head parks again.
+
+Limits per axis: `pec.pp` ≤ 60″ and `pec.noise_rms` ≤ 8″ (both pending P1, row 19); no new fault during the run-in; tables saved.
+
+In the simulator a 40″ reducer reads 39.9–41.4″ p-p, and the fit leaves about 1.3″. A roll reducer at 90″ fails. With the correction off, PEC takes azimuth tracking from 14.3″ to 1.7″ RMS. With the correction on, the simulator shows no gain, because the 5 Hz loop already holds about 2″. The real gain is measured on P1.
+
+Fixing this test found a motion-core bug: the encoder correction was undoing PEC. It is fixed (`docs/05-firmware.md` 6.3). The firmware tests now pass 35 of 35. The end-of-line test takes 42.5 min of head time, but only 6 min of the operator's time.
+
+**Station app (deliverable 8 part 2).** A Factory test page in the Windows app (`app/ui/screens/factory.js`; shared code `app/shared/factory.js`). It shows on Windows, or with `?station=1`, and has the Day/Night/Red switch. On the page:
+
+- Serial number, operator and run preset: full test, re-test after a mechanical fix, or without the PEC run-in.
+- Live progress with time left, and the operator prompts with Pass/Fail buttons (keys P and F).
+- The results table and the step list.
+
+When the test ends, the page saves the report as JSON and PDF in Documents\Canopus factory, adds a line to `factory-log.csv`, and prints the serial label: 62 × 36 mm on 36 mm laminated tape, with a QR code. The PDF and QR writers are our own, with no libraries.
+
+Tests: node 47/47 (7 new) and Windows backend 39 passed with 3 skipped (6 new). In Chromium against the simulator the full test passed, the report printed on 2 pages and the label's QR code decoded. Samples: `hardware/production/assembly/station/`.
+
+**Equipment RFQ CAN-RFQ-002 (D108).** 23 lines for one pilot-line set, plus 2 for the 1,000-head pace. List prices were read on 7 Dec 2026, each with its shop link: **EUR 3,986 excl. VAT** (EUR 4,903 with VAT), plus EUR 661 for the electric torque driver later. EUR 1,478 of it rests on search results or estimates, mostly the torque checker (EUR 1,058). Send it to Bechtle Portugal, Bürklin, RS and keenlab; the steps are in the folder's README. It is now a tooling line of its own in the cost model.
+
+**Battery packs (D109).** `hardware/production/packs/pack-build-plan.md` has 10 steps:
+
+1. Cell check per lot.
+2. Match the four cells: 10 mV and 10 % apart at most.
+3. Load the welding nest ST-921.
+4. Weld 16 strips.
+5. Peel test once per session.
+6. Solder the board.
+7. Gauge golden image, calibration and seal (TI SLUA743 or BQ-PRODUCTION-SW).
+8. Close the pack.
+9. Charge to 7.70 V and read the gauge.
+10. Label and record.
+
+It takes 9.1 operator minutes per pack. The gauge step is new and adds 2.3 min per head to the line. The plan also has a record sheet per pack.
+
+Own pack cost: EUR 50.18 / 35.68 / 32.12 at 100 / 500 / 1,000 heads. A bought pack has to come in under EUR 22.48 / 20.44 delivered with the assembler's cells, or EUR 5.18 / 4.37 with ours, because our board and shell are supplied to the assembler either way. Our labour is only EUR 3–4 a pack, so our own line will probably stay cheaper.
+
+RFQ CAN-RFQ-003 goes to Jauch Quartz (Germany: small series built in Germany, UN 38.3 in its own lab) and AceOn (UK: no strict minimum order). Reserves are EDM Tech (Aveiro) and Cell Pack Solutions. CM Batteries was dropped: it lists no factory.
+
+**Fixtures ST-9xx (deliverable 7).** Made in build123d (`tools/production/fixtures.py`, `hardware/production/fixtures/`):
+
+| Fixture | What it is | Made in |
+|---|---|---|
+| ST-901, ST-902 | Cartridge assembly nests | 6061 |
+| ST-903 (×2) | Test-stand plates: two wedge dowels and a 3/8″-16 stud | 6061 |
+| ST-904 + ST-905 | Payload dummy: an Arca-type rail with a sliding 3.8 kg mass, giving up to 1.2 N·m of unbalance | 6061 rail, 304 mass |
+| ST-911–913 | Three insert-press nests, for the body (two positions) and the tower | MJF PA12 |
+| ST-921 | Pack welding nest | MJF PA12 |
+| ST-922 | Pack blade adapter (specification only) | — |
+
+The nests are cut from the product CAD: the part is swept upward, with 0.4 mm side clearance. A fit check confirms that each part sits in its nest with no overlap and rests on it.
+
+Price: EUR 648. The MJF parts are priced by weight; the CNC parts are estimates until the JLCCNC quote. The cartridge-nest pockets come from the P1 housing: re-cut them from the CNC housing drawing (deliverable 2) before ordering.
+
+**Effect on cost.** Labour is 3.22 / 2.48 / 2.23 h per head. One-off line cost at 100 heads is EUR 7,411: equipment EUR 3,986, fixtures EUR 648, board jigs EUR 2,777 (estimate). Landed cost per head with component sets is **EUR 1,424 / 1,191 / 1,068** at 100 / 500 / 1,000 heads, against 1,414 / 1,189 / 1,066 before.
+
+**Questions (batched; recommended answer first, carried on as "pending approval").**
+
+| # | Question | Recommendation | Why | Customer-handled parts (D13) |
+| --- | --- | --- | --- | --- |
+| Q88 | The end-of-line test runs with no payload. Add a loaded sample check with the payload dummy ST-904/905? | **Yes, pending approval:** 1 head in 25 at P2 and the first 100 (1 in 50 after that if all pass): the dummy at +30 mm, `cal.balance` must read the offset, and 10 min of tracking stays under the tracking limit. The dummy is also used in the P2 type tests | Clamp, torque margin and balance reading are only tested loaded. It costs 1 min of operator time and about 15 min on the stand for each head checked | None |
+| Q89 | Serial numbers and labels | **Pending approval:** heads `CAN-<batch>-<nnnn>` (batch `P2` for the pilot, then year and month, e.g. `CAN-2701-0042`); packs `CANPK-<batch>-<nnnn>`, packed in the box of the head with the same number; labels 62 × 36 mm, black on white laminated 36 mm tape (Brother TZe-261), serial and QR code. As built in the station app | The station app, the reports, the pack record and the label printer all need one format before P2 | None: the labels are under the head and on the pack |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -333,7 +408,7 @@ The full report, with every contributor and its source, is `hardware/production/
 
 ## Numbers pending P1
 
-Eighteen numbers in this phase wait on Phase 7. Each row says which measurement or order fills it and what it changes here.
+Nineteen numbers in this phase wait on Phase 7. Each row says which measurement or order fills it and what it changes here.
 
 | # | Number waiting | Filled by | What it sets in Phase 8 |
 | --- | --- | --- | --- |
@@ -355,6 +430,7 @@ Eighteen numbers in this phase wait on Phase 7. Each row says which measurement 
 | 16 | Assembly time per step | P1 build | Labour cost per head and the station plan |
 | 17 | Real CNC, MJF and board prices | P0 and P1 orders | Calibrates every estimate in the cost model |
 | 18 | Laifual input-side drawing | Laifual reply (D85) | ST-205 and the cartridge housings in the CAD revision |
+| 19 | Raw periodic error per axis and what PEC gains with the encoder loop on | P0 M6 (T3), P1 (T4) | PEC run-in limits `pec.pp` ≤ 60″ and `pec.noise_rms` ≤ 8″; whether the run-in stays 30 min |
 
 IPX4 (T12) is a P2 test by plan, so it is not on this list.
 
@@ -367,16 +443,16 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105, 6 Dec): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), ST-315 rev D drawn | Your approval of the routed-board picture, then the rev B fab files |
+| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn | Board test jigs (pogo-pin) with deliverable 2 |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
-| 6 RFQ folders and quote guides | Folders made; reducer and pack packages written | CAD revisions for the made parts |
-| 7 Tooling and fixtures (ST-9xx) | Not started | CAD revisions |
-| 8 Assembly line, end-of-line test, factory-test firmware | Part 1 done (6 Dec): line plan, timings in the cost model, factory-test mode in the firmware with 4 simulator tests. Part 2: station app, equipment RFQ (D108), PEC run-in (D110), pack plan (D109) | P1 build times; 11 limits pending P1 |
-| 9 Pack production | Assemblers found, RFQ written | Quotes |
+| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002 and packs CAN-RFQ-003 written and ready to send | CAD revisions for the made parts |
+| 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
+| 8 Assembly line, end-of-line test, factory-test firmware | Done on paper and in the simulator (7 Dec): line plan rev B, factory-test mode with the PEC run-in (6 firmware tests), station app (7 node + 6 backend tests), equipment RFQ | P1 build times; 13 limits pending P1; Q88–Q89 |
+| 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Not started | — |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Not started | P1 report |
-| 13 Phase 8 report | This doc, fifth instalment | All of the above |
+| 13 Phase 8 report | This doc, sixth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -385,11 +461,13 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q73–Q76 (approved 24 Nov: D93–D99).
 - [ ] Carry on with the Phase 7 wave-1 orders: TPS25751DREFR first (0 in stock everywhere on 6 Dec: buy the day any franchised stock appears), then the Laifual quote. ST-303 for P0 goes in as drawn (D93); for P1 order `hardware/fab/cnc/ST-303.step` + `.pdf` rev D and ST-313 rev D.
 - [x] Answer Q82–Q84 (approved 6 Dec: D105–D107).
-- [ ] Look at the routed production board (`docs/img/08-st501-prod-board.png`, `08-st501-prod-usbc.png`) and approve it, so I make its fab files.
+- [x] Approve the routed production board (approved 7 Dec; fab files in `hardware/electronics/fab/st-501-prod/`).
 - [x] Answer Q85–Q87 (approved 7 Dec, D108–D110).
+- [ ] Answer Q88–Q89 (loaded sample check with the payload dummy; serial-number and label format).
+- [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
 
-**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night); ST-501 rev B fab files made and Q85–Q87 approved (7 Dec, D108–D110); next deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive.
+**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night); ST-501 rev B fab files made and Q85–Q87 approved (7 Dec, D108–D110); next deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive. Sixth instalment (7 Dec): station app, PEC run-in, equipment RFQ CAN-RFQ-002, pack build plan and CAN-RFQ-003, fixtures ST-9xx (deliverable 7); next: `docs/prompts/phase-8-continue-6-prompt.md`.
 
 ## Sources
 

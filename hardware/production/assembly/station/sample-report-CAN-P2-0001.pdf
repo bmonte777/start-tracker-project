@@ -1,0 +1,459 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 15807 >>
+stream
+BT /F2 9 Tf 0.33 0.33 0.33 rg 42.52 790.87 Td (CANOPUS \267 END-OF-LINE TEST REPORT) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 459.21 790.87 Td (CAN-P2-0001 \267 page 1) Tj ET
+0.3 w 0.6 0.6 0.6 RG 42.52 783.78 m 552.76 783.78 l S
+BT /F2 24 Tf 0 0 0 rg 42.52 734.17 Td (CAN-P2-0001) Tj ET
+0.12 0.48 0.24 rg 425.2 725.67 127.56 42.52 re f
+BT /F2 18 Tf 1 1 1 rg 463.52 737.01 Td (PASS) Tj ET
+BT /F1 9.5 Tf 0.33 0.33 0.33 rg 42.52 708.66 Td (Finished) Tj ET
+BT /F1 9.5 Tf 0 0 0 rg 150.24 708.66 Td (2026-12-07 08:20:09+00:00) Tj ET
+BT /F1 9.5 Tf 0.33 0.33 0.33 rg 42.52 693.92 Td (Started) Tj ET
+BT /F1 9.5 Tf 0 0 0 rg 150.24 693.92 Td (2026-12-07 08:19:21+00:00) Tj ET
+BT /F1 9.5 Tf 0.33 0.33 0.33 rg 42.52 679.18 Td (Head time) Tj ET
+BT /F1 9.5 Tf 0 0 0 rg 150.24 679.18 Td (47.8 min) Tj ET
+BT /F1 9.5 Tf 0.33 0.33 0.33 rg 42.52 664.44 Td (Station / operator) Tj ET
+BT /F1 9.5 Tf 0 0 0 rg 150.24 664.44 Td (S5-A / BM) Tj ET
+BT /F1 9.5 Tf 0.33 0.33 0.33 rg 42.52 649.7 Td (Firmware / API) Tj ET
+BT /F1 9.5 Tf 0 0 0 rg 150.24 649.7 Td (0.2.0 / 1.2 \(simulator\)) Tj ET
+BT /F1 9.5 Tf 0.33 0.33 0.33 rg 42.52 634.96 Td (Items) Tj ET
+BT /F1 9.5 Tf 0 0 0 rg 150.24 634.96 Td (50 pass, 0 fail, 6 recorded; 27 on limits pending P1 \(*\)) Tj ET
+BT /F2 11 Tf 0 0 0 rg 42.52 611.72 Td (Steps) Tj ET
+BT /F1 9 Tf 0 0 0 rg 42.52 597.54 Td (\225  Power and rails) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 183.58 597.54 Td (1 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 212.6 597.54 Td (\225  USB-C charger) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 353.66 597.54 Td (2 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 382.68 597.54 Td (\225  Buttons) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 518.74 597.54 Td (33 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 42.52 584.5 Td (\225  Display) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 178.58 584.5 Td (44 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 212.6 584.5 Td (\225  Status LED) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 348.66 584.5 Td (63 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 382.68 584.5 Td (\225  Port B load) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 518.74 584.5 Td (63 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 42.52 571.46 Td (\225  Shutter port) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 178.58 571.46 Td (62 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 212.6 571.46 Td (\225  Wi-Fi and BLE) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 348.66 571.46 Td (63 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 382.68 571.46 Td (\225  Encoder noise) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 523.74 571.46 Td (6 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 42.52 558.43 Td (\225  Encoder map) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 166.08 558.43 Td (7.1 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 212.6 558.43 Td (\225  Full travel) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 336.16 558.43 Td (3.0 min) Tj ET
+BT /F1 9 Tf 0 0 0 rg 382.68 558.43 Td (\225  Lost motion) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 518.74 558.43 Td (52 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 42.52 545.39 Td (\225  Tracking) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 178.58 545.39 Td (70 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 212.6 545.39 Td (\225  Park) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 348.66 545.39 Td (25 s) Tj ET
+BT /F1 9 Tf 0 0 0 rg 382.68 545.39 Td (\225  PEC run-in) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 501.23 545.39 Td (29.7 min) Tj ET
+BT /F2 11 Tf 0 0 0 rg 42.52 521.01 Td (Results) Tj ET
+0.93 0.93 0.93 rg 42.52 502.87 510.24 14.17 re f
+BT /F2 8.5 Tf 0 0 0 rg 45.35 506.83 Td (Step) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 119.06 506.83 Td (Item) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 255.12 506.83 Td (Value) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 345.83 506.83 Td (Pass band) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 442.2 506.83 Td (Verdict) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 498.9 506.83 Td (Note) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 45.35 492.66 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 492.66 Td (pack_v) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 492.66 Td (8.04 V) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 492.66 Td (6.4 \226 8.45 V) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 492.66 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 489.26 m 552.76 489.26 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 479.62 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 479.62 Td (gauge) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 479.62 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 479.62 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 479.62 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 476.22 m 552.76 476.22 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 466.58 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 466.58 Td (cell_dv *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 466.58 Td (0.01 V) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 466.58 Td (<= 0.03 V) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 466.58 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 463.18 m 552.76 463.18 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 453.54 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 453.54 Td (link) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 453.54 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 453.54 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 453.54 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 450.14 m 552.76 450.14 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 440.5 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 440.5 Td (motion_faults) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 440.5 Td (0.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 440.5 Td (= 0) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 440.5 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 437.1 m 552.76 437.1 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 427.46 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 427.46 Td (vmot_10) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 427.46 Td (10.04 V) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 427.46 Td (9.5 \226 10.5 V) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 427.46 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 424.06 m 552.76 424.06 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 414.43 Td (Power and rails) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 414.43 Td (pack_temp) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 414.43 Td (20.00\260C) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 414.43 Td (5 \226 40\260C) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 414.43 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 411.02 m 552.76 411.02 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 401.39 Td (USB-C charger) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 401.39 Td (detect_s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 401.39 Td (1.70 s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 401.39 Td (<= 60 s) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 401.39 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 397.98 m 552.76 397.98 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 388.35 Td (Buttons) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 388.35 Td (operator) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 388.35 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 388.35 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 388.35 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 384.94 m 552.76 384.94 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 375.31 Td (Display) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 375.31 Td (operator) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 375.31 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 375.31 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 375.31 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 371.91 m 552.76 371.91 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 362.27 Td (Status LED) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 362.27 Td (operator) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 362.27 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 362.27 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 362.27 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 358.87 m 552.76 358.87 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 349.23 Td (Port B load) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 349.23 Td (operator) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 349.23 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 349.23 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 349.23 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 345.83 m 552.76 345.83 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 336.19 Td (Shutter port) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 336.19 Td (operator) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 336.19 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 336.19 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 336.19 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 332.79 m 552.76 332.79 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 323.15 Td (Wi-Fi and BLE) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 323.15 Td (operator) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 323.15 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 323.15 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 323.15 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 319.75 m 552.76 319.75 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 310.11 Td (Encoder noise) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 310.11 Td (flags) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 310.11 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 310.11 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 310.11 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 306.71 m 552.76 306.71 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 297.07 Td (Encoder noise) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 297.07 Td (az.noise_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 297.07 Td (5.18") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 297.07 Td (<= 8") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 297.07 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 293.67 m 552.76 293.67 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 284.03 Td (Encoder noise) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 284.03 Td (alt.noise_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 284.03 Td (5.91") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 284.03 Td (<= 8") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 284.03 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 280.63 m 552.76 280.63 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 270.99 Td (Encoder noise) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 270.99 Td (roll.noise_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 270.99 Td (4.86") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 270.99 Td (<= 8") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 270.99 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 267.59 m 552.76 267.59 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 257.95 Td (Encoder map) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 257.95 Td (az.after_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 257.95 Td (15.20") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 257.95 Td (<= 20") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 257.95 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 254.55 m 552.76 254.55 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 244.91 Td (Encoder map) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 244.91 Td (az.raw_pp *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 244.91 Td (599.70") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 244.91 Td (<= 1100") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 244.91 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 241.51 m 552.76 241.51 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 231.87 Td (Encoder map) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 231.87 Td (alt.after_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 231.87 Td (15.20") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 231.87 Td (<= 20") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 231.87 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 228.47 m 552.76 228.47 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 218.83 Td (Encoder map) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 218.83 Td (alt.raw_pp *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 218.83 Td (161.50") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 218.83 Td (<= 1100") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 218.83 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 215.43 m 552.76 215.43 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 205.8 Td (Encoder map) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 205.8 Td (roll.after_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 205.8 Td (14.90") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 205.8 Td (<= 20") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 205.8 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 202.39 m 552.76 202.39 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 192.76 Td (Encoder map) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 192.76 Td (roll.raw_pp *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 192.76 Td (583.10") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 192.76 Td (<= 1100") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 192.76 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 189.35 m 552.76 189.35 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 179.72 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 179.72 Td (az.travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 179.72 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 179.72 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 179.72 Td (PASS) Tj ET
+BT /F1 7.5 Tf 0.33 0.33 0.33 rg 498.9 179.72 Td (deg 360) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 176.31 m 552.76 176.31 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 166.68 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 166.68 Td (az.follow_max *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 166.68 Td (79.40") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 166.68 Td (<= 120") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 166.68 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 163.28 m 552.76 163.28 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 153.64 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 153.64 Td (az.vmot_16) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 153.64 Td (16.04 V) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 153.64 Td (15.2 \226 16.8 V) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 153.64 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 150.24 m 552.76 150.24 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 140.6 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 140.6 Td (az.faults) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 140.6 Td (0.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 140.6 Td (= 0) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 140.6 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 137.2 m 552.76 137.2 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 127.56 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 127.56 Td (az.load_min *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 127.56 Td (300.00 SG) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 127.56 Td (\227) Tj ET
+BT /F1 8.5 Tf 0.33 0.33 0.33 rg 442.2 127.56 Td (RECORD) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 124.16 m 552.76 124.16 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 114.52 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 114.52 Td (az.slew_s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 114.52 Td (94.80 s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 114.52 Td (\227) Tj ET
+BT /F1 8.5 Tf 0.33 0.33 0.33 rg 442.2 114.52 Td (RECORD) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 111.12 m 552.76 111.12 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 101.48 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 101.48 Td (alt.travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 101.48 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 101.48 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 101.48 Td (PASS) Tj ET
+BT /F1 7.5 Tf 0.33 0.33 0.33 rg 498.9 101.48 Td (deg 97) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 98.08 m 552.76 98.08 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 88.44 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 88.44 Td (alt.follow_max *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 88.44 Td (68.46") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 88.44 Td (<= 120") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 88.44 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 85.04 m 552.76 85.04 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 75.4 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 75.4 Td (alt.vmot_16) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 75.4 Td (16.04 V) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 75.4 Td (15.2 \226 16.8 V) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 75.4 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 72 m 552.76 72 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 62.36 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 62.36 Td (alt.faults) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 62.36 Td (0.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 62.36 Td (= 0) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 62.36 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 58.96 m 552.76 58.96 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 49.32 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 49.32 Td (alt.load_min *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 49.32 Td (300.00 SG) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 49.32 Td (\227) Tj ET
+BT /F1 8.5 Tf 0.33 0.33 0.33 rg 442.2 49.32 Td (RECORD) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 45.92 m 552.76 45.92 l S
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 8287 >>
+stream
+BT /F2 9 Tf 0.33 0.33 0.33 rg 42.52 790.87 Td (CANOPUS \267 END-OF-LINE TEST REPORT) Tj ET
+BT /F1 9 Tf 0.33 0.33 0.33 rg 459.21 790.87 Td (CAN-P2-0001 \267 page 2) Tj ET
+0.3 w 0.6 0.6 0.6 RG 42.52 783.78 m 552.76 783.78 l S
+BT /F2 11 Tf 0 0 0 rg 42.52 762.52 Td (Results) Tj ET
+0.93 0.93 0.93 rg 42.52 744.38 510.24 14.17 re f
+BT /F2 8.5 Tf 0 0 0 rg 45.35 748.35 Td (Step) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 119.06 748.35 Td (Item) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 255.12 748.35 Td (Value) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 345.83 748.35 Td (Pass band) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 442.2 748.35 Td (Verdict) Tj ET
+BT /F2 8.5 Tf 0 0 0 rg 498.9 748.35 Td (Note) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 45.35 734.17 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 734.17 Td (alt.slew_s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 734.17 Td (29.00 s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 734.17 Td (\227) Tj ET
+BT /F1 8.5 Tf 0.33 0.33 0.33 rg 442.2 734.17 Td (RECORD) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 730.77 m 552.76 730.77 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 721.13 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 721.13 Td (roll.travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 721.13 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 721.13 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 721.13 Td (PASS) Tj ET
+BT /F1 7.5 Tf 0.33 0.33 0.33 rg 498.9 721.13 Td (deg 178) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 717.73 m 552.76 717.73 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 708.09 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 708.09 Td (roll.follow_max *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 708.09 Td (78.88") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 708.09 Td (<= 120") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 708.09 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 704.69 m 552.76 704.69 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 695.06 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 695.06 Td (roll.vmot_16) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 695.06 Td (16.04 V) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 695.06 Td (15.2 \226 16.8 V) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 695.06 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 691.65 m 552.76 691.65 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 682.02 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 682.02 Td (roll.faults) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 682.02 Td (0.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 682.02 Td (= 0) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 682.02 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 678.61 m 552.76 678.61 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 668.98 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 668.98 Td (roll.load_min *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 668.98 Td (300.00 SG) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 668.98 Td (\227) Tj ET
+BT /F1 8.5 Tf 0.33 0.33 0.33 rg 442.2 668.98 Td (RECORD) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 665.57 m 552.76 665.57 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 655.94 Td (Full travel) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 655.94 Td (roll.slew_s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 655.94 Td (49.00 s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 655.94 Td (\227) Tj ET
+BT /F1 8.5 Tf 0.33 0.33 0.33 rg 442.2 655.94 Td (RECORD) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 652.54 m 552.76 652.54 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 642.9 Td (Lost motion) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 642.9 Td (az *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 642.9 Td (12.77") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 642.9 Td (<= 20") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 642.9 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 639.5 m 552.76 639.5 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 629.86 Td (Lost motion) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 629.86 Td (alt *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 629.86 Td (13.51") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 629.86 Td (<= 20") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 629.86 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 626.46 m 552.76 626.46 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 616.82 Td (Lost motion) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 616.82 Td (roll *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 616.82 Td (13.50") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 616.82 Td (<= 35") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 616.82 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 613.42 m 552.76 613.42 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 603.78 Td (Tracking) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 603.78 Td (rms_az *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 603.78 Td (5.68") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 603.78 Td (<= 15") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 603.78 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 600.38 m 552.76 600.38 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 590.74 Td (Tracking) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 590.74 Td (rms_alt *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 590.74 Td (5.54") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 590.74 Td (<= 15") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 590.74 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 587.34 m 552.76 587.34 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 577.7 Td (Park) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 577.7 Td (time_s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 577.7 Td (24.60 s) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 577.7 Td (<= 120 s) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 577.7 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 574.3 m 552.76 574.3 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 564.66 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 564.66 Td (faults) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 564.66 Td (0.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 564.66 Td (= 0) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 564.66 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 561.26 m 552.76 561.26 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 551.62 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 551.62 Td (az.pp *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 551.62 Td (41.06") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 551.62 Td (<= 60") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 551.62 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 548.22 m 552.76 548.22 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 538.58 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 538.58 Td (az.noise_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 538.58 Td (1.38") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 538.58 Td (<= 8") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 538.58 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 535.18 m 552.76 535.18 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 525.54 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 525.54 Td (alt.pp *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 525.54 Td (41.37") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 525.54 Td (<= 60") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 525.54 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 522.14 m 552.76 522.14 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 512.5 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 512.5 Td (alt.noise_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 512.5 Td (1.37") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 512.5 Td (<= 8") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 512.5 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 509.1 m 552.76 509.1 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 499.46 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 499.46 Td (roll.pp *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 499.46 Td (40.45") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 499.46 Td (<= 60") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 499.46 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 496.06 m 552.76 496.06 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 486.43 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 486.43 Td (roll.noise_rms *) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 486.43 Td (1.32") Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 486.43 Td (<= 8") Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 486.43 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 483.02 m 552.76 483.02 l S
+BT /F1 8.5 Tf 0 0 0 rg 45.35 473.39 Td (PEC run-in) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 119.06 473.39 Td (saved) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 255.12 473.39 Td (1.00) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 345.83 473.39 Td (= 1) Tj ET
+BT /F1 8.5 Tf 0.12 0.48 0.24 rg 442.2 473.39 Td (PASS) Tj ET
+0.15 w 0.87 0.87 0.87 RG 42.52 469.98 m 552.76 469.98 l S
+BT /F1 7.5 Tf 0.33 0.33 0.33 rg 42.52 449.01 Td (* Working limit until the P0/P1 measurements set it \(docs/08-production.md, "Numbers pending P1"\).) Tj ET
+BT /F1 7.5 Tf 0.33 0.33 0.33 rg 42.52 437.67 Td (Report kept against the serial number with its JSON twin. Limits and steps: hardware/production/assembly/assembly-line-plan.md.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Title (Canopus end-of-line test CAN-P2-0001) /Producer (Canopus station app) /CreationDate (D:20261207082009Z) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000016186 00000 n 
+0000016328 00000 n 
+0000024667 00000 n 
+0000024809 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+24942
+%%EOF

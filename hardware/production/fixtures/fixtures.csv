@@ -1,0 +1,11 @@
+id,name,station,qty,material,process,size_mm,mass_kg,unit_usd,unit_basis,line_eur,features,spec
+ST-901,"Cartridge assembly nest, size 17",S2,1,Aluminium 6061-T6,"JLCCNC, 3-axis",120 x 158 x 32,1.209,75.0,est (JLCCNC instant quote to confirm),69.44,4,
+ST-902,"Cartridge assembly nest, size 14",S2,1,Aluminium 6061-T6,"JLCCNC, 3-axis",129 x 162 x 32,1.466,70.0,est (JLCCNC instant quote to confirm),64.81,4,
+ST-903,Test-stand base plate,S5,2,Aluminium 6061-T6,"JLCCNC, 3-axis",200 x 200 x 10,1.071,40.0,est (JLCCNC instant quote to confirm),74.06,5,
+ST-904,Payload dummy rail (Arca-type),"S5, type tests",1,Aluminium 6061-T6,"JLCCNC, 3-axis",160 x 38 x 10,0.133,30.0,est (JLCCNC instant quote to confirm),27.77,4,
+ST-905,Payload dummy mass,"S5, type tests",1,Stainless steel 304,JLCCNC (or a local steel block),100 x 80 x 60,3.804,45.0,est (JLCCNC instant quote to confirm),41.66,1,
+ST-911,"Insert-press nest, body, top face up",S1,1,MJF PA12 (JLC3DP),JLC3DP MJF PA12,232 x 170 x 18,0.429,118.02,MJF g x USD 0.275,109.26,1,
+ST-912,"Insert-press nest, body, bezel face up",S1,1,MJF PA12 (JLC3DP),JLC3DP MJF PA12,105 x 170 x 31,0.353,97.14,MJF g x USD 0.275,89.93,1,
+ST-913,"Insert-press nest, tower, wall face up",S1,1,MJF PA12 (JLC3DP),JLC3DP MJF PA12,168 x 166 x 26,0.556,152.88,MJF g x USD 0.275,141.54,1,
+ST-921,Pack welding nest,S1,1,MJF PA12 (JLC3DP),JLC3DP MJF PA12,76 x 76 x 16,0.061,16.9,MJF g x USD 0.275,15.64,5,
+ST-922,Pack blade adapter,S1,1,—,specification,—,,15.0,est,13.89,0,"One head-side blade connector ST-609 in a printed holder; SMBus (SMBC, SMBD, GND) to the EV2400 and PACK+/- to 4 mm sockets for the charger rack and the USB load. Drawn when ST-609 has a part number (Amphenol class, est)."

@@ -1,0 +1,18 @@
+Subject: RFQ CAN-RFQ-003 - 2S2P 21700 battery pack (Molicel P50B, own BMS board and shell), 500-1,000 a year (Canopus)
+
+Hello,
+
+We make Canopus, a battery-powered camera head, in Portugal. Its swappable battery is a 2S2P pack of four Molicel
+INR21700-P50B cells with our own gauge board (TI BQ40Z50-R2) in our own sealed shell, 72 Wh.
+
+We are looking for an assembler from 500 packs a year (then 1,000), called off in lots of 100: cell sorting, spot
+welding, soldering our board, loading our gauge image and calibrating, closing, end-of-line test and charge to
+storage voltage. We would like a price with your cells (option A) and with our cells (option B), 10 samples, and the
+UN 38.3 test for the pack.
+
+The attached PDF gives the details and questions, the Excel form is for your prices and the zip holds the drawings
+and STEP files. We buy as a business with an EU VAT number.
+
+Reply by 22 January 2027 if possible. Thank you.
+
+Canopus

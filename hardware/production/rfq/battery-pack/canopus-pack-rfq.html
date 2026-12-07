@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canopus — Request for quotation CAN-RFQ-003: 2S2P 21700 battery pack</title><style>
+:root{--bg:#ffffff;--ink:#0B1020;--mute:#4a5068;--line:#d9d4c8;--accent:#E8A23A;--panel:#f6f3ec;--rot:#c9d3e6;--fix:#e8dcc2;--seal:#E8A23A}
+:root[data-theme=night]{--bg:#000;--ink:#FF3B30;--mute:#FF3B30;--line:#5a1410;--accent:#FF3B30;--panel:#000;--rot:#2a0806;--fix:#140403;--seal:#FF3B30}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:28px 28px 40px}
+h1,h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;line-height:1.2}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
+.meta{color:var(--mute);font-size:13px}
+.meta b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:var(--panel)}
+.small{font-size:12px;color:var(--mute)}
+.box{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:6px}
+svg{width:100%;max-width:640px;height:auto;display:block;margin:6px 0}
+svg text{font:11px sans-serif;fill:var(--ink)}
+svg .rot{fill:var(--rot);stroke:var(--ink);stroke-width:1}
+svg .fix{fill:var(--fix);stroke:var(--ink);stroke-width:1}
+svg .seal{fill:var(--seal)}
+svg .axis{stroke:var(--ink);stroke-dasharray:6 3 1 3;stroke-width:.8}
+svg .lead{stroke:var(--mute);stroke-width:.7}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+button.theme{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px sans-serif;cursor:pointer}
+ol li,ul li{margin:3px 0}
+@media print{button.theme{display:none}.wrap{padding:0}h2{break-after:avoid}table,svg,.box{break-inside:avoid}@page{size:A4;margin:16mm 15mm}}
+@media print{table{break-inside:auto}tr{break-inside:avoid}}</style></head>
+<body><div class="wrap">
+<div class="top"><div>
+<h1>Request for quotation — 2S2P 21700 battery pack</h1>
+<p class="meta"><b>Canopus</b> motorised astro head · RFQ <b>CAN-RFQ-003</b> · issued <b>7 December 2026</b> · please reply by <b>22 January 2027</b> · Lisbon, Portugal</p>
+</div><button class="theme" id="theme" type="button" aria-label="Switch between day and night display">Night</button></div>
+
+<div class="box"><b>In short.</b> Canopus is a battery-powered 3-axis camera head made in Portugal. Its swappable pack is a
+2S2P of Molicel P50B cells with our own gauge board (TI BQ40Z50-R2) in our own sealed shell. We build the first packs
+ourselves and are looking for an assembler from <b>500 packs a year</b> (then 1,000). Please quote the lines below; the
+reply form is attached (<i>canopus-pack-quote-form.xlsx</i>), drawings and STEP files are in <i>canopus-pack-drawings.zip</i>.</div>
+
+<h2>1. The pack (ST-050)</h2>
+<table>
+<tr><th>Cells</th><td>4 × Molicel INR21700-P50B (5,000 mAh), 2 in series × 2 in parallel</td></tr>
+<tr><th>Pack</th><td>7.2 V nominal, 10 Ah, 72 Wh; continuous discharge under 6 A</td></tr>
+<tr><th>Board (ST-602)</th><td>2-layer, 5 solder tabs to the cell strips; BQ40Z50-R2 gauge and protector, BQ294700 second-level
+protector with a 15 A three-terminal fuse, 4 LEDs and a button; SMBus on the 5-way blade connector</td></tr>
+<tr><th>Interconnect</th><td>0.15 × 8 mm pure nickel (Ni200/201), resistance spot welded, 16 welds per pack</td></tr>
+<tr><th>Mechanics</th><td>two cell end holders (ST-606), shell halves ST-605 / ST-612 with a cord gasket (ST-610), light pipe
+(ST-611), four screws; outside 50 × 50 × 103 mm. Shell parts are MJF PA12 now and injection-moulded from 500 heads</td></tr>
+<tr><th>Gauge set-up</th><td>one golden image (data memory file) from us, pack serial written per pack, voltage / current /
+temperature calibration, then sealed</td></tr>
+</table>
+
+<h2>2. What to quote</h2>
+<table><tr><th>Line</th><th>Scope</th></tr><tr><td><b>A</b></td><td><b>Complete pack, assembler buys the cells</b><br><span class=small>4 × Molicel INR21700-P50B bought by you; ST-602 boards and the shell kit consigned by us; cell sort and match, welding, board soldering, gauge golden image + calibration + seal, closing, end-of-line test, charge to 7.70 V, label</span></td></tr><tr><td><b>B</b></td><td><b>Build to print, cells consigned</b><br><span class=small>As A, with the cells supplied by us (Molicel P50B, one lot per call-off)</span></td></tr><tr><td><b>C</b></td><td><b>Option: ST-602 board made by you</b><br><span class=small>Board from our fab files (2-layer PCB, BOM, placement file) instead of consigned boards; add its price to A or B</span></td></tr><tr><td><b>S</b></td><td><b>Samples</b><br><span class=small>10 packs to option A before the first call-off, with their test records</span></td></tr><tr><td><b>T</b></td><td><b>Transport test (UN 38.3) and test summary</b><br><span class=small>For the pack as built; state cost, number of packs needed and lead time</span></td></tr></table>
+<p>Quantities: <b>500 and 1,000 packs a year</b>, called off in lots of 100. Prices per pack excl. VAT, delivered DAP Lisbon,
+Portugal, packed for transport as lithium-ion batteries.</p>
+
+<h2>3. Process and test we need</h2>
+<ul>
+<li><b>Cell sorting:</b> every cell measured (open-circuit voltage, 1 kHz AC resistance); the four cells of a pack within
+10 mV and 10 % resistance. Please state your own limits if tighter.</li>
+<li><b>Welding:</b> please state resistance or laser welding and your weld check (peel or pull test, how often).</li>
+<li><b>Gauge:</b> golden image loaded, serial written, calibrated and sealed with TI tools (EV2400 / BQ-PRODUCTION-SW or
+your own). Can you work from our golden image file?</li>
+<li><b>End-of-line test, one record per pack serial:</b> pack voltage, cell voltages (≤ 30 mV apart after charge), gauge read
+(sealed, cycle count 0, state of health 100 %, no safety flags), charge and discharge path working. One pack in 50: full
+capacity (≥ 9,700 mAh).</li>
+<li><b>Shipping state:</b> charged to 7.70 V (storage voltage), label with our serial format.</li>
+<li><b>Transport test:</b> UN 38.3 on the pack as built and the test summary; please quote it (line T).</li>
+</ul>
+
+<h2>4. Questions</h2>
+<ol>
+<li>Do you accept consigned boards (ST-602, made at JLCPCB) and consigned shell kits? Incoming inspection you would do?</li>
+<li>Your price for Molicel P50B at 2,000 and 4,000 cells a year, and the cell MOQ (option A).</li>
+<li>Welding method, cell-sorting equipment and limits, and your test equipment for the gauge.</li>
+<li>NRE: welding fixture, test fixture, gauge programming set-up. One-off or per lot?</li>
+<li>Lead time for the samples (line S) and for a lot of 100; stock you would hold for us.</li>
+<li>Can you take over the shell closing (gasket, four screws) or should packs come back open?</li>
+</ol>
+
+<h2>5. Commercial</h2>
+<ul><li>Unit price per pack at 500 and 1,000 a year, options A and B; option C as an adder.</li>
+<li>NRE and fixtures, samples, UN 38.3 test; payment terms, quote validity, warranty on workmanship.</li>
+<li>We buy as a business with an EU VAT number.</li></ul>
+
+<h2>6. Attached</h2>
+<p><i>canopus-pack-drawings.zip</i>: drawings (PDF) and STEP of the shell halves ST-605 / ST-612, holders ST-606, gasket ST-610
+and light pipe ST-611; the ST-602 board as STEP and its schematic. Gerbers, BOM and placement on request (option C).</p>
+<p class="small">Canopus · CAN-RFQ-003 · 7 December 2026.</p>
+</div><script>
+(function(){var r=document.documentElement,b=document.getElementById('theme'),t=null;
+try{t=localStorage.getItem('canopus-theme')}catch(e){}
+function a(){r.dataset.theme=t==='night'?'night':'day';b.textContent=t==='night'?'Day':'Night'}
+b.addEventListener('click',function(){t=(t==='night')?'day':'night';try{localStorage.setItem('canopus-theme',t)}catch(e){}a()});a();})();
+</script></body></html>

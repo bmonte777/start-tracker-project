@@ -15,7 +15,7 @@ astro_horizon_round_trip
   PASS
 factory_full_pass_new_head
     final state passed 
-    results: 42 pass, 6 record
+    results: 50 pass, 6 record
       step power            1.1 s
       step charge           2.0 s
       step buttons          1.0 s
@@ -30,9 +30,11 @@ factory_full_pass_new_head
       step lost_motion     51.9 s
       step tracking        70.3 s
       step park            24.7 s
-      total 767.4 s (12.8 min), operator prompts answered at once
+      step pec           1779.9 s
+      total 2547.3 s (42.5 min), operator prompts answered at once
     encoder map residual az/alt/roll 15.00 / 15.30 / 14.50"; raw p-p az 606"
     lost motion az/alt/roll 9.6 / 13.8 / 12.3"; tracking RMS az 5.53" alt 5.45"; worst slew following az 68"
+    PEC run-in: raw periodic error p-p az/alt/roll 41.4 / 40.8 / 43.5"; fit residual az 1.28"
   PASS
 factory_fails_a_reducer_with_too_much_lost_motion
     final state failed, reason: lost_motion.alt; lost motion alt 59.0"
@@ -42,6 +44,19 @@ factory_operator_says_no_and_noisy_encoder
   PASS
 factory_refuses_and_aborts
     after 30 s: step calibration
+  PASS
+factory_pec_runin_trains_all_three_axes
+    after 5 min: step pec, step progress 0.17, about 1524 s left
+    final state passed ; run-in 1780 s
+      az   raw periodic error 40.1" p-p (simulated reducer: 40"), fit residual 1.30"
+      alt  raw periodic error 40.3" p-p (simulated reducer: 40"), fit residual 1.33"
+      roll raw periodic error 40.3" p-p (simulated reducer: 40"), fit residual 1.32"
+    tracking, RMS of 1 s means, before -> after the factory PEC:
+      encoder correction off: az 14.34" -> 1.71", alt 3.40" -> 1.73"
+      encoder correction on:  az 1.92" -> 1.90", alt 1.81" -> 1.69"
+  PASS
+factory_pec_runin_fails_a_rough_reducer
+    final state failed, reason: pec.roll.pp; p-p az 40.3" roll 90.1"
   PASS
 link_crc16_check_value
   PASS
@@ -112,4 +127,4 @@ proto_websocket_api
     state event: 1120 bytes
   PASS
 
-33 passed, 0 failed
+35 passed, 0 failed

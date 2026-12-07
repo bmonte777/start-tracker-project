@@ -1,6 +1,6 @@
 # Canopus — assembly line and end-of-line test plan
 
-Phase 8, deliverable 8, part 1. 6 December 2026. Rev A.
+Phase 8, deliverable 8. 6 December 2026, rev B 7 December 2026 (PEC run-in in the test, D110; pack gauge programming step, D109; station app and equipment prices, D108).
 
 Two people build and test every head in Portugal: Bruno and one helper, from kits of finished parts and boards (D92). This plan sets the stations, who does what, the time each step takes, the in-process checks and the end-of-line test the head runs on itself. **Nothing here has been timed on a real head:** the screw counts come from the CAD, the test time from the simulator, and the standard times are estimates until the P1 build times each step ("Numbers pending P1", row 16).
 
@@ -10,13 +10,13 @@ Sources in the repo: `tools/production/assembly_line.py` (the line model, self-t
 
 | | Value |
 | --- | --- |
-| Operator time per head | 127 min; **146 min with a 15 % allowance** (2.44 h at the 500-head pace) |
+| Operator time per head | 129 min; **149 min with a 15 % allowance** (2.48 h at the 500-head pace) |
 | Split | Bruno 74 min, helper 72 min (with allowance) |
-| End-of-line test | 13 min of head time, running alone on the test stand; 6 min of operator time |
-| Labour hours per head in the cost model | **3.17 h at 100, 2.44 h at 500, 2.19 h at 1,000** (was 3.0 / 2.0 / 1.5, the spec's guess) |
+| End-of-line test | 42.5 min of head time (13 min of checks + the 30 min PEC run-in, D110), running alone on the test stand; 6 min of operator time |
+| Labour hours per head in the cost model | **3.22 h at 100, 2.48 h at 500, 2.23 h at 1,000** (was 3.0 / 2.0 / 1.5, the spec's guess) |
 | Output of the two people | 4.3 heads a day while learning (first 100), 5.6 at the 500 pace, 6.3 with fixtures at 1,000 |
 | Working days a year needed | 23 days for 100 heads, 89 for 500, 159 for 1,000 (of about 220) |
-| Effect on landed cost | +EUR 4 at 100, +EUR 11 at 500, +EUR 15 at 1,000 per head (component-set case: EUR 1,414 / 1,189 / 1,066) |
+| Effect on landed cost | +EUR 5 at 100, +EUR 12 at 500, +EUR 16 at 1,000 per head (component-set case: EUR 1,424 / 1,191 / 1,068 with equipment and fixtures priced) |
 
 At 1,000 heads a year the two people are busy about three days in four, leaving little room for support, repairs and orders. A third person (or a bought-in battery pack: RFQ for 500 and up, D109) is the lever there.
 
@@ -28,20 +28,20 @@ The head moves in one direction along a U-shaped bench: kit in at one end, box o
 
 | Station | Who | Work | Operator min | With 15 % | Runs alone |
 | --- | --- | --- | --- | --- | --- |
-| **S1** Kit check, inserts, battery packs | helper | Scan the kits against the list; 34 heat-set inserts into the MJF body and tower (22 M3, 8 M4, 4 M5; the moulded parts arrive with theirs); build the pack: check four cells, spot-weld 16 strips, solder the pack board, gasket, close; pack on the charger rack | 18.2 | 20.9 | 90 min (pack charge and gauge check) |
+| **S1** Kit check, inserts, battery packs | helper | Scan the kits against the list; 34 heat-set inserts into the MJF body and tower (22 M3, 8 M4, 4 M5; the moulded parts arrive with theirs); build the pack: check four cells, spot-weld 16 strips, solder the pack board, program the gauge, gasket, close; pack on the charger rack (`hardware/production/packs/pack-build-plan.md`) | 20.2 | 23.2 | 90 min (pack charge and gauge check) |
 | **S2** Cartridges, three axes | Bruno | Strain-wave component set and crossed-roller bearing into each CNC housing (D87), reducer screws criss-cross at 0.6 N·m, 60T pulley, motor plate, belt at 290 Hz, encoder carrier and board; turn each by hand and look at the encoder gap | 50.1 | 57.6 | — |
 | **S3** Head mechanics | helper | Base and wedge (steps 1, 5), azimuth cartridge into the body, head base plate, tower with gasket, altitude cartridge, arm, roll cartridge and enclosure, roll shelf and Arca clamp (steps 3–8); route the three axis harnesses | 37.2 | 42.8 | — |
 | **S4** Electronics, covers, firmware | Bruno | Mainboard to the bezel (with the two USB-C gaskets USBTJ-04 on the production board, D105), connectors, bezel and top cover with their gaskets (step 9), tray and door (step 10); write both chips and the serial number with the station script; labels | 9.1 | 10.5 | — |
-| **S5** End-of-line test | Bruno | Head on the test stand, charger and test plugs in, start `factory.start` with the serial, answer six prompts, then leave it; save the report and fit the pass label | 5.5 | 6.3 | 12.8 min |
+| **S5** End-of-line test | Bruno | Head on the test stand, charger and test plugs in, start `factory.start` with the serial, answer six prompts, then leave it; the station app saves the report and prints the label | 5.5 | 6.3 | 42.5 min |
 | **S6** Box and ship | helper | Foam, head, wedge, pack, lead, quick guide, box, label (deliverable 10) | 7.0 | 8.0 | — |
 
-Why this split: Bruno takes the precision work (reducer component sets and belts), the electronics and the test; the helper takes the inserts, the packs, the head mechanics and the boxing. The two are then within 3 minutes of each other per head. The test stand runs alone, so with two stands the test never holds up the bench.
+Why this split: Bruno takes the precision work (reducer component sets and belts), the electronics and the test; the helper takes the inserts, the packs, the head mechanics and the boxing. The two are then within a minute of each other per head (74.4 and 74.2 min). The test stand runs alone for 42.5 min, less than the 74 min pace of the bench, so one stand keeps up; the second stand covers re-tests and a stand being repaired.
 
 **Where the 201 screws are:** the joint table counts 201 screws per head and wedge, 127 of them in the cartridges and on the reducer outputs. Driving them is 42 % of all operator time, which is why the 1,000-head pace assumes an electric torque screwdriver with preset clutches.
 
 ### Equipment (approved 7 Dec 2026, D108)
 
-Not priced yet; prices at the equipment RFQ (next session).
+Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rfq/equipment/equipment-list.csv`, sent out as RFQ CAN-RFQ-002. One set is **EUR 3,986 excl. VAT** (EUR 4,903 with VAT), +EUR 661 for the electric torque driver at 1,000 heads. It is now a tooling line of its own in the cost model, next to the ST-9xx fixtures (EUR 648, `hardware/production/fixtures/`) and the board jigs (USD 3,000 est). Bought at the P2 gate.
 
 | Item | For | Station |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ Not priced yet; prices at the equipment RFQ (next session).
 | Small arbor press | bushings, dowels, component sets | S2, S3 |
 | Phone with a guitar-tuner app (or a belt tension meter) | belts at 290 Hz | S2 |
 | Two test stands: a plate with a 3/8″ stud, a 15 W port-B load lamp, a shutter tester on the 2.5 mm jack, a USB-C PD charger | end-of-line test | S5 |
-| Laptop with the station app; label printer | test reports, serial and QR labels | S4, S5 |
+| Laptop with the station app (Windows app, Factory test page); label printer with 36 mm tape (62 × 36 mm labels) | test reports, serial and QR labels | S4, S5 |
 | ESD mat and wrist strap at S4 | board handling | S4 |
 
 ### In-process checks (before the end-of-line test)
@@ -70,7 +70,7 @@ Not priced yet; prices at the equipment RFQ (next session).
 
 ## 3. End-of-line test
 
-The head tests itself: the factory-test mode is part of the normal firmware (WebSocket API 1.2, ops `factory.start`, `factory.status`, `factory.confirm`, `factory.abort`, `factory.limits`; `docs/05-firmware.md` section 6.3). A station app on the laptop starts it with the serial number, shows the prompts, and saves the report (one JSON file per serial). The same code runs in the simulator, where it is tested: 33 of 33 firmware tests pass, four of them on the factory test (a new head passes; a reducer with 60″ wind-up fails at `lost_motion.alt`; a noisy roll encoder and an operator's "no" fail; refusals and abort work).
+The head tests itself: the factory-test mode is part of the normal firmware (WebSocket API 1.2, ops `factory.start`, `factory.status`, `factory.confirm`, `factory.abort`, `factory.limits`; `docs/05-firmware.md` section 6.3). The station app (the Factory test page of the Windows app, `app/ui/screens/factory.js`) starts it with the serial number, shows the prompts with Pass/Fail buttons, saves the report as JSON and PDF per serial in Documents\\Canopus factory, appends `factory-log.csv` and prints the serial label (samples in `station/`). The same code runs in the simulator, where it is tested: 35 of 35 firmware tests pass, six of them on the factory test (two on the PEC run-in) (a new head passes; a reducer with 60″ wind-up fails at `lost_motion.alt`; a noisy roll encoder and an operator's "no" fail; refusals and abort work).
 
 While it runs, the head uses a factory envelope: no payload on it, so the widest roll travel any payload allows (P1: −172° to +6°), no tripod or altitude cap, alt-az. The customer settings are put back at the end. (The simulator showed why: a roll map made only over P3's travel left the roll axis slipping past −99°.)
 
@@ -85,11 +85,12 @@ While it runs, the head uses a factory envelope: no payload on it, so the widest
 | 12 | `lost_motion` | each axis approaches one angle from both sides with the encoder correction off: raw lost motion | 52 s |
 | 13 | `tracking` | 60 s sidereal at azimuth 180°, altitude 45°: encoder-minus-command RMS | 70 s |
 | 14 | `park` | parks and reports parked | 25 s |
-| | | **Total** | **12.8 min** |
+| 15 | `pec` | PEC run-in (D110): leaves park, roll to mid-travel, altitude 30°, all three axes at the sidereal rate with PEC and the encoder correction off; records two wave-generator turns (2 × 862 s), fits 12 harmonics, saves and plays the three tables, parks | 1,780 s |
+| | | **Total** | **42.5 min** |
 
 ### Limits
 
-24 limits, read from the firmware into `eol-limits.csv`. **11 are pending P1**: they are working values from the spec and datasheets until the P0/P1 measurement named in brackets ("Numbers pending P1" row) sets them. Two are recorded only.
+28 limits, read from the firmware into `eol-limits.csv`. **13 are pending P1**: they are working values from the spec and datasheets until the P0/P1 measurement named in brackets ("Numbers pending P1" row) sets them. Two are recorded only.
 
 | Item | Pass band | Basis | State |
 | --- | --- | --- | --- |
@@ -117,7 +118,9 @@ While it runs, the head uses a factory envelope: no payload on it, so the widest
 
 Simulator results on a new head (for scale, not a measurement): map residual 15.0 / 15.3 / 14.5″, raw non-linearity 606″ p-p (azimuth), lost motion 9.6 / 13.8 / 12.3″, tracking 5.5″ RMS on both axes, worst slew following 68″.
 
-**Not in the test yet:** PEC training (2 periods = 29 min per axis; trained at the factory in a 30 min run-in after the test, D110; firmware change next session), the go-to pointing check ("pending P1" row 13), IPX4 (a P2 type test, not per head), runtime (a type test).
+**PEC run-in (step 15, added 7 Dec 2026):** limits `pec.pp` ≤ 60″ and `pec.noise_rms` ≤ 8″ per axis (pending P1, row 19), no new fault in the run-in, three tables saved. In the simulator a 40″ reducer reads 39.9–41.4″ p-p with 1.3″ left by the fit; a 90″ roll reducer fails. With the encoder correction on, the simulator shows no tracking gain from PEC (the loop already holds about 2″); the real gain is measured on P1.
+
+**Not in the test yet:** the go-to pointing check ("pending P1" row 13), IPX4 (a P2 type test, not per head), runtime (a type test).
 
 ### When a head fails
 
@@ -125,11 +128,11 @@ The report names the first failed item. The head gets a red tag with the report 
 
 ## 4. Battery pack test
 
-Every pack is charged to storage voltage on the rack and its gauge read before it goes in a box: cell voltages within 30 mV of each other (pending P1, row 9), the gauge answering with its cycle count, state of health 100 %, and the pack board's protection not tripped. This is 2 min of operator time and 90 min on the rack. The BQ40Z50's own learning cycle (a full discharge) is not run per pack: the gauge learns in use. A sample learning cycle runs on one pack in fifty.
+Every pack is charged to storage voltage on the rack and its gauge read before it goes in a box: cell voltages within 30 mV of each other (pending P1, row 9), the gauge answering with its cycle count, state of health 100 %, and the pack board's protection not tripped. This is 2 min of operator time and 90 min on the rack, after 2 min to program and calibrate the gauge. The full pack build is in `hardware/production/packs/pack-build-plan.md` (D109). The BQ40Z50's own learning cycle (a full discharge) is not run per pack: the gauge learns in use. A sample learning cycle runs on one pack in fifty.
 
 ## 5. What the timings feed
 
-- **Cost model** (`tools/production/cost_model.py`): `labour_hours` is now read from `line.json`: 3.17 / 2.44 / 2.19 h at 100 / 500 / 1,000 heads. Landed cost per head, component-set case: EUR 1,414 / 1,189 / 1,066 (was 1,410 / 1,178 / 1,051). Housed-unit case: EUR 1,707 / 1,440 / 1,275 (the housed units would save about 0.4 h of cartridge work; the model keeps one labour figure).
+- **Cost model** (`tools/production/cost_model.py`): `labour_hours` is now read from `line.json`: 3.22 / 2.48 / 2.23 h at 100 / 500 / 1,000 heads. Landed cost per head, component-set case: EUR 1,424 / 1,191 / 1,068 with the equipment and fixtures priced (was 1,410 / 1,178 / 1,051 before the line model). Housed-unit case: EUR 1,717 / 1,443 / 1,278 (the housed units would save about 0.4 h of cartridge work; the model keeps one labour figure).
 - **Capacity**: 23 / 89 / 159 working days a year for 100 / 500 / 1,000 heads.
 - **The P1 build** times each step with a stopwatch; those times replace `TIMES` in `assembly_line.py`, and the cost model follows on the next run.
 

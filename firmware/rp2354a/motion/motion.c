@@ -128,7 +128,9 @@ void motion_feed_encoder(motion_t *m, int axis, uint32_t raw21, uint8_t status, 
     deg -= c->enc_offset_deg;
     s->enc_usteps = deg_to_us(c, deg);
     if (s->enc_ok) {
-        s->enc_acc += s->p - s->enc_usteps;          /* plan minus encoder, same instant */
+        /* plan minus encoder, same instant; the PEC offset is left out: it is there to cancel the reducer's periodic error,
+         * so the output should land on the plan without it (Phase 8 fix: with it in, the correction undid PEC) */
+        s->enc_acc += (s->p - s->pec_us) - s->enc_usteps;
         s->enc_acc_n++;
     }
     if (!s->enc_ok) {                               /* first good reading: absolute position at power-up */
@@ -319,7 +321,8 @@ void motion_tick(motion_t *m, uint64_t head_us)
             }
             double tp, tr;
             setpoint_eval(s, head_us + MOTION_TICK_US, &tp, &tr);
-            if (s->sp_pec) tp += pec_offset(m, i, s->p);
+            s->pec_us = s->sp_pec ? pec_offset(m, i, s->p) : 0.0;
+            tp += s->pec_us;
             double unclamped = tp;
             clamp_limits(m, i, &tp);
             if (tp != unclamped) { start_stop(m, i); break; }
@@ -396,6 +399,7 @@ void motion_slow_loop(motion_t *m)
             s->target = actual;
             s->v = s->a = 0;
             s->corr = s->corr_goal = 0;
+            s->pec_us = 0;
             s->step_off = phys - s->p;
             s->mode = ST_AX_HOLDING;
             push_event(ST_EV_RESYNC, (uint8_t)i, 1, 0);
@@ -502,6 +506,7 @@ void motion_handle(motion_t *m, uint8_t type, const uint8_t *pl, size_t len, uin
                 if (!(mv.flags & 1)) cap = fmin(cap, 2.0);   /* no 16 V allowed: keep slews gentle */
                 s->vcap = deg_to_us(c, fmin(cap, c->vmax_dps));
                 s->sp_valid = false;
+                s->pec_us = 0;                               /* a move lands on its target exactly */
                 s->mode = ST_AX_MOVING;
                 s->flags &= (uint16_t)~(ST_AXF_STALL | ST_AXF_AT_MIN | ST_AXF_AT_MAX);
             }
@@ -558,6 +563,7 @@ void motion_handle(motion_t *m, uint8_t type, const uint8_t *pl, size_t len, uin
             }
             s->p = s->target = newp;
             s->corr = s->corr_goal = 0;
+            s->pec_us = 0;
             s->step_off = phys - s->p;
         }
         break;
@@ -632,7 +638,7 @@ void motion_fill_state(const motion_t *m, st_state_t *st)
         const axis_state_t *s = &m->ax[i];
         const axis_cfg_t *c = &m->cfg[i];
         bool spread;
-        st->ax[i].cmd = motion_usteps_to_angle(c, s->p);
+        st->ax[i].cmd = motion_usteps_to_angle(c, s->p - s->pec_us);   /* where the output should be (PEC offset left out) */
         st->ax[i].enc = motion_usteps_to_angle(c, s->enc_ok ? s->enc_usteps : s->p);
         st->ax[i].rate = (int64_t)(s->v * 1099511627776.0 / c->usteps_per_rev);
         st->ax[i].i_ma = motion_current_ma(m, i, &spread);

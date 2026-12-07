@@ -49,6 +49,7 @@ TIMES = {
     "cell_check": (10, "cell voltage and resistance check, one cell"),
     "spot_weld": (5, "one spot weld (nickel strip)"),
     "solder_joint": (20, "one hand-soldered joint (pack board to strip)"),
+    "pack_gauge": (120, "pack gauge: golden image, serial, voltage/current/temperature calibration, seal (EV2400 + TI software, D109)"),
     "pack_test_op": (120, "pack on the charger/tester, read the gauge, label; machine time runs in parallel"),
     "box": (420, "foam, head, wedge, pack, charger lead, quick guide, box, label (deliverable 10)"),
     "eol_connect": (120, "head on the test stand, charger and test plugs in, start the test with the serial"),
@@ -109,6 +110,7 @@ def operations():
         ("S1", "Battery pack: check cells", "cell_check", 4),
         ("S1", "Battery pack: spot-weld nickel strips (2S2P)", "spot_weld", 16),
         ("S1", "Battery pack: solder the pack board to the strips", "solder_joint", 5),
+        ("S1", "Battery pack: program and calibrate the gauge", "pack_gauge", 1),
         ("S1", "Battery pack: shell gasket", "gasket", 1),
         ("S1", "Battery pack: charge, gauge check, label (operator part)", "pack_test_op", 1),
         ("S2", "Component set + crossed-roller bearing into each CNC housing (D87)", "component_set", 3),
@@ -226,7 +228,7 @@ def selftest(rows, inserts, s):
     assert n_screws == n_rows, (n_screws, n_rows)
     assert inserts == {"M3": 22, "M4": 8, "M5": 4}, inserts
     assert abs(sum(s["per_station_min"].values()) - s["operator_min_per_head"]) < 0.5
-    assert 5 < s["eol_machine_min"] < 30
+    assert 30 < s["eol_machine_min"] < 60          # includes the 30 min PEC run-in (D110)
     assert s["labour_hours"]["100"] > s["labour_hours"]["500"] > s["labour_hours"]["1000"]
     assert len(eol_limits()) >= 20
     print(f"self-test ok: {n_screws} screws from the joint table, inserts {inserts}, "

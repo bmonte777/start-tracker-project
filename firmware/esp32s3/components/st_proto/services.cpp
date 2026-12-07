@@ -373,41 +373,64 @@ std::string Services::pec_stop()
     return "";
 }
 
-void Services::pec_finish()
+// binned mean residual over one period, holes filled from neighbours, smoothed with harmonics 1-12 of the period
+// (wave generator x1, x2; motor x3, x6, ...) so the encoder noise drops out. table: 0.01", cancels the error.
+static void pec_fit(const std::vector<double> &sum, const std::vector<double> &n, std::vector<double> &raw, std::vector<int16_t> &table,
+                    double &pp, double &rms, double &resid_rms)
 {
-    // binned mean residual over one period, holes filled from neighbours
-    pec_raw_.assign(PEC_BINS, NAN);
-    for (int i = 0; i < PEC_BINS; i++) if (pec_n_[i] > 0) pec_raw_[i] = pec_sum_[i] / pec_n_[i];
+    raw.assign(PEC_BINS, NAN);
+    for (int i = 0; i < PEC_BINS; i++) if (n[i] > 0) raw[i] = sum[i] / n[i];
     for (int pass = 0; pass < PEC_BINS; pass++) {
         bool any = false;
-        for (int i = 0; i < PEC_BINS; i++) if (std::isnan(pec_raw_[i])) {
-            double a = pec_raw_[(i + PEC_BINS - 1) % PEC_BINS], b = pec_raw_[(i + 1) % PEC_BINS];
-            if (!std::isnan(a) || !std::isnan(b)) pec_raw_[i] = std::isnan(a) ? b : std::isnan(b) ? a : (a + b) / 2;
+        for (int i = 0; i < PEC_BINS; i++) if (std::isnan(raw[i])) {
+            double a = raw[(i + PEC_BINS - 1) % PEC_BINS], b = raw[(i + 1) % PEC_BINS];
+            if (!std::isnan(a) || !std::isnan(b)) raw[i] = std::isnan(a) ? b : std::isnan(b) ? a : (a + b) / 2;
             else any = true;
         }
         if (!any) break;
     }
-    for (double &x : pec_raw_) if (std::isnan(x)) x = 0;
-    double m = mean(pec_raw_);
-    // smooth with harmonics 1-12 of the period (wave generator x1, x2; motor x3, x6, ...): the encoder noise drops out
+    for (double &x : raw) if (std::isnan(x)) x = 0;
+    double m = mean(raw);
     std::vector<double> sm(PEC_BINS, 0.0);
     for (int k = 1; k <= 12; k++) {
         double a = 0, b = 0;
-        for (int i = 0; i < PEC_BINS; i++) { double th = 2 * PI_ * k * i / PEC_BINS; a += (pec_raw_[i] - m) * std::cos(th); b += (pec_raw_[i] - m) * std::sin(th); }
+        for (int i = 0; i < PEC_BINS; i++) { double th = 2 * PI_ * k * i / PEC_BINS; a += (raw[i] - m) * std::cos(th); b += (raw[i] - m) * std::sin(th); }
         a *= 2.0 / PEC_BINS; b *= 2.0 / PEC_BINS;
         for (int i = 0; i < PEC_BINS; i++) { double th = 2 * PI_ * k * i / PEC_BINS; sm[i] += a * std::cos(th) + b * std::sin(th); }
     }
     double mx = -1e9, mn = 1e9, ss = 0, rr = 0;
     for (int i = 0; i < PEC_BINS; i++) {
         mx = std::fmax(mx, sm[i]); mn = std::fmin(mn, sm[i]); ss += sm[i] * sm[i];
-        double d = pec_raw_[i] - m - sm[i]; rr += d * d;
+        double d = raw[i] - m - sm[i]; rr += d * d;
     }
-    pec_pp_ = mx - mn; pec_rms_ = std::sqrt(ss / PEC_BINS); pec_resid_rms_ = std::sqrt(rr / PEC_BINS);
-    std::vector<int16_t> &t = pec_table_[pec_axis_];
-    t.assign(PEC_BINS, 0);
-    for (int i = 0; i < PEC_BINS; i++) t[i] = (int16_t)std::max(-32767.0, std::min(32767.0, std::round(-sm[i] * 100.0)));   // 0.01", cancels the error
+    pp = mx - mn; rms = std::sqrt(ss / PEC_BINS); resid_rms = std::sqrt(rr / PEC_BINS);
+    table.assign(PEC_BINS, 0);
+    for (int i = 0; i < PEC_BINS; i++) table[i] = (int16_t)std::max(-32767.0, std::min(32767.0, std::round(-sm[i] * 100.0)));
+}
+
+void Services::pec_finish()
+{
+    pec_fit(pec_sum_, pec_n_, pec_raw_, pec_table_[pec_axis_], pec_pp_, pec_rms_, pec_resid_rms_);
     pec_saved_ = false;
     pst_ = PState::Ready;
+}
+
+std::string Services::pec_install(int axis, const std::vector<double> &sum, const std::vector<double> &n, double &pp, double &rms,
+                                  double &resid_rms)
+{
+    std::lock_guard<std::recursive_mutex> l(mu_);
+    if (axis < 0 || axis > 2) return "invalid axis";
+    if (sum.size() != (size_t)PEC_BINS || n.size() != (size_t)PEC_BINS) return "invalid arguments: bins";
+    if (pst_ == PState::Recording) return "invalid state: a PEC recording is running";
+    pec_axis_ = axis;
+    pec_fit(sum, n, pec_raw_, pec_table_[axis], pp, rms, resid_rms);
+    pec_pp_ = pp; pec_rms_ = rms; pec_resid_rms_ = resid_rms;
+    send_table(1, axis, pec_table_[axis]);
+    pec_playing_ = true;
+    pst_ = PState::Playing;
+    if (!store) { pec_saved_ = false; return "no storage on this platform (kept until restart)"; }
+    pec_saved_ = store("pec" + std::to_string(axis), pec_table_[axis]);
+    return pec_saved_ ? "" : "error: could not write the table";
 }
 
 void Services::send_table(uint8_t table, int axis, const std::vector<int16_t> &v)
