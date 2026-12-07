@@ -10,7 +10,7 @@ Read this first in every session. It replaces the claude.ai Project "Star Tracke
 
 ## 1. Read before any work
 
-1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D107 are fixed unless Bruno changes them. New questions are numbered from **Q88** (Q85–Q87 open), new decisions from **D108**.
+1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D110 are fixed unless Bruno changes them. New questions are numbered from **Q88**, new decisions from **D111**.
 2. The progress notes for the area you touch: `PROGRESS.md` (Phase 7), `hardware/production/PROGRESS.md` (Phase 8), `docs/PROGRESS-phase-9a.md`, `hardware/cad/PROGRESS.md`, `hardware/electronics/PROGRESS.md`, `firmware/PROGRESS.md`, `app/PROGRESS.md`.
 3. The newest hand-off prompt: `docs/prompts/phase-8-continue-5-prompt.md` (6 Dec 2026, after the third Claude Code session).
 
@@ -92,4 +92,4 @@ Live claude.ai artifacts named in the docs (Docs, Sheets, viewers, guides, the w
 - CAD, boards, firmware images and app installers: the manual workflows "Phase 3 CAD build", "Phase 4 electronics build", "Firmware and apps".
 - Report test counts honestly; never call anything "working" that has not run on a real head.
 
-**Update 6 Dec 2026, night (third Claude Code session):** still nothing ordered or measured. Q82–Q84 approved → D105–D107. Done: ST-501 rev B production board with sealed USB-C (`hardware/electronics/mainboard-prod/`, routed and checked; **fab files wait for Bruno's OK on the routed picture**), ST-315 bezel rev D (`hardware/production/drawings/`), TMC2209 C2150710 in the P0 files (D106), deliverable 8 part 1: assembly line plan (`hardware/production/assembly/`, 2.44 labour h per head at 500), factory-test mode (API 1.2 `factory.*`) with 4 simulator tests. Tests: firmware unit 33/33, protocol 18/18, app 40/40, check-api 47/47, check_all 40/40. Landed EUR 1,066 per head at 1,000 with component sets. Open: Q85–Q87. Next question **Q88**, next decision **D108**. Next prompt: `docs/prompts/phase-8-continue-5-prompt.md`.
+**Update 6 Dec 2026, night (third Claude Code session):** still nothing ordered or measured. Q82–Q84 approved → D105–D107. Done: ST-501 rev B production board with sealed USB-C (`hardware/electronics/mainboard-prod/`, routed and checked; fab files in `hardware/electronics/fab/st-501-prod/`, approved 7 Dec), ST-315 bezel rev D (`hardware/production/drawings/`), TMC2209 C2150710 in the P0 files (D106), deliverable 8 part 1: assembly line plan (`hardware/production/assembly/`, 2.44 labour h per head at 500), factory-test mode (API 1.2 `factory.*`) with 4 simulator tests. Tests: firmware unit 33/33, protocol 18/18, app 40/40, check-api 47/47, check_all 40/40. Landed EUR 1,066 per head at 1,000 with component sets. Q85–Q87 approved 7 Dec → D108–D110 (equipment list, packs, PEC at the factory). Next question **Q88**, next decision **D111**. Next prompt: `docs/prompts/phase-8-continue-5-prompt.md`.

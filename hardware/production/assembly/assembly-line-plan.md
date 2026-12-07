@@ -18,7 +18,7 @@ Sources in the repo: `tools/production/assembly_line.py` (the line model, self-t
 | Working days a year needed | 23 days for 100 heads, 89 for 500, 159 for 1,000 (of about 220) |
 | Effect on landed cost | +EUR 4 at 100, +EUR 11 at 500, +EUR 15 at 1,000 per head (component-set case: EUR 1,414 / 1,189 / 1,066) |
 
-At 1,000 heads a year the two people are busy about three days in four, leaving little room for support, repairs and orders. A third person (or a bought-in battery pack, Q86) is the lever there.
+At 1,000 heads a year the two people are busy about three days in four, leaving little room for support, repairs and orders. A third person (or a bought-in battery pack: RFQ for 500 and up, D109) is the lever there.
 
 ![Line balance](../../../docs/img/08-line-balance.png)
 
@@ -39,7 +39,7 @@ Why this split: Bruno takes the precision work (reducer component sets and belts
 
 **Where the 201 screws are:** the joint table counts 201 screws per head and wedge, 127 of them in the cartridges and on the reducer outputs. Driving them is 42 % of all operator time, which is why the 1,000-head pace assumes an electric torque screwdriver with preset clutches.
 
-### Equipment (pending approval: Q85)
+### Equipment (approved 7 Dec 2026, D108)
 
 Not priced yet; prices at the equipment RFQ (next session).
 
@@ -117,7 +117,7 @@ While it runs, the head uses a factory envelope: no payload on it, so the widest
 
 Simulator results on a new head (for scale, not a measurement): map residual 15.0 / 15.3 / 14.5″, raw non-linearity 606″ p-p (azimuth), lost motion 9.6 / 13.8 / 12.3″, tracking 5.5″ RMS on both axes, worst slew following 68″.
 
-**Not in the test yet:** PEC training (2 periods = 29 min per axis; Q87 asks whether the factory or the user trains it), the go-to pointing check ("pending P1" row 13), IPX4 (a P2 type test, not per head), runtime (a type test).
+**Not in the test yet:** PEC training (2 periods = 29 min per axis; trained at the factory in a 30 min run-in after the test, D110; firmware change next session), the go-to pointing check ("pending P1" row 13), IPX4 (a P2 type test, not per head), runtime (a type test).
 
 ### When a head fails
 
