@@ -18,6 +18,7 @@
 html[data-theme=red]{
   --muted:#C9CDD1; --faint:#BEC2C6; --line:#555B62; --titanium:#A8ADB3;
   --well-mut:#C9CDD1; --well-line:#6A7077;
+  --ok:#D7DADD; --well-ok:#D7DADD;   /* green has almost no red: status dots and "OK" would vanish under the veil */
 }
 html[data-theme=red] button:disabled{opacity:.7}
 ::placeholder{color:var(--faint);opacity:1}

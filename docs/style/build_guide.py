@@ -264,7 +264,7 @@ def body():
 <li>Never call anything "working" that has not run on a real head; give test counts as <code>37/37</code>.</li>
 </ul>
 
-<h2 class="pg">3. Colour</h2>
+<h2>3. Colour</h2>
 <h3>Day: bead-blast (pages, documents, apps by day)</h3>
 <div class="scroll">{swatches(D, day_rows)}</div>
 <h3>Night (apps only): gunmetal</h3>
@@ -280,7 +280,7 @@ def body():
 <li><b>Head OLED and status LED:</b> red only at night (D7).</li></ul>
 <div class="note"><b>Rules.</b> Text at 4.5 : 1 or more on its ground (all text tokens above pass; <code>line</code>, <code>titanium</code> and the soft fills are never used for text). Violet once per view. Status colours only for status. Colours that must be told apart also differ in lightness.</div>
 
-<h2 class="pg">4. Type</h2>
+<h2>4. Type</h2>
 <div class="spec"><div class="big">Instrument Sans</div>
 <div class="s"><span>Heading 600</span><b style="font-size:26px;font-weight:600;letter-spacing:-.02em">Fit the altitude cartridge</b></div>
 <div class="s"><span>Text 400</span><span style="width:auto;color:var(--ink);font-size:15px">Plug the 15-way JST-GH lead first, then slide the cartridge home.</span></div>
