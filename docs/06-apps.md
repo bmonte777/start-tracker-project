@@ -117,7 +117,7 @@ The head keeps PEC tables, encoder maps and the fault log as files on LittleFS (
 
 ## 4. API 1.1 (designed with the firmware, D76)
 
-The full table is in `docs/05-firmware.md` section 6.2; the apps' models are `app/shared/models.js`. In short: `hello`, `limits.get`, `faults.get` / `faults.clear`, `health.get`, `pec.*` (status, record, stop, play, save, clear, get), `job.*` (start, pause, resume, stop, status, ack), `cal.status`, `cal.encoder.*` (start, apply, abort), `cal.balance`, `update.status`; since 1.2 (Phase 8) `factory.*` for the end-of-line station only; `seq`, `job`, `pec`, `cal` in the state event; `GET /startracker/v1/info`, `POST /startracker/v1/op`, CORS; mDNS services; the BLE service UUID in the scan response.
+The full table is in `docs/05-firmware.md` section 6.2 (the factory ops in 6.3); the apps' models are `app/shared/models.js`. In short: `hello`, `limits.get`, `faults.get` / `faults.clear`, `health.get`, `pec.*` (status, record, stop, play, save, clear, get), `job.*` (start, pause, resume, stop, status, ack), `cal.status`, `cal.encoder.*` (start, apply, abort), `cal.balance`, `update.status`; since 1.2 (Phase 8) `factory.*` for the end-of-line station only; `seq`, `job`, `pec`, `cal` in the state event; `GET /startracker/v1/info`, `POST /startracker/v1/op`, CORS; mDNS services; the BLE service UUID in the scan response.
 
 **Where the code and the Phase 5 document disagreed (the code wins; reported here):**
 
@@ -149,6 +149,7 @@ Every screen has the Day / Night / Red switch in the top bar (Red = D7's night m
 | Health | Encoder residuals, calibration with result and apply, battery, drivers and rail, fault log |
 | Firmware | Bundle check, upload with progress, waiting for the head, version |
 | Settings | Every `config.get`/`config.set` key, plus app preferences |
+| Factory test (station only, Phase 8) | End-of-line test at station S5: serial number and operator, run preset (full, re-test after a mechanical fix, without the PEC run-in), live status and time left, operator prompts with Pass/Fail (keys P/F), results with pass bands, 15-step list; when the test ends it saves the report as JSON and PDF per serial and appends `factory-log.csv`, and prints the 62 × 36 mm serial label with a QR code. Shown on Windows, or with `?station=1` |
 
 ![Dashboard, Night](img/06-screens/dashboard-night.png)
 
@@ -159,6 +160,8 @@ Every screen has the Day / Night / Red switch in the top bar (Red = D7's night m
 ![Rig, Red](img/06-screens/rig-red.png)
 
 ![Health, Night](img/06-screens/health-night.png)
+
+![Factory test at an operator prompt, Night](img/06-screens/factory-night.png)
 
 ![Night planner, Day](img/06-screens/night-day.png)
 
@@ -178,6 +181,10 @@ What was tested and how: the simulator (the real motion core, Head model and ser
 | Workflow "Firmware and apps" | green | APK, Windows installer (camera DLL, PyInstaller, smoke test, Tauri), ESP32 and RP2354A images, Linux and Windows simulators, `stars11.bin`, all tests again |
 | API check (`app/tools/check_api.py`) | 47 / 47 | every op, argument, config key, state field, limit, unit, BLE UUID and bundle constant the apps use, against the firmware source (`app/api-check.md`) |
 | Firmware (`st-tests`, `proto_test.py`) | 29 / 29, 18 / 18 | unchanged after the Phase 6 firmware changes |
+| `app/tests/factory.test.mjs` (Phase 8, 7 Dec 2026) | 7 / 7 | serial format and next serial; QR code; report and label PDFs well formed (xref offsets, 62 × 36 mm page); limits list the PEC run-in; a full end-of-line test with the 30 min PEC run-in on the simulator at 100×, six operator prompts answered, PEC tables saved, report PASS with 45+ pass items; re-test after a mechanical fix and abort; an operator "no" fails the head and names the step |
+| Windows backend `test_factory_save.py` | 6 / 6 | report and label saved under Documents\Canopus factory, never overwritten, bad serials and non-PDF data refused, log line appended |
+
+**Totals on 7 Dec 2026:** node 47 / 47, backend 39 passed and 3 skipped on Linux, API check 47 / 47, firmware unit 35 / 35.
 
 **Not the head:** the persistence test runs the head's `FileStore` code on a PC folder, not on LittleFS.
 

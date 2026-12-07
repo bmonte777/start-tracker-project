@@ -61,7 +61,7 @@ describe('serials, labels and reports (no head)', () => {
       offs.forEach((o, i) => assert.equal(t.slice(o, o + `${i + 1} 0 obj`.length), `${i + 1} 0 obj`));
     }
     assert.ok(pdfText(reportPdf(rep)).includes('(CAN-P2-0099) Tj') && pdfText(reportPdf(rep)).includes('(FAIL) Tj'));
-    assert.match(pdfText(labelPdf(rep)), /MediaBox \[0 0 175\.75 82\.2\d?\]/);   // 62 x 29 mm
+    assert.match(pdfText(labelPdf(rep)), /MediaBox \[0 0 175\.75 102\.05\]/);   // 62 x 36 mm (TZe-261)
   });
 });
 

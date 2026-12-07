@@ -25,7 +25,7 @@ function download(name, bytes, type) {
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
 
-/** Print the 62 × 29 mm label through the system print dialog (pick the label printer once; it is remembered). */
+/** Print the 62 × 36 mm label (TZe-261 tape) through the system print dialog (pick the label printer once; it is remembered). */
 function printLabel(rep) {
   const f = document.createElement('iframe');
   f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
@@ -33,8 +33,8 @@ function printLabel(rep) {
   const d = f.contentDocument;
   d.open();
   d.write(`<!doctype html><html><head><title>${esc(rep.serial)}</title><style>
-    @page{size:62mm 29mm;margin:0} html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
-    .l{width:62mm;height:29mm;display:flex;align-items:center;gap:2mm;padding:0 2mm;box-sizing:border-box;overflow:hidden}
+    @page{size:62mm 36mm;margin:0} html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+    .l{width:62mm;height:36mm;display:flex;align-items:center;gap:2mm;padding:0 2mm;box-sizing:border-box;overflow:hidden}
     .l svg{width:25mm;height:25mm;flex:none} .t b{display:block;font-size:8pt;letter-spacing:.08em} .t .s{font-size:12pt;font-weight:700;margin:1mm 0}
     .t i{display:block;font-style:normal;font-size:6.5pt}</style></head><body><div class="l">${qrSvg(rep.serial, 3)}
     <div class="t"><b>CANOPUS</b><div class="s">${esc(rep.serial)}</div><i>End-of-line ${esc(rep.verdict)} ${esc(rep.finished.slice(0, 10))}</i>

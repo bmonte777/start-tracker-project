@@ -16,6 +16,7 @@ So a new chat can carry on. Brief: `docs/prompts/phase-6-prompt.md`. Document: `
 | 6 Windows | installer builds and passes its smoke test in CI; ASTAP (`astap.py`, Settings card) |
 | 7 Tests | node 40/40 (incl. `persist.test.mjs`), backend 36 (3 skipped on Linux), API check 47/47, firmware 29/29 and 18/18; 6 Dec 2026: API 1.2 (`factory.*` in models.js), node 40/40, API check 47/47, firmware 33/33 |
 | 8 Release | `star-tracker-release` artifact |
+| 9 Station app (Phase 8, 7 Dec 2026) | Factory test page `app/ui/screens/factory.js`, shared logic `app/shared/factory.js` (station client, report, PDF report, label), `qr.js`, `pdfmini.js`; Windows backend `factorySave` / `factoryOpenFolder`; simulator `--station`. Tests: node 47/47 (7 new), backend 39 + 3 skipped (6 new), API check 47/47. Checked in Chromium against the simulator: full test PASS, report and label saved, label QR decodes. Not run on a real head or label printer. |
 
 ## Tests (build the simulator first; `app/package.json` test script; backend: pytest in `app/windows/backend`)
 

@@ -221,18 +221,24 @@ export function reportPdf(rep) {
   return pdf.bytes();
 }
 
-/** The serial label, 62 × 29 mm (Brother DK-11209 / DK-22205 cut to length): QR code of the serial, name, result. */
+/**
+ * The serial label, 62 × 36 mm on Brother TZe-261 laminated tape (36 mm, black on white; PT-P900W, D108 equipment list).
+ * The printer's printable band on 36 mm tape is 27 mm, so everything sits in the middle 27 mm: QR code of the serial,
+ * name, serial, result and firmware.
+ */
+export const LABEL_MM = { w: 62, h: 36, band: 27 };
 export function labelPdf(rep) {
   const pdf = new Pdf({ title: `Canopus label ${rep.serial}` });
-  const pg = pdf.page(62, 29);
+  const pg = pdf.page(LABEL_MM.w, LABEL_MM.h);
+  const top = (LABEL_MM.h - LABEL_MM.band) / 2;
   const q = qrEncode(rep.serial);
-  const cell = 23 / (q.size + 2);
-  pg.qr(3 + cell, 3 + cell, q, cell);
-  const x = 28.5;
-  pg.text(x, 8.5, 8, 'CANOPUS', { bold: true });
-  pg.text(x, 15.5, 11, rep.serial, { bold: true, maxW: 31 });
-  pg.text(x, 21, 6.5, `End-of-line ${rep.verdict} ${String(rep.finished).slice(0, 10)}`, { maxW: 31 });
-  pg.text(x, 25.5, 6.5, `fw ${rep.head?.fw || '—'} · ${rep.operator || ''}`.trim(), { maxW: 31, color: '#333333' });
+  const cell = 25 / (q.size + 2);
+  pg.qr(2.5 + cell, top + 1 + cell, q, cell);
+  const x = 29;
+  pg.text(x, top + 6, 8, 'CANOPUS', { bold: true });
+  pg.text(x, top + 13.5, 11, rep.serial, { bold: true, maxW: 31 });
+  pg.text(x, top + 19.5, 6.5, `End-of-line ${rep.verdict} ${String(rep.finished).slice(0, 10)}`, { maxW: 31 });
+  pg.text(x, top + 24.5, 6.5, `fw ${rep.head?.fw || '—'} · ${rep.operator || ''}`.trim(), { maxW: 31, color: '#333333' });
   return pdf.bytes();
 }
 
