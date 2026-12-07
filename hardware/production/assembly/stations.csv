@@ -1,0 +1,7 @@
+station,name,who,operator min,with 15 % allowance,machine min (parallel)
+S1,"Kit check, inserts, battery packs",helper,18.2,20.9,90.0
+S2,Cartridges (three axes),Bruno,50.1,57.6,0
+S3,"Head mechanics: body, tower, arm, roll, wedge",helper,37.2,42.8,0
+S4,"Electronics, covers, firmware",Bruno,9.1,10.5,0
+S5,End-of-line test (factory-test mode),Bruno,5.5,6.3,12.8
+S6,Box and ship,helper,7.0,8.0,0

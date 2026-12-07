@@ -1,0 +1,65 @@
+station,operation,element,count,sec_each,minutes
+S3,Step 1: 3/8in-16 bushing ST-307 into base ST-301,press,1,40,0.67
+S3,Step 1: Base ST-301 to wedge lower plate ST-302 (azimuth lock),screw,2,14,0.47
+S3,Step 1: Azimuth fine-adjust push screws ST-306,screw_thumb,2,8,0.27
+S3,Step 5: Latitude arcs ST-305 to wedge top plate ST-331,screw,4,17,1.13
+S3,Step 5: Dowels ST-333 into wedge top plate ST-331,press,2,40,1.33
+S3,Step 5: Hinge pin ST-304 retaining screws,screw,2,17,0.57
+S3,Step 5: Latitude clamp knobs ST-308,screw_thumb,2,8,0.27
+S3,Step 5: Latitude tangent screw ST-309 (D38),screw_thumb,1,8,0.13
+S3,Step 5: Head onto the wedge top plate ST-331 (D39),screw_thumb,1,8,0.13
+S2,Step 2: Reducer size 17 to cartridge housing ST-211 (x2 axes),screw,24,16,6.4
+S2,Step 2: Reducer size 14 to cartridge housing ST-210,screw,8,16,2.13
+S2,Step 2: 60T pulley ST-205 to reducer input stub (x3),screw,12,17,3.4
+S2,Step 2: Motor to motor plate ST-207 (x3),screw,12,17,3.4
+S2,Step 2: Motor plate to housing walls (x3),screw,12,14,2.8
+S2,Step 2: Belt tension screw (x3),screw,3,14,0.7
+S2,Step 2: Encoder board ST-520 to carrier (x3),screw,6,14,1.4
+S2,Step 2: Carrier ST-212/216 posts to housing flange (x3),screw,6,14,1.4
+S3,Step 4: 3/8in-16 bushing ST-307 into head base ST-303,press,1,40,0.67
+S3,Step 4: Encoder tube ST-208 to head base plate ST-303 (azimuth),screw,2,17,0.57
+S3,Step 3: Azimuth cartridge to body floor,screw,4,14,0.93
+S3,Step 4: Azimuth reducer output flange to head base plate ST-303,screw,16,19,5.07
+S3,Step 6: Altitude cartridge to tower wall,screw,4,14,0.93
+S3,Step 6: Bumpers ST-322 to tower,screw,2,14,0.47
+S3,Step 3: Cable guides ST-320 to body,screw,2,14,0.47
+S3,Step 6: Cable guides ST-320 to tower,screw,2,14,0.47
+S3,Step 6: Tower to body (with gasket ST-323),screw,4,16,1.07
+S3,Step 7: Arm ST-312 to altitude reducer output,screw,16,19,5.07
+S3,Step 7: Altitude encoder tube to arm hub,screw,2,17,0.57
+S3,Step 7: Roll cartridge to arm pad,screw,4,14,0.93
+S3,Step 7: Cable guide ST-320 to arm,screw,2,14,0.47
+S3,"Step 7: Roll enclosure ST-217 to arm pad (gasket ST-328, O-ring ST-329)",screw,3,14,0.7
+S3,Step 8: Roll shelf ST-313 to roll reducer output,screw,12,19,3.8
+S3,Step 8: Roll encoder tube ST-215 to shelf,screw,2,17,0.57
+S3,Step 8: Arca clamp ST-314 to shelf (D36),screw_thumb,1,11,0.18
+S4,Step 9: Mainboard ST-501 to bezel bosses,screw,4,14,0.93
+S4,Step 9: Bezel ST-315 to body (gasket ST-327),screw,6,14,1.4
+S4,Step 9: Head-side blade connector ST-609 to bracket,screw,2,14,0.47
+S4,Step 9: Top cover ST-319 to body (gasket ST-324),screw,8,16,2.13
+S1,Step 10: Pack shell halves ST-605/612 (gasket ST-610),screw,4,14,0.93
+S1,Step 10: Battery tray ST-317 to door ST-318,screw,2,14,0.47
+S1,"Kit check (head kit, board kit, fastener kit)",kit_check,1,300,5.0
+S1,"Heat-set inserts into body and tower (22 M3, 8 M4, 4 M5)",insert,34,10,5.67
+S1,Battery pack: check cells,cell_check,4,10,0.67
+S1,Battery pack: spot-weld nickel strips (2S2P),spot_weld,16,5,1.33
+S1,Battery pack: solder the pack board to the strips,solder_joint,5,20,1.67
+S1,Battery pack: shell gasket,gasket,1,30,0.5
+S1,"Battery pack: charge, gauge check, label (operator part)",pack_test_op,1,120,2.0
+S2,Component set + crossed-roller bearing into each CNC housing (D87),component_set,3,420,21.0
+S2,"Belts: fit and tension, three axes",belt,3,90,4.5
+S2,"Cartridge check: turn by hand, look at the encoder gap",inspect,3,60,3.0
+S3,Tower gasket ST-323,gasket,1,30,0.5
+S3,Roll enclosure gasket ST-328 and O-ring ST-329,gasket,1,30,0.5
+S3,Roll enclosure O-ring ST-329,oring,1,20,0.33
+S3,Axis harnesses: route and mate (three axes),harness,3,120,6.0
+S3,"Visual check, steps 3-8",inspect,2,60,2.0
+S4,"Bezel gasket ST-327, top cover gasket ST-324",gasket,2,30,1.0
+S4,"Mainboard connectors (three axes, battery, GNSS, display)",connector,8,6,0.8
+S4,USB-C gaskets USBTJ-04 on J3/J4 (D105),oring,2,20,0.67
+S4,"Firmware: both chips and the serial number, station script",flash,1,60,1.0
+S4,Serial and QR labels,label,2,20,0.67
+S5,End-of-line test: set up and start,eol_connect,1,120,2.0
+S5,End-of-line test: operator prompts,eol_prompts,1,150,2.5
+S5,"End-of-line test: report, labels, disconnect",eol_close,1,60,1.0
+S6,"Box: foam, head, wedge, pack, lead, quick guide, label",box,1,420,7.0

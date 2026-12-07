@@ -16,7 +16,7 @@ Q44–Q51 approved by Bruno on 23 Nov 2026 ("Go with recommended") and recorded 
 | 3 RP2354A motion | done, builds; motion core tested in the simulator |
 | 4 ESP32-S3 system | done, builds (1.33 MB); not run on hardware |
 | 5 Protocols | done: Alpaca, LX200, WebSocket, BLE; tested in-process and against the simulator (ConformU only in the workflow) |
-| 6 Simulator and tests | done: 29/29 unit+integration, 18/18 protocol |
+| 6 Simulator and tests | done: 29/29 unit+integration, 18/18 protocol; Phase 8 (6 Dec 2026): factory-test mode `st_proto/factory.cpp`, 33/33 unit |
 | 7 Release | done: workflow (not run yet: it must be on main to be started), web flasher, bundle, gauge CSV, check_all 40/40 |
 | 8 Deliver | done: Docs doc "Phase 5 — Firmware" (https://claude.ai/artifact/A6iY9Ye6ca5gv9BDEiazDP), `docs/05-firmware.md`, Project `claude/06-firmware.md`, Phase 6 brief `docs/prompts/phase-6-prompt.md` = Project `claude/phase-6-prompt.md` |
 

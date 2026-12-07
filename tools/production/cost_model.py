@@ -25,6 +25,8 @@ import os
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# deliverable 8: assembly and end-of-line test time per head (run tools/production/assembly_line.py first)
+_LINE = json.load(open(os.path.join(ROOT, "hardware", "production", "assembly", "line.json"), encoding="utf-8"))
 MASTER = os.path.join(ROOT, "hardware", "bom", "master-parts-list.csv")
 CSV_OUT = os.path.join(ROOT, "hardware", "bom", "production-parts-list.csv")
 OUT_DIR = os.path.join(ROOT, "hardware", "production", "cost")
@@ -46,7 +48,11 @@ INPUTS = {
     "duty": (0.02, "of materials", "est: average EU import duty on the non-EU share (most electronic parts and "
              "connectors 0 %, aluminium parts and reducers up to about 2.7-4.5 %)"),
     "labour_rate": ((25.0, 24.0, 22.0), "EUR per hour", "est: spec 9.1 (EUR 25 at 100, EUR 22 at 1,000); Portugal, Bruno + one helper (D92)"),
-    "labour_hours": ((3.0, 2.0, 1.5), "hours per head", "est: assembly + end-of-line test, spec 9.1; replaced by deliverable 8 timings"),
+    "labour_hours": (tuple(_LINE["labour_hours"][k] for k in ("100", "500", "1000")), "hours per head",
+                     "est: deliverable 8 line model (tools/production/assembly_line.py, 6 Dec 2026): "
+                     f"{_LINE['operator_min_per_head']} operator min per head from the CAD joint table and the simulator's "
+                     f"end-of-line run, +{int(_LINE['allowance'] * 100)} % allowance, x1.3 / 1.0 / 0.9 learning at 100 / 500 / 1,000; "
+                     "component-set case (housed units: about 0.4 h less). Pending P1 build times"),
     "markups": ((2.0, 2.5, 3.5), "x landed", "spec 9.3: 2.0 lean direct, 2.5 direct with support and warranty, 3.5 through dealers"),
 }
 
@@ -55,7 +61,7 @@ TOOLING = [
     # name, amount, currency, from volume, label, basis
     ("Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
      24000.0, "USD", 500, "est", "D88: moulded from aluminium tools; 6 x USD 4,000 (doc section 3). At 500 heads moulding is "
-     "already cheaper than MJF (break-even 407 heads) - pending approval (Q84)"),
+     "already cheaper than MJF (break-even 407 heads) - D107"),
     ("Assembly fixtures ST-9xx (cartridge press and alignment, belt tension gauge, encoder gap gauge)", 3000.0, "USD", 100, "est",
      "spec 9.2 put fixtures + board jig at USD 7,000; split here pending deliverable 7"),
     ("Board test and programming jigs (pogo-pin, ST-501 / ST-520 / ST-602)", 3000.0, "USD", 100, "est", "spec 9.2 (deliverable 4)"),
@@ -145,7 +151,7 @@ def apply_production():
     # --- electronics: LCSC ladders read 6 Dec 2026 (USD), bought quantity = qty per head x heads
     lcsc("ST-502", "C2913202", 1)
     lcsc("ST-503", "C41378174", 1)
-    lcsc("ST-504", "C2150710", 3, note="Reel part C2150710 has stock; the BOM's C465949 had 21 (Q83)")
+    lcsc("ST-504", "C2150710", 3, note="Reel part C2150710 (D106): 11,089 at LCSC on 6 Dec 2026")
     lcsc("ST-505", "C2862876", 1)
     lcsc("ST-506", "C30169739", 1, note="Price ladder stops at 100")
     lcsc("ST-508", "C2864583", 1)
@@ -172,7 +178,7 @@ def apply_production():
     for pid, (g, cls) in MJF_PARTS.items():
         mould = MOULD_USD if cls == "cover" else MOULD_SMALL_USD
         put(pid, cur="USD", p=[mjf(g), mould[0], mould[1]],
-            process="MJF PA12 at 100; injection-moulded, aluminium tool, at 500 and 1,000 (D88; 500 pending Q84)",
+            process="MJF PA12 at 100; injection-moulded, aluminium tool, at 500 and 1,000 (D88, D107)",
             label="est: MJF g x rate at 100; moulded piece price at 500/1,000", source="doc section 3 (MJF vs moulding)",
             date=DATE, note=f"{g:g} g as printed; moulded piece USD {mould[0]:.2f} / {mould[1]:.2f} (band USD 0.60-4.00)")
     for pid, g in TPU_PARTS.items():
@@ -268,7 +274,7 @@ def apply_production():
         label=f"list price {DATE} (Simply Bearings VA75 FKM ladder; NBR cheaper)",
         source="https://simplybearings.co.uk/shop/p515247/VA75-FKM-Rubber-V-Ring-For-Shafts-73-78mm/product_info.html", date=DATE,
         note="FKM price as an upper bound")
-    put("ST-517", name="USB-C receptacle, vertical SMT, sealed IP67: GCT USB4725-03-C + silicone gasket USBTJ-04 (D89; pending Q82)",
+    put("ST-517", name="USB-C receptacle, vertical SMT, sealed IP67: GCT USB4725-03-C + silicone gasket USBTJ-04 (D89, D105)",
         cur="EUR", p=[1.4834 + 0.0856, 1.30720 + 0.0856, 1.24483 + 0.0856], supplier="GCT via DigiKey (2nd sources: Amphenol LTW "
         "UC-00PFFT-QF7001, Stewart SS-52400-012, Kycon KUSBV67X-SMT-CS-24-BTR)", process="bought; gasket fitted after reflow",
         label=f"list price {DATE} (DigiKey IE ladder for 2 x heads: 100 / 600 / 1,200 steps)",
@@ -648,8 +654,8 @@ NOTES = [
     "Starting point: hardware/bom/master-parts-list.csv (Phase 2-4). Lines not refreshed keep that price; their 500-head price is "
     "interpolated on a log-log line between 100 and 1,000.",
     "Production design applied: D87 (component sets + crossed-roller bearings, case 1), D88 (CNC cartridge housings; body and tower "
-    "MJF; covers MJF at 100 and moulded from aluminium tools at 1,000 - and at 500 in this model, pending Q84), D89 (sealed USB-C, "
-    "ST-517 - priced once the socket is chosen, Q82), D90 (scarce chips), D92 (assembly in Portugal), D98 (O-ring cord gaskets).",
+    "MJF; covers MJF at 100 and moulded from aluminium tools at 1,000 - and at 500 (D107)), D89 (sealed USB-C, "
+    "ST-517 = GCT USB4725-03-C + gasket, D105), D90 (scarce chips), D92 (assembly in Portugal), D98 (O-ring cord gaskets).",
     "Bought quantity per price step = quantity per head x heads (e.g. TMC2209 at 100 heads = 300 pieces).",
     "Exchange rates: ECB reference rates of 4 Dec 2026 (EUR 1 = USD 1.0801 = GBP 0.83413). The master list used USD 1 = EUR 0.91.",
     "Landed cost = materials x (1 + scrap + freight + duty) + labour + tooling / heads. Tooling is paid again for each column "

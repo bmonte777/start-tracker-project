@@ -184,7 +184,7 @@ static void mdns_start(const std::string &name)
     if (mdns_init() != ESP_OK) return;
     mdns_hostname_set("canopus");
     mdns_instance_name_set(name.c_str());
-    mdns_txt_item_t txt[] = {{"api", "1.1"}, {"ws", "/ws/v1"}, {"name", name.c_str()}};
+    mdns_txt_item_t txt[] = {{"api", "1.2"}, {"ws", "/ws/v1"}, {"name", name.c_str()}};
     mdns_service_add(name.c_str(), "_startracker", "_tcp", 80, txt, 3);
     mdns_service_add(name.c_str(), "_http", "_tcp", 80, nullptr, 0);
     mdns_service_add(name.c_str(), "_alpaca", "_tcp", 32323, nullptr, 0);

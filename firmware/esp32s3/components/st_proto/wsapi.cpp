@@ -69,17 +69,18 @@ static void settings_json(cJSON *o, const Settings &s)
     cJSON_AddNumberToObject(o, "park_alt", s.park_alt);
 }
 
-WsApi::WsApi(Head &h) : head_(h), svc_(h)
+WsApi::WsApi(Head &h) : head_(h), svc_(h), fac_(h, svc_)
 {
     boot_us_ = 0;
-    head_.on_tick = [this] { svc_.tick(); };
+    head_.on_tick = [this] { svc_.tick(); fac_.tick(); };
 }
 
 static const char *OPS_11[] = {"goto", "sync", "track", "stop", "park", "unpark", "park.set", "jog", "guide", "rotator.pa", "rotator.roll",
     "align.clear", "time.set", "config.get", "config.set", "ivm.start", "ivm.stop", "state", "hello", "limits.get", "faults.get",
     "faults.clear", "health.get", "pec.status", "pec.record", "pec.stop", "pec.play", "pec.save", "pec.clear", "pec.get", "job.start",
     "job.pause", "job.resume", "job.stop", "job.status", "job.ack", "cal.status", "cal.encoder.start", "cal.encoder.status",
-    "cal.encoder.abort", "cal.encoder.apply", "cal.balance", "update.status"};
+    "cal.encoder.abort", "cal.encoder.apply", "cal.balance", "update.status",
+    "factory.start", "factory.status", "factory.confirm", "factory.abort", "factory.limits"};   // 1.2 (Phase 8, deliverable 8)
 
 std::string WsApi::info_json(int http_port, int alpaca_port, int lx200_port)
 {
@@ -300,6 +301,22 @@ std::string WsApi::handle(const std::string &text)
         cJSON_AddStringToObject(result, "fw", FW_VERSION);
         cJSON_AddStringToObject(result, "api", API_MINOR);
         if (svc_.update_status) svc_.update_status(result);
+    } else if (op == "factory.start") {          // 1.2: end-of-line test (st_factory.h)
+        e = fac_.start(args);
+    } else if (op == "factory.status") {
+        result = cJSON_CreateObject();
+        fac_.status_json(result);
+    } else if (op == "factory.confirm") {
+        cJSON *stp = args ? cJSON_GetObjectItemCaseSensitive(args, "step") : nullptr;
+        cJSON *ok = args ? cJSON_GetObjectItemCaseSensitive(args, "ok") : nullptr;
+        cJSON *note = args ? cJSON_GetObjectItemCaseSensitive(args, "note") : nullptr;
+        if (!cJSON_IsString(stp) || !cJSON_IsBool(ok)) e = "invalid arguments: step and ok";
+        else e = fac_.confirm(stp->valuestring, cJSON_IsTrue(ok), cJSON_IsString(note) ? note->valuestring : "");
+    } else if (op == "factory.abort") {
+        e = fac_.abort();
+    } else if (op == "factory.limits") {
+        result = cJSON_CreateObject();
+        fac_.limits_json(result);
     } else {
         e = "invalid op " + op;
     }

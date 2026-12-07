@@ -1,0 +1,54 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-06T22:54:34+0000",
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "9.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4",
+            "violations": []
+        },
+        {
+            "path": "/Battery input, charger and system rail/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/11ea4321-97db-5dd8-b52e-3b3aca3f98c2",
+            "violations": []
+        },
+        {
+            "path": "/USB-C port A: power in or out, USB data/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/063b35c3-9e1b-5af5-84a9-080e79c296e6",
+            "violations": []
+        },
+        {
+            "path": "/USB-C port B: 27 W to the camera/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/d57301c4-5b6a-5116-a4c3-4950811c3cb2",
+            "violations": []
+        },
+        {
+            "path": "/3.3 V, 5 V and the motor rail/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/4f6c9ec7-4032-579e-ad7a-8a86f6fc2646",
+            "violations": []
+        },
+        {
+            "path": "/ESP32-S3 (connectivity) and RP2354A (motion)/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/aa1fbe38-7bca-57af-b502-9203f6087470",
+            "violations": []
+        },
+        {
+            "path": "/Stepper drivers and cartridge plugs/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/08a55912-b6ac-5615-a9c1-0f7c5dc4ec21",
+            "violations": []
+        },
+        {
+            "path": "/Sensors, GNSS, display, buttons, LED, shutter/",
+            "uuid_path": "/b945f04e-b761-53d2-9723-ce8c10522ee4/05a65d97-3ee9-5754-b068-2e0014f67a93",
+            "violations": []
+        }
+    ],
+    "source": "st-501-prod.kicad_sch"
+}

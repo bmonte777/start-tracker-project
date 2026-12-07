@@ -39,7 +39,7 @@ export const CONFIG_READONLY = Object.freeze(['park_az', 'park_alt']);
 
 /**
  * Every op the apps use, with its arguments. `since` = API minor version that added it (1.0 = Phase 5,
- * 1.1 = Phase 6 additions, docs/06-apps.md section 4).
+ * 1.1 = Phase 6 additions, docs/06-apps.md section 4; 1.2 = factory.* for the end-of-line station, docs/08-production.md).
  */
 export const OPS = Object.freeze({
   // --- 1.0 (Phase 5)
@@ -88,6 +88,12 @@ export const OPS = Object.freeze({
   'cal.encoder.apply': { since: '1.1', args: [] },
   'cal.balance': { since: '1.1', args: ['swing_d'] },
   'update.status': { since: '1.1', args: [] },
+  // --- 1.2 (Phase 8, deliverable 8): factory-test mode, used by the station app only (docs/08-production.md)
+  'factory.start': { since: '1.2', args: ['serial', 'skip'] },
+  'factory.status': { since: '1.2', args: [] },
+  'factory.confirm': { since: '1.2', args: ['step', 'ok', 'note'] },
+  'factory.abort': { since: '1.2', args: [] },
+  'factory.limits': { since: '1.2', args: [] },
 });
 
 /** The five payload envelopes (D40, docs/03-mechanical-design.md) — names and masses for the Rig screen. */

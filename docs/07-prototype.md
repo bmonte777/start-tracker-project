@@ -11,7 +11,7 @@ Round P0 can be ordered this week, but two things set the date: the azimuth redu
 - **Order this week (wave 1):** the Laifual quote for two LHT-17 units, the scarce ICs bought into your JLCPCB parts account, and then the two assembled mainboards and five cartridge boards.
 - **Also this week (wave 2 and tools):** the P0 machined parts (ST-303, ST-208, ST-207), the printed parts (from JLC3DP, D80), motors, belts, harness parts, screws and the bench tools.
 - **After P0 passes bring-up Stage D (wave 3):** the rest of P1: the second and third reducers, the battery board, cells, the EV2400, the remaining CNC and printed parts and the clamp.
-- **Priced so far, without the reducers:** about EUR 589 for wave 1, EUR 235 for wave 2, EUR 1,168 for the full tool kit and EUR 845 for wave 3. Many lines have no price checked yet (marked in the Sheet). The reducers are waiting on the quote: listings show USD 250–514 each.
+- **Priced so far, without the reducers:** about EUR 595 for wave 1, EUR 235 for wave 2, EUR 1,168 for the full tool kit and EUR 845 for wave 3. Many lines have no price checked yet (marked in the Sheet). The reducers are waiting on the quote: listings show USD 250–514 each.
 - **Ready before the parts arrive (24 Nov, later):** the bring-up companion for Stages A–D (39 checks plus the gauge set-up), the bench logger page that turns every test into a file, nine measurement procedures with their analysis scripts, and the bring-up firmware items those measurements need (long averaged tracking logs, raw encoder dumps, a lost-motion test and a slew/StallGuard log). Status 24 Nov: nothing ordered yet, no reply from Laifual.
 - **Blockers:** the Laifual drawing is needed before the 60T pulley ST-205 can be made (D85). Your answers to Q60–Q66 are decisions D80–D86.
 - **Repo:** push access granted on 24 Nov. The work is on branch `phase-7-prototype`, in a pull request: `hardware/bom/order-plan-p0-p1.csv`, `docs/07-prototype.md`, `docs/prompts/phase-7-prompt.md`, `PROGRESS.md`. PR 12 was already merged into main.
@@ -43,7 +43,7 @@ Checking prices and stock turned up four problems in the files and four supply r
 | S1 | TPS25751DREFR (port A, U3) nearly sold out | ST-501 | [Mouser](https://www.mouser.com/c/?q=TPS25751): two reads differ (78 in stock, then 0); 12,000 due 15 Jan 2027. [DigiKey](https://www.digikey.com/en/products/result?keywords=TPS25751DREFR): 0, next stock 7 Oct 2027 | Buy two this week. P0 runs from the bench supply without it, using a USB-A to C cable for data | Order first |
 | S2 | GNSS module MAX-M10S out of stock | ST-501, U24 | [Mouser](https://www.mouser.com/c/?q=MAX-M10S-00B): 0, 14,712 due 4 Jan 2027 | Fit later by hand | D83 |
 | S3 | Clock RV-3028-C7 out of stock | ST-501, U23 | [Mouser](https://www.mouser.com/c/?q=RV-3028-C7): 0, 191,489 on order, no date shown | Fit later by hand | D83 |
-| S4 | Only 21 TMC2209 drivers at LCSC | ST-501 | [LCSC C465949](https://www.lcsc.com/product-detail/C465949.html): 21 in stock; two boards need 6 | Buy 6 into the JLCPCB parts account now | Wave 1 |
+| S4 | TMC2209 drivers: the tray part had only 21 at LCSC | ST-501 | Changed to the reel part [LCSC C2150710](https://www.lcsc.com/product-detail/C2150710.html) (D106): 11,089 at LCSC, 20,095 in the JLCPCB parts library on 6 Dec 2026; two boards need 6 | Buy 6 into the JLCPCB parts account now | Wave 1 |
 | F6 | Stage A step 4 names the wrong test pad | `docs/04-electronics.md` 11, Stage A | The ST-520 pads are TP1 3.3 V, TP2 GND, TP3 CS, TP4 SCK, TP5 MISO, TP6 MOSI, TP7 CAL_EN, **TP8 PWM**, TP9 NTC (`cartridge-board/design.py`, model). The plan said TP9 | Doc corrected; the companion uses TP8. Supply current 15–25 mA widened to the datasheet's 15–28 mA | Fixed (doc) |
 | F7 | Bring-up item p would time out on the real rig | `bringup.cpp`, `tests.c` | With the encoder on the output a full turn at 1°/s takes 6 min; the menu waited 5 min. A full turn from the start position also twists the leads a whole turn on the P0 rig (D81) | Timeout 15 min; the sweep is centred on the start (half a turn back, one turn, back); `cal.encoder` on azimuth sweeps −180…+180° around the current position | Fixed (firmware) |
 | F8 | Item k could not measure periodic error | `tests.c` | 10 minutes is less than one wave-generator turn (861.6 s), and single readings carry the encoder's 5.4″ noise | Item k asks the duration (45 min for T2) and logs the mean of 1,000 readings per second | Fixed (firmware) |
@@ -61,7 +61,7 @@ Place the orders in the sequence below, so that the long-lead items start first 
 | --- | --- | --- | --- |
 | 1 | Laifual (Alibaba store) | 2 × LHT-17-100-U-III (P0), quote for 1 × LHT-14 (P1) | quote |
 | 1 | Mouser, through JLCPCB Global sourcing | TPS25751DREFR, TPS25752ASRSMR, TPS55288RPMR, LSM6DSVTR, RV-3028-C7, MAX-M10S-00B, MS621FE-FL11E, two of each | 57 |
-| 1 | LCSC / JLCPCB parts library | 5 × MT6835GT-STD-R (C2932578), 6 × TMC2209-LA (C465949) | 26 |
+| 1 | LCSC / JLCPCB parts library | 5 × MT6835GT-STD-R (C2932578), 6 × TMC2209-LA-T (C2150710) | 32 |
 | 1 | JLCPCB | ST-501 × 2 assembled (5 bare), ST-520 × 5 assembled, large ICs from stock | 506 (estimate) |
 | 2 | JLCCNC | ST-303, ST-208, ST-207 | 78 (estimate) |
 | 2 | JLC3DP | ST-211 (PA12-CF), ST-212, ST-310, ST-315 (MJF PA12) | 55 (part estimate) |
@@ -96,7 +96,7 @@ All files come from the repo on github.com: open **bmonte777/start-tracker-proje
 1. Open **jlcpcb.com**, sign in, click your account name, then **Parts Manager**.
 2. Click **Global Sourcing Parts** (or **Order Parts**), type the part number, e.g. `TPS25751DREFR`, and click **Search**.
 3. On the result, set **Quantity** to 2 and click **Add to cart** (or **Buy**). Repeat for TPS25752ASRSMR, TPS55288RPMR, LSM6DSVTR, MS621FE-FL11E, RV-3028-C7 and MAX-M10S-00B, two of each.
-4. Click **JLCPCB Parts** (the parts JLCPCB stocks itself), search `C465949` and buy 6, then `C2932578` and buy 5.
+4. Click **JLCPCB Parts** (the parts JLCPCB stocks itself), search `C2150710` and buy 6, then `C2932578` and buy 5.
 5. Pay. The parts show under **My Parts Lib** when they reach JLCPCB (2–3 weeks for sourced parts). A part that is out of stock can be backordered there or left out (D83).
 
 ### C. JLCPCB: assembled boards (once the parts from B are in your account)

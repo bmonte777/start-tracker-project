@@ -3,6 +3,10 @@
 Last update: 23 Nov 2026, 19:30 UTC (sixth Phase 4 chat). Branch `phase-4-electronics`, pull request #6 (draft). Phase 4 is complete except for the open points listed under "State at the end of the sixth chat".
 Bruno does not use KiCad: nothing is left for him to finish by hand in it. Everything is done from `design.py`, the router and the routes files.
 
+## 6 Dec 2026, night (Phase 8, D105–D106)
+- **ST-501 rev B (production)** in `mainboard-prod/`: its `design.py` runs `mainboard/design.py` with text replacements, so rev A stays the P0 board. Sealed GCT USB4725-03-C at J3/J4 (24 pads at 0.50 pitch, rows 1.70 apart centre to centre, shell slots at the old positions). D4, R21, TP12, TP15, TP20, TP21 moved clear of the new body; hand tracks at both sockets redrawn; router + closer + `route_fixes.py` stages for rev B. ERC clean, DRC 0 errors, all power paths at width. Pictures `docs/img/08-st501-prod-usbc.png`, `docs/img/08-st501-prod-board.png`. **Fab files made 7 Dec** after Bruno approved the routed board: `fab/st-501-prod/` (BOM 93 lines, 321 placed parts; vs rev A only J3/J4 change, now without an LCSC number), renders `docs/img/04-st-501-prod-top/bottom.png`. USB4725-03-C has no LCSC number (global sourcing or consigned).
+- **D106:** TMC2209-LA-T reel C2150710 replaces C465949 in the rev A BOM/CPL and the P0 order files (`fab/st-501/` regenerated, schematic PDF too).
+
 ## Done
 - Calculations: `docs/calc/phase4_calcs.py` (+ `.md`, `.json`). D42–D51 approved and in the decisions log.
 - ST-520 cartridge board: schematic, layout, fab package (`fab/st-520/`), ERC and DRC clean, fits its carrier. Order-ready.
