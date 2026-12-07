@@ -69,8 +69,128 @@
    "item": "Transit test: CAN-P2-0002 boxed, Portugal to Germany and back (Eurosender 10 kg, 2 x EUR 27.33)",
    "eur": 54.66,
    "where": "hardware/production/packaging/README.md"
+  },
+  {
+   "item": "Field use (D117): heads 0004-0006 boxed to three users and back, at the same Eurosender 10 kg rate (6 x EUR 27.33, est: EU addresses)",
+   "eur": 163.98,
+   "where": "hardware/production/packaging/README.md"
   }
  ],
+ "test_kit": [
+  {
+   "item": "IPX3/IPX4 hand-held spray nozzle with pressure gauge and removable shield, Shenzhen Chuangxin CX-IPX3/4 (USD 500-700, upper end taken; ex China)",
+   "qty": 1,
+   "eur_each": 648.2,
+   "basis": "page",
+   "tests": "T12",
+   "source": "https://szcx2016.en.made-in-china.com/product/WjeEhLHcnakN/China-China-Hand-Hold-IEC-60529type-Ipx3-Water-Spraying-Test-Device.html"
+  },
+  {
+   "item": "Freight China to Lisbon for the nozzle (courier, about 3 kg)",
+   "qty": 1,
+   "eur_each": 60.0,
+   "basis": "est",
+   "tests": "T12",
+   "source": "estimate; import duty not priced"
+  },
+  {
+   "item": "Light stand Millenium LST-250 (1.25-2.60 m) to hold the nozzle 300-500 mm from the head",
+   "qty": 1,
+   "eur_each": 23.58,
+   "basis": "page",
+   "tests": "T12",
+   "source": "https://thomann.pt/millenium_lichtstativ_lst250.htm"
+  },
+  {
+   "item": "Manfrotto 035 Super Clamp (13-55 mm jaw; the nozzle handle is a 28 mm tube)",
+   "qty": 1,
+   "eur_each": 15.77,
+   "basis": "page",
+   "tests": "T12",
+   "source": "https://thomann.pt/manfrotto_035.htm"
+  },
+  {
+   "item": "Garden hose 15 m, quick couplings, 20 L bucket, inline mesh filter",
+   "qty": 1,
+   "eur_each": 30.0,
+   "basis": "est",
+   "tests": "T12",
+   "source": "estimate; the flow is set by weighing the water: 10.0 kg in 60 s on the scale below (10 L/min)"
+  },
+  {
+   "item": "Parcel scale Steinberg SBS-PT-40/1, 40 kg / 1 g (head, wedge, pack, boxed unit; nozzle flow check)",
+   "qty": 1,
+   "eur_each": 33.33,
+   "basis": "page",
+   "tests": "MASS, T12",
+   "source": "https://www.expondo.pt/steinberg-systems-balanca-de-pacotes-digital-40-kg-1g-basic-lcd-externo-10030135"
+  },
+  {
+   "item": "Axial fan Trotec TTV 4500 S (11 m/s at the outlet, two speeds), set to 3 and 5 m/s at the rig with the anemometer",
+   "qty": 1,
+   "eur_each": 294.11,
+   "basis": "page",
+   "tests": "T11",
+   "source": "https://de.trotec.com/shop/axialventilator-ttv-4500-s.html"
+  },
+  {
+   "item": "Vane anemometer Trotec BA16 (1-30 m/s, 3 %)",
+   "qty": 1,
+   "eur_each": 37.81,
+   "basis": "page",
+   "tests": "T11",
+   "source": "https://de.trotec.com/shop/fluegelrad-anemometer-ba16.html"
+  },
+  {
+   "item": "Heated box: thermostat Inkbird ITC-308 (EU store; VAT basis not stated, taken as incl.)",
+   "qty": 1,
+   "eur_each": 32.51,
+   "basis": "page",
+   "tests": "T10",
+   "source": "https://eu.inkbird.com/products/temperature-controller-itc-308"
+  },
+  {
+   "item": "Heated box: ceramic heat emitter 150 W (Exo Terra)",
+   "qty": 1,
+   "eur_each": 29.26,
+   "basis": "page",
+   "tests": "T10",
+   "source": "https://homeland.ie/products/pet-equine-reptiles-housing-89010-exo-terra-ceramic-heat-emitter"
+  },
+  {
+   "item": "Heated box: E27 ceramic lamp holder with cable and guard",
+   "qty": 1,
+   "eur_each": 8.0,
+   "basis": "est",
+   "tests": "T10",
+   "source": "estimate"
+  },
+  {
+   "item": "Heated box: XPS board 40 mm, per m2 (box about 500 x 500 x 600 mm outside: 1.7 m2), aluminium tape",
+   "qty": 2,
+   "eur_each": 4.3,
+   "basis": "snippet",
+   "tests": "T10",
+   "source": "https://www.leroymerlin.pt/produtos/placa-de-isolamento-em-poliestireno-extrudado-xps-40-mm-pack-7-5m2-danosa-82601251.html"
+  },
+  {
+   "item": "Thermocouple logger UNI-T UT325 (two type K inputs, USB) for the box air and the pack surface",
+   "qty": 1,
+   "eur_each": 72.37,
+   "basis": "page",
+   "tests": "T10, T6",
+   "source": "https://tipa.eu/en/digital-thermometer-uni-t-ut325/d-115212"
+  },
+  {
+   "item": "Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105)",
+   "qty": 1,
+   "eur_each": 2.44,
+   "basis": "page",
+   "tests": "SEAL",
+   "source": "https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm"
+  }
+ ],
+ "test_kit_reused": "dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)",
  "budget": {
   "groups": {
    "Axis cartridges (ST-2xx)": [
@@ -103,9 +223,10 @@
   "per_head_floor": 1312.45,
   "per_head_est": 1783.49,
   "one_off": 5872.67,
-  "tests": 54.66,
-  "total_floor": 13802.03,
-  "total_est": 16628.25
+  "tests": 218.64,
+  "test_kit": 1295.98,
+  "total_floor": 15261.99,
+  "total_est": 18088.21
  },
  "schedule": [
   {
