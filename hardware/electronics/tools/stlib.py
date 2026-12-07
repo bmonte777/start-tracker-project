@@ -93,6 +93,16 @@ add("ITV4030",
     "ST:Fuse_Littelfuse_ITV4030", "https://www.littelfuse.com/products/fuses-overcurrent-protection/battery-protector/itv-three-terminal-fuses/itv4030-15a",
     "Three-terminal battery fuse with heater: 1 and 3 are the two ends of the fuse, 2 is the heater (joined to the middle)", ref="F")
 
+add("HK4100F",
+    [(3, "COIL+", P), (4, "COIL-", P)], [(5, "COM", P), (6, "COM", P), (1, "NO", P), (2, "NC", P)],
+    "ST:Relay_SPDT_Huike_HK4100F", "https://www.lcsc.com/product-detail/C12072.html",
+    "Signal relay 1 form C, 3 A 30 V DC; coil 3-4 (no polarity), common 5 and 6 (one contact), 1 normally open, 2 normally closed", ref="K")
+
+add("TLV9062_dual",
+    [(3, "+A", I), (2, "-A", I), (5, "+B", I), (6, "-B", I), (8, "V+", PI), (4, "V-", PI)], [(1, "OUTA", O), (7, "OUTB", O)],
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "https://www.ti.com/lit/gpn/tlv9062",
+    "Dual rail-to-rail input/output op-amp, 10 MHz, 1.8-5.5 V, SOIC-8 (both halves in one symbol)")
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib")
     os.makedirs(out, exist_ok=True)

@@ -22,6 +22,9 @@ Q44–Q51 approved by Bruno on 23 Nov 2026 ("Go with recommended") and recorded 
 
 Open work for the next phase or a follow-up (Phase 6 brief, deliverable 4, picks up cal/pec/job/mDNS): encoder calibration routine (cal.*), PEC training (pec.*), jobs (job.*), TLE tracking, mDNS, ConformU findings, port B 15 W PDO switching, magnetometer heading. See docs/05-firmware.md section 10.
 
+## Phase 8: ST-934 jig interface firmware (7 Dec 2026, eighth session)
+`firmware/jig/` (README there): Pico 2 firmware for the board-test station's interface board, written from scratch. Commands `id`, `mux`, `adc`, `ishunt`, `relay`, `vload`, `spi`, `smb`, `pwm`, `pin`, `status`, `help`; one JSON line per answer; K2 and K3 drop after 5 s; everything off when the USB host goes away. Builds with Pico SDK 2.2.0 (`-Wall -Wextra -Werror`, UF2 79 kB); the "Firmware and apps" workflow runs its host test and builds it (SDK 2.3.1, artifact `st934-jig-firmware`). Host test `python3 firmware/jig/tests/run_tests.py`: 90/90 command checks (fake hardware, address and undefined-behaviour sanitisers) and 44/44 pin and scale checks against `hardware/electronics/jig-interface/design.py`. Not run on a board.
+
 ## Build environment notes (for the next chat)
 - Pico SDK 2.3.1, arm-none-eabi-gcc 13.2 (Ubuntu package `gcc-arm-none-eabi`).
 - ESP-IDF v5.5.6: `dl.espressif.com` is blocked from the build workspace; tools come from GitHub, Python env needs `idf_tools.py install-python-env --no-constraints`.

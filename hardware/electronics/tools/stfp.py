@@ -182,6 +182,41 @@ def _gct_usb4725():
 
 FPS.append(_gct_usb4725())
 
+
+def _hk4100f():
+    """Huike HK4100F (1 form C) signal relay, through-hole, body 15.5 x 10.5 mm (datasheet page 7, tolerance +-0.3; LCSC C12072).
+    Top view, pad numbers as the JLCPCB/EasyEDA footprint of C12072: 1 NO and 2 NC at the contact end, 3 and 4 the coil
+    2.54 mm in, 5 and 6 the common at 12.7 mm (both commons are one contact). Rows 7.62 mm apart. The EasyEDA symbol draws the
+    blade resting on pin 2, which matches the datasheet's bottom view (NC beside the coil row, blade at rest) seen from the top.
+    Same hole pattern as KiCad's Relay_SPDT_HJR-4102."""
+    name = "Relay_SPDT_Huike_HK4100F"
+    descr = "Huike HK4100F signal relay, 1 form C, 3 A, through-hole, 15.5 x 10.5 mm, https://www.lcsc.com/product-detail/C12072.html"
+    q = lambda s_: '"' + s_ + '"'  # noqa: E731
+    cx, cy = 6.35, 3.81                                    # body centre relative to pad 1
+    bx, by = 7.75, 5.25
+    out = [f'(footprint {q(name)}', '\t(version 20241229)', '\t(generator "st_stfp")', '\t(generator_version "9.0")', '\t(layer "F.Cu")',
+           f'\t(descr {q(descr)})', '\t(tags "relay SPDT HK4100F")',
+           f'\t(property "Reference" "REF**" (at {cx} {cy - by - 1.2} 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))',
+           f'\t(property "Value" {q(name)} (at {cx} {cy + by + 1.2} 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+           '\t(property "Datasheet" "" (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))',
+           f'\t(property "Description" {q(descr)} (at 0 0 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))',
+           '\t(attr through_hole)']
+    out.append(f'\t(fp_rect (start {cx - bx} {cy - by}) (end {cx + bx} {cy + by}) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))')
+    out.append(f'\t(fp_rect (start {cx - bx - 0.25} {cy - by - 0.25}) (end {cx + bx + 0.25} {cy + by + 0.25}) (stroke (width 0.05) (type solid)) '
+               '(fill no) (layer "F.CrtYd"))')
+    out.append(f'\t(fp_rect (start {cx - bx - 0.12} {cy - by - 0.12}) (end {cx + bx + 0.12} {cy + by + 0.12}) (stroke (width 0.12) (type solid)) '
+               '(fill no) (layer "F.SilkS"))')
+    out.append(f'\t(fp_line (start {cx - bx - 0.6} {-1.0}) (end {cx - bx - 0.6} {1.0}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))')
+    out.append(f'\t(fp_text user "${{REFERENCE}}" (at {cx} {cy} 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))')
+    for num, x, y in (("1", 0, 0), ("2", 0, 7.62), ("3", 2.54, 0), ("4", 2.54, 7.62), ("5", 12.7, 0), ("6", 12.7, 7.62)):
+        shape = "rect" if num == "1" else "circle"
+        out.append(f'\t(pad "{num}" thru_hole {shape} (at {x} {y}) (size 1.8 1.8) (drill 1.1) (layers "*.Cu" "*.Mask") (remove_unused_layers no))')
+    out.append(')')
+    return name, "\n".join(out) + "\n"
+
+
+FPS.append(_hk4100f())
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "ST.pretty")
     os.makedirs(out, exist_ok=True)

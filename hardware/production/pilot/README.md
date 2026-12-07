@@ -21,7 +21,7 @@ Files in this folder:
 | Built on | The production line itself: stations S1–S6, board jigs ST-930–934, fixtures ST-901–922, the equipment of D108, the station app |
 | Gates | G0 start (needs the P1 report) → G1 first article (after head 0001) → G2 pilot sign-off (after the type tests and field use) |
 | Time | L + about 42 working days, where L is the longest lead time in the quotes ◆ P1 |
-| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,873; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,600 before VAT in all** |
+| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,949; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,700 before VAT in all** (EUR 17,682; 7 Dec, eighth session: ST-934 priced from its BOM, TZe-231 tape added) |
 | What it decides | Production end-of-line limits; D87 confirmed (component sets or housed units); the line times and the labour cost; the order of the first 100 heads |
 
 ## 2. Batch size and what each head is for (D115)
@@ -208,13 +208,13 @@ From `p2-order-quantities.csv` (parts list prices of 6–7 Dec 2026). The floor 
 | Accessories and packaging (8 boxes) | 492 | 492 |
 | **Parts** | **7,875** | **10,701** |
 | Per head | 1,312 | 1,783 |
-| Line equipment, one set (D108, CAN-RFQ-002) | 3,986 | 3,986 |
-| Board jigs ST-930–934 | 1,169 | 1,169 |
+| Line equipment, one set (D108, CAN-RFQ-002; E26 tape D119) | 4,010 | 4,010 |
+| Board jigs ST-930–934 (ST-934 from its BOM) | 1,221 | 1,221 |
 | Fixtures ST-901–922 | 648 | 648 |
 | Box label printer | 70 | 70 |
 | P2 test kit (below; T10/T11 gear bought with P1) | 813 | 813 |
 | Transit test and field shipping (Eurosender) | 219 | 219 |
-| **Total before VAT** | **14,779** | **17,606** |
+| **Total before VAT** | **14,856** | **17,682** |
 
 **P2 test kit** (`p2-test-kit.csv`, written by `p2_pilot.py`): what the test matrix needs that neither the P0/P1 order plan nor the line equipment (D108) has. Prices read 7 Dec 2026, EUR excl. VAT; "page" = shop page read, "snippet" = search result only, "est" = estimate.
 

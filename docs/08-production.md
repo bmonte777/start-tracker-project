@@ -145,7 +145,7 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 | **Case 1 landed** | **1,471** | **1,229** | **1,105** |
 | **Case 2 landed (housed units)** | **1,764** | **1,480** | **1,314** |
 
-Tooling (7 Dec, seventh instalment): the line equipment at list prices (EUR 3,986, CAN-RFQ-002), the fixtures ST-9xx (EUR 648, deliverable 7), the board jigs ST-930–934 (EUR 1,169, deliverable 4; was a USD 3,000 estimate) and the box label printer (EUR 70) at every volume: **EUR 5,873**, where the spec guessed USD 7,000 (EUR 6,481). From 500 heads add six aluminium moulds (USD 24,000), six steel-rule foam dies (USD 1,800, est) and a flexo print plate (EUR 300, est); at 1,000 the electric torque driver (EUR 661).
+Tooling (7 Dec, ninth instalment): the line equipment at list prices (EUR 4,010, CAN-RFQ-002 with the E26 label tape), the fixtures ST-9xx (EUR 648, deliverable 7), the board jigs ST-930–934 (EUR 1,221, deliverable 4, ST-934 priced from its BOM; was a USD 3,000 estimate) and the box label printer (EUR 70) at every volume: **EUR 5,949**, where the spec guessed USD 7,000 (EUR 6,481). From 500 heads add six aluminium moulds (USD 24,000), six steel-rule foam dies (USD 1,800, est) and a flexo print plate (EUR 300, est); at 1,000 the electric torque driver (EUR 661).
 
 Packaging (7 Dec, deliverable 10): box, foam insert and two labels are now EUR 58.53 / 36.30 / 35.32 per head (the master list had EUR 3.64 / 2.98 / 2.73). The foam is priced at the only EU instant rate (Scatole) and is an **upper estimate** until a foam RFQ; it is most of the EUR 37 rise in landed cost at 1,000.
 
@@ -316,7 +316,7 @@ When the test ends, the page saves the report as JSON and PDF in Documents\Canop
 
 Tests: node 47/47 (7 new) and Windows backend 39 passed with 3 skipped (6 new). In Chromium against the simulator the full test passed, the report printed on 2 pages and the label's QR code decoded. Samples: `hardware/production/assembly/station/`.
 
-**Equipment RFQ CAN-RFQ-002 (D108).** 23 lines for one pilot-line set, plus 2 for the 1,000-head pace. List prices were read on 7 Dec 2026, each with its shop link: **EUR 3,986 excl. VAT** (EUR 4,903 with VAT), plus EUR 661 for the electric torque driver later. EUR 1,478 of it rests on search results or estimates, mostly the torque checker (EUR 1,058). Send it to Bechtle Portugal, Bürklin, RS and keenlab; the steps are in the folder's README. It is now a tooling line of its own in the cost model.
+**Equipment RFQ CAN-RFQ-002 (D108).** 23 lines for one pilot-line set, plus 2 for the 1,000-head pace. List prices were read on 7 Dec 2026, each with its shop link: **EUR 3,986 excl. VAT** (EUR 4,903 with VAT; EUR 4,010 since line E26 was added, D119), plus EUR 661 for the electric torque driver later. EUR 1,478 of it rests on search results or estimates, mostly the torque checker (EUR 1,058). Send it to Bechtle Portugal, Bürklin, RS and keenlab; the steps are in the folder's README. It is now a tooling line of its own in the cost model.
 
 **Battery packs (D109).** `hardware/production/packs/pack-build-plan.md` has 10 steps:
 
@@ -503,7 +503,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
-| 12 P2 pilot plan | Draft rev B (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget about EUR 17,600 | P1 report (everything marked ◆ P1); then the order plan and order guides per supplier |
+| 12 P2 pilot plan | Draft rev B (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget about EUR 17,700 (EUR 17,682 with ST-934 priced) | P1 report (everything marked ◆ P1); then the order plan and order guides per supplier |
 | 13 Phase 8 report | This doc, eighth instalment | All of the above |
 
 **For you, in this order:**

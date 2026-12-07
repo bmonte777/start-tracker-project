@@ -41,7 +41,7 @@ Why this split: Bruno takes the precision work (reducer component sets and belts
 
 ### Equipment (approved 7 Dec 2026, D108)
 
-Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rfq/equipment/equipment-list.csv`, sent out as RFQ CAN-RFQ-002. One set is **EUR 3,986 excl. VAT** (EUR 4,903 with VAT), +EUR 661 for the electric torque driver at 1,000 heads. It is now a tooling line of its own in the cost model, next to the ST-9xx fixtures (EUR 648, `hardware/production/fixtures/`) and the board jigs (USD 3,000 est). Bought at the P2 gate.
+Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rfq/equipment/equipment-list.csv`, sent out as RFQ CAN-RFQ-002. One set is **EUR 4,010 excl. VAT** (about EUR 4,932 with VAT; line E26, the board-label tape of D119, added in the eighth session), +EUR 661 for the electric torque driver at 1,000 heads. It is now a tooling line of its own in the cost model, next to the ST-9xx fixtures (EUR 648, `hardware/production/fixtures/`) and the board jigs (USD 3,000 est). Bought at the P2 gate.
 
 | Item | For | Station |
 | --- | --- | --- |

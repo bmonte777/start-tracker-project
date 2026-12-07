@@ -39,7 +39,7 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 1"
+EDITION = "Edition 2"
 DATE = datetime.date(2026, 12, 7)
 D = T.DAY
 MM = 72 / 25.4
@@ -89,9 +89,11 @@ BOOK = [
         pdf("hardware/electronics/fab/st-501-prod/st-501-prod-schematic.pdf", "Schematic ST-501 mainboard, rev B (production)"),
         pdf("hardware/electronics/fab/st-520/st-520-schematic.pdf", "Schematic ST-520 cartridge board"),
         pdf("hardware/electronics/fab/st-602/st-602-schematic.pdf", "Schematic ST-602 battery board"),
+        pdf("hardware/electronics/fab/st-934/st-934-schematic.pdf", "Schematic ST-934 jig interface board (board-test station)"),
     ]),
     ("5", "Firmware", "Motion processor, system processor, the link between them, the simulator and the tests.", [
         md("docs/05-firmware.md", "Firmware (Phase 5)"),
+        md("firmware/jig/README.md", "ST-934 jig interface firmware"),
     ]),
     ("6", "Apps", "The Android and Windows apps, the shared interface and the station pages.", [
         md("docs/06-apps.md", "Apps (Phase 6)"),
