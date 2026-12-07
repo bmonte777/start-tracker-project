@@ -102,19 +102,26 @@ const ICON = {
   pec: '<path d="M3 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>',
   health: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
   update: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/>',
+  factory: '<path d="M4 20V10l5 3V10l5 3V6l6 4v10z"/><path d="M8 17h2M13 17h2"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
 };
 export const SCREENS = [
   ['dashboard', 'Dashboard', true], ['sky', 'Sky', true], ['camera', 'Camera & jobs', true], ['night', 'Night', true],
   ['align', 'Alignment', false], ['rig', 'Rig', false], ['roll', 'Roll', false], ['gallery', 'Gallery', false],
   ['pec', 'PEC', false], ['health', 'Health', false], ['update', 'Firmware', false], ['settings', 'Settings', false], ['connect', 'Connect', false],
+  ['factory', 'Factory test', false, 'station'],
 ];
+/** The test-station page is for the factory laptop: shown in the Windows app, or with ?station=1 (remembered). */
+export function stationMode() {
+  if (new URLSearchParams(location.search).get('station') === '1') prefs.set('station', true);
+  return platform() === 'windows' || prefs.get('station', false) === true;
+}
 const loaded = new Map();
 let current = null;
 
 function bar() {
   const prim = SCREENS.filter((s) => s[2]);
-  const more = SCREENS.filter((s) => !s[2]);
+  const more = SCREENS.filter((s) => !s[2] && (s[3] !== 'station' || stationMode()));
   const link = ([id, name]) => `<a href="#/${id}" data-id="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[id]}</svg><span>${name}</span></a>`;
   const el = document.createElement('header');
   el.className = 'appbar';

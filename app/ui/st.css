@@ -108,3 +108,15 @@ select.f{width:13em;min-height:44px}
   .readout b{font-size:14px}
   #enc,#flog{display:block;overflow-x:auto;white-space:nowrap;font-size:12.5px}
 }
+
+/* Factory test (station S5) */
+.steps .step.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent-soft)}
+.steps .step.on::before{content:"…";background:var(--accent);color:var(--on-accent)}
+.steps .step.bad::before{content:"✗";background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+#res{width:100%;border-collapse:collapse;font-size:13px} #res th{text-align:left;position:sticky;top:0;background:var(--tile-strong)}
+#res td,#res th{padding:5px 8px;border-bottom:1px solid var(--tile-line);vertical-align:top}
+#steplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.grid.factory{align-items:start} .grid.factory .span3{grid-column:1/-1}
+.row2.wide1 label:first-child{flex:2 1 260px} .row2.wide1 label{flex:1 1 140px} .row2.wide1 input{width:100%;box-sizing:border-box} #serial{font-family:var(--mono,ui-monospace,monospace);font-size:18px;letter-spacing:.04em}
+.grid.factory .steps .step{padding:8px 12px} .grid.factory .steps .step>div{flex:1;text-align:left}
+#prompt .state{white-space:normal}

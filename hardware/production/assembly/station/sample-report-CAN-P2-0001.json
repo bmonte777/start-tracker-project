@@ -1,0 +1,608 @@
+{
+  "kind": "canopus-eol-report",
+  "version": 1,
+  "serial": "CAN-P2-0001",
+  "verdict": "PASS",
+  "reason": "",
+  "started": "2026-12-07T08:19:21+00:00",
+  "finished": "2026-12-07T08:20:09+00:00",
+  "head_time_s": 2868.83,
+  "station": "S5-A",
+  "operator": "BM",
+  "app": "Canopus station app",
+  "head": {
+    "name": "Canopus-SIM",
+    "fw": "0.2.0",
+    "api": "1.2",
+    "platform": "simulator"
+  },
+  "skipped": [],
+  "step_s": {
+    "power": 1.03,
+    "charge": 1.7,
+    "buttons": 32.5,
+    "display": 44,
+    "led": 63,
+    "port_b": 63.4,
+    "shutter": 62.3,
+    "radio": 62.7,
+    "encoders": 5.9,
+    "calibration": 424.9,
+    "range": 180.6,
+    "lost_motion": 51.9,
+    "tracking": 70.3,
+    "park": 24.7,
+    "pec": 1779.9
+  },
+  "counts": {
+    "pass": 50,
+    "fail": 0,
+    "record": 6,
+    "pending_p1": 27
+  },
+  "results": [
+    {
+      "step": "power",
+      "item": "pack_v",
+      "value": 8.04,
+      "lo": 6.4,
+      "hi": 8.45,
+      "unit": "V",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "power",
+      "item": "gauge",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "power",
+      "item": "cell_dv",
+      "value": 0.01,
+      "lo": 0,
+      "hi": 0.03,
+      "unit": "V",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "power",
+      "item": "link",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "power",
+      "item": "motion_faults",
+      "value": 0,
+      "lo": 0,
+      "hi": 0,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "power",
+      "item": "vmot_10",
+      "value": 10.04,
+      "lo": 9.5,
+      "hi": 10.5,
+      "unit": "V",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "power",
+      "item": "pack_temp",
+      "value": 20,
+      "lo": 5,
+      "hi": 40,
+      "unit": "C",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "charge",
+      "item": "detect_s",
+      "value": 1.7,
+      "lo": 0,
+      "hi": 60,
+      "unit": "s",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "buttons",
+      "item": "operator",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "display",
+      "item": "operator",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "led",
+      "item": "operator",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "port_b",
+      "item": "operator",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "shutter",
+      "item": "operator",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "radio",
+      "item": "operator",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "encoders",
+      "item": "flags",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "encoders",
+      "item": "az.noise_rms",
+      "value": 5.18,
+      "lo": 0,
+      "hi": 8,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "encoders",
+      "item": "alt.noise_rms",
+      "value": 5.91,
+      "lo": 0,
+      "hi": 8,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "encoders",
+      "item": "roll.noise_rms",
+      "value": 4.86,
+      "lo": 0,
+      "hi": 8,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "calibration",
+      "item": "az.after_rms",
+      "value": 15.2,
+      "lo": 0,
+      "hi": 20,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "calibration",
+      "item": "az.raw_pp",
+      "value": 599.7,
+      "lo": 0,
+      "hi": 1100,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "calibration",
+      "item": "alt.after_rms",
+      "value": 15.2,
+      "lo": 0,
+      "hi": 20,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "calibration",
+      "item": "alt.raw_pp",
+      "value": 161.5,
+      "lo": 0,
+      "hi": 1100,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "calibration",
+      "item": "roll.after_rms",
+      "value": 14.9,
+      "lo": 0,
+      "hi": 20,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "calibration",
+      "item": "roll.raw_pp",
+      "value": 583.1,
+      "lo": 0,
+      "hi": 1100,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "az.travel",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false,
+      "note": "deg 360"
+    },
+    {
+      "step": "range",
+      "item": "az.follow_max",
+      "value": 79.4,
+      "lo": 0,
+      "hi": 120,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "az.vmot_16",
+      "value": 16.04,
+      "lo": 15.2,
+      "hi": 16.8,
+      "unit": "V",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "az.faults",
+      "value": 0,
+      "lo": 0,
+      "hi": 0,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "az.load_min",
+      "value": 300,
+      "lo": null,
+      "hi": null,
+      "unit": "SG",
+      "verdict": "record",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "az.slew_s",
+      "value": 94.8,
+      "lo": null,
+      "hi": null,
+      "unit": "s",
+      "verdict": "record",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "alt.travel",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false,
+      "note": "deg 97"
+    },
+    {
+      "step": "range",
+      "item": "alt.follow_max",
+      "value": 68.46,
+      "lo": 0,
+      "hi": 120,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "alt.vmot_16",
+      "value": 16.04,
+      "lo": 15.2,
+      "hi": 16.8,
+      "unit": "V",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "alt.faults",
+      "value": 0,
+      "lo": 0,
+      "hi": 0,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "alt.load_min",
+      "value": 300,
+      "lo": null,
+      "hi": null,
+      "unit": "SG",
+      "verdict": "record",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "alt.slew_s",
+      "value": 29,
+      "lo": null,
+      "hi": null,
+      "unit": "s",
+      "verdict": "record",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "roll.travel",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false,
+      "note": "deg 178"
+    },
+    {
+      "step": "range",
+      "item": "roll.follow_max",
+      "value": 78.88,
+      "lo": 0,
+      "hi": 120,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "roll.vmot_16",
+      "value": 16.04,
+      "lo": 15.2,
+      "hi": 16.8,
+      "unit": "V",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "roll.faults",
+      "value": 0,
+      "lo": 0,
+      "hi": 0,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "range",
+      "item": "roll.load_min",
+      "value": 300,
+      "lo": null,
+      "hi": null,
+      "unit": "SG",
+      "verdict": "record",
+      "pending_p1": true
+    },
+    {
+      "step": "range",
+      "item": "roll.slew_s",
+      "value": 49,
+      "lo": null,
+      "hi": null,
+      "unit": "s",
+      "verdict": "record",
+      "pending_p1": false
+    },
+    {
+      "step": "lost_motion",
+      "item": "az",
+      "value": 12.77,
+      "lo": 0,
+      "hi": 20,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "lost_motion",
+      "item": "alt",
+      "value": 13.51,
+      "lo": 0,
+      "hi": 20,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "lost_motion",
+      "item": "roll",
+      "value": 13.5,
+      "lo": 0,
+      "hi": 35,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "tracking",
+      "item": "rms_az",
+      "value": 5.68,
+      "lo": 0,
+      "hi": 15,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "tracking",
+      "item": "rms_alt",
+      "value": 5.54,
+      "lo": 0,
+      "hi": 15,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "park",
+      "item": "time_s",
+      "value": 24.6,
+      "lo": 0,
+      "hi": 120,
+      "unit": "s",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "pec",
+      "item": "faults",
+      "value": 0,
+      "lo": 0,
+      "hi": 0,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    },
+    {
+      "step": "pec",
+      "item": "az.pp",
+      "value": 41.06,
+      "lo": 0,
+      "hi": 60,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "pec",
+      "item": "az.noise_rms",
+      "value": 1.38,
+      "lo": 0,
+      "hi": 8,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "pec",
+      "item": "alt.pp",
+      "value": 41.37,
+      "lo": 0,
+      "hi": 60,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "pec",
+      "item": "alt.noise_rms",
+      "value": 1.37,
+      "lo": 0,
+      "hi": 8,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "pec",
+      "item": "roll.pp",
+      "value": 40.45,
+      "lo": 0,
+      "hi": 60,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "pec",
+      "item": "roll.noise_rms",
+      "value": 1.32,
+      "lo": 0,
+      "hi": 8,
+      "unit": "arcsec",
+      "verdict": "pass",
+      "pending_p1": true
+    },
+    {
+      "step": "pec",
+      "item": "saved",
+      "value": 1,
+      "lo": 1,
+      "hi": 1,
+      "unit": "",
+      "verdict": "pass",
+      "pending_p1": false
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+// Canopus — the test-station logic (Phase 8, deliverable 8 part 2): drives the head's factory-test mode
+// (API 1.2 factory.*, firmware/esp32s3/components/st_proto/factory.cpp), builds the report kept per serial (JSON and
+// PDF) and the serial label (62 × 29 mm, QR code). Used by the "Factory test" page (app/ui/screens/factory.js) and by
+// the node tests against the simulator (app/tests/factory.test.mjs). Plan: hardware/production/assembly/assembly-line-plan.md.
+import { Pdf, textWidth } from './pdfmini.js';
+import { qrEncode } from './qr.js';
+
+/** Serial numbers: CAN-<batch>-<4 digits>, e.g. CAN-P2-0001 (P2 pilot), CAN-2701-0042 (production batch 27/01). */
+export const SERIAL_RE = /^CAN-[A-Z0-9]{2,6}-\d{4}$/;
+export function validSerial(s) { return SERIAL_RE.test(String(s || '').trim().toUpperCase()); }
+/** The serial after the last one used at this station (same batch, number + 1). */
+export function nextSerial(last, batch = 'P2') {
+  const m = /^CAN-([A-Z0-9]{2,6})-(\d{4})$/.exec(String(last || '').toUpperCase());
+  if (!m) return `CAN-${batch}-0001`;
+  return `CAN-${m[1]}-${String((parseInt(m[2], 10) + 1) % 10000).padStart(4, '0')}`;
+}
+
+export const STEPS = ['power', 'charge', 'buttons', 'display', 'led', 'port_b', 'shutter', 'radio', 'encoders', 'calibration', 'range',
+  'lost_motion', 'tracking', 'park', 'pec'];
+export const STEP_LABEL = {
+  power: 'Power and rails', charge: 'USB-C charger', buttons: 'Buttons', display: 'Display', led: 'Status LED', port_b: 'Port B load',
+  shutter: 'Shutter port', radio: 'Wi-Fi and BLE', encoders: 'Encoder noise', calibration: 'Encoder map', range: 'Full travel',
+  lost_motion: 'Lost motion', tracking: 'Tracking', park: 'Park', pec: 'PEC run-in',
+};
+export const OPERATOR_STEPS = ['buttons', 'display', 'led', 'port_b', 'shutter', 'radio'];
+/** Re-test presets (assembly line plan, "When a head fails"). */
+export const RETEST = {
+  full: [],
+  after_mechanical_fix: ['charge', 'buttons', 'display', 'led', 'port_b', 'shutter', 'radio'],
+  without_pec: ['pec'],
+};
+
+/** Thin wrapper over a connected StClient. */
+export class Station {
+  constructor(client) { this.client = client; }
+  limits() { return this.client.request('factory.limits'); }
+  /** Start the test; a head still parked from an earlier test (or from the box) is unparked first. */
+  async start(serial, skip = []) {
+    await this.client.request('unpark');                // harmless when not parked; the head refuses to test a parked head
+    return this.client.request('factory.start', { serial: String(serial).trim().toUpperCase(), skip });
+  }
+  status() { return this.client.request('factory.status'); }
+  confirm(step, ok, note = '') { return this.client.request('factory.confirm', { step, ok: !!ok, note: String(note || '') }); }
+  abort() { return this.client.request('factory.abort'); }
+  /**
+   * Poll until the test ends. onStatus(status) is called every poll; onPrompt(status) when a prompt needs an answer
+   * (return {ok, note} or a promise of it; the station page shows Pass / Fail buttons, the tests answer at once).
+   */
+  async run({ pollMs = 1000, onStatus, onPrompt, timeoutMs = 4 * 3600e3 } = {}) {
+    const t0 = Date.now();
+    let asked = '';
+    for (;;) {
+      const st = await this.status();
+      if (onStatus) onStatus(st);
+      if (st.state !== 'running') return st;
+      if (st.needs_answer && onPrompt && asked !== st.step) {
+        asked = st.step;
+        Promise.resolve(onPrompt(st)).then((a) => (a ? this.confirm(st.step, a.ok, a.note) : null)).catch(() => { asked = ''; });
+      }
+      if (Date.now() - t0 > timeoutMs) throw new Error('factory test did not end');
+      await new Promise((r) => setTimeout(r, pollMs));
+    }
+  }
+}
+
+/** Overall progress 0..1: head time so far against that plus the nominal time still to run (factory.status remaining_s). */
+export function overallProgress(st) {
+  if (!st || st.state === 'idle') return 0;
+  if (st.state !== 'running') return 1;
+  const doneS = Object.values(st.step_s || {}).reduce((a, s) => a + s, 0) + (st.step_elapsed_s || 0);
+  const total = doneS + (Number.isFinite(st.remaining_s) ? st.remaining_s : 0);
+  return total > 0 ? Math.min(0.995, doneS / total) : 0;
+}
+
+const pad2 = (n) => String(n).padStart(2, '0');
+function stamp(d) { return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}`; }
+function localIso(d) {
+  const o = -d.getTimezoneOffset();
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}` +
+    `${o >= 0 ? '+' : '-'}${pad2(Math.floor(Math.abs(o) / 60))}:${pad2(Math.abs(o) % 60)}`;
+}
+
+/**
+ * The report kept against the serial: everything factory.status returned plus who, where and with what.
+ * meta: {info (hello: name, fw, api, platform), station, operator, started (Date), finished (Date), skip, app}
+ */
+export function buildReport(st, meta = {}) {
+  const started = meta.started instanceof Date ? meta.started : new Date();
+  const finished = meta.finished instanceof Date ? meta.finished : new Date();
+  const results = (st.results || []).map((r) => ({ ...r }));
+  const verdict = st.state === 'passed' ? 'PASS' : st.state === 'failed' ? 'FAIL' : st.state === 'aborted' ? 'ABORTED' : String(st.state || '').toUpperCase();
+  return {
+    kind: 'canopus-eol-report',
+    version: 1,
+    serial: st.serial,
+    verdict,
+    reason: st.reason || '',
+    started: localIso(started),
+    finished: localIso(finished),
+    head_time_s: st.elapsed_s,
+    station: meta.station || '',
+    operator: meta.operator || '',
+    app: meta.app || 'Canopus station app',
+    head: { name: meta.info?.name || '', fw: meta.info?.fw || '', api: meta.info?.api || '', platform: meta.info?.platform || '' },
+    skipped: meta.skip || [],
+    step_s: st.step_s || {},
+    counts: {
+      pass: results.filter((r) => r.verdict === 'pass').length,
+      fail: results.filter((r) => r.verdict === 'fail').length,
+      record: results.filter((r) => r.verdict === 'record').length,
+      pending_p1: results.filter((r) => r.pending_p1).length,
+    },
+    results,
+  };
+}
+
+/** File name stem: CAN-P2-0001_20261207-1432_PASS */
+export function reportBase(rep) {
+  const d = new Date(rep.finished);
+  return `${rep.serial}_${stamp(Number.isNaN(d.getTime()) ? new Date() : d)}_${rep.verdict}`;
+}
+
+/** One line for the station's running log (factory-log.csv). */
+export const CSV_HEADER = 'serial,finished,verdict,reason,head_time_s,pass,fail,record,station,operator,fw';
+export function csvRow(rep) {
+  const q = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return [rep.serial, rep.finished, rep.verdict, rep.reason, rep.head_time_s, rep.counts.pass, rep.counts.fail, rep.counts.record,
+    rep.station, rep.operator, rep.head.fw].map(q).join(',');
+}
+
+const band = (r) => {
+  const f = (v) => (v === null || v === undefined ? null : Number(v));
+  const lo = f(r.lo), hi = f(r.hi);
+  if (lo === null && hi === null) return 'record';
+  if (lo !== null && hi !== null && lo === hi) return `= ${lo}`;
+  if (lo !== null && hi !== null && lo === 0) return `<= ${hi}`;
+  if (lo !== null && hi !== null) return `${lo} – ${hi}`;
+  return lo !== null ? `>= ${lo}` : `<= ${hi}`;
+};
+const UNIT = { arcsec: '″', C: '°C', '': '' };
+export const fmtUnit = (u) => (u in UNIT ? UNIT[u] : ` ${u}`);
+export const fmtBand = band;
+
+/** The A4 report as PDF bytes (prints light; one or more pages). */
+export function reportPdf(rep) {
+  const pdf = new Pdf({ title: `Canopus end-of-line test ${rep.serial}`, date: new Date(rep.finished).toISOString?.() });
+  const ok = rep.verdict === 'PASS';
+  const accent = ok ? '#1E7A3C' : '#B3261E';
+  let pg, y, pageNo = 0;
+  const L = 15, R = 195;
+  const head = () => {
+    pg = pdf.page(210, 297);
+    pageNo++;
+    pg.text(L, 18, 9, 'CANOPUS · END-OF-LINE TEST REPORT', { bold: true, color: '#555555' });
+    pg.text(R, 18, 9, `${rep.serial} · page ${pageNo}`, { align: 'right', color: '#555555' });
+    pg.line(L, 20.5, R, 20.5, { color: '#999999', lw: 0.3 });
+    y = 28;
+  };
+  head();
+  pg.text(L, 38, 24, rep.serial, { bold: true });
+  pg.rect(150, 26, 45, 15, { fill: accent });
+  pg.text(172.5, 37, 18, rep.verdict, { bold: true, color: '#FFFFFF', align: 'center' });
+  y = 47;
+  const kv = [
+    ['Finished', rep.finished.replace('T', ' ')], ['Started', rep.started.replace('T', ' ')],
+    ['Head time', `${(rep.head_time_s / 60).toFixed(1)} min`], ['Station / operator', `${rep.station || '—'} / ${rep.operator || '—'}`],
+    ['Firmware / API', `${rep.head.fw || '—'} / ${rep.head.api || '—'}${rep.head.platform === 'simulator' ? ' (simulator)' : ''}`],
+    ['Items', `${rep.counts.pass} pass, ${rep.counts.fail} fail, ${rep.counts.record} recorded; ${rep.counts.pending_p1} on limits pending P1 (*)`],
+  ];
+  if (rep.skipped.length) kv.push(['Steps skipped', rep.skipped.join(', ')]);
+  if (rep.reason) kv.push(['First failure', rep.reason]);
+  for (const [k, v] of kv) {
+    pg.text(L, y, 9.5, k, { color: '#555555' });
+    pg.text(L + 38, y, 9.5, v, { bold: k === 'First failure', color: k === 'First failure' ? accent : '#000000', maxW: R - L - 38 });
+    y += 5.2;
+  }
+  // step times
+  y += 3;
+  pg.text(L, y, 11, 'Steps', { bold: true });
+  y += 5;
+  const steps = Object.entries(rep.step_s);
+  const colW = (R - L) / 3;
+  steps.forEach(([k, s], i) => {
+    const cx = L + (i % 3) * colW, cy = y + Math.floor(i / 3) * 4.6;
+    const fails = rep.results.some((r) => r.step === k && r.verdict === 'fail');
+    pg.text(cx, cy, 9, `${fails ? '✗' : '•'}  ${STEP_LABEL[k] || k}`, { color: fails ? accent : '#000000', bold: fails });
+    pg.text(cx + colW - 6, cy, 9, s >= 90 ? `${(s / 60).toFixed(1)} min` : `${s.toFixed(0)} s`, { align: 'right', color: '#555555' });
+  });
+  y += Math.ceil(steps.length / 3) * 4.6 + 4;
+  // results
+  const cols = [L, L + 26, L + 74, L + 106, L + 140, L + 160];   // step, item, value, band, verdict, note
+  const tableHead = () => {
+    pg.text(L, y, 11, 'Results', { bold: true });
+    y += 5;
+    pg.rect(L, y - 3.6, R - L, 5, { fill: '#ECECEC' });
+    ['Step', 'Item', 'Value', 'Pass band', 'Verdict', 'Note'].forEach((h, i) => pg.text(cols[i] + 1, y, 8.5, h, { bold: true }));
+    y += 5;
+  };
+  tableHead();
+  for (const r of rep.results) {
+    if (y > 280) { head(); tableHead(); }
+    const fail = r.verdict === 'fail';
+    if (fail) pg.rect(L, y - 3.4, R - L, 4.6, { fill: '#FBE9E7' });
+    const u = fmtUnit(r.unit || '');
+    pg.text(cols[0] + 1, y, 8.5, STEP_LABEL[r.step] || r.step, { maxW: 24 });
+    pg.text(cols[1] + 1, y, 8.5, r.item + (r.pending_p1 ? ' *' : ''), { maxW: 46 });
+    pg.text(cols[2] + 1, y, 8.5, `${Number(r.value).toFixed(2)}${u}`, { maxW: 30 });
+    pg.text(cols[3] + 1, y, 8.5, band(r) === 'record' ? '—' : `${band(r)}${u}`, { maxW: 32 });
+    pg.text(cols[4] + 1, y, 8.5, r.verdict.toUpperCase(), { bold: fail, color: fail ? accent : r.verdict === 'record' ? '#555555' : '#1E7A3C' });
+    if (r.note) pg.text(cols[5] + 1, y, 7.5, r.note, { color: '#555555', maxW: R - cols[5] - 2 });
+    pg.line(L, y + 1.2, R, y + 1.2, { color: '#DDDDDD', lw: 0.15 });
+    y += 4.6;
+  }
+  if (y > 270) head();
+  y += 4;
+  const foot = [
+    '* Working limit until the P0/P1 measurements set it (docs/08-production.md, "Numbers pending P1").',
+    'Report kept against the serial number with its JSON twin. Limits and steps: hardware/production/assembly/assembly-line-plan.md.',
+  ];
+  for (const f of foot) { pg.text(L, y, 7.5, f, { color: '#555555', maxW: R - L }); y += 4; }
+  return pdf.bytes();
+}
+
+/** The serial label, 62 × 29 mm (Brother DK-11209 / DK-22205 cut to length): QR code of the serial, name, result. */
+export function labelPdf(rep) {
+  const pdf = new Pdf({ title: `Canopus label ${rep.serial}` });
+  const pg = pdf.page(62, 29);
+  const q = qrEncode(rep.serial);
+  const cell = 23 / (q.size + 2);
+  pg.qr(3 + cell, 3 + cell, q, cell);
+  const x = 28.5;
+  pg.text(x, 8.5, 8, 'CANOPUS', { bold: true });
+  pg.text(x, 15.5, 11, rep.serial, { bold: true, maxW: 31 });
+  pg.text(x, 21, 6.5, `End-of-line ${rep.verdict} ${String(rep.finished).slice(0, 10)}`, { maxW: 31 });
+  pg.text(x, 25.5, 6.5, `fw ${rep.head?.fw || '—'} · ${rep.operator || ''}`.trim(), { maxW: 31, color: '#333333' });
+  return pdf.bytes();
+}
+
+/** Width check used by the tests: the serial must fit the label's text column at 11 pt. */
+export const labelSerialFits = (serial) => textWidth(serial, 11, true) <= 31;

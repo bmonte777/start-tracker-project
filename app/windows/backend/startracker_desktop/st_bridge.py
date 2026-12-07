@@ -1,6 +1,8 @@
 """window.StNative on Windows (app/shared/native.js calls POST /bridge/st/<method> with a JSON object):
 setTheme, setHead, discoverAlpaca, discoverMdns, bleScan, bleConnect, bleWrite, bleRead, bleDisconnect, keepAwake,
-notify, openSettings, location."""
+notify, openSettings, location; factorySave, factoryOpenFolder (test station, Phase 8)."""
+import base64
+import re
 import asyncio
 import json
 import os
@@ -9,6 +11,10 @@ import threading
 import time
 
 from . import head_client
+from .paths import factory_dir
+
+SERIAL_RE = re.compile(r"^CAN-[A-Z0-9]{2,6}-\d{4}$")
+CSV_HEADER = "serial,finished,verdict,reason,head_time_s,pass,fail,record,station,operator,fw"
 
 SERVICE = "5354524b-0100-4d2a-9b1e-000000000001"
 
@@ -155,3 +161,49 @@ class StBridge:
         """ASTAP for long lenses (D74): {"action": "status"} or {"action": "install"}."""
         from . import astap
         return astap.bridge(a)
+
+    # ---- test station (Phase 8, deliverable 8 part 2): reports per serial, a running log, the label PDF
+    def factorySave(self, a):
+        """{serial, base, json, pdf_b64, label_b64, csv_row} -> {folder, files}. Never overwrites: each run has its own stem."""
+        serial = str(a.get("serial", "")).upper()
+        if not SERIAL_RE.match(serial):
+            raise RuntimeError("invalid serial number")
+        base = str(a.get("base", ""))
+        if not re.match(r"^CAN-[A-Z0-9]{2,6}-\d{4}_\d{8}-\d{4}_[A-Z]+$", base) or not base.startswith(serial + "_"):
+            raise RuntimeError("invalid report name")
+        root = factory_dir()
+        d = root / serial
+        d.mkdir(parents=True, exist_ok=True)
+        stem, n = base, 1
+        while (d / f"{stem}.json").exists():
+            n += 1
+            stem = f"{base}-{n}"
+        files = []
+        json.loads(a["json"])                                  # refuse anything that is not a report
+        (d / f"{stem}.json").write_text(a["json"], encoding="utf-8")
+        files.append(f"{stem}.json")
+        for key, name in (("pdf_b64", f"{stem}.pdf"), ("label_b64", f"{stem}_label.pdf")):
+            if a.get(key):
+                data = base64.b64decode(a[key])
+                if not data.startswith(b"%PDF-"):
+                    raise RuntimeError("not a PDF")
+                (d / name).write_bytes(data)
+                files.append(name)
+        row = str(a.get("csv_row", "")).replace("\r", " ").replace("\n", " ")
+        if row:
+            log = root / "factory-log.csv"
+            new = not log.exists()
+            with open(log, "a", encoding="utf-8", newline="") as f:
+                if new:
+                    f.write(CSV_HEADER + "\r\n")
+                f.write(row + "\r\n")
+        return {"folder": str(d), "files": files}
+
+    def factoryOpenFolder(self, a):
+        serial = str(a.get("serial", "")).upper()
+        d = factory_dir() / serial if SERIAL_RE.match(serial) else factory_dir()
+        if not d.is_dir():
+            d = factory_dir()
+        if hasattr(os, "startfile"):
+            os.startfile(str(d))  # noqa: S606
+        return str(d)
