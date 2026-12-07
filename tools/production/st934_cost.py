@@ -7,7 +7,9 @@ Sources:
     stencil USD 4.93, extended part USD 3.07 per unique part (the higher of the published figures), SMT USD 0.0016 per joint,
     hand-soldered through-hole USD 3.50 + USD 0.0173 per joint.
     https://jlcpcb.com/help/article/pcb-assembly-price  https://jlcpcb.com/help/article/98-pcb-assembly-faqs
-  Bare board 100 x 90 mm, 2 layers, 5 pieces: estimate. Shipping to Portugal: estimate.
+  Bare board 100 x 90 mm, 4 layers (inner ground and 3.3 V planes), 5 pieces: estimate. JLCPCB advertises 1-4 layer boards
+    "from USD 2" for 5 x 100 x 100 mm and raised FR4 prices on 3 Aug 2026 (jlcpcb.com/pcb-campaign,
+    jlcpcb.com/news/jlcpcb-fr4-pcb-price-adjustment-august2026); USD 20 is taken until the Gerber upload quote. Shipping: estimate.
   Raspberry Pi Pico 2 H SC1632: TME, EUR 5.36 net at 1 (search result of the TME product page, 7 Dec 2026)
     https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/
 One order: 5 bare boards, 2 assembled (JLCPCB's smallest assembly batch; the second is the station's spare).
@@ -23,7 +25,7 @@ USD_EUR = round(1 / 1.0801, 4)        # ECB 4 Dec 2026, as the cost model
 
 ASSEMBLED = 2
 FEES = dict(setup=8.18, stencil=4.93, extended_each=3.07, smt_joint=0.0016, tht_setup=3.50, tht_joint=0.0173)
-BARE_5 = 5.00                          # USD, 5 x 2-layer 100 x 90 mm, est
+BARE_5 = 20.00                         # USD, 5 x 4-layer 100 x 90 mm, est (quote at the Gerber upload)
 SHIPPING = 20.00                       # USD, est
 PICO2H = (5.36, "TME (LU page), net", "https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/")
 THT_PREFIX = ("PinSocket", "IDC-Header", "TerminalBlock", "Relay_")

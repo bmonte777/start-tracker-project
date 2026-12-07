@@ -26,7 +26,7 @@ from schgen import Design, NC   # noqa: E402
 import catalog as cat           # noqa: E402
 
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib")
-PCB_ARGS = dict(layers=2, default_track=0.25, default_via=(0.6, 0.3), clearance=0.2)
+PCB_ARGS = dict(layers=4, default_track=0.25, default_via=(0.6, 0.3), clearance=0.2)
 W, H = 100.0, 90.0
 
 # J1, the 40-way IDC connector to the insert sets (2 x 20, 2.54 mm; pin 1 marked). Pin numbers as on the ribbon.
@@ -257,6 +257,7 @@ def route_plan(pcb):
     steps = [
         dict(op="fanout", length=0.4),
         dict(op="plane", net="GND", polys=[full], w=0.3, ep=False, maxlen=4.0, widths=[0.3, 0.25, 0.2]),
+        dict(op="plane", net="+3V3", polys=[full], w=0.3, maxlen=4.0, widths=[0.3, 0.25, 0.2]),
         dict(op="route", name="supply and load paths", nets=POWER, widths=[1.0, 0.8, 0.5, 0.3, 0.25], hard=True),
         dict(op="route", name="relay coils and 5 V", nets=["+5V", "K1_C", "K2_C", "K3_C", "BOOTSEL"], widths=[0.4, 0.3], hard=True),
         dict(op="route", name="analogue", nets=["MUX_COM", "BUF_MUX", "ADC_MUX", "BUF_VL", "ADC_VLOAD", "ISH_OUT", "ADC_ISH", "VREF", "ID",
@@ -271,6 +272,8 @@ def route_plan(pcb):
 def finish(pcb):
     import pcbnew
     full = pcb.rect(-W / 2 + 0.5, -H / 2 + 0.5, W / 2 - 0.5, H / 2 - 0.5)
+    pcb.zone("GND", "In1", full, clearance=0.3, solid=True)          # solid ground plane under everything
+    pcb.zone("+3V3", "In2", full, clearance=0.3, solid=True)         # 3.3 V plane
     pcb.zone("GND", "B", full, clearance=0.3)
     pcb.zone("GND", "F", full, clearance=0.3)
     pcb.text("ST-934 A  jig interface", -10.0, -26.0, 1.2, layer=pcbnew.F_SilkS)
@@ -281,43 +284,68 @@ def finish(pcb):
     stitch_gnd(pcb)
 
 
-def stitch_gnd(pcb, rounds=3):
-    """Every piece of the front ground pour that holds no ground via or through-hole ground pin gets a via to the back
-    pour, at a spot where the via sits wholly inside both fills (so it keeps the pours' clearance to other copper)."""
+def stitch_gnd(pcb, rounds=4):
+    """Join every piece of the ground pours (front, back, the In1 plane) to the main ground. Pieces are grouped by the ground vias and
+    through-hole ground pins they hold; a group that is not the main one gets a via where one of its pieces overlaps a
+    main-group piece of the other layer (or, for a front piece with no via at all, overlaps any back piece). The via sits
+    wholly inside both fills, so it keeps the pours' clearance to other copper."""
     import math
     import pcbnew
     gnd = pcb.board.GetNetcodeFromNetname("GND")
+    F, B = pcbnew.F_Cu, pcbnew.B_Cu
+    LAYERS = [z.GetLayer() for z in pcb.board.Zones() if z.GetNetCode() == gnd]
+    r, step = pcbnew.FromMM(0.65), pcbnew.FromMM(0.25)
     for _ in range(rounds):
         pcb.fill()
-        zf = [z for z in pcb.board.Zones() if z.GetNetCode() == gnd and z.GetLayer() == pcbnew.F_Cu][0]
-        zb = [z for z in pcb.board.Zones() if z.GetNetCode() == gnd and z.GetLayer() == pcbnew.B_Cu][0]
-        pf, pb = zf.GetFilledPolysList(pcbnew.F_Cu), zb.GetFilledPolysList(pcbnew.B_Cu)
+        zs = {z.GetLayer(): z for z in pcb.board.Zones() if z.GetNetCode() == gnd}
+        P = {L: zs[L].GetFilledPolysList(L) for L in LAYERS}
+        nodes = [(L, i) for L in LAYERS for i in range(P[L].OutlineCount())]
+        par = {n: n for n in nodes}
+
+        def root(n):
+            while par[n] != n:
+                n = par[n]
+            return n
         anchors = [t.GetPosition() for t in pcb.board.GetTracks() if t.GetNetCode() == gnd and t.GetClass() == "PCB_VIA"]
         anchors += [pad.GetPosition() for fp in pcb.board.GetFootprints() for pad in fp.Pads()
                     if pad.GetNetCode() == gnd and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+        for a in anchors:
+            hit = [n for n in nodes if P[n[0]].Contains(a, n[1])]
+            for h in hit[1:]:
+                par[root(h)] = root(hit[0])
+        groups = {}
+        for n in nodes:
+            groups.setdefault(root(n), []).append(n)
+        area = lambda g: sum(P[n[0]].Outline(n[1]).Area() for n in g)
+        main = max(groups.values(), key=area)
+        main_set = set(main)
         added = 0
-        for i in range(pf.OutlineCount()):
-            if any(pf.Contains(a, i) for a in anchors):
+        for g in groups.values():
+            if g is main:
                 continue
-            bb = pf.Outline(i).BBox()
-            best = None
-            step = pcbnew.FromMM(0.25)
-            r = pcbnew.FromMM(0.65)
-            cx, cy = bb.GetCenter().x, bb.GetCenter().y
-            x = bb.GetX()
-            while x <= bb.GetRight():
-                y = bb.GetY()
-                while y <= bb.GetBottom():
-                    ring = [pcbnew.VECTOR2I(int(x + r * math.cos(k * math.pi / 6)), int(y + r * math.sin(k * math.pi / 6))) for k in range(12)]
-                    c = pcbnew.VECTOR2I(int(x), int(y))
-                    if pf.Contains(c, i) and all(pf.Contains(q, i) for q in ring) and pb.Contains(c) and all(pb.Contains(q) for q in ring):
-                        d = (x - cx) ** 2 + (y - cy) ** 2
-                        if best is None or d < best[0]:
-                            best = (d, c)
-                    y += step
-                x += step
-            if best:
-                pcb.via("GND", pcb.xy(best[1]))
+            spot = None
+            for (L, i) in g:
+                targets = [n for n in main if n[0] != L]
+                bb = P[L].Outline(i).BBox()
+                x = bb.GetX()
+                while x <= bb.GetRight() and spot is None:
+                    y = bb.GetY()
+                    while y <= bb.GetBottom() and spot is None:
+                        pts = [pcbnew.VECTOR2I(int(x), int(y))] + [pcbnew.VECTOR2I(int(x + r * math.cos(k * math.pi / 6)),
+                                                                     int(y + r * math.sin(k * math.pi / 6))) for k in range(12)]
+                        if all(P[L].Contains(q, i) for q in pts):
+                            for (other, t) in targets:
+                                if all(P[other].Contains(q, t) for q in pts):
+                                    spot = pts[0]
+                                    break
+                        y += step
+                    x += step
+                if spot is not None:
+                    break
+            if spot is not None:
+                pcb.via("GND", pcb.xy(spot))
                 added += 1
+            else:
+                print("ground piece left unjoined near", [pcb.xy(P[n[0]].Outline(n[1]).BBox().GetCenter()) for n in g][:2])
         if not added:
             break
