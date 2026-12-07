@@ -248,9 +248,19 @@ class StBridge:
         return str(d)
 
     def jigCommand(self, a):
-        """One station line to the real ST-934 jig, supply and flashers. The driver is written with the ST-934 board
-        (its Pico firmware and the USB serial link); until then the page's simulated station runs the same script."""
-        raise RuntimeError("the ST-934 jig driver is not installed yet: use the simulated station")
+        """One station line to the real station: ST-934 (USB serial), the KA3305P supply, esptool / OpenOCD / picotool and the
+        ESP32-S3 console (jig_station.py). Answers one JSON object; {"err": ...} when a device fails."""
+        if getattr(self, "_station", None) is None:
+            from .jig_station import Station
+            self._station = Station()
+        return self._station.cmd(str(a.get("line", "")))
+
+    def jigClose(self, a):
+        """Release the station's serial ports (the page calls it when it closes, or to re-scan after a cable change)."""
+        st = getattr(self, "_station", None)
+        if st is not None:
+            st.close()
+            self._station = None
 
     def factoryOpenFolder(self, a):
         serial = str(a.get("serial", "")).upper()
