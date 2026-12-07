@@ -92,7 +92,9 @@ TEST_KIT = [
     ("Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105)", 1, round(2.90 / VAT_DE, 2), "page", "SEAL",
      "https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm"),
 ]
-KIT_REUSED = "dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter " \
+# Q96 (pending approval): T10/T11 gear bought with P1 (tools/order_plan.py, wave 3) and reused here, so not in the P2 total
+KIT_AT_P1 = ("Axial fan", "Vane anemometer", "Heated box", "Thermocouple logger")
+KIT_REUSED = "the T10/T11 gear bought with P1 (fan, anemometer, heated box, thermocouple logger; Q96); dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter " \
              "from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)"
 
 # Head allocation (D115) and the tests on each. "every" rows run on all six heads.
@@ -209,11 +211,12 @@ def budget(ls):
     parts_est = sum(l["est"] for l in ls)
     one_off = sum(a for _, a, _ in ONE_OFF)
     tests = sum(a for _, a, _ in TEST_COSTS)
-    kit = sum(q * e for _, q, e, *_ in TEST_KIT)
+    kit = sum(q * e for a, q, e, *_ in TEST_KIT if not a.startswith(KIT_AT_P1))
+    kit_p1 = sum(q * e for a, q, e, *_ in TEST_KIT if a.startswith(KIT_AT_P1))
     return dict(groups={k: [round(a, 2), round(b, 2)] for k, b2 in by.items() for a, b in [b2]},
                 parts_floor=round(parts_floor, 2), parts_est=round(parts_est, 2),
                 per_head_floor=round(parts_floor / HEADS, 2), per_head_est=round(parts_est / HEADS, 2),
-                one_off=round(one_off, 2), tests=round(tests, 2), test_kit=round(kit, 2),
+                one_off=round(one_off, 2), tests=round(tests, 2), test_kit=round(kit, 2), test_kit_bought_at_p1=round(kit_p1, 2),
                 total_floor=round(parts_floor + one_off + tests + kit, 2), total_est=round(parts_est + one_off + tests + kit, 2))
 
 
@@ -236,13 +239,13 @@ def selftest(ls, b):
         errs.append("estimate must be above the floor")
     if abs(b["per_head_floor"] * HEADS - b["parts_floor"]) > 0.05:
         errs.append("per-head floor")
-    kit_tests = {x.strip() for k in TEST_KIT for x in k[4].split(",")}
+    kit_tests = {x.strip() for k in TEST_KIT for x in k[4].split(",")}   # with the P1-bought items: P2 still needs them
     for need in ("T10", "T11", "T12", "MASS", "SEAL"):
         if need not in kit_tests:
             errs.append(f"test kit has nothing for {need}")
     if any(k[3] not in ("page", "snippet", "est") for k in TEST_KIT):
         errs.append("test kit basis must be page, snippet or est")
-    if not 800 < b["test_kit"] < 2500:
+    if not 500 < b["test_kit"] < 2500 or not 300 < b["test_kit_bought_at_p1"] < 1000:
         errs.append(f"test kit EUR {b['test_kit']}")
     heads = set()
     for t in TESTS:
@@ -273,9 +276,9 @@ def main():
                         l["factor"], f"{l['floor']:.2f}", f"{l['est']:.2f}", l["supplier"], l["source"], "parts list, 6-7 Dec 2026"])
     with open(os.path.join(OUT, "p2-test-kit.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Item", "Qty", "EUR each excl. VAT", "Line EUR", "Basis", "Tests", "Source", "Read"])
+        w.writerow(["Item", "Qty", "EUR each excl. VAT", "Line EUR", "Basis", "Tests", "Bought", "Source", "Read"])
         for a, q, e, bs, t, src in TEST_KIT:
-            w.writerow([a, q, f"{e:.2f}", f"{q * e:.2f}", bs, t, src, "7 Dec 2026"])
+            w.writerow([a, q, f"{e:.2f}", f"{q * e:.2f}", bs, t, "with P1 (Q96)" if a.startswith(KIT_AT_P1) else "at G0", src, "7 Dec 2026"])
     with open(os.path.join(OUT, "p2-tests.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Test", "Heads", "What", "Method", "Pass mark", "Depends on the P1 report"])

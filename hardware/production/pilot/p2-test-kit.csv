@@ -1,15 +1,15 @@
-Item,Qty,EUR each excl. VAT,Line EUR,Basis,Tests,Source,Read
-"IPX3/IPX4 hand-held spray nozzle with pressure gauge and removable shield, Shenzhen Chuangxin CX-IPX3/4 (USD 500-700, upper end taken; ex China)",1,648.20,648.20,page,T12,https://szcx2016.en.made-in-china.com/product/WjeEhLHcnakN/China-China-Hand-Hold-IEC-60529type-Ipx3-Water-Spraying-Test-Device.html,7 Dec 2026
-"Freight China to Lisbon for the nozzle (courier, about 3 kg)",1,60.00,60.00,est,T12,estimate; import duty not priced,7 Dec 2026
-Light stand Millenium LST-250 (1.25-2.60 m) to hold the nozzle 300-500 mm from the head,1,23.58,23.58,page,T12,https://thomann.pt/millenium_lichtstativ_lst250.htm,7 Dec 2026
-Manfrotto 035 Super Clamp (13-55 mm jaw; the nozzle handle is a 28 mm tube),1,15.77,15.77,page,T12,https://thomann.pt/manfrotto_035.htm,7 Dec 2026
-"Garden hose 15 m, quick couplings, 20 L bucket, inline mesh filter",1,30.00,30.00,est,T12,estimate; the flow is set by weighing the water: 10.0 kg in 60 s on the scale below (10 L/min),7 Dec 2026
-"Parcel scale Steinberg SBS-PT-40/1, 40 kg / 1 g (head, wedge, pack, boxed unit; nozzle flow check)",1,33.33,33.33,page,"MASS, T12",https://www.expondo.pt/steinberg-systems-balanca-de-pacotes-digital-40-kg-1g-basic-lcd-externo-10030135,7 Dec 2026
-"Axial fan Trotec TTV 4500 S (11 m/s at the outlet, two speeds), set to 3 and 5 m/s at the rig with the anemometer",1,294.11,294.11,page,T11,https://de.trotec.com/shop/axialventilator-ttv-4500-s.html,7 Dec 2026
-"Vane anemometer Trotec BA16 (1-30 m/s, 3 %)",1,37.81,37.81,page,T11,https://de.trotec.com/shop/fluegelrad-anemometer-ba16.html,7 Dec 2026
-"Heated box: thermostat Inkbird ITC-308 (EU store; VAT basis not stated, taken as incl.)",1,32.51,32.51,page,T10,https://eu.inkbird.com/products/temperature-controller-itc-308,7 Dec 2026
-Heated box: ceramic heat emitter 150 W (Exo Terra),1,29.26,29.26,page,T10,https://homeland.ie/products/pet-equine-reptiles-housing-89010-exo-terra-ceramic-heat-emitter,7 Dec 2026
-Heated box: E27 ceramic lamp holder with cable and guard,1,8.00,8.00,est,T10,estimate,7 Dec 2026
-"Heated box: XPS board 40 mm, per m2 (box about 500 x 500 x 600 mm outside: 1.7 m2), aluminium tape",2,4.30,8.60,snippet,T10,https://www.leroymerlin.pt/produtos/placa-de-isolamento-em-poliestireno-extrudado-xps-40-mm-pack-7-5m2-danosa-82601251.html,7 Dec 2026
-"Thermocouple logger UNI-T UT325 (two type K inputs, USB) for the box air and the pack surface",1,72.37,72.37,page,"T10, T6",https://tipa.eu/en/digital-thermometer-uni-t-ut325/d-115212,7 Dec 2026
-"Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105)",1,2.44,2.44,page,SEAL,https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm,7 Dec 2026
+Item,Qty,EUR each excl. VAT,Line EUR,Basis,Tests,Bought,Source,Read
+"IPX3/IPX4 hand-held spray nozzle with pressure gauge and removable shield, Shenzhen Chuangxin CX-IPX3/4 (USD 500-700, upper end taken; ex China)",1,648.20,648.20,page,T12,at G0,https://szcx2016.en.made-in-china.com/product/WjeEhLHcnakN/China-China-Hand-Hold-IEC-60529type-Ipx3-Water-Spraying-Test-Device.html,7 Dec 2026
+"Freight China to Lisbon for the nozzle (courier, about 3 kg)",1,60.00,60.00,est,T12,at G0,estimate; import duty not priced,7 Dec 2026
+Light stand Millenium LST-250 (1.25-2.60 m) to hold the nozzle 300-500 mm from the head,1,23.58,23.58,page,T12,at G0,https://thomann.pt/millenium_lichtstativ_lst250.htm,7 Dec 2026
+Manfrotto 035 Super Clamp (13-55 mm jaw; the nozzle handle is a 28 mm tube),1,15.77,15.77,page,T12,at G0,https://thomann.pt/manfrotto_035.htm,7 Dec 2026
+"Garden hose 15 m, quick couplings, 20 L bucket, inline mesh filter",1,30.00,30.00,est,T12,at G0,estimate; the flow is set by weighing the water: 10.0 kg in 60 s on the scale below (10 L/min),7 Dec 2026
+"Parcel scale Steinberg SBS-PT-40/1, 40 kg / 1 g (head, wedge, pack, boxed unit; nozzle flow check)",1,33.33,33.33,page,"MASS, T12",at G0,https://www.expondo.pt/steinberg-systems-balanca-de-pacotes-digital-40-kg-1g-basic-lcd-externo-10030135,7 Dec 2026
+"Axial fan Trotec TTV 4500 S (11 m/s at the outlet, two speeds), set to 3 and 5 m/s at the rig with the anemometer",1,294.11,294.11,page,T11,with P1 (Q96),https://de.trotec.com/shop/axialventilator-ttv-4500-s.html,7 Dec 2026
+"Vane anemometer Trotec BA16 (1-30 m/s, 3 %)",1,37.81,37.81,page,T11,with P1 (Q96),https://de.trotec.com/shop/fluegelrad-anemometer-ba16.html,7 Dec 2026
+"Heated box: thermostat Inkbird ITC-308 (EU store; VAT basis not stated, taken as incl.)",1,32.51,32.51,page,T10,with P1 (Q96),https://eu.inkbird.com/products/temperature-controller-itc-308,7 Dec 2026
+Heated box: ceramic heat emitter 150 W (Exo Terra),1,29.26,29.26,page,T10,with P1 (Q96),https://homeland.ie/products/pet-equine-reptiles-housing-89010-exo-terra-ceramic-heat-emitter,7 Dec 2026
+Heated box: E27 ceramic lamp holder with cable and guard,1,8.00,8.00,est,T10,with P1 (Q96),estimate,7 Dec 2026
+"Heated box: XPS board 40 mm, per m2 (box about 500 x 500 x 600 mm outside: 1.7 m2), aluminium tape",2,4.30,8.60,snippet,T10,with P1 (Q96),https://www.leroymerlin.pt/produtos/placa-de-isolamento-em-poliestireno-extrudado-xps-40-mm-pack-7-5m2-danosa-82601251.html,7 Dec 2026
+"Thermocouple logger UNI-T UT325 (two type K inputs, USB) for the box air and the pack surface",1,72.37,72.37,page,"T10, T6",with P1 (Q96),https://tipa.eu/en/digital-thermometer-uni-t-ut325/d-115212,7 Dec 2026
+"Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105)",1,2.44,2.44,page,SEAL,at G0,https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm,7 Dec 2026

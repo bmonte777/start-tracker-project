@@ -190,7 +190,7 @@
    "source": "https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm"
   }
  ],
- "test_kit_reused": "dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)",
+ "test_kit_reused": "the T10/T11 gear bought with P1 (fan, anemometer, heated box, thermocouple logger; Q96); dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)",
  "budget": {
   "groups": {
    "Axis cartridges (ST-2xx)": [
@@ -224,9 +224,10 @@
   "per_head_est": 1783.49,
   "one_off": 5872.67,
   "tests": 218.64,
-  "test_kit": 1295.98,
-  "total_floor": 15261.99,
-  "total_est": 18088.21
+  "test_kit": 813.32,
+  "test_kit_bought_at_p1": 482.66,
+  "total_floor": 14779.33,
+  "total_est": 17605.55
  },
  "schedule": [
   {

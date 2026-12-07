@@ -2,6 +2,21 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `claude/phase-8-prompt.md`). Document: `docs/08-production.md` (Project copy `claude/09-production.md`; Docs version "Phase 8 — Design for mass production", https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M).
 
+## State (7 Dec 2026 — sixth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 7 Dec: Q90–Q94 approved ("Approve all") → D113–D117; nothing ordered, arrived or measured; no supplier reply; no quote. The "nothing arrived" path of `docs/prompts/phase-8-continue-7-prompt.md` ran, except task 5 (ST-934 in KiCad), left for the next session.
+- **Repo:** branch `claude/confident-curie-75w7qz` from `main` (after PR 20).
+- **D113–D117 applied:** line model, P2 plan, packaging README, user guide, jig README carry decisions instead of "pending". Approved as recommended, so no number changed.
+- **Station app, Board test page (S1, D113):** `app/ui/screens/boards.js`, `app/shared/boardtest.js` (station script of the jig README, limits, MT6835 frame decode, reports JSON/PDF, CSV row, 24 × 12 mm board label), `app/shared/jigsim.js` (simulated station: ST-934 + supply + flashers + board, fault injection). Windows backend `boardSave`, `boardOpenFolder`, `jigCommand` (says the real driver is not there yet). Jig spec changes: K3 load relay + `vload`, plate-ID resistor, wake step needs the gauge to answer on SMBus (VCC alone reads ~6.8 V through the charge FET body diode).
+- **Station app, Box label page (S6):** `app/ui/screens/boxlabel.js`, `app/shared/boxlabel.js` (100 × 150 mm, same layout as `box_print.py`).
+- **Foam RFQ CAN-RFQ-004:** `tools/production/foam_rfq.py` → `hardware/production/rfq/foam/` (PDF 3 pages, xlsx form, zip of 8 DXF + STEP + layer PDF + picture, message EN and PT, README with contacts and sources). Epoli, Polyformes, GWP Protective; ZFoam reserve. Reply by 15 Jan 2027.
+- **P2 test kit:** in `tools/production/p2_pilot.py` (`TEST_KIT`) → `hardware/production/pilot/p2-test-kit.csv`. EUR 813 at G0 (nozzle USD 700 + freight est, stand, clamp, hose, scale, feeler gauges) + EUR 483 of T10/T11 gear moved to the P1 order plan wave 3 (`tools/order_plan.py`, Q96). Field shipping EUR 164 added. P2 plan rev B: total EUR 14,779 floor / 17,606 est.
+- **Cost model:** unchanged (no quotes). Landed case 1 EUR 1,471 / 1,229 / 1,105; case 2 1,764 / 1,480 / 1,314.
+- **Open questions (pending approval, carried on as recommended):** Q95 board serials (JLCPCB code or station label `ST501-<batch>-<nnnn>`); Q96 T10/T11 gear with the P1 order. Next question **Q97**, next decision **D118**.
+- **Checks:** firmware unit 37/37, protocol 18/18, check_all 40/40, node 63/63 (49 + 14 new), check-api 47/47, Windows backend 52 passed, measure tests pass, stack-ups self-test, line model self-test, P2 self-test, foam RFQ self-test. ESP-IDF build and the CI workflows not run.
+- **Not done:** ST-934 in KiCad, its Pico firmware and the Windows jig driver; the claude.ai order-plan Sheet artifact does not show the six new wave-3 lines (republish when the P1 order is placed).
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-8-prompt.md`.
+
 ## State (7 Dec 2026 — fifth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7 Dec: Q88 and Q89 approved ("Approve both") → D111, D112; nothing new ordered, arrived or measured; no quote. The "nothing arrived" path of `docs/prompts/phase-8-continue-6-prompt.md` ran in full.
@@ -81,16 +96,16 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 1 Process per part | done (doc section 3, D88) |
 | 2 DFM revisions, STEP, drawings, GD&T | not started; build123d 0.13 installs here (`pip install --break-system-packages build123d`) and `build_all.py --only parts,assembly,checks` reproduces Phase 3 (6 min); waits on reducer drawings (D87) and the Laifual drawing (D85) |
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
-| 4 Production board revisions | sourcing plan done (D90); sealed USB-C done: ST-501 rev B routed and checked, ST-315 rev D (D105, 6 Dec night); rev B fab files made 7 Dec; panel/jig changes not started |
+| 4 Production board revisions | sourcing plan done (D90); sealed USB-C done (D105); ST-501 rev B fab files 7 Dec; board jigs ST-930–934 (7 Dec, D113) and the station Board test page; ST-934 board not drawn |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |
-| 6 RFQ folders | reducers (CAN-RFQ-001), equipment (CAN-RFQ-002) and packs (CAN-RFQ-003) complete (PDF, Excel form, message, steps) |
+| 6 RFQ folders | reducers (CAN-RFQ-001), equipment (CAN-RFQ-002), packs (CAN-RFQ-003) and foam (CAN-RFQ-004) complete (PDF, Excel form, message, steps) |
 | 7 Tooling and fixtures ST-9xx | assembly and test fixtures done 7 Dec (`hardware/production/fixtures/`); moulds priced, drawn with deliverable 2 |
 | 8 Assembly, end-of-line test, factory-test firmware | done in the simulator 7 Dec: line plan rev B, factory test with the PEC run-in, station app, equipment RFQ |
 | 9 Pack production | build plan and RFQ CAN-RFQ-003 done 7 Dec |
-| 10 Packaging | not started |
+| 10 Packaging | done 7 Dec; box label in the station app; foam RFQ CAN-RFQ-004 |
 | 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; labour from the line plan (6 Dec night); price recommendation waits for CAN-RFQ-001 |
-| 12 P2 pilot plan | not started |
-| 13 Phase 8 report | the doc is at its sixth instalment (7 Dec) |
+| 12 P2 pilot plan | draft rev B 7 Dec (D115–D117, test kit priced); order plan and guides wait on P1 and quotes |
+| 13 Phase 8 report | the doc is at its eighth instalment (7 Dec) |
 
 ## Key numbers so far (all estimates or list prices, read 24 Nov)
 
