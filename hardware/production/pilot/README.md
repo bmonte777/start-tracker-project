@@ -21,7 +21,7 @@ Files in this folder:
 | Built on | The production line itself: stations S1–S6, board jigs ST-930–934, fixtures ST-901–922, the equipment of D108, the station app |
 | Gates | G0 start (needs the P1 report) → G1 first article (after head 0001) → G2 pilot sign-off (after the type tests and field use) |
 | Time | L + about 42 working days, where L is the longest lead time in the quotes ◆ P1 |
-| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,873; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, Q96); transit and field shipping EUR 219; **about EUR 17,600 before VAT in all** |
+| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,873; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,600 before VAT in all** |
 | What it decides | Production end-of-line limits; D87 confirmed (component sets or housed units); the line times and the labour cost; the order of the first 100 heads |
 
 ## 2. Batch size and what each head is for (D115)
@@ -226,18 +226,18 @@ From `p2-order-quantities.csv` (parts list prices of 6–7 Dec 2026). The floor 
 | Manfrotto 035 Super Clamp (13-55 mm jaw; the nozzle handle is a 28 mm tube) | 1 | 15.77 | T12 | at G0 | [page](https://thomann.pt/manfrotto_035.htm) |
 | Garden hose 15 m, quick couplings, 20 L bucket, inline mesh filter | 1 | 30.00 | T12 | at G0 | est |
 | Parcel scale Steinberg SBS-PT-40/1, 40 kg / 1 g (head, wedge, pack, boxed unit; nozzle flow check) | 1 | 33.33 | MASS, T12 | at G0 | [page](https://www.expondo.pt/steinberg-systems-balanca-de-pacotes-digital-40-kg-1g-basic-lcd-externo-10030135) |
-| Axial fan Trotec TTV 4500 S (11 m/s at the outlet, two speeds), set to 3 and 5 m/s at the rig with the anemometer | 1 | 294.11 | T11 | with P1 (Q96) | [page](https://de.trotec.com/shop/axialventilator-ttv-4500-s.html) |
-| Vane anemometer Trotec BA16 (1-30 m/s, 3 %) | 1 | 37.81 | T11 | with P1 (Q96) | [page](https://de.trotec.com/shop/fluegelrad-anemometer-ba16.html) |
-| Heated box: thermostat Inkbird ITC-308 (EU store; VAT basis not stated, taken as incl.) | 1 | 32.51 | T10 | with P1 (Q96) | [page](https://eu.inkbird.com/products/temperature-controller-itc-308) |
-| Heated box: ceramic heat emitter 150 W (Exo Terra) | 1 | 29.26 | T10 | with P1 (Q96) | [page](https://homeland.ie/products/pet-equine-reptiles-housing-89010-exo-terra-ceramic-heat-emitter) |
-| Heated box: E27 ceramic lamp holder with cable and guard | 1 | 8.00 | T10 | with P1 (Q96) | est |
-| Heated box: XPS board 40 mm, per m2 (box about 500 x 500 x 600 mm outside: 1.7 m2), aluminium tape | 2 | 8.60 | T10 | with P1 (Q96) | [snippet](https://www.leroymerlin.pt/produtos/placa-de-isolamento-em-poliestireno-extrudado-xps-40-mm-pack-7-5m2-danosa-82601251.html) |
-| Thermocouple logger UNI-T UT325 (two type K inputs, USB) for the box air and the pack surface | 1 | 72.37 | T10, T6 | with P1 (Q96) | [page](https://tipa.eu/en/digital-thermometer-uni-t-ut325/d-115212) |
+| Axial fan Trotec TTV 4500 S (11 m/s at the outlet, two speeds), set to 3 and 5 m/s at the rig with the anemometer | 1 | 294.11 | T11 | with P1 (D120) | [page](https://de.trotec.com/shop/axialventilator-ttv-4500-s.html) |
+| Vane anemometer Trotec BA16 (1-30 m/s, 3 %) | 1 | 37.81 | T11 | with P1 (D120) | [page](https://de.trotec.com/shop/fluegelrad-anemometer-ba16.html) |
+| Heated box: thermostat Inkbird ITC-308 (EU store; VAT basis not stated, taken as incl.) | 1 | 32.51 | T10 | with P1 (D120) | [page](https://eu.inkbird.com/products/temperature-controller-itc-308) |
+| Heated box: ceramic heat emitter 150 W (Exo Terra) | 1 | 29.26 | T10 | with P1 (D120) | [page](https://homeland.ie/products/pet-equine-reptiles-housing-89010-exo-terra-ceramic-heat-emitter) |
+| Heated box: E27 ceramic lamp holder with cable and guard | 1 | 8.00 | T10 | with P1 (D120) | est |
+| Heated box: XPS board 40 mm, per m2 (box about 500 x 500 x 600 mm outside: 1.7 m2), aluminium tape | 2 | 8.60 | T10 | with P1 (D120) | [snippet](https://www.leroymerlin.pt/produtos/placa-de-isolamento-em-poliestireno-extrudado-xps-40-mm-pack-7-5m2-danosa-82601251.html) |
+| Thermocouple logger UNI-T UT325 (two type K inputs, USB) for the box air and the pack surface | 1 | 72.37 | T10, T6 | with P1 (D120) | [page](https://tipa.eu/en/digital-thermometer-uni-t-ut325/d-115212) |
 | Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105) | 1 | 2.44 | SEAL | at G0 | [page](https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm) |
 | **Bought at G0 for P2** | | **813.32** | | | |
-| Bought with P1 (Q96, pending approval), reused | | 482.66 | | | |
+| Bought with P1 (D120), reused | | 482.66 | | | |
 
-The P0/P1 order plan never priced a heated box, a fan or an anemometer, although P1's T10 and T11 need them first. So they are now in the P1 order plan, wave 3 (`hardware/bom/order-plan-p0-p1.csv`; Q96, pending approval), and P2 reuses them. A 40–50 cm floor fan does not reach 5 m/s at 1 m (Trotec gives 3.3–4.3 m/s at the outlet), hence the axial fan. Reused without new cost: dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles).
+The P0/P1 order plan never priced a heated box, a fan or an anemometer, although P1's T10 and T11 need them first. So they are now in the P1 order plan, wave 3 (`hardware/bom/order-plan-p0-p1.csv`; D120), and P2 reuses them. A 40–50 cm floor fan does not reach 5 m/s at 1 m (Trotec gives 3.3–4.3 m/s at the outlet), hence the axial fan. Reused without new cost: dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles).
 
 Not priced yet: freight and import duty on the reducer sets and bearings, and import duty on the nozzle. Field shipping assumes three EU addresses at the Eurosender 10 kg rate. The equipment, jigs, fixtures and test kit stay for production and later pilots, so only the parts (about EUR 10,700) and the shipping are the pilot's own cost.
 

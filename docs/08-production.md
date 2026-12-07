@@ -399,7 +399,7 @@ Price: EUR 648. The MJF parts are priced by weight; the CNC parts are estimates 
 
 **Not done this session:** ST-934 in KiCad (schematic, layout, ERC/DRC, fab files) and its Pico firmware and Windows driver. The Board test page will use them unchanged: the station sends the same command lines to the real jig.
 
-**Questions (batched; recommended answer first, carried on as "pending approval").**
+**Questions (batched; recommended answer first). Approved 7 Dec 2026 as recommended: Q95 → D119, Q96 → D120.**
 
 | # | Question | Recommendation | Why | Customer-handled parts (D13) |
 | --- | --- | --- | --- | --- |
@@ -517,7 +517,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q85–Q87 (approved 7 Dec, D108–D110).
 - [x] Answer Q88–Q89 (approved 7 Dec, D111–D112).
 - [x] Answer Q90–Q94 (approved 7 Dec, D113–D117).
-- [ ] Answer Q95–Q96 (board serials; T10/T11 test gear with the P1 order), section "Board test page, box label, foam RFQ and the P2 test kit".
+- [x] Answer Q95–Q96 (board serials; T10/T11 test gear with the P1 order): approved 7 Dec 2026, D119–D120.
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
