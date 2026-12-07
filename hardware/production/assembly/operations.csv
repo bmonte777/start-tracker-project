@@ -44,6 +44,7 @@ S1,"Heat-set inserts into body and tower (22 M3, 8 M4, 4 M5)",insert,34,10,5.67
 S1,Battery pack: check cells,cell_check,4,10,0.67
 S1,Battery pack: spot-weld nickel strips (2S2P),spot_weld,16,5,1.33
 S1,Battery pack: solder the pack board to the strips,solder_joint,5,20,1.67
+S1,Battery pack: program and calibrate the gauge,pack_gauge,1,120,2.0
 S1,Battery pack: shell gasket,gasket,1,30,0.5
 S1,"Battery pack: charge, gauge check, label (operator part)",pack_test_op,1,120,2.0
 S2,Component set + crossed-roller bearing into each CNC housing (D87),component_set,3,420,21.0

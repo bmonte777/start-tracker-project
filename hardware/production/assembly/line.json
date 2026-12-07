@@ -1,8 +1,8 @@
 {
- "operator_min_per_head": 127.2,
- "with_allowance_min": 146.3,
+ "operator_min_per_head": 129.2,
+ "with_allowance_min": 148.6,
  "per_station_min": {
-  "S1": 18.2,
+  "S1": 20.2,
   "S2": 50.1,
   "S3": 37.2,
   "S4": 9.1,
@@ -11,9 +11,9 @@
  },
  "per_person_min": {
   "Bruno": 74.4,
-  "helper": 71.9
+  "helper": 74.2
  },
- "eol_machine_min": 12.8,
+ "eol_machine_min": 42.5,
  "eol_steps_s": {
   "power": 1.1,
   "charge": 2.0,
@@ -28,7 +28,8 @@
   "range": 180.6,
   "lost_motion": 51.9,
   "tracking": 70.3,
-  "park": 24.7
+  "park": 24.7,
+  "pec": 1779.9
  },
  "pack_machine_min": 90.0,
  "allowance": 0.15,
@@ -38,9 +39,9 @@
   "1000": 0.9
  },
  "labour_hours": {
-  "100": 3.17,
-  "500": 2.44,
-  "1000": 2.19
+  "100": 3.22,
+  "500": 2.48,
+  "1000": 2.23
  },
  "bottleneck": "Bruno",
  "heads_per_day": {
@@ -54,8 +55,8 @@
   "1000": 159.0
  },
  "work_days": 220,
- "eol_limits": 24,
- "eol_limits_pending": 11,
+ "eol_limits": 28,
+ "eol_limits_pending": 13,
  "times": {
   "screw": {
    "seconds": 14,
@@ -132,6 +133,10 @@
   "solder_joint": {
    "seconds": 20,
    "basis": "one hand-soldered joint (pack board to strip)"
+  },
+  "pack_gauge": {
+   "seconds": 120,
+   "basis": "pack gauge: golden image, serial, voltage/current/temperature calibration, seal (EV2400 + TI software, D109)"
   },
   "pack_test_op": {
    "seconds": 120,

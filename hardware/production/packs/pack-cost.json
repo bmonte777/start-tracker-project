@@ -1,0 +1,175 @@
+{
+ "per_volume": {
+  "100": {
+   "cells": 18.5,
+   "nickel": 0.73,
+   "kit": 24.82,
+   "consumables": 0.46,
+   "labour_min": 13.6,
+   "labour": 5.67,
+   "own_total": 50.18,
+   "breakeven_option_a": 25.36,
+   "breakeven_option_b": 6.86
+  },
+  "500": {
+   "cells": 17.3,
+   "nickel": 0.53,
+   "kit": 13.2,
+   "consumables": 0.46,
+   "labour_min": 10.5,
+   "labour": 4.19,
+   "own_total": 35.68,
+   "breakeven_option_a": 22.48,
+   "breakeven_option_b": 5.18
+  },
+  "1000": {
+   "cells": 16.07,
+   "nickel": 0.46,
+   "kit": 11.68,
+   "consumables": 0.46,
+   "labour_min": 9.4,
+   "labour": 3.45,
+   "own_total": 32.12,
+   "breakeven_option_a": 20.44,
+   "breakeven_option_b": 4.37
+  }
+ },
+ "operator_min_raw": 9.1,
+ "allowance": 0.15,
+ "learning": {
+  "100": 1.3,
+  "500": 1.0,
+  "1000": 0.9
+ },
+ "labour_rate": [
+  25.0,
+  24.0,
+  22.0
+ ],
+ "cell_scrap": 0.03,
+ "equipment": {
+  "E04": {
+   "item": "Battery spot welder",
+   "eur": 419.0
+  },
+  "E05": {
+   "item": "DC supply for the spot welder charger",
+   "eur": 30.0
+  },
+  "E06": {
+   "item": "Cell tester",
+   "eur": 50.34
+  },
+  "E07": {
+   "item": "Pack charger rack: lab supplies",
+   "eur": 434.96
+  },
+  "E08": {
+   "item": "Gauge interface (SMBus)",
+   "eur": 234.36
+  }
+ },
+ "equipment_total": 1168.66,
+ "equipment_per_pack_first_100": 11.69,
+ "parts": {
+  "ST-601": {
+   "name": "Li-ion cell Molicel INR-21700-P50B",
+   "line": [
+    17.96,
+    16.8,
+    15.6
+   ],
+   "label": "list price 6 Dec 2026 at 100 (net); 500/1,000 est by a US tier taper"
+  },
+  "ST-602": {
+   "name": "Battery board: 2-layer PCB, assembly, passives, FETs, sense resistor, LEDs, button",
+   "line": [
+    1.26,
+    0.88,
+    0.76
+   ],
+   "label": "est; 500 interpolated"
+  },
+  "ST-603": {
+   "name": "Fuel gauge + protector BQ40Z50-R2",
+   "line": [
+    1.07,
+    0.99,
+    0.96
+   ],
+   "label": "list price 6 Dec 2026 (LCSC ladder for 1 x heads)"
+  },
+  "ST-604": {
+   "name": "Second-level protector BQ294700 + three-terminal fuse ITV4030L0815NR (2-cell, 15 A)",
+   "line": [
+    3.17,
+    2.63,
+    2.57
+   ],
+   "label": "list price 6 Dec 2026 (LCSC ladder + DigiKey PT fuse)"
+  },
+  "ST-605": {
+   "name": "Pack shell, lower half",
+   "line": [
+    7.64,
+    2.22,
+    1.85
+   ],
+   "label": "est: MJF g x rate at 100; moulded piece price at 500/1,000"
+  },
+  "ST-606": {
+   "name": "Cell holder (end)",
+   "line": [
+    1.02,
+    1.76,
+    1.48
+   ],
+   "label": "est: MJF g x rate at 100; moulded piece price at 500/1,000"
+  },
+  "ST-607": {
+   "name": "Nickel strip set",
+   "line": [
+    0.73,
+    0.53,
+    0.46
+   ],
+   "label": "est; 500 interpolated"
+  },
+  "ST-608": {
+   "name": "Battery blade connector, pack side, 5-way",
+   "line": [
+    1.82,
+    1.48,
+    1.36
+   ],
+   "label": "est; 500 interpolated"
+  },
+  "ST-610": {
+   "name": "Pack gasket",
+   "line": [
+    0.18,
+    0.14,
+    0.11
+   ],
+   "label": "est: cord length x price per metre"
+  },
+  "ST-611": {
+   "name": "Pack light pipe + button",
+   "line": [
+    0.51,
+    0.88,
+    0.74
+   ],
+   "label": "est: MJF g x rate at 100; moulded piece price at 500/1,000"
+  },
+  "ST-612": {
+   "name": "Pack shell, upper half",
+   "line": [
+    8.15,
+    2.22,
+    1.85
+   ],
+   "label": "est: MJF g x rate at 100; moulded piece price at 500/1,000"
+  }
+ }
+}
