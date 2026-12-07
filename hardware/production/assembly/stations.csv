@@ -1,5 +1,5 @@
 station,name,who,operator min,with 15 % allowance,machine min (parallel)
-S1,"Kit check, inserts, battery packs",helper,20.2,23.2,90.0
+S1,"Kit check, inserts, battery packs",helper,22.4,25.8,90.0
 S2,Cartridges (three axes),Bruno,50.1,57.6,0
 S3,"Head mechanics: body, tower, arm, roll, wedge",helper,37.2,42.8,0
 S4,"Electronics, covers, firmware",Bruno,9.1,10.5,0

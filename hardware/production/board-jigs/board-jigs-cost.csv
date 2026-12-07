@@ -1,0 +1,35 @@
+jig,item,qty,eur_each,eur,basis,url
+ST-931,INGUN GKS-050 214 050 A 2000,15,3.23,48.45,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-050-0002/
+ST-931,INGUN GKS-100 214 130 A 2000,23,2.81,64.63,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-100-0008/test-probes/ingun/gks-100-214-130-a-2000/
+ST-931,INGUN GKS-100 306 300 A 3000,3,2.63,7.89,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-100-0244/test-probes/ingun/gks-100-306-300-a-3000/
+ST-931,INGUN KS-050 30 E08,12,1.96,23.52,"page, TME PT (0 in stock on 7 Dec: order early), 10+ break",https://www.tme.eu/pt/details/ks-05030e08/
+ST-931,INGUN KS-100 30 G,21,0.61,12.81,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/ks-10030g/test-probe-sockets/ingun/ks-100-30-g/
+ST-931,ST-931-1 POM-C plate (JLCCNC),1,32.4,32.4,est (JLCCNC instant quote to confirm),
+ST-931,ST-931-2 POM-C plate (JLCCNC),1,41.66,41.66,est (JLCCNC instant quote to confirm),
+ST-931,ST-931-3 POM-C plate (JLCCNC),1,37.03,37.03,est (JLCCNC instant quote to confirm),
+ST-931,"Tooling pins ISO 8734 3 m6 x 10, PU pads, hook-up wire, connector to ST-934",1,10.0,10.0,est,
+ST-932,INGUN GKS-050 214 050 A 2000,11,3.23,35.53,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-050-0002/
+ST-932,INGUN KS-050 30 E08,9,1.96,17.64,"page, TME PT (0 in stock on 7 Dec: order early), 10+ break",https://www.tme.eu/pt/details/ks-05030e08/
+ST-932,ST-932-1 POM-C plate (JLCCNC),1,32.4,32.4,est (JLCCNC instant quote to confirm),
+ST-932,ST-932-2 POM-C plate (JLCCNC),1,41.66,41.66,est (JLCCNC instant quote to confirm),
+ST-932,ST-932-3 POM-C plate (JLCCNC),1,37.03,37.03,est (JLCCNC instant quote to confirm),
+ST-932,"ST-932-4 spindle, 304 (JLCCNC turned)",1,13.89,13.89,est (JLCCNC instant quote to confirm),
+ST-932,"Tooling pins ISO 8734 3 m6 x 10, PU pads, hook-up wire, connector to ST-934",1,10.0,10.0,est,
+ST-933,INGUN GKS-050 214 050 A 2000,5,3.23,16.15,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-050-0002/
+ST-933,INGUN GKS-100 214 130 A 2000,4,2.81,11.24,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-100-0008/test-probes/ingun/gks-100-214-130-a-2000/
+ST-933,INGUN GKS-100 306 300 A 3000,5,2.63,13.15,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/gks-100-0244/test-probes/ingun/gks-100-306-300-a-3000/
+ST-933,INGUN KS-050 30 E08,4,1.96,7.84,"page, TME PT (0 in stock on 7 Dec: order early), 10+ break",https://www.tme.eu/pt/details/ks-05030e08/
+ST-933,INGUN KS-100 30 G,7,0.61,4.27,"page, TME PT, 10+ break",https://www.tme.eu/pt/details/ks-10030g/test-probe-sockets/ingun/ks-100-30-g/
+ST-933,ST-933-1 POM-C plate (JLCCNC),1,32.4,32.4,est (JLCCNC instant quote to confirm),
+ST-933,ST-933-2 POM-C plate (JLCCNC),1,41.66,41.66,est (JLCCNC instant quote to confirm),
+ST-933,ST-933-3 POM-C plate (JLCCNC),1,37.03,37.03,est (JLCCNC instant quote to confirm),
+ST-933,"Tooling pins ISO 8734 3 m6 x 10, PU pads, hook-up wire, connector to ST-934",1,10.0,10.0,est,
+ST-930,Destaco DE201 vertical toggle clamp (closes the press),1,30.4,30.4,page,https://partao.com/destaco-de201-vertical-tensioner-destaco.html
+ST-930,"ST-930 frame: base, top platen and bridge, 6061, JLCCNC",1,138.87,138.87,est,
+ST-930,"Guide posts 12 h6 x 120 and two flanged linear bushings, platen return springs, hard stops",1,60.0,60.0,est,
+ST-930,M4 standoffs 30 mm and shims for the probe plates,1,8.0,8.0,est,
+station,"ST-934 jig interface board: Raspberry Pi Pico 2 + two 16-channel analogue muxes + dividers + relays (JLCPCB, assembled)",1,45.0,45.0,est,
+station,Raspberry Pi Pico 2 SC1631 (on ST-934),1,4.33,4.33,"page, TME PT",https://www.tme.eu/pt/details/sc1631/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2/
+station,Raspberry Pi Debug Probe SC0889 (SWD to the RP2354A),1,11.11,11.11,"page, TME PT",https://www.tme.eu/pt/details/sc0889/
+station,Pololu 1317 CP2102N USB-UART with DTR + RTS (ESP32 auto-boot),1,13.27,13.27,"page, DigiKey PT",https://www.digikey.pt/en/products/detail/pololu/1317/18069949
+station,"Korad KA3305P two-channel programmable supply, USB (board power; in series = the ST-602 cell simulator)",1,217.65,217.65,"page, welectron (DE)",

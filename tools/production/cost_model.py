@@ -61,6 +61,8 @@ import equipment_rfq as _eq  # noqa: E402
 _EQ_SET, _EQ_LATER = _eq.total(_eq.LINES), _eq.total(_eq.LATER)
 _FIX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
                                    "fixtures", "fixtures.json")))
+_JIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
+                                   "board-jigs", "board-jigs.json")))
 # Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
 TOOLING = [
     # name, amount, currency, from volume, label, basis
@@ -70,7 +72,10 @@ TOOLING = [
     ("Assembly and test fixtures ST-9xx (deliverable 7: cartridge nests, insert-press nests, pack welding nest, test-stand "
      "plates, payload dummy, blade adapter)", _FIX["total_usd"], "USD", 100, "est",
      "tools/production/fixtures.py (7 Dec 2026): MJF parts by weight at the JLC3DP rate, CNC parts estimated; quotes to confirm"),
-    ("Board test and programming jigs (pogo-pin, ST-501 / ST-520 / ST-602)", 3000.0, "USD", 100, "est", "spec 9.2 (deliverable 4)"),
+    ("Board test and programming jigs ST-930 to ST-934 (pogo-pin, ST-501 / ST-520 / ST-602; frame, interface board, "
+     "station tools)", _JIG["total_eur"], "EUR", 100, "page + est",
+     "tools/production/board_jigs.py (7 Dec 2026): probes, receptacles, clamp and tools at page prices (TME, DigiKey, Partao); "
+     "POM-C plates, frame and ST-934 estimated; replaces the USD 3,000 estimate"),
     ("Line and test-station equipment, one set (RFQ CAN-RFQ-002, D108)", round(_EQ_SET, 2), "EUR", 100, "list price",
      "tools/production/equipment_rfq.py: list prices read 7 Dec 2026, EUR excl. VAT; replaces the spec's USD 1,000 test station"),
     ("Electric torque screwdriver and supply (1,000-head pace)", round(_EQ_LATER, 2), "EUR", 1000, "list price",

@@ -1,0 +1,12 @@
+no,ref,pad,net,role,side,x_mm,y_mm,class,probe,receptacle,wire,channel
+1,J1,1,BP,"BP: cell stack + (cell simulator, 7.4 V)",bottom,-11.100,16.800,power,INGUN GKS-100 306 300 A 3000,INGUN KS-100 30 G,red,supply CH1+ (top cell)
+2,J2,1,GND,GND: cell stack -,bottom,11.100,16.800,power,INGUN GKS-100 306 300 A 3000,INGUN KS-100 30 G,black,supply CH2- (bottom cell)
+3,J3,1,MID,"MID: cell 1 / cell 2 junction (cell simulator, 3.7 V)",bottom,14.100,0.600,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,brown,supply CH1- / CH2+ (series point)
+4,J4,1,PACKP,"PACKP: pack + (output, and the charger to wake the gauge)",bottom,-13.200,-6.300,power,INGUN GKS-100 306 300 A 3000,INGUN KS-100 30 G,red,relay K2 (wake pulse 7.4 V / 10 ohm load)
+5,J5,1,PACKN,PACKN: pack - (after the sense resistor),bottom,13.200,5.000,power,INGUN GKS-100 306 300 A 3000,INGUN KS-100 30 G,black,relay K2 (wake pulse 7.4 V / 10 ohm load)
+6,J6,1,SMBC_J,SMBC_J: SMBus clock (read by the ST-934 Pico),bottom,14.100,-6.300,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,white,Pico SMBus (I2C1)
+7,J7,1,SMBD_J,SMBD_J: SMBus data (read by the ST-934 Pico),bottom,14.100,-4.000,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,white,Pico SMBus (I2C1)
+8,J8,1,PRES_J,PRES_J: pack-present,bottom,14.100,-1.700,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,orange,mux 0
+9,TP1,1,FUSE_G,FUSE_G: chemical-fuse gate (must stay low),bottom,-3.650,-3.750,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 1
+10,TP2,1,GND,GND,bottom,8.900,0.700,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,black,ground
+11,TP3,1,VCC,VCC: gauge supply,bottom,-7.350,-0.450,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 2

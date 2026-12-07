@@ -213,6 +213,7 @@ MAT = {
                 dry="80 C, 4 h", pattern="grid"),
     "TPU": dict(rho=1.21, label="TPU 95A", walls=3, infill=1.00, layer=0.20, temps="230 / 45 C / chamber off",
                 dry="70 C, 8 h", pattern="concentric"),
+    "POM-C": dict(rho=1.41, label="POM-C acetal copolymer (machined)", finish="As machined, edges broken"),
     "PETG": dict(rho=1.27, label="PETG (clear)", walls=3, infill=1.00, layer=0.20, temps="250 / 75 C / off",
                  dry="65 C, 6 h", pattern="concentric"),
 }

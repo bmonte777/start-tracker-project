@@ -1,8 +1,8 @@
 {
- "operator_min_per_head": 129.3,
- "with_allowance_min": 148.6,
+ "operator_min_per_head": 131.4,
+ "with_allowance_min": 151.1,
  "per_station_min": {
-  "S1": 20.2,
+  "S1": 22.4,
   "S2": 50.1,
   "S3": 37.2,
   "S4": 9.1,
@@ -11,7 +11,7 @@
  },
  "per_person_min": {
   "Bruno": 74.5,
-  "helper": 74.2
+  "helper": 76.6
  },
  "eol_machine_min": 42.5,
  "eol_steps_s": {
@@ -51,20 +51,20 @@
   "1000": 0.9
  },
  "labour_hours": {
-  "100": 3.22,
-  "500": 2.48,
-  "1000": 2.23
+  "100": 3.27,
+  "500": 2.52,
+  "1000": 2.27
  },
- "bottleneck": "Bruno",
+ "bottleneck": "helper",
  "heads_per_day": {
-  "100": 4.3,
-  "500": 5.6,
-  "1000": 6.3
+  "100": 4.2,
+  "500": 5.5,
+  "1000": 6.1
  },
  "days_per_year_needed": {
-  "100": 23.0,
-  "500": 89.0,
-  "1000": 160.0
+  "100": 24.0,
+  "500": 91.0,
+  "1000": 164.0
  },
  "work_days": 220,
  "eol_limits": 34,
@@ -124,7 +124,7 @@
   },
   "flash": {
    "seconds": 60,
-   "basis": "connect USB, start the station script that writes both chips and the serial; operator time only"
+   "basis": "connect USB, start the station script: checks both chips' versions (written on the jig) and writes the serial"
   },
   "inspect": {
    "seconds": 60,
@@ -169,6 +169,18 @@
   "eol_close": {
    "seconds": 60,
    "basis": "save the report, disconnect, pass label or rework tag"
+  },
+  "board_501": {
+   "seconds": 45,
+   "basis": "mainboard on jig ST-931: scan, lay in, close, start; out to the pass tray (about 3 min machine time runs on)"
+  },
+  "board_520": {
+   "seconds": 20,
+   "basis": "cartridge board on jig ST-932: lay in, close, turn the magnet spindle once when asked, out"
+  },
+  "board_602": {
+   "seconds": 25,
+   "basis": "battery board on jig ST-933: lay in, close, start, out"
   },
   "loaded_check": {
    "seconds": 120,
