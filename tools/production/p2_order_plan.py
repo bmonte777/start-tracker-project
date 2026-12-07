@@ -254,10 +254,10 @@ GUIDE = {
             "the P1 cartridge design instead (D87 fall-back): then this order changes and I rewrite it.",
         files=["hardware/production/rfq/reducers/ (the RFQ you sent: its line numbers are quoted below)"],
         steps=["Open the supplier's last reply to CAN-RFQ-001 (Alibaba message or e-mail).",
-               "Reply with this text, filling in the prices from their quote: *\"Please confirm a sample order under CAN-RFQ-001: "
+               "Reply with this text, filling in the prices from their quote: \"Please confirm a sample order under CAN-RFQ-001: "
                "13 component sets size 17 ratio 100 and 7 component sets size 14 ratio 100 (hollow), with 13 + 7 crossed-roller "
                "output bearings as quoted, delivered DAP Lisbon. Please send the proforma invoice with the lead time, and the input-"
-               "side drawing if not yet sent.\"*",
+               "side drawing if not yet sent.\"",
                "If they do not supply the bearings: order 13 RB4010 and 7 RB3010 class P5 crossed-roller bearings from the "
                "Yogie listing in the parts list instead (link in the table), same quantities.",
                "When the proforma invoice comes, send it to me before paying: I check the part numbers, the ratio, the bore "
@@ -305,9 +305,9 @@ GUIDE = {
         why="The IPX4 test (T12) on head 0002. Comes from China, so it goes out early.",
         files=[],
         steps=["Open the listing from the table and click **Contact Now** (or **Send inquiry**).",
-               "Send: *\"Please quote 1 hand-held IPX3/IPX4 spray nozzle to IEC 60529 with pressure gauge and removable shield, "
+               "Send: \"Please quote 1 hand-held IPX3/IPX4 spray nozzle to IEC 60529 with pressure gauge and removable shield, "
                "shipped by courier to Lisbon, Portugal. Please confirm in writing what is included (nozzle, gauge, shield, "
-               "valve, hose fittings) and the delivery time.\"*",
+               "valve, hose fittings) and the delivery time.\"",
                "Send me the reply; pay only after I have checked what is included."],
         check="Pressure gauge and removable shield included (the pilot sets the flow by weighing the water, so no flow meter).",
         send="The seller's reply and the tracking number."),

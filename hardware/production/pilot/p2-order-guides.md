@@ -56,7 +56,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 **Steps:**
 
 - **1.** Open the supplier's last reply to CAN-RFQ-001 (Alibaba message or e-mail).
-- **2.** Reply with this text, filling in the prices from their quote: *"Please confirm a sample order under CAN-RFQ-001: 13 component sets size 17 ratio 100 and 7 component sets size 14 ratio 100 (hollow), with 13 + 7 crossed-roller output bearings as quoted, delivered DAP Lisbon. Please send the proforma invoice with the lead time, and the input-side drawing if not yet sent."*
+- **2.** Reply with this text, filling in the prices from their quote: "Please confirm a sample order under CAN-RFQ-001: 13 component sets size 17 ratio 100 and 7 component sets size 14 ratio 100 (hollow), with 13 + 7 crossed-roller output bearings as quoted, delivered DAP Lisbon. Please send the proforma invoice with the lead time, and the input-side drawing if not yet sent."
 - **3.** If they do not supply the bearings: order 13 RB4010 and 7 RB3010 class P5 crossed-roller bearings from the Yogie listing in the parts list instead (link in the table), same quantities.
 - **4.** When the proforma invoice comes, send it to me before paying: I check the part numbers, the ratio, the bore and the delivery terms against the RFQ.
 
@@ -185,7 +185,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 **Steps:**
 
 - **1.** Open the listing from the table and click **Contact Now** (or **Send inquiry**).
-- **2.** Send: *"Please quote 1 hand-held IPX3/IPX4 spray nozzle to IEC 60529 with pressure gauge and removable shield, shipped by courier to Lisbon, Portugal. Please confirm in writing what is included (nozzle, gauge, shield, valve, hose fittings) and the delivery time."*
+- **2.** Send: "Please quote 1 hand-held IPX3/IPX4 spray nozzle to IEC 60529 with pressure gauge and removable shield, shipped by courier to Lisbon, Portugal. Please confirm in writing what is included (nozzle, gauge, shield, valve, hose fittings) and the delivery time."
 - **3.** Send me the reply; pay only after I have checked what is included.
 
 | ID | Item | Qty | Part no. / file | EUR | ◆ P1 |

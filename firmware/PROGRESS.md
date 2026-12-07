@@ -25,6 +25,12 @@ Open work for the next phase or a follow-up (Phase 6 brief, deliverable 4, picks
 ## Phase 8: ST-934 jig interface firmware (7 Dec 2026, eighth session)
 `firmware/jig/` (README there): Pico 2 firmware for the board-test station's interface board, written from scratch. Commands `id`, `mux`, `adc`, `ishunt`, `relay`, `vload`, `spi`, `smb`, `pwm`, `pin`, `status`, `help`; one JSON line per answer; K2 and K3 drop after 5 s; everything off when the USB host goes away. Builds with Pico SDK 2.2.0 (`-Wall -Wextra -Werror`, UF2 79 kB); the "Firmware and apps" workflow runs its host test and builds it (SDK 2.3.1, artifact `st934-jig-firmware`). Host test `python3 firmware/jig/tests/run_tests.py`: 90/90 command checks (fake hardware, address and undefined-behaviour sanitisers) and 44/44 pin and scale checks against `hardware/electronics/jig-interface/design.py`. Not run on a board.
 
+## Phase 8: board-test station hooks (7 Dec 2026, ninth session)
+- **Bring-up menu item H** (ESP32 `st_sys/bringup.cpp`) → RP2354A test 16 `RT_RAIL_HOLD` (`rp2354a/bringup/tests.c`, portable logic `rp2354a/motion/rail_hold.c`): holds the motor rail at 0/10/16 V for the station (ST-931 step 5); drops by itself after 120 s (max 600), on 0, on abort, or when another test starts. `rp_test_owns_rail()` covers the hold so the motion core leaves the rail alone.
+- **RP2354A version line** `st_link_version_line()` (`common/src/st_link.c`): `RP2354A firmware 0.1.0 (MOTR), link protocol 1`, printed by the release image after `ota_boot_check()` and by menu item 7; `check failed: no answer on the link` when silent. `FW_MAJOR/MINOR/PATCH` moved to `rp_app.h`; the bring-up `RT_INFO` uses them.
+- **Console:** `sdkconfig.defaults` now has the console on UART0 (115 200, J5 pads) with the USB-serial/JTAG as the secondary output; the menu reads keys from both (`uart_read_bytes(UART_NUM_0)` + USB). The USB pins are untouched (D69).
+- Tests: unit 43/43 (+6 in `tests/unit/test_bringup.cpp`), check_all 40/40. The "Firmware and apps" workflow (run 47931520392) built the RP2354A images, both ESP32-S3 images and all apps with the changes: all jobs green. Not run on hardware.
+
 ## Build environment notes (for the next chat)
 - Pico SDK 2.3.1, arm-none-eabi-gcc 13.2 (Ubuntu package `gcc-arm-none-eabi`).
 - ESP-IDF v5.5.6: `dl.espressif.com` is blocked from the build workspace; tools come from GitHub, Python env needs `idf_tools.py install-python-env --no-constraints`.

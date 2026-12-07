@@ -4,6 +4,20 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (7 Dec 2026 — ninth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 7 Dec: ST-934 picture looks right (no change); nothing ordered, arrived or measured; no supplier reply; no quote; the 0.6.0 Turned builds not installed yet; nothing wrong in the working book Edition 2. The "nothing arrived" path of `docs/prompts/phase-8-continue-10-prompt.md` ran in full.
+- **Repo:** branch `claude/exciting-hypatia-k1jvfr` from `main` (after PR 23).
+- **Station gaps 2 and 3 closed** (firmware, station script, driver): bring-up menu item H holds the motor rail (RP2354A test 16); the release image prints `RP2354A firmware x.y.z (MOTR), link protocol n`. **Found and fixed:** the ESP32 console was on USB port A only, so the station on J5 would have seen nothing; console now UART0 + USB. Details in `firmware/PROGRESS.md` and `app/PROGRESS.md`.
+- **Deliverable 12, next part:** `tools/production/p2_order_plan.py` → `hardware/production/pilot/p2-order-plan.csv/.xlsx/.json` and `p2-order-guides.md/.html/.pdf` (27 pages). 198 lines, 22 supplier orders A–V in four waves, **EUR 17,745** before VAT (self-test: equals the pilot budget); **EUR 8,597 (48 %) ◆ P1** with the reason per line. Pilot README rev C (section 12).
+- **Fix in `p2_pilot.py`:** the spare mainboard and cartridge board had no chips (7 boards / 6 sets, 19 / 18); now ordered (+EUR 49) and self-tested. P2 parts EUR 7,915 floor / 10,750 est; total EUR 14,910 / 17,745.
+- **Other findings in the plan:** D98 cord gaskets = 3.0 mm NBR 70 cord, two 8.5 m reels RS PRO 159-1490; the ST-930 press-frame plates are priced but not drawn (draw before G0); ITV4030 fuse not placed by JLCPCB (DigiKey, hand-fitted).
+- **Landed cost unchanged:** EUR 1,472 / 1,229 / 1,105 (component sets).
+- **Working book:** Edition 3, 518 pages (adds the P2 order plan and guides).
+- **Open (for P1):** LM4040B30 stock (alternative LM4040QEEM3-3.0 C2870540); KA3305P current in 1 mA steps (cell-simulator current recorded only); ST-934 silkscreen warnings; ST-930 frame plates to draw. No new question: next question **Q99**, next decision **D122**.
+- **Checks:** firmware unit 43/43, check_all 40/40, node 64/64, check-api 47/47, Windows backend 64 passed + 3 skipped, p2_pilot and p2_order_plan self-tests OK, workflow run 47931520392 all green (RP2354A, ESP32-S3, apps). Nothing has run on hardware.
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-11-prompt.md`.
+
 ## State (7 Dec 2026 — eighth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7 Dec: Q95–Q96 and Q98 approved → D119–D121; nothing ordered, arrived or measured; no supplier reply; no quote; Turned builds 0.6.0 not installed yet. The "nothing arrived" path of `docs/prompts/phase-8-continue-9-prompt.md` ran in full.

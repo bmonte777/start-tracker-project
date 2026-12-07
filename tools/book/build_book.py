@@ -39,7 +39,7 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 2"
+EDITION = "Edition 3"
 DATE = datetime.date(2026, 12, 7)
 D = T.DAY
 MM = 72 / 25.4
@@ -136,6 +136,7 @@ BOOK = [
         pdf("hardware/production/packaging/foam-layers.pdf", "Foam insert layers"),
         gen("packaging", "Packaging prints: box, labels, quick-start card"),
         md("hardware/production/pilot/README.md", "P2 pilot run"),
+        pdf("hardware/production/pilot/p2-order-guides.pdf", "P2 order plan and order guides"),
         md("hardware/production/rfq/README.md", "Requests for quotation"),
         pdf("hardware/production/rfq/reducers/canopus-reducer-rfq.pdf", "RFQ CAN-RFQ-001 strain-wave reducers"),
         pdf("hardware/production/rfq/equipment/canopus-equipment-rfq.pdf", "RFQ CAN-RFQ-002 test equipment"),
