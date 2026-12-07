@@ -1,5 +1,7 @@
 // Canopus — a small PDF writer for the test station's reports and labels (Phase 8, deliverable 8).
-// Text in the PDF base fonts Helvetica and Helvetica-Bold (WinAnsi), filled and stroked rectangles and lines.
+// Text in the "Turned" fonts (D118): Instrument Sans Regular and SemiBold, JetBrains Mono for serials and dates, embedded
+// as TrueType (WinAnsi) once setPdfFonts / loadPdfFonts has the font files; before that, the PDF base fonts Helvetica,
+// Helvetica-Bold and Courier. Filled and stroked rectangles and lines.
 // Units are millimetres from the top-left corner of the page. No dependencies: the Windows app, Android and node share it.
 
 const MM = 72 / 25.4;
@@ -11,11 +13,83 @@ const W = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333,
 // characters outside Latin-1 that WinAnsi has (0x80–0x9F), and plain stand-ins for the rest
 const WIN = { '€': 0x80, '‚': 0x82, '„': 0x84, '…': 0x85, '‘': 0x91, '’': 0x92, '“': 0x93, '”': 0x94, '•': 0x95, '–': 0x96, '—': 0x97, '™': 0x99 };
 const SUB = { '″': '"', '′': "'", '−': '-', '≤': '<=', '≥': '>=', '→': '->', '×': 'x', '✓': 'v', '✗': 'x', '≈': '~', 'Δ': 'd' };
+// Latin-1 characters Instrument Sans has no glyph for
+const SUB_SANS = { '±': '+/-', 'µ': 'u', '²': '2', '³': '3', '¹': '1', '¼': '1/4', '½': '1/2', '¾': '3/4', '¬': '-', '¤': '?', '¦': '|', '\u00ad': '-' };
 
-function winAnsi(s) {
+// ------------------------------------------------------------------ embedded TrueType fonts
+// FONTS.F1 regular, F2 bold (SemiBold), F3 mono: { name, bytes, unitsPerEm, widths[32..255] per 1,000 em, bbox, ascent, descent, cap }
+let FONTS = null;
+const be16 = (b, o) => (b[o] << 8) | b[o + 1];
+const s16 = (b, o) => { const v = be16(b, o); return v & 0x8000 ? v - 0x10000 : v; };
+const be32 = (b, o) => ((b[o] << 24) >>> 0) + (b[o + 1] << 16) + (b[o + 2] << 8) + b[o + 3];
+const WIN_INV = Object.fromEntries(Object.entries(WIN).map(([ch, c]) => [c, ch.codePointAt(0)]));
+
+/** Read what a simple TrueType font object needs from a .ttf file: metrics, the Unicode cmap and the PostScript name. */
+function parseTtf(bytes) {
+  const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const tables = {};
+  for (let i = 0, n = be16(b, 4); i < n; i++) { const o = 12 + i * 16; tables[String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3])] = be32(b, o + 8); }
+  const head = tables.head, hhea = tables.hhea, hmtx = tables.hmtx, os2 = tables['OS/2'];
+  const upm = be16(b, head + 18);
+  const bbox = [s16(b, head + 36), s16(b, head + 38), s16(b, head + 40), s16(b, head + 42)];
+  const nH = be16(b, hhea + 34);
+  const adv = (g) => be16(b, hmtx + 4 * Math.min(g, nH - 1));
+  // cmap format 4, platform 3 encoding 1
+  const cm = tables.cmap; let sub = 0;
+  for (let i = 0, n = be16(b, cm + 2); i < n; i++) { const o = cm + 4 + i * 8; if (be16(b, o) === 3 && be16(b, o + 2) === 1) sub = cm + be32(b, o + 4); }
+  const glyph = (u) => {
+    if (!sub || be16(b, sub) !== 4) return 0;
+    const segX2 = be16(b, sub + 6), ends = sub + 14, starts = ends + segX2 + 2, deltas = starts + segX2, offs = deltas + segX2;
+    for (let i = 0; i < segX2 / 2; i++) {
+      if (u > be16(b, ends + 2 * i)) continue;
+      const st = be16(b, starts + 2 * i); if (u < st) return 0;
+      const ro = be16(b, offs + 2 * i), d = be16(b, deltas + 2 * i);
+      if (!ro) return (u + d) & 0xffff;
+      const g = be16(b, offs + 2 * i + ro + 2 * (u - st)); return g ? (g + d) & 0xffff : 0;
+    }
+    return 0;
+  };
+  const widths = [], has = new Set();
+  for (let c = 32; c <= 255; c++) { const u = WIN_INV[c] || c, g = glyph(u); if (g) has.add(c); widths.push(Math.round(adv(g) * 1000 / upm)); }
+  let name = 'Font';
+  const nm = tables.name;
+  if (nm) {
+    const cnt = be16(b, nm + 2), str = nm + be16(b, nm + 4);
+    for (let i = 0; i < cnt; i++) {
+      const r = nm + 6 + i * 12;
+      if (be16(b, r + 6) !== 6) continue;
+      const len = be16(b, r + 8), off = str + be16(b, r + 10), wide = be16(b, r) !== 1;
+      let t = ''; for (let k = 0; k < len; k += wide ? 2 : 1) t += String.fromCharCode(wide ? be16(b, off + k) : b[off + k]);
+      name = t.replace(/[^A-Za-z0-9-]/g, ''); break;
+    }
+  }
+  const k = 1000 / upm;
+  return { name, bytes: b, widths, has, bbox: bbox.map((v) => Math.round(v * k)),
+    ascent: Math.round(s16(b, hhea + 4) * k), descent: Math.round(s16(b, hhea + 6) * k),
+    cap: os2 && be16(b, os2) >= 2 ? Math.round(s16(b, os2 + 88) * k) : 700 };
+}
+
+/** Use these TrueType files (bytes) for every PDF made from now on: { regular, bold, mono }. */
+export function setPdfFonts({ regular, bold, mono }) {
+  FONTS = { F1: parseTtf(regular), F2: parseTtf(bold), F3: parseTtf(mono) };
+}
+/** Fetch the bundled font files (app/ui/fonts) once; true when the PDFs will carry the Turned fonts. */
+export async function loadPdfFonts(base = 'fonts/') {
+  if (FONTS) return true;
+  try {
+    const get = async (f) => new Uint8Array(await (await fetch(base + f)).arrayBuffer());
+    setPdfFonts({ regular: await get('instrument-sans-latin-400-normal.ttf'), bold: await get('instrument-sans-latin-600-normal.ttf'),
+      mono: await get('jetbrains-mono-latin-400-normal.ttf') });
+    return true;
+  } catch (e) { return false; }
+}
+export const pdfFontsLoaded = () => !!FONTS;
+
+function winAnsi(s, font = null) {
   const out = [];
   for (const ch of String(s)) {
     if (SUB[ch]) { for (const c of SUB[ch]) out.push(c.charCodeAt(0)); continue; }
+    if (font && SUB_SANS[ch] && font !== 'F3' && FONTS) { for (const c of SUB_SANS[ch]) out.push(c.charCodeAt(0)); continue; }
     const c = ch.codePointAt(0);
     if (WIN[ch]) out.push(WIN[ch]);
     else if (c < 256 && !(c >= 0x80 && c < 0xa0)) out.push(c);   // × is 0xD7 but was mapped above for readability
@@ -24,11 +98,14 @@ function winAnsi(s) {
   return out;
 }
 
-/** Width of a string in mm at a font size in points (bold is about 6 % wider). */
-export function textWidth(s, size, bold = false) {
+const fontKey = (bold, mono) => (mono ? 'F3' : bold ? 'F2' : 'F1');
+/** Width of a string in mm at a font size in points (with the base fonts: Helvetica, bold about 6 % wider, Courier 600). */
+export function textWidth(s, size, bold = false, mono = false) {
+  const k = fontKey(bold, mono);
   let w = 0;
-  for (const c of winAnsi(s)) w += c >= 32 && c <= 126 ? W[c - 32] : 556;
-  return (w / 1000) * size * (bold ? 1.06 : 1) / MM;
+  if (FONTS) { const f = FONTS[k]; for (const c of winAnsi(s, k)) w += c >= 32 && c <= 255 ? f.widths[c - 32] : 500; return (w / 1000) * size / MM; }
+  for (const c of winAnsi(s)) w += mono ? 600 : c >= 32 && c <= 126 ? W[c - 32] : 556;
+  return (w / 1000) * size * (bold && !mono ? 1.06 : 1) / MM;
 }
 
 const num = (v) => (Math.round(v * 100) / 100).toString();
@@ -41,15 +118,18 @@ function rgb(c) {
 class Page {
   constructor(w, h) { this.w = w; this.h = h; this.ops = []; }
   _y(y) { return (this.h - y) * MM; }
-  /** Text with its baseline at y. opt: bold, color, align ('left' | 'right' | 'center'), maxW (mm: shrinks to fit). */
+  /** Text with its baseline at y. opt: bold, mono, color, align ('left' | 'right' | 'center'), maxW (mm: shrinks to fit),
+   *  track (letter spacing in points). */
   text(x, y, size, s, opt = {}) {
     let sz = size;
-    if (opt.maxW) { const w = textWidth(s, sz, opt.bold); if (w > opt.maxW) sz = sz * opt.maxW / w; }
-    const w = textWidth(s, sz, opt.bold);
+    const k = fontKey(opt.bold, opt.mono), tr = opt.track || 0, n = winAnsi(s, k).length;
+    const width = (z) => textWidth(s, z, opt.bold, opt.mono) + (tr * n) / MM;
+    if (opt.maxW) { const w = width(sz); if (w > opt.maxW) sz = sz * opt.maxW / w; }
+    const w = width(sz);
     const xx = opt.align === 'right' ? x - w : opt.align === 'center' ? x - w / 2 : x;
-    const bytes = winAnsi(s).map((c) => (c === 40 || c === 41 || c === 92 ? '\\' + String.fromCharCode(c) : c < 32 || c > 126 ? '\\' + c.toString(8).padStart(3, '0') : String.fromCharCode(c))).join('');
+    const bytes = winAnsi(s, k).map((c) => (c === 40 || c === 41 || c === 92 ? '\\' + String.fromCharCode(c) : c < 32 || c > 126 ? '\\' + c.toString(8).padStart(3, '0') : String.fromCharCode(c))).join('');
     const [r, g, b] = rgb(opt.color);
-    this.ops.push(`BT /${opt.bold ? 'F2' : 'F1'} ${num(sz)} Tf ${num(r)} ${num(g)} ${num(b)} rg ${num(xx * MM)} ${num(this._y(y))} Td (${bytes}) Tj ET`);
+    this.ops.push(`BT /${k} ${num(sz)} Tf ${tr ? `${num(tr)} Tc ` : ''}${num(r)} ${num(g)} ${num(b)} rg ${num(xx * MM)} ${num(this._y(y))} Td (${bytes}) Tj ET`);
     return w;
   }
   rect(x, y, w, h, opt = {}) {
@@ -60,6 +140,15 @@ class Page {
   line(x1, y1, x2, y2, opt = {}) {
     const [r, g, b] = rgb(opt.color);
     this.ops.push(`${num(opt.lw ?? 0.3)} w ${num(r)} ${num(g)} ${num(b)} RG ${num(x1 * MM)} ${num(this._y(y1))} m ${num(x2 * MM)} ${num(this._y(y2))} l S`);
+  }
+  /** A filled circle (and/or outline), centre x, y, radius r (mm). opt: fill, stroke, lw. */
+  circle(x, y, r, opt = {}) {
+    const k = 0.5523 * r, X = (v) => num(v * MM), Y = (v) => num(this._y(v));
+    const p = `${X(x + r)} ${Y(y)} m ${X(x + r)} ${Y(y - k)} ${X(x + k)} ${Y(y - r)} ${X(x)} ${Y(y - r)} c ` +
+      `${X(x - k)} ${Y(y - r)} ${X(x - r)} ${Y(y - k)} ${X(x - r)} ${Y(y)} c ${X(x - r)} ${Y(y + k)} ${X(x - k)} ${Y(y + r)} ${X(x)} ${Y(y + r)} c ` +
+      `${X(x + k)} ${Y(y + r)} ${X(x + r)} ${Y(y + k)} ${X(x + r)} ${Y(y)} c h`;
+    if (opt.fill) { const [r1, g, b] = rgb(opt.fill); this.ops.push(`${num(r1)} ${num(g)} ${num(b)} rg ${p} f`); }
+    if (opt.stroke) { const [r1, g, b] = rgb(opt.stroke); this.ops.push(`${num(opt.lw ?? 0.3)} w ${num(r1)} ${num(g)} ${num(b)} RG ${p} S`); }
   }
   /** A QR code from qr.js, `cell` mm per module, top-left at x, y (no quiet zone drawn). */
   qr(x, y, q, cell) {
@@ -79,14 +168,22 @@ export class Pdf {
     const objs = [];
     const add = (s) => { objs.push(s); return objs.length; };
     const cat = add(null), pagesId = add(null);
-    const f1 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-    const f2 = add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    const bin = (bytes) => { let t = ''; for (let i = 0; i < bytes.length; i += 0x8000) t += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return t; };
+    const font = (base, f) => {
+      if (!f) return add(`<< /Type /Font /Subtype /Type1 /BaseFont /${base} /Encoding /WinAnsiEncoding >>`);
+      const file = add(`<< /Length ${f.bytes.length} /Length1 ${f.bytes.length} >>\nstream\n${bin(f.bytes)}\nendstream`);
+      const desc = add(`<< /Type /FontDescriptor /FontName /${f.name} /Flags 32 /FontBBox [${f.bbox.join(' ')}] /ItalicAngle 0 ` +
+        `/Ascent ${f.ascent} /Descent ${f.descent} /CapHeight ${f.cap} /StemV 80 /FontFile2 ${file} 0 R >>`);
+      return add(`<< /Type /Font /Subtype /TrueType /BaseFont /${f.name} /FirstChar 32 /LastChar 255 /Widths [${f.widths.join(' ')}] ` +
+        `/Encoding /WinAnsiEncoding /FontDescriptor ${desc} 0 R >>`);
+    };
+    const f1 = font('Helvetica', FONTS?.F1), f2 = font('Helvetica-Bold', FONTS?.F2), f3 = font('Courier', FONTS?.F3);
     const kids = [];
     for (const p of this.pages) {
       const content = p.ops.join('\n');
       const cId = add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
       kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 ${num(p.w * MM)} ${num(p.h * MM)}] ` +
-        `/Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${cId} 0 R >>`));
+        `/Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R /F3 ${f3} 0 R >> >> /Contents ${cId} 0 R >>`));
     }
     objs[cat - 1] = `<< /Type /Catalog /Pages ${pagesId} 0 R >>`;
     objs[pagesId - 1] = `<< /Type /Pages /Kids [${kids.map((k) => `${k} 0 R`).join(' ')}] /Count ${kids.length} >>`;
