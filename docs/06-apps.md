@@ -10,7 +10,7 @@ Star Tracker Project · Phase 6 · revision B · `main` (PR 10, 11) and `phase-6
 |---|---|
 | 1 Architecture and decisions | Done: this document, sections 2–4; diagrams in `docs/img/06-*.svg/.png` (`app/tools/diagrams.py`) |
 | 2 Device client `app/shared` | Done and tested against the simulator (section 6) |
-| 3 Shared UI `app/ui` | 13 screens, Blue Hour with Day / Night / Red, screenshots of each at desktop and phone size (section 5) |
+| 3 Shared UI `app/ui` | 13 screens, Day / Night / Red (look: Blue Hour until 7 Dec 2026, now Turned, D118), screenshots of each at desktop and phone size (section 5) |
 | 4 Firmware additions | API 1.1, LittleFS storage (D78) and gauge values (D79) in the portable code (simulator-tested); the ESP32 images with them build in the workflow |
 | 5 Android shell `app/android` | Java, WebView, BLE, UDP/mDNS, foreground service, reused Sony camera code, deep catalogue. APK builds in the workflow |
 | 6 Windows shell `app/windows` | Tauri 2 window + Python backend, WPD camera DLL, ASTAP; installer builds and passes its smoke test in the workflow |
@@ -20,7 +20,7 @@ Star Tracker Project · Phase 6 · revision B · `main` (PR 10, 11) and `phase-6
 | Path | Contents |
 |---|---|
 | `app/shared` | device client `stclient.js`, models `models.js`, discovery, `.stfw` check and upload, BLE payloads, native bridge, catalogue, job planners, polar alignment |
-| `app/ui` | the one page with every screen (`index.html`, `app.js`, `screens/*.js`), Blue Hour CSS and fonts, `theme.js`, `win-bridge.js` |
+| `app/ui` | the one page with every screen (`index.html`, `app.js`, `screens/*.js`), Turned CSS (`tokens.css` from `tools/style/turned.py`, D118) and fonts, `theme.js`, `win-bridge.js` |
 | `app/android` | Android app (Gradle, Java): `MainActivity`, `StNative`, `HeadClient`, `camera/` (reused) |
 | `app/windows` | `shell/` (Tauri 2) and `backend/` (Python 3.13: server, `st_bridge`, `head_client`, reused camera and solver code, tests) |
 | `app/tests` | Node tests against the simulator |
@@ -95,7 +95,7 @@ The Android pages are served from `https://appassets.androidplatform.net/` so ES
 
 | Module | From | What changed |
 |---|---|---|
-| Blue Hour CSS, fonts, scene, Day/Night/Red | `ui.css`, `theme.js`, `fonts/` | Header; the frame moved into `app.js` (13 screens, a "More" menu); `st.css` adds the new parts |
+| Blue Hour CSS, fonts, scene, Day/Night/Red | `ui.css`, `theme.js`, `fonts/` | Restyled to Turned on 7 Dec 2026 (D118: scene removed, Instrument Sans, gunmetal Night); header; the frame moved into `app.js` (13 screens, a "More" menu); `st.css` adds the new parts |
 | Night planner maths | `sun.js`, `moon.js` | None (in `app/ui/vendor`) |
 | Sony camera, live view, jobs | `camera/*.java`, `desktop/polaris_desktop/sony.py` and friends | Package renamed; `PolarisClient` → `HeadClient` (same method names, answered by the head); new `startHeadJob` |
 | Plate solver | `PlateSolver.java`, `plate_solver.py`, `stars8.bin` | Uses the whole depth of the catalogue it is given (`stars11.bin`, section 3.8); the original tests pass unchanged |
