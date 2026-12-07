@@ -8,18 +8,22 @@ function plot(cv, table, raw) {
   const g = cv.getContext('2d'), W = cv.width, H = cv.height;
   g.clearRect(0, 0, W, H);
   const all = [...table, ...(raw || [])], m = Math.max(2, ...all.map((x) => Math.abs(x))) * 1.15, y = (v) => H / 2 - v / m * (H / 2 - 14);
-  g.strokeStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
-  g.fillStyle = '#9fb0c8'; g.font = '600 22px Inter, sans-serif'; g.fillText(`±${m.toFixed(1)}″`, 8, 26); g.fillText('one wave-generator turn (≈ 862 s at sidereal) →', 8, H - 10);
+  const css = getComputedStyle(document.documentElement), v = (k, d) => css.getPropertyValue(k).trim() || d;
+  // Turned well: titanium grid, labels in the well's muted grey, violet for the learned curve (the value that matters)
+  g.strokeStyle = v('--well-line', '#3D4248'); g.lineWidth = 1;
+  for (const f of [0.25, 0.75]) { g.beginPath(); g.moveTo(0, H * f); g.lineTo(W, H * f); g.stroke(); }
+  g.strokeStyle = v('--titanium', '#8D939A'); g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  g.fillStyle = v('--well-mut', '#989DA3'); g.font = '500 22px "Instrument Sans", Inter, sans-serif'; g.fillText(`±${m.toFixed(1)}″`, 8, 26); g.fillText('one wave-generator turn (≈ 862 s at sidereal) →', 8, H - 10);
   const line = (arr, col, w) => { if (!arr || !arr.length) return; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); arr.forEach((v, i) => { const x = i / (arr.length - 1) * W; i ? g.lineTo(x, y(v)) : g.moveTo(x, y(v)); }); g.stroke(); };
-  line(raw, 'rgba(160,180,210,.7)', 2);
-  line(table.map((v) => -v), getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#ffb43d', 4);
+  line(raw, v('--titanium', '#8D939A'), 2);
+  line(table.map((x) => -x), v('--well-accent', '#A994E6'), 4);
 }
 
 export async function render(root) {
   root.innerHTML = pageHead('Tracking accuracy', 'PEC trainer', 'Periodic error correction: the head learns the small repeating error of its gear train and cancels it.') + `
   <div class="grid three">
     <section class="card lead span2"><h2>Learned error</h2><canvas id="cv" class="chart" width="1200" height="440"></canvas>
-      <div class="legend"><span><i style="background:rgba(160,180,210,.9)"></i>Measured (encoder minus plan, averaged)</span><span><i style="background:var(--accent)"></i>Smoothed: what PEC cancels</span></div></section>
+      <div class="legend"><span><i style="background:var(--titanium)"></i>Measured (encoder minus plan, averaged)</span><span><i style="background:var(--well-accent)"></i>Smoothed: what PEC cancels</span></div></section>
     <section class="card"><h2>Status</h2><div id="st" class="state">—</div><div class="progress"><span id="bar" style="width:0"></span></div>
       <table class="mt"><tr><td>Axis</td><td id="ax">—</td></tr><tr><td>Cycles</td><td id="cy">—</td></tr><tr><td>Error peak-to-peak</td><td id="pp">—</td></tr><tr><td>Error RMS</td><td id="rms">—</td></tr><tr><td>Noise left</td><td id="nz">—</td></tr><tr><td>Saved on the head</td><td id="sv">—</td></tr></table></section>
     <section class="card span2"><h2>Record</h2>

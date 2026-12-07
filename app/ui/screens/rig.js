@@ -20,9 +20,9 @@ function rollArc(L, roll) {
   const arc = (r1, r2, cls) => { const [x1, y1] = p(r1, 80), [x2, y2] = p(r2, 80); return `<path class="${cls}" d="M${x1} ${y1} A80 80 0 ${Math.abs(r2 - r1) * 1.2 > 180 ? 1 : 0} 1 ${x2} ${y2}"/>`; };
   const [nx, ny] = p(Math.max(-180, Math.min(30, roll)), 66);
   let ticks = '';
-  for (const r of [-180, -135, -90, -45, 0, 30]) { const [x, y] = p(r, 98); ticks += `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--muted);font:600 11px var(--font)">${r}°</text>`; }
+  for (const r of [-180, -135, -90, -45, 0, 30]) { const [x, y] = p(r, 98); ticks += `<text x="${x}" y="${y + 4}" text-anchor="middle" style="fill:var(--muted);font:500 11px var(--font)">${r}°</text>`; }
   return `<svg viewBox="0 0 220 200" style="width:100%;max-width:320px;display:block;margin:0 auto">
-    <g style="stroke:var(--tile-strong);stroke-width:8;fill:none">${arc(-180, 30, '')}</g><g style="stroke:var(--ok);stroke-width:8;fill:none;stroke-linecap:round">${arc(L.roll_lo_now_d, L.roll_hi_now_d, '')}</g>${ticks}
+    <g style="stroke:var(--line);stroke-width:8;fill:none">${arc(-180, 30, '')}</g><g style="stroke:var(--ok);stroke-width:8;fill:none;stroke-linecap:round">${arc(L.roll_lo_now_d, L.roll_hi_now_d, '')}</g>${ticks}
     <line x1="110" y1="110" x2="${nx}" y2="${ny}" style="stroke:var(--accent);stroke-width:4;stroke-linecap:round"/><circle cx="110" cy="110" r="5" fill="var(--accent)"/></svg>`;
 }
 

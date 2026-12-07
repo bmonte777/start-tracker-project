@@ -164,7 +164,7 @@ svg .lead{stroke:var(--muted);stroke-width:.7}
 ol,ul{padding-left:1.4em}
 ol li,ul li{margin:4px 0}
 ol li::marker{color:var(--muted)}
-@media (max-width:640px){.wrap{padding:12px 14px 40px}table{display:block;overflow-x:auto}h2{font-size:19px}}
+@media (max-width:640px){.wrap{padding:12px 14px 40px}table{display:block;overflow-x:auto;font-size:12.5px}th,td{min-width:88px}th:first-child,td:first-child{min-width:44px}h2{font-size:19px}}
 @media print{.wrap{padding:0;max-width:none}.plate{margin-top:0}h2{break-after:avoid}table,svg,.box,.plate{break-inside:avoid}
   @page{size:A4;margin:16mm 15mm}}
 """

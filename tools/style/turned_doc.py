@@ -123,7 +123,7 @@ button.theme:hover{border-color:var(--muted)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tn-switch{position:fixed;top:12px;right:12px;z-index:50}
 /* cover / title plate: gunmetal, lathe rings at the side only */
-.plate{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:var(--gunmetal);
+.plate{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,22vw,230px);min-height:150px;background:var(--gunmetal);
   color:var(--plate-ink);border-radius:var(--r);overflow:hidden;border:1px solid var(--gunmetal)}
 .plate-text{padding:26px 28px 24px;min-width:0}
 .plate-kicker{margin:0 0 14px;font:500 14px/1.3 var(--font);color:var(--plate-muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -131,13 +131,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .plate h1{margin:0;color:var(--plate-ink);font-size:clamp(26px,3.6vw,38px)}
 .plate .meta,.plate p{color:var(--plate-muted)}
 .plate .meta b,.plate p b{color:var(--plate-ink)}
-.plate-rings{display:block;width:clamp(120px,22vw,230px);height:100%;min-height:150px;color:var(--plate-ink)}
+.plate-rings{position:absolute;right:0;top:0;display:block;width:clamp(120px,22vw,230px);height:100%;color:var(--plate-ink)}
 .plate-rings .boss{fill:var(--accent)}
 html[data-theme=night] .plate{border-color:var(--line)}
 /* Night: every picture red on black */
 html[data-theme=night] .tn-img,html[data-theme=night] img:not(.tn-keep){filter:""" + NIGHT_IMG + """}
+html[data-theme=night] input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--ink);
+  border-radius:4px;background:#000;display:inline-grid;place-content:center;cursor:pointer}
+html[data-theme=night] input[type=checkbox]:checked{background:var(--ink)}
+html[data-theme=night] input[type=checkbox]:checked::after{content:"";width:5px;height:10px;border:solid #000;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 @media print{button.theme,.tn-switch,.tn-noprint{display:none!important}html[data-theme=night] .tn-img,html[data-theme=night] img{filter:none}}
-@media (max-width:520px){.plate{grid-template-columns:minmax(0,1fr) 86px}.plate-text{padding:20px 18px 18px}.plate-rings{width:86px;min-height:0}}
+@media (max-width:520px){.plate{grid-template-columns:minmax(0,1fr) 64px}.plate-text{padding:20px 16px 18px 18px}.plate-rings{width:64px}}
 """
 
 
@@ -146,8 +150,7 @@ def theme_js(key="canopus-theme"):
     return ("(function(){var r=document.documentElement,b=document.getElementById('theme'),t=null;"
             f"try{{t=localStorage.getItem('{key}')}}catch(e){{}}"
             "if(t==='dark')t='night';if(t==='light')t='day';"
-            "function a(){r.setAttribute('data-theme',t==='night'?'night':'day');if(b){b.textContent=t==='night'?'Day':'Night';"
-            "b.setAttribute('aria-pressed',t==='night'?'true':'false')}}"
+            "function a(){r.setAttribute('data-theme',t==='night'?'night':'day');if(b){b.textContent=t==='night'?'Day':'Night'}}"
             f"if(b)b.addEventListener('click',function(){{t=(t==='night')?'day':'night';try{{localStorage.setItem('{key}',t)}}catch(e){{}}a()}});"
             "a();})();")
 

@@ -50,7 +50,7 @@ export async function render(root) {
       <h3>Alt/Az position (hold, no tracking)</h3>
       <div class="row2"><label class="f">Azimuth °<input id="gaz" type="number" step="0.1" value="180"></label><label class="f">Altitude °<input id="galt" type="number" step="0.1" value="30"></label><button id="gotoaa">Go</button></div>
     </section>
-    <section class="card"><h2>Sky now</h2><div id="skyc"></div><p class="small">Amber: where the head points. Green: the selected target. Stars to magnitude 3.5.</p></section>
+    <section class="card"><h2>Sky now</h2><div id="skyc"></div><p class="small">Crosshair: where the head points. Dashed ring: the selected target. Stars to magnitude 3.5.</p></section>
     <section class="card">
       <h2>Tracking</h2>
       <div class="seg" id="rates"><button value="sidereal" class="on">Stars</button><button value="lunar">Moon</button><button value="solar">Sun</button><button value="king">King</button></div>

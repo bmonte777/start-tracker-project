@@ -1,5 +1,5 @@
 // Connect / first set-up: find the head, join its network, give it your Wi-Fi over BLE, set location and time.
-import { $, act, connectTo, esc, findHeads, pageHead, refreshConfig, store, toast } from '../app.js';
+import { $, act, connectTo, esc, findHeads, pageHead, refreshConfig, rings, store, toast } from '../app.js';
 import { CONN } from '../../shared/stclient.js';
 import { wsUrlFrom, httpBaseFrom } from '../../shared/discovery.js';
 import { CH_STATUS, CH_WIFI, isHeadAdvert, parseStatus, wifiPayload } from '../../shared/ble.js';
@@ -22,7 +22,7 @@ export async function render(root) {
       <div class="hr"></div>
       <h3>Type an address</h3>
       <div class="row"><input id="addr" type="text" placeholder="192.168.1.42 or name:8080" style="flex:1;min-width:200px"><button id="go">Connect</button></div>
-      <p class="small mt">The simulator answers on <span class="k">localhost:8080</span>. The head’s own Wi-Fi is <span class="k">Canopus-XXXX</span> at <span class="k">192.168.4.1</span>; its password is on the head’s screen (network page).</p>
+      <p class="small mt">The simulator answers on <span class="k code">localhost:8080</span>. The head’s own Wi-Fi is <span class="k code">Canopus-XXXX</span> at <span class="k code">192.168.4.1</span>; its password is on the head’s screen (network page).</p>
     </section>
     <section class="card">
       <h2>No GNSS fix yet?</h2>
@@ -48,6 +48,7 @@ export async function render(root) {
       <div class="btns"><button id="wifiset">Open Wi-Fi settings</button></div>
     </section>
   </div>`;
+  $('.pagehead', root).insertAdjacentHTML('beforeend', rings(132, 5, 11));   // the one ornament (D118)
 
   const list = $('#found', root);
   let heads = [];
