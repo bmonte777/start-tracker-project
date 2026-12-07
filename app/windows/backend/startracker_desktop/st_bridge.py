@@ -15,6 +15,9 @@ from .paths import factory_dir
 
 SERIAL_RE = re.compile(r"^CAN-[A-Z0-9]{2,6}-\d{4}$")
 CSV_HEADER = "serial,finished,verdict,reason,head_time_s,pass,fail,record,station,operator,fw"
+# Board test at S1 (D113): board serials are the JLCPCB 2D code or a station label such as ST501-P2-0001
+BOARD_SERIAL_RE = re.compile(r"^[A-Z0-9][A-Z0-9_.\-]{3,39}$")
+BOARD_CSV_HEADER = "serial,board,jig,finished,verdict,reason,machine_s,pass,fail,record,rp_path,head_serial,station,operator,simulated"
 
 SERVICE = "5354524b-0100-4d2a-9b1e-000000000001"
 
@@ -198,6 +201,56 @@ class StBridge:
                     f.write(CSV_HEADER + "\r\n")
                 f.write(row + "\r\n")
         return {"folder": str(d), "files": files}
+
+    def boardSave(self, a):
+        """Board test (S1, D113): {serial, base, json, pdf_b64, csv_row} -> {folder, files}, in <factory>/Boards/<serial>/.
+        Never overwrites; the running log is <factory>/Boards/board-log.csv."""
+        serial = str(a.get("serial", "")).upper()
+        if not BOARD_SERIAL_RE.match(serial) or ".." in serial:
+            raise RuntimeError("invalid board serial")
+        base = str(a.get("base", ""))
+        if not base.startswith(serial + "_") or not re.match(r"^_\d{8}-\d{4}_(PASS|FAIL|ABORTED)$", base[len(serial):]):
+            raise RuntimeError("invalid report name")
+        json.loads(a["json"])
+        root = factory_dir() / "Boards"
+        d = root / serial
+        d.mkdir(parents=True, exist_ok=True)
+        stem, n = base, 1
+        while (d / f"{stem}.json").exists():
+            n += 1
+            stem = f"{base}-{n}"
+        (d / f"{stem}.json").write_text(a["json"], encoding="utf-8")
+        files = [f"{stem}.json"]
+        if a.get("pdf_b64"):
+            data = base64.b64decode(a["pdf_b64"])
+            if not data.startswith(b"%PDF-"):
+                raise RuntimeError("not a PDF")
+            (d / f"{stem}.pdf").write_bytes(data)
+            files.append(f"{stem}.pdf")
+        row = str(a.get("csv_row", "")).replace("\r", " ").replace("\n", " ")
+        if row:
+            log = root / "board-log.csv"
+            new = not log.exists()
+            with open(log, "a", encoding="utf-8", newline="") as f:
+                if new:
+                    f.write(BOARD_CSV_HEADER + "\r\n")
+                f.write(row + "\r\n")
+        return {"folder": str(d), "files": files}
+
+    def boardOpenFolder(self, a):
+        serial = str(a.get("serial", "")).upper()
+        root = factory_dir() / "Boards"
+        d = root / serial if BOARD_SERIAL_RE.match(serial) and ".." not in serial else root
+        if not d.is_dir():
+            d = root
+        if hasattr(os, "startfile"):
+            os.startfile(str(d))  # noqa: S606
+        return str(d)
+
+    def jigCommand(self, a):
+        """One station line to the real ST-934 jig, supply and flashers. The driver is written with the ST-934 board
+        (its Pico firmware and the USB serial link); until then the page's simulated station runs the same script."""
+        raise RuntimeError("the ST-934 jig driver is not installed yet: use the simulated station")
 
     def factoryOpenFolder(self, a):
         serial = str(a.get("serial", "")).upper()

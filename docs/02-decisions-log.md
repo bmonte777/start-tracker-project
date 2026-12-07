@@ -254,3 +254,15 @@ The reasoning is in `docs/08-production.md`, section "Station app, equipment, pa
 |---|---|---|
 | D111 | Loaded sample check (Q88) | A loaded sample check with the payload dummy ST-904/905 runs on 1 head in 25 during P2 and the first 100 production heads (numbers 0001, 0026, 0051, 0076 of each batch), then 1 in 50 once those all passed, and back to 1 in 25 after any failure. On a head that has just passed the full test: fit the dummy with the mass centred, `cal.balance`, mass to +30 mm, `cal.balance` again (the difference must read front-heavy), 10 min of sidereal tracking under the tracking limit, dummy off, park. The dummy is also used in the P2 type tests. As built: `factory.start {"loaded":true}` in the firmware (six steps), the "Loaded sample check" preset in the station app. Approved: "Approve both" |
 | D112 | Serial numbers and labels (Q89) | Heads `CAN-<batch>-<nnnn>`: batch `P2` for the pilot, then year and month (`CAN-2701-0042` = January 2027, head 42). Packs `CANPK-<batch>-<nnnn>`, with the batch and number of the head they are boxed with. Labels 62 × 36 mm, black on white laminated 36 mm tape (Brother TZe-261), serial and QR code, as built in the station app. Approved: "Approve both" |
+
+## 7 Dec 2026 (sixth Claude Code session) — Phase 8 board tests, pack in the box, P2 pilot (Bruno: Q90–Q94 "Approve all")
+
+The reasoning is in `docs/08-production.md`, section "Loaded sample check, board jigs, packaging and the P2 pilot" (Q90–Q94), and `hardware/production/pilot/README.md`.
+
+| # | Topic | Decision |
+|---|---|---|
+| D113 | Board tests (Q90) | Every mainboard, encoder board and battery board is tested at S1, in-house, on our own pogo-pin jigs ST-930–934 (EUR 1,169, +130 s per head), for P2 and the first 500 heads. A function-test quote from JLCPCB is asked with the 1,000-head board order. Approved: "Approve all" |
+| D114 | Pack in the box (Q91) | The pack ships fitted inside the head, at storage charge; the quick-start card says so. The box and foam insert of deliverable 10 stay as drawn (no pack pocket). Approved: "Approve all" |
+| D115 | P2 batch (Q92) | The P2 pilot is six heads, CAN-P2-0001 to -0006: 0001 reference (kept as the golden sample), 0002 water and transit, 0003 climate and 500 h endurance, 0004–0006 field use; 7 packs and 8 boxes. Approved: "Approve all" |
+| D116 | Loaded check in P2 (Q93) | The loaded sample check (D111) runs on all six P2 heads; from the first production head it follows D111 (1 in 25, then 1 in 50). Approved: "Approve all" |
+| D117 | Field use (Q94) | P2 heads 0004–0006 are lent for 6 weeks to three outside users, each with a different payload class (P1/P2, P3, P4/P5), with an issue form and the end-of-line test on return; afterwards they can be sold as ex-demo after a full test. Approved: "Approve all" |

@@ -1,0 +1,19 @@
+Assunto: Pedido de cotação CAN-RFQ-004 - interior de espuma de polietileno, 8 camadas / 2 tabuleiros, 100-1.000 conjuntos por ano (Canopus)
+
+Bom dia,
+
+Fabricamos em Portugal a Canopus, uma cabeça motorizada para câmaras com 6 kg. Segue numa caixa de cartão canelado
+duplo com 450 x 350 x 350 mm (interior) e um interior de oito placas planas de espuma de polietileno
+(classe Ethafoam 220, cerca de 37 kg/m3), só com cortes passantes, laminadas num tabuleiro de base e num tabuleiro de tampa.
+
+Podem cotar o interior para 100, 500 e 1.000 conjuntos por ano: corte CNC a 100, cortante a partir de 500 com os
+cortantes numa linha à parte, e 8 conjuntos de amostra para o nosso lote piloto no 1.º trimestre de 2027? Gostaríamos
+também da curva de amortecimento da espuma que propõem. Se a Epoli fornece a espuma mas não faz o corte, agradecemos a
+indicação de um transformador que trabalhe a vossa espuma.
+
+O PDF em anexo (em inglês) tem os detalhes e as perguntas, o Excel é para os preços e o zip tem um DXF de cada camada e
+um STEP do interior. Compramos como empresa, com número de contribuinte.
+
+Resposta até 15 de janeiro de 2027 se possível. Obrigado.
+
+Canopus

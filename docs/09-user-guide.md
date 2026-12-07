@@ -28,7 +28,7 @@ This guide covers everyday operation. It was written from the firmware and app s
 
 ## What is in the box
 
-The contents follow the Phase 8 packaging (7 Dec 2026). The battery pack comes fitted inside the head, part-charged (pending approval, Q91).
+The contents follow the Phase 8 packaging (7 Dec 2026). The battery pack comes fitted inside the head, part-charged (D114).
 
 | Item | Notes |
 | --- | --- |

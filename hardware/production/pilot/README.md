@@ -1,6 +1,6 @@
-# Canopus — P2 pilot build plan (draft, rev A)
+# Canopus — P2 pilot build plan (draft, rev B)
 
-Deliverable 12 of Phase 8, first draft, 7 Dec 2026. **Nothing in this plan can be ordered before the P1 report.** Every item that waits on it is marked **◆ P1**. The plan sets the batch, the build and test order on the line, the gates, and what P2 must measure. The full order plan (Sheets + CSV per supplier) and the order guides follow once the P1 report and the quotes are in.
+Deliverable 12 of Phase 8, draft rev B, 7 Dec 2026 (rev A the same day; rev B: Q90–Q94 approved as D113–D117, the P2 test kit priced, field shipping added). **Nothing in this plan can be ordered before the P1 report.** Every item that waits on it is marked **◆ P1**. The plan sets the batch, the build and test order on the line, the gates, and what P2 must measure. The full order plan (Sheets + CSV per supplier) and the order guides follow once the P1 report and the quotes are in.
 
 Files in this folder:
 
@@ -8,6 +8,7 @@ Files in this folder:
 | --- | --- |
 | `README.md` | This plan |
 | `p2-order-quantities.csv` | Every production part (component-set case, D87) with its quantity for the pilot, the 100-head price as a floor and a small-lot estimate |
+| `p2-test-kit.csv` | The test equipment P2 needs beyond the P0/P1 kit and the line equipment, with prices and sources |
 | `p2-tests.csv` | Every test of the pilot: on which heads, how, the pass mark, and whether it waits on P1 |
 | `p2-pilot.json` | Batch, budget and schedule (written by `tools/production/p2_pilot.py`, self-tested) |
 
@@ -15,15 +16,15 @@ Files in this folder:
 
 | | Value |
 | --- | --- |
-| Batch | **6 heads, CAN-P2-0001 to CAN-P2-0006** (D112), 7 packs, 8 boxes (Q92, pending approval) |
+| Batch | **6 heads, CAN-P2-0001 to CAN-P2-0006** (D112), 7 packs, 8 boxes (D115) |
 | Built with | The 100-head process of every part (D88): strain-wave component sets in CNC housings (D87), MJF body, tower and covers, production boards (ST-501 rev B with sealed USB-C, D105), packs built in-house (D109), production box and foam |
 | Built on | The production line itself: stations S1–S6, board jigs ST-930–934, fixtures ST-901–922, the equipment of D108, the station app |
 | Gates | G0 start (needs the P1 report) → G1 first article (after head 0001) → G2 pilot sign-off (after the type tests and field use) |
 | Time | L + about 42 working days, where L is the longest lead time in the quotes ◆ P1 |
-| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,873; **about EUR 16,600 before VAT in all** |
+| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,873; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, Q96); transit and field shipping EUR 219; **about EUR 17,600 before VAT in all** |
 | What it decides | Production end-of-line limits; D87 confirmed (component sets or housed units); the line times and the labour cost; the order of the first 100 heads |
 
-## 2. Batch size and what each head is for (Q92, pending approval)
+## 2. Batch size and what each head is for (D115)
 
 The Phase 8 brief asks for "about 5 heads". Six give one head to each kind of test that damages or ties up a head, and three for field use:
 
@@ -32,7 +33,7 @@ The Phase 8 brief asks for "about 5 heads". Six give one head to each kind of te
 | CAN-P2-0001 | **Reference.** Built slowly, photographed and timed at each station; full type tests T1–T5, T7, T8, T11 on production parts | Kept as the golden sample; never sold |
 | CAN-P2-0002 | **Water and transit.** IPX4 (T12), boxed drop test, Portugal–Germany–Portugal transit, IPX4 again | Opened and inspected; parts kept as references |
 | CAN-P2-0003 | **Climate and endurance.** T6 at 20 °C and −20 °C, T9 runtime, T10 at 40 °C, then 500 h of slews and tracking, then T1 and T2 again | Opened; reducer and belt wear inspected |
-| CAN-P2-0004 to -0006 | **Field use.** Lent for 6 weeks to three outside users, each with a different payload class (P1/P2, P3, P4/P5) (Q94) | Returned, end-of-line test again; can be sold as ex-demo after a full test |
+| CAN-P2-0004 to -0006 | **Field use.** Lent for 6 weeks to three outside users, each with a different payload class (P1/P2, P3, P4/P5) (D117) | Returned, end-of-line test again; can be sold as ex-demo after a full test |
 
 Pack 7 runs 100 charge–discharge cycles on the rack. Boxes 7 and 8 re-pack head 0002 after the drop and the transit tests.
 
@@ -52,10 +53,10 @@ P2 is the first head built from production parts. Each change from the P1 head h
 | Altitude seal VA-65 on the arm hub (ST-312 rev D), ST-303 rev D, ST-313 rev D | D94, D95, D104 | Fit at S3; T12 on 0002 |
 | Sealed USB-C sockets (ST-501 rev B) and bezel ST-315 rev D | D105 | Squeeze on all 8 bezels (sets the seal-land height); T12 on 0002 |
 | Bezel window with the 45° chamfer | D99 | `display` operator step: whole screen readable from 39° off-axis |
-| Board test on pogo-pin jigs at S1 | Q90 (pending) | First-pass yield of every board on ST-931/932/933 |
+| Board test on pogo-pin jigs at S1 | D113 | First-pass yield of every board on ST-931/932/933 |
 | Packs built in-house on the line | D109 | Pack rack test on 7 packs; 100 cycles on pack 7; T9 on 0003 |
 | PEC run-in at the end of the line | D110 | `pec.*` on every head; T3 on 0001 |
-| Production box and foam, pack inside the head | Q91 (pending) | Drop test and transit test on 0002 |
+| Production box and foam, pack inside the head | D114 | Drop test and transit test on 0002 |
 
 **Reducers (D87).** P2 uses component sets on all three axes, the production design. The housed LHT units of P0/P1 stay the fall-back: if the CAN-RFQ-001 sample sets fail their incoming check before G0, P2 is built with housed units in the P1 cartridge design and the D87 choice moves to the first 100. ◆ P1 (P0 M3 and the reducer quotes decide which sets come in).
 
@@ -69,9 +70,9 @@ All of these must be true before anything for P2 is ordered:
 2. **The 20 "Numbers pending P1" are filled** (section 7), at least rows 1–9, 12, 16, 18–20. ◆ P1
 3. **End-of-line limits set from P1:** the 18 limits marked pending in `eol-limits.csv` have values. ◆ P1
 4. **Drawings released for P2:** the DFM revisions of deliverable 2 (cartridge housings for the chosen sets, body and tower with cord grooves), with the Laifual or set maker's input drawing (row 18). ◆ P1
-5. **Quotes back:** reducer sets and bearings (CAN-RFQ-001, sample price and lead time), equipment (CAN-RFQ-002), JLCCNC and JLC3DP on the released drawings, JLCPCB on ST-501 rev B, ST-520 and ST-602.
+5. **Quotes back:** reducer sets and bearings (CAN-RFQ-001, sample price and lead time), equipment (CAN-RFQ-002), foam inserts (CAN-RFQ-004), JLCCNC and JLC3DP on the released drawings, JLCPCB on ST-501 rev B, ST-520 and ST-602.
 6. **TPS25751DREFR in hand** for 7 mainboards (D90; scarce).
-7. **Q92–Q94 answered.**
+7. ~~Q92–Q94 answered~~ (done 7 Dec 2026: D115–D117).
 
 At G0: order the P2 kit (`p2-order-quantities.csv`), the line equipment (D108: bought at this gate), the board jigs, the fixtures and the label printers.
 
@@ -127,11 +128,11 @@ Per station, what is new in the pilot:
 
 | Station | Pilot work on top of the line plan |
 | --- | --- |
-| S1 | First-article inspection at goods-in; board tests on ST-931/932/933 (Q90); 7 packs; every pack's cell data kept |
+| S1 | First-article inspection at goods-in; board tests on ST-931/932/933 (D113; the station app's Board test page); 7 packs; every pack's cell data kept |
 | S2 | Cartridges with component sets for the first time: press force and run-out written down for each; belt frequency kept per axis |
 | S3 | Cord seals and VA-65 fitted for the first time: a photo of each joint before closing |
 | S4 | ST-501 rev B: squeeze check of both USB-C gaskets; serial written at S4 (D112) |
-| S5 | End-of-line test and the loaded check on every head (Q93); report JSON and PDF kept per serial |
+| S5 | End-of-line test and the loaded check on every head (D116); report JSON and PDF kept per serial |
 | S6 | Head 0001 is not boxed; 0002 boxed for the drop and transit tests; 0004–0006 boxed for field use |
 
 ## 6. Tests and measurements
@@ -146,7 +147,7 @@ The full list is `p2-tests.csv`. In short:
 | Board jig test | every board | Board-test limits | 2 limits |
 | Pack rack test | 7 packs | Cells within 30 mV, gauge answers, SoH 100 % | 30 mV |
 | End-of-line test with PEC run-in | every head | All limits; all values kept | 18 of 34 limits |
-| Loaded check | every head (Q93) | `balance.shift` ≥ 0.030; tracking under the limit | yes (row 20) |
+| Loaded check | every head (D116) | `balance.shift` ≥ 0.030; tracking under the limit | yes (row 20) |
 | Stopwatch per operation | every head | — | no |
 | Mass | every head | Head ≤ 5.1 kg (D91) | no |
 | USB-C seal-land squeeze | 8 bezels | ≥ 0.45 mm (GCT) | no |
@@ -156,7 +157,7 @@ The full list is `p2-tests.csv`. In short:
 | 100 cycles | pack 7 | Capacity ≥ 90 % of new | no |
 | Field use, 6 weeks | 0004–0006 | No hardware fault | no |
 
-**IPX4 (T12).** A hand-held IPX3/IPX4 spray nozzle (102 mm head, 121 holes of 0.5 mm, shield removed), 10 L/min at 50–150 kPa, from every direction, for 10 minutes (spec T12; the vendors' summary of the test asks 1 min per m² and at least 5 min, so 10 min is on the safe side). Then the covers come off and every seal line is looked at. Sources: [DLSEMC, IPX3 and IPX4](https://www.dlsemc.com/ipx3-and-ipx4-spraying-water-and-splashing-water/), [iTS spray nozzle description](https://its-gmbh.de/wp-content/uploads/2023/09/iTS_technical-description_spray-nozzle_IPX3_X4_2025.pdf) (read 7 Dec 2026). The nozzle is not priced yet.
+**IPX4 (T12).** A hand-held IPX3/IPX4 spray nozzle (102 mm head, 121 holes of 0.5 mm, shield removed), 10 L/min at 50–150 kPa, from every direction, for 10 minutes (spec T12; the vendors' summary of the test asks 1 min per m² and at least 5 min, so 10 min is on the safe side). Then the covers come off and every seal line is looked at. Sources: [DLSEMC, IPX3 and IPX4](https://www.dlsemc.com/ipx3-and-ipx4-spraying-water-and-splashing-water/), [iTS spray nozzle description](https://its-gmbh.de/wp-content/uploads/2023/09/iTS_technical-description_spray-nozzle_IPX3_X4_2025.pdf) (read 7 Dec 2026). The nozzle, its stand and the flow check are in the P2 test kit (section 8): the flow is set by weighing the water, 10.0 kg in 60 s on the kit's scale, so no flow meter is bought. The sellers' kits differ: ask the seller to confirm in writing what comes with the nozzle (pressure gauge, shield).
 
 **Drop test.** Head 0002 packed as shipped (box, foam, wedge, pack inside, lead and card): ten drops from 1.0 m, the height the foam was designed for (`hardware/production/packaging/`): bottom, top, the four sides, three edges and one corner. Then the full end-of-line test. The foam must show no crushed-through layer.
 
@@ -189,7 +190,7 @@ P1 gives one value for each of these rows (`docs/08-production.md`, "Numbers pen
 | 17 | Real prices | P0 and P1 orders ◆ P1 | First prices for the 100-head processes: CNC housings, MJF parts, the three boards, component sets, box and foam |
 | 18 | Laifual input-side drawing | Laifual (D85) ◆ P1 | Not P2: needed before G0 |
 | 19 | Raw periodic error and what PEC gains | P0 M6, P1 T4 ◆ P1 | `pec.pp` and `pec.noise_rms` on 18 axes with the 30 min run-in (D110) |
-| 20 | Balance reading per N·m | P1 with the dummy ◆ P1 | Loaded check on all 6 heads (Q93): the spread of `balance.shift` |
+| 20 | Balance reading per N·m | P1 with the dummy ◆ P1 | Loaded check on all 6 heads (D116): the spread of `balance.shift` |
 
 **New in P2 (not on the P1 list):** IPX4 (T12), drop and transit, 500 h endurance, 100 pack cycles, USB-C seal-land height (D105), cord-seal squeeze in MJF parts (D98), first-pass yield of boards and heads, head mass on production parts (D91), and field use.
 
@@ -211,20 +212,38 @@ From `p2-order-quantities.csv` (parts list prices of 6–7 Dec 2026). The floor 
 | Board jigs ST-930–934 | 1,169 | 1,169 |
 | Fixtures ST-901–922 | 648 | 648 |
 | Box label printer | 70 | 70 |
-| Transit test (Eurosender, both ways) | 55 | 55 |
-| **Total before VAT** | **13,802** | **16,628** |
+| P2 test kit (below; T10/T11 gear bought with P1) | 813 | 813 |
+| Transit test and field shipping (Eurosender) | 219 | 219 |
+| **Total before VAT** | **14,779** | **17,606** |
 
-Not priced yet: the IPX4 spray nozzle; shipping the three field heads; freight and import duty on the reducer sets and bearings. The P1 test kit (dial indicator, laser, freezer, heated box, fan) is reused. The equipment, jigs and fixtures stay on the line for production, so only the parts (about EUR 10,700) are the pilot's own cost.
+**P2 test kit** (`p2-test-kit.csv`, written by `p2_pilot.py`): what the test matrix needs that neither the P0/P1 order plan nor the line equipment (D108) has. Prices read 7 Dec 2026, EUR excl. VAT; "page" = shop page read, "snippet" = search result only, "est" = estimate.
 
-## 9. Questions (pending approval)
+| Item | Qty | EUR | Tests | Bought | Basis |
+| --- | ---: | ---: | --- | --- | --- |
+| IPX3/IPX4 hand-held spray nozzle with pressure gauge and removable shield, Shenzhen Chuangxin CX-IPX3/4 (USD 500-700, upper end taken; ex China) | 1 | 648.20 | T12 | at G0 | [page](https://szcx2016.en.made-in-china.com/product/WjeEhLHcnakN/China-China-Hand-Hold-IEC-60529type-Ipx3-Water-Spraying-Test-Device.html) |
+| Freight China to Lisbon for the nozzle (courier, about 3 kg) | 1 | 60.00 | T12 | at G0 | est |
+| Light stand Millenium LST-250 (1.25-2.60 m) to hold the nozzle 300-500 mm from the head | 1 | 23.58 | T12 | at G0 | [page](https://thomann.pt/millenium_lichtstativ_lst250.htm) |
+| Manfrotto 035 Super Clamp (13-55 mm jaw; the nozzle handle is a 28 mm tube) | 1 | 15.77 | T12 | at G0 | [page](https://thomann.pt/manfrotto_035.htm) |
+| Garden hose 15 m, quick couplings, 20 L bucket, inline mesh filter | 1 | 30.00 | T12 | at G0 | est |
+| Parcel scale Steinberg SBS-PT-40/1, 40 kg / 1 g (head, wedge, pack, boxed unit; nozzle flow check) | 1 | 33.33 | MASS, T12 | at G0 | [page](https://www.expondo.pt/steinberg-systems-balanca-de-pacotes-digital-40-kg-1g-basic-lcd-externo-10030135) |
+| Axial fan Trotec TTV 4500 S (11 m/s at the outlet, two speeds), set to 3 and 5 m/s at the rig with the anemometer | 1 | 294.11 | T11 | with P1 (Q96) | [page](https://de.trotec.com/shop/axialventilator-ttv-4500-s.html) |
+| Vane anemometer Trotec BA16 (1-30 m/s, 3 %) | 1 | 37.81 | T11 | with P1 (Q96) | [page](https://de.trotec.com/shop/fluegelrad-anemometer-ba16.html) |
+| Heated box: thermostat Inkbird ITC-308 (EU store; VAT basis not stated, taken as incl.) | 1 | 32.51 | T10 | with P1 (Q96) | [page](https://eu.inkbird.com/products/temperature-controller-itc-308) |
+| Heated box: ceramic heat emitter 150 W (Exo Terra) | 1 | 29.26 | T10 | with P1 (Q96) | [page](https://homeland.ie/products/pet-equine-reptiles-housing-89010-exo-terra-ceramic-heat-emitter) |
+| Heated box: E27 ceramic lamp holder with cable and guard | 1 | 8.00 | T10 | with P1 (Q96) | est |
+| Heated box: XPS board 40 mm, per m2 (box about 500 x 500 x 600 mm outside: 1.7 m2), aluminium tape | 2 | 8.60 | T10 | with P1 (Q96) | [snippet](https://www.leroymerlin.pt/produtos/placa-de-isolamento-em-poliestireno-extrudado-xps-40-mm-pack-7-5m2-danosa-82601251.html) |
+| Thermocouple logger UNI-T UT325 (two type K inputs, USB) for the box air and the pack surface | 1 | 72.37 | T10, T6 | with P1 (Q96) | [page](https://tipa.eu/en/digital-thermometer-uni-t-ut325/d-115212) |
+| Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105) | 1 | 2.44 | SEAL | at G0 | [page](https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm) |
+| **Bought at G0 for P2** | | **813.32** | | | |
+| Bought with P1 (Q96, pending approval), reused | | 482.66 | | | |
 
-| # | Question | Recommendation | Why | Effect on the customer |
-| --- | --- | --- | --- | --- |
-| Q92 | P2 batch size | **6 heads** (brief: "about 5"): 0001 reference, 0002 water and transit, 0003 climate and endurance, 0004–0006 field; plus 7 packs and 8 boxes | One head per destructive or long test, three in the field; five would drop the endurance run or a field head | None |
-| Q93 | Loaded check in P2 | **On all six P2 heads**, then D111's 1 in 25 from the first production head | D111 puts it on 1 in 25 "during P2", which is only head 0001. Six readings show the spread of `balance.shift` (row 20) before the limit is used in production. 15 min of stand time per head | None |
-| Q94 | Field use | **Lend 0004–0006 for 6 weeks to three outside users**, each with a different payload class (P1/P2, P3, P4/P5), with an issue form and the end-of-line test on return | The design is for many kinds of gear (D40); three users find setup and app issues that a bench does not | Those three users see the head before launch |
+The P0/P1 order plan never priced a heated box, a fan or an anemometer, although P1's T10 and T11 need them first. So they are now in the P1 order plan, wave 3 (`hardware/bom/order-plan-p0-p1.csv`; Q96, pending approval), and P2 reuses them. A 40–50 cm floor fan does not reach 5 m/s at 1 m (Trotec gives 3.3–4.3 m/s at the outlet), hence the axial fan. Reused without new cost: dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles).
 
-Still open from this session: **Q90** (board tests at S1, in-house for P2 and the first 500) and **Q91** (pack shipped inside the head).
+Not priced yet: freight and import duty on the reducer sets and bearings, and import duty on the nozzle. Field shipping assumes three EU addresses at the Eurosender 10 kg rate. The equipment, jigs, fixtures and test kit stay for production and later pilots, so only the parts (about EUR 10,700) and the shipping are the pilot's own cost.
+
+## 9. Decisions
+
+Approved 7 Dec 2026 ("Approve all"): **D113** board tests at S1 in-house on our own jigs for P2 and the first 500 heads (Q90); **D114** the pack ships fitted in the head (Q91); **D115** six P2 heads with 7 packs and 8 boxes (Q92); **D116** the loaded check on all six P2 heads, then D111 (Q93); **D117** heads 0004–0006 lent for 6 weeks to three outside users (Q94). See `docs/02-decisions-log.md`.
 
 ## 10. What Bruno does
 

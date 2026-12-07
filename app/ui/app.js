@@ -103,13 +103,15 @@ const ICON = {
   health: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
   update: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/>',
   factory: '<path d="M4 20V10l5 3V10l5 3V6l6 4v10z"/><path d="M8 17h2M13 17h2"/>',
+  boards: '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M8 5v-2M12 5v-2M16 5v-2M8 21v-2M12 21v-2M16 21v-2"/><rect x="9" y="9" width="6" height="6"/>',
+  boxlabel: '<path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
 };
 export const SCREENS = [
   ['dashboard', 'Dashboard', true], ['sky', 'Sky', true], ['camera', 'Camera & jobs', true], ['night', 'Night', true],
   ['align', 'Alignment', false], ['rig', 'Rig', false], ['roll', 'Roll', false], ['gallery', 'Gallery', false],
   ['pec', 'PEC', false], ['health', 'Health', false], ['update', 'Firmware', false], ['settings', 'Settings', false], ['connect', 'Connect', false],
-  ['factory', 'Factory test', false, 'station'],
+  ['boards', 'Board test', false, 'station'], ['factory', 'Factory test', false, 'station'], ['boxlabel', 'Box label', false, 'station'],
 ];
 /** The test-station page is for the factory laptop: shown in the Windows app, or with ?station=1 (remembered). */
 export function stationMode() {
