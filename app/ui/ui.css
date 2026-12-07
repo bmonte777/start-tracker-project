@@ -204,6 +204,7 @@ canvas.chart,#chart{width:100%;height:260px;display:block;border-radius:var(--r-
 
 /* ---------- status panel (battery ring, readouts, tiles) ---------- */
 .hero{display:flex;gap:20px;align-items:center}
+@media (max-width:480px){.hero{gap:14px}.hero .ring{width:92px;height:92px}.hero table{font-size:13.5px}.hero td:first-child{width:auto}}
 .ring{width:110px;height:110px;flex:none}
 .ring .trk{stroke:var(--bg)} .ring .val{stroke:var(--ink);transition:stroke-dasharray .6s}
 .readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}

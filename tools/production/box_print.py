@@ -97,7 +97,13 @@ def qr(c, data, x, y, size, color=GUN):
     w.barFillColor = color
     d = Drawing(size, size, transform=[size / bw, 0, 0, size / bh, 0, 0])
     d.add(w)
-    renderPDF.draw(d, c, x, y)
+    from reportlab.graphics import shapes
+    old = shapes.STATE_DEFAULTS["fontName"]
+    shapes.STATE_DEFAULTS["fontName"] = "Sans"     # no stray, unembedded Times-Roman reference in the print PDF
+    try:
+        renderPDF.draw(d, c, x, y)
+    finally:
+        shapes.STATE_DEFAULTS["fontName"] = old
 
 
 def arrows_up(c, x, y, h, color=GUN):
@@ -158,7 +164,7 @@ def dieline(path):
     G = 35.0                            # glue flap
     pw, ph = (G + 2 * (L + W)) * mm, (H + 2 * F) * mm
     m = 20 * mm
-    c = canvas.Canvas(path, pagesize=(pw + 2 * m, ph + 2 * m + 30 * mm))
+    c = canvas.Canvas(path, pagesize=(pw + 2 * m, ph + 2 * m + 30 * mm), initialFontName="Sans")
     c.setTitle("Canopus box dieline and artwork, FEFCO 0201, rev A")
     ox, oy = m, m
     # panel x positions: glue | L (front) | W (right end) | L (back) | W (left end)
@@ -242,7 +248,7 @@ def dieline(path):
 def panel_label(path):
     """Front-panel identity on a 100 x 150 mm thermal label (black only), for plain boxes at 100 heads."""
     w, h = 150 * mm, 100 * mm
-    c = canvas.Canvas(path, pagesize=(w, h))
+    c = canvas.Canvas(path, pagesize=(w, h), initialFontName="Sans")
     c.setTitle("Canopus box panel label")
     rings(c, 0, 0, 44 * mm, 3.2 * mm, BLACK, clip=(0, 0, w, h), width=0.6, alpha=False, boss=BLACK, boss_r=7 * mm)
     wordmark(c, w / 2, h * 0.55, 17 * mm, color=BLACK)
@@ -262,7 +268,7 @@ def panel_label(path):
 def card(path):
     bleed = 3 * mm
     W, H = 105 * mm, 148 * mm
-    c = canvas.Canvas(path, pagesize=(W + 2 * bleed, H + 2 * bleed))
+    c = canvas.Canvas(path, pagesize=(W + 2 * bleed, H + 2 * bleed), initialFontName="Sans")
     c.setTitle("Canopus quick-start card")
     c.setAuthor("Canopus")
     b = bleed
@@ -362,7 +368,7 @@ def box_label(serial, path, packed=None):
     assert SERIAL_RE.match(serial), serial
     pack = "CANPK-" + serial[4:]
     w, h = 100 * mm, 150 * mm
-    c = canvas.Canvas(path, pagesize=(w, h))
+    c = canvas.Canvas(path, pagesize=(w, h), initialFontName="Sans")
     c.setTitle(f"Canopus box label {serial}")
     wordmark(c, 6 * mm, h - 17 * mm, 10 * mm, color=BLACK, centre=False)
     c.setStrokeColor(BLACK)

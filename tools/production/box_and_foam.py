@@ -29,9 +29,9 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "hardware", "cad"))
-import matplotlib  # noqa: E402
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, "tools", "style"))
+import turned as T  # noqa: E402  (Canopus "Turned" look, D118: Instrument Sans, gunmetal / violet, red cut lines)
+plt = T.mpl()
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from shapely.geometry import box as sbox, Polygon  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402
@@ -337,29 +337,30 @@ def sheets(lay, pockets, rects, chk, path):
         for L in lay:
             fig = plt.figure(figsize=(11.69, 8.27))
             ax = fig.add_axes([0.06, 0.12, 0.62, 0.78])
-            ax.add_patch(plt.Rectangle((0, 0), W - 1, D - 1, fill=True, color="#e9e4d8", ec="#333", lw=1.2))
+            ax.add_patch(plt.Rectangle((0, 0), W - 1, D - 1, fill=True, fc=T.DAY["bg"], ec=T.DAY["gunmetal"], lw=1.2))
             cut = L["cut"]
             geoms = [] if cut.is_empty else (list(cut.geoms) if hasattr(cut, "geoms") else [cut])
             for g in geoms:
                 xs, ys = g.exterior.xy
-                ax.fill([x - 0.5 for x in xs], [y - 0.5 for y in ys], color="white", ec="#c0392b", lw=1.0)
+                ax.fill([x - 0.5 for x in xs], [y - 0.5 for y in ys], fc="white", ec=T.DAY["bad"], lw=1.0)
             if L["name"] == "L7":
                 xs, ys = pockets["card"]["poly"].exterior.xy
-                ax.plot(xs, ys, color="#2c6fb0", lw=0.8, ls="--")
-                ax.text(W / 2, D / 2, "quick-start card\nlies here, face up\n(not cut)", ha="center", va="center", fontsize=8, color="#2c6fb0")
+                ax.plot(xs, ys, color=T.DAY["accent"], lw=0.9, ls="--")
+                ax.text(W / 2, D / 2, "quick-start card\nlies here, face up\n(not cut)", ha="center", va="center", fontsize=8, color=T.DAY["accent"])
             for k, p in pockets.items():
                 if k != "card" and L["name"] in p["layers"]:
                     cx, cy = p["poly"].centroid.x, p["poly"].centroid.y
-                    ax.text(cx, cy, k, ha="center", va="center", fontsize=7, color="#c0392b")
+                    ax.text(cx, cy, k, ha="center", va="center", fontsize=7, color=T.DAY["bad"])
             ax.set_xlim(-15, W + 15)
             ax.set_ylim(-15, D + 15)
             ax.set_aspect("equal")
             ax.set_xticks(range(0, int(W) + 1, 50))
             ax.set_yticks(range(0, int(D) + 1, 50))
-            ax.grid(alpha=0.25)
+            ax.grid(True, color=T.DAY["line"], lw=0.5, alpha=0.6)
+            ax.spines[["top", "right"]].set_visible(True)
             ax.set_xlabel("x, mm (from the box's front-left inside corner)")
             ax.set_title(f"Foam layer {L['name']}: {L['t']:.0f} mm, z {L['z0']:.0f} to {L['z1']:.0f} mm "
-                         f"({ {'solid': 'solid', 'bottom': 'bottom tray', 'lid': 'lid tray'}[L['kind']] })", fontsize=11, loc="left")
+                         f"({ {'solid': 'solid', 'bottom': 'bottom tray', 'lid': 'lid tray'}[L['kind']] })", fontsize=12, loc="left", fontweight=600)
             tx = fig.add_axes([0.70, 0.12, 0.28, 0.78])
             tx.axis("off")
             area = (W - 1) * (D - 1) - (0 if cut.is_empty else cut.area)
@@ -371,20 +372,20 @@ def sheets(lay, pockets, rects, chk, path):
                      ("Source", "tools/production/box_and_foam.py, rev A, " + DATE)]
             y = 0.98
             for k, v in lines:
-                tx.text(0, y, k, fontsize=8, color="#666", va="top")
+                tx.text(0, y, k, fontsize=8, color=T.DAY["muted"], va="top")
                 tx.text(0.28, y, v, fontsize=8, va="top", wrap=True)
                 y -= 0.065
             if L["name"] == "L0":
                 y -= 0.02
-                tx.text(0, y, "Cushion check, 1 m flat drops", fontsize=9, weight="bold", va="top")
+                tx.text(0, y, "Cushion check, 1 m flat drops", fontsize=9, weight=600, va="top")
                 y -= 0.05
                 for k, c in chk.items():
                     tx.text(0, y, f"{k:>7}: {c.get('static_kpa', '-')} kPa, strain {c.get('strain', '-')}, "
                                   f"{c.get('peak_g', '-')} g, {c['t_mm']} mm  {'ok' if c['ok'] else 'CHECK'}", fontsize=7.5,
-                            family="monospace", va="top")
+                            family=["JetBrains Mono", "DejaVu Sans Mono"], va="top", color=T.DAY["ink"] if c["ok"] else T.DAY["bad"])
                     y -= 0.04
             fig.text(0.06, 0.04, "Canopus - github.com/bmonte777/start-tracker-project - hardware/production/packaging - "
-                                 "drawn by Claude for Bruno", fontsize=7, color="#666")
+                                 "drawn by Claude for Bruno", fontsize=7, color=T.DAY["muted"])
             pdf.savefig(fig)
             plt.close(fig)
 

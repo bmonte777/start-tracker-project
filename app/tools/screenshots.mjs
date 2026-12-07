@@ -80,6 +80,13 @@ try {
         await sleep(scr === 'pec' || scr === 'health' || scr === 'rig' ? 2500 : 1500);
         // the red veil is fixed to the window; stretch it over the whole page for a full-page picture
         await page.evaluate(() => { const v = document.getElementById('theme-red'); if (v) { v.style.bottom = 'auto'; v.style.height = document.documentElement.scrollHeight + 'px'; } });
+        // phone: grow the window to the whole page first, so the fixed bottom bar sits at the foot of the picture, not over content
+        if (size === 'phone') {
+          const h = await page.evaluate(() => document.documentElement.scrollHeight);
+          if (puppeteer) await page.setViewport({ ...SIZES[size], height: h }); else await page.setViewportSize({ width: SIZES[size].width, height: h });
+          await sleep(300);
+          await page.evaluate(() => { const v = document.getElementById('theme-red'); if (v) v.style.height = document.documentElement.scrollHeight + 'px'; });
+        }
         const file = path.join(OUT, `${scr}-${theme}${size === 'desktop' ? '' : '-' + size}.png`);
         await page.screenshot({ path: file, fullPage: true });
         const empty = await page.evaluate(() => document.querySelector('#view').innerText.trim().length < 20);
