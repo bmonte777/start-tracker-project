@@ -63,7 +63,7 @@ def scene(pose, explode=0.0, filt=None, highlight=None, grey=None, rig=False, to
         if grey and grey(it):
             col = tuple(0.55 + 0.35 * c for c in (0.6, 0.6, 0.62))
         if highlight and highlight(it):
-            col = R.VIOLET_F                         # new part / attention: anodised violet (D118)
+            col = R.VIOLET_MESH                      # new part / attention: anodised violet (D118)
         ms.append((v, t, col, oid0 + k))
     if rig:
         ms += rig_meshes(pose, key=key)
@@ -142,10 +142,10 @@ def renders(img_dir):
          f"Payload {ref}; nearest point {gap85} mm" if gap85 is not None else f"Payload {ref}")
     # roll limits: both extremes drawn together
     ms = scene(H)
-    ms += rig_meshes(dict(H, roll=t_lim), color_cam=R.VIOLET_F, color_lens=R.VIOLET_LIGHT_F, oid0=2000)
+    ms += rig_meshes(dict(H, roll=t_lim), color_cam=R.VIOLET_MESH, color_lens=R.VIOLET_LIGHT_F, oid0=2000)
     ms += rig_meshes(dict(H, roll=a_lim), color_cam=R.TITANIUM_F, color_lens=R.TITANIUM_LIGHT_F, oid0=3000)
     save(ms, f"{img_dir}/03-roll-limits.png", -90, 0, f"Roll travel with payload {ref} ({rname})",
-         f"Violet: {t_lim:+.0f}° toward the tower. Grey: {a_lim:+.0f}° away. Limits differ per payload (see checks)")
+         f"Violet: {t_lim:+.0f}° toward the tower. Grey: {a_lim:+.0f}° away. Limits differ per payload (see checks)".replace("-", "−"))
     save(scene(dict(H, wedge=52.0, alt=30.0), rig=True), f"{img_dir}/03-eq-mode.png", -60, 18,
          "EQ mode: wedge tilted 52° (latitude 38° N, Lisbon)", "Azimuth becomes right ascension")
     cart = lambda it: "(azimuth)" in it.name  # noqa: E731

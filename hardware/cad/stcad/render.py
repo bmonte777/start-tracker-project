@@ -8,24 +8,22 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def tess(shape, tol=0.15, ang=0.3):
-    # OCCT can leave a tiny face untriangulated at a coarse tolerance: retry finer, then face by face
-    for k in range(3):
-        try:
-            verts, tris = shape.tessellate(tol / (2 ** k), ang)
-            break
-        except AttributeError:
-            continue
-    else:
-        verts, tris = [], []
-        for f in shape.faces():
+    """Triangles of a shape, face by face. Newer OCCT builds can leave a large planar face with many holes
+    unmeshed at a coarse tolerance (it then renders as see-through): such a face is retried finer."""
+    verts, tris = [], []
+    for f in shape.faces():
+        ft = []
+        for k in range(4):
             try:
-                fv, ft = f.tessellate(tol / 4, ang)
-            except AttributeError:
-                continue
-            n0 = len(verts)
-            verts += fv
-            tris += [(a + n0, b + n0, c + n0) for (a, b, c) in ft]
-    v = np.array([(p.X, p.Y, p.Z) for p in verts], dtype=np.float64)
+                fv, ft = f.tessellate(tol / (4 ** k), ang)
+            except (AttributeError, RuntimeError):
+                fv, ft = [], []
+            if ft:
+                break
+        n0 = len(verts)
+        verts += fv
+        tris += [(a + n0, b + n0, c + n0) for (a, b, c) in ft]
+    v = np.array([(p.X, p.Y, p.Z) for p in verts], dtype=np.float64).reshape(-1, 3)
     t = np.array(tris, dtype=np.int64).reshape(-1, 3)
     return v, t
 
@@ -148,7 +146,8 @@ INK = (0x23, 0x26, 0x2A)
 MUTED = (0x53, 0x58, 0x5E)
 VIOLET = (0x5B, 0x3F, 0x9E)
 TITANIUM = (0x8D, 0x93, 0x9A)
-VIOLET_F = tuple(c / 255 for c in VIOLET)          # 0..1, for mesh colours
+VIOLET_F = tuple(c / 255 for c in VIOLET)          # 0..1
+VIOLET_MESH = (0.47, 0.34, 0.80)                   # mesh colour that shades to about #5B3F9E on screen
 VIOLET_LIGHT_F = (0.70, 0.62, 0.86)                # lighter violet for a second body of the same highlight
 TITANIUM_F = tuple(c / 255 for c in TITANIUM)
 TITANIUM_LIGHT_F = (0.80, 0.82, 0.84)
