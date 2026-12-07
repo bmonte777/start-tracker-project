@@ -5,8 +5,8 @@
 import { $, esc, needHead, pageHead, prefs, store, toast } from '../app.js';
 import { hasShell, native } from '../../shared/native.js';
 import {
-  RETEST, STEPS, STEP_LABEL, Station, buildReport, csvRow, fmtBand, fmtUnit, labelPdf, nextSerial, overallProgress,
-  reportBase, reportPdf, validSerial,
+  LOADED_PRESETS, RETEST, STEPS, STEP_LABEL, Station, buildReport, csvRow, fmtBand, fmtUnit, labelPdf, loadedCheckDue, nextSerial,
+  overallProgress, planSteps, reportBase, reportPdf, validSerial,
 } from '../../shared/factory.js';
 import { qrSvg } from '../../shared/qr.js';
 import { toBase64 } from '../../shared/pdfmini.js';
@@ -37,7 +37,8 @@ function printLabel(rep) {
     .l{width:62mm;height:36mm;display:flex;align-items:center;gap:2mm;padding:0 2mm;box-sizing:border-box;overflow:hidden}
     .l svg{width:25mm;height:25mm;flex:none} .t b{display:block;font-size:8pt;letter-spacing:.08em} .t .s{font-size:12pt;font-weight:700;margin:1mm 0}
     .t i{display:block;font-style:normal;font-size:6.5pt}</style></head><body><div class="l">${qrSvg(rep.serial, 3)}
-    <div class="t"><b>CANOPUS</b><div class="s">${esc(rep.serial)}</div><i>End-of-line ${esc(rep.verdict)} ${esc(rep.finished.slice(0, 10))}</i>
+    <div class="t"><b>CANOPUS</b><div class="s">${esc(rep.serial)}</div>
+    <i>${rep.loaded ? 'Loaded check' : 'End-of-line'} ${esc(rep.verdict)} ${esc(rep.finished.slice(0, 10))}</i>
     <i>fw ${esc(rep.head.fw || '—')} · ${esc(rep.operator || '')}</i></div></div></body></html>`);
   d.close();
   setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 200);
@@ -53,11 +54,12 @@ export async function render(root) {
         <label class="f">Operator<input id="op" maxlength="12" value="${esc(prefs.get('factory-operator', ''))}" placeholder="initials"></label></div>
       <div class="row2 mt"><label class="f">Run<select id="preset"><option value="full">Full test (about 43 min)</option>
           <option value="after_mechanical_fix">Re-test after a mechanical fix (no operator checks)</option><option value="without_pec">Without the PEC run-in (13 min)</option>
+          <option value="loaded_sample">Loaded sample check, payload dummy (about 12 min)</option>
           <option value="custom">Choose the steps…</option></select></label>
         <label class="f">Station<input id="station" maxlength="16" value="${esc(prefs.get('factory-station', 'S5-A'))}"></label></div>
       <details id="custom" class="mt"><summary>Steps to run</summary><div class="kv mt" id="steplist">${STEPS.map((s) => `<label class="chk"><input type="checkbox" value="${s}" checked> ${esc(STEP_LABEL[s])}</label>`).join('')}</div></details>
       <div class="btns mt"><button id="start" class="primary">Start test</button><button id="abort" class="danger" disabled>Abort</button></div>
-      <p class="small mt">Before you start: head on the stand plate, pack in, test load on port B, shutter tester on the 2.5 mm jack, charger ready (not plugged in).</p></section>
+      <p class="small mt" id="before">Before you start: head on the stand plate, pack in, test load on port B, shutter tester on the 2.5 mm jack, charger ready (not plugged in).</p></section>
     <section class="card"><h2>Status</h2><div id="state" class="state">Ready</div><div class="progress"><span id="bar" style="width:0"></span></div>
       <table class="mt"><tr><td>Serial</td><td id="sn">—</td></tr><tr><td>Step</td><td id="stp">—</td></tr><tr><td>Elapsed</td><td id="el">—</td></tr>
         <tr><td>Left (about)</td><td id="left">—</td></tr><tr><td>Items</td><td id="cnt">—</td></tr></table></section>
@@ -78,14 +80,21 @@ export async function render(root) {
   try { limits = await st.limits(); } catch (e) { toast('This head has no factory-test mode (firmware older than API 1.2)', 'bad'); return; }
 
   const preset = $('#preset', root), custom = $('#custom', root);
-  preset.onchange = () => { custom.open = preset.value === 'custom'; };
+  const loadedRun = () => LOADED_PRESETS.has(preset.value);
+  const BEFORE = $('#before', root).textContent;
+  preset.onchange = () => {
+    custom.open = preset.value === 'custom';
+    $('#before', root).textContent = loadedRun()
+      ? 'Loaded sample check (D111), on a head that has passed the full test: head on the stand plate, pack in, payload dummy ST-904/905 at hand with the mass on its centre mark. The head asks when to fit it, when to move the mass to +30 mm and when to take it off.'
+      : BEFORE;
+  };
   const skipList = () => {
     if (preset.value !== 'custom') return RETEST[preset.value] || [];
     return [...root.querySelectorAll('#steplist input')].filter((i) => !i.checked).map((i) => i.value);
   };
 
   const steps = (s) => {
-    const plan = s?.serial ? STEPS.filter((k) => !(run?.skip || []).includes(k)) : STEPS.filter((k) => !skipList().includes(k));
+    const plan = s?.serial ? planSteps(run?.skip || [], !!run?.loaded) : planSteps(skipList(), loadedRun());
     $('#steps', root).innerHTML = plan.map((k) => {
       const t = s?.step_s?.[k];
       const fail = (s?.results || []).some((r) => r.step === k && r.verdict === 'fail');
@@ -167,14 +176,20 @@ export async function render(root) {
     steps(s); results(s); prompt(s);
     if (run && !running && !run.finished) {
       run.finished = true;
-      report = buildReport(s, { started: run.started, finished: new Date(), station: run.station, operator: run.operator, info: store.client.info, skip: run.skip });
+      report = buildReport(s, { started: run.started, finished: new Date(), station: run.station, operator: run.operator, info: store.client.info, skip: run.skip, loaded: run.loaded });
       $('#done', root).hidden = false;
       $('#verdict', root).textContent = report.verdict;
       $('#verdict', root).className = 'state ' + (report.verdict === 'PASS' ? 'ok' : 'bad');
-      $('#why', root).textContent = report.reason ? `First failure: ${report.reason}. Red tag, report on the head, rework shelf.` : 'All items within limits. Fit the pass label.';
+      const due = !report.loaded && report.verdict === 'PASS' && loadedCheckDue(report.serial, { produced: prefs.get('factory-produced', 0) });
+      $('#why', root).textContent = (report.reason ? `First failure: ${report.reason}. Red tag, report on the head, rework shelf.`
+        : `All items within limits. Fit the pass label; the pack in this box is ${report.pack_serial}.`) +
+        (due ? ' This head is due for the loaded sample check (D111): choose "Loaded sample check" and run it now.' : '');
+      if (!report.loaded && report.verdict === 'PASS') prefs.set('factory-produced', prefs.get('factory-produced', 0) + 1);
       await save();
-      prefs.set('factory-last-serial', report.serial);
-      $('#serial', root).value = nextSerial(report.serial);
+      if (!report.loaded) {                                     // a loaded check re-uses a serial; the next new head is unchanged
+        prefs.set('factory-last-serial', report.serial);
+        $('#serial', root).value = nextSerial(report.serial);
+      }
     }
   };
 
@@ -193,8 +208,9 @@ export async function render(root) {
     prefs.set('factory-batch', serial.split('-')[1]);
     e.target.disabled = true;
     try {
-      await st.start(serial, skip);
-      run = { started: new Date(), skip, station: $('#station', root).value.trim(), operator: $('#op', root).value.trim(), finished: false, last: null };
+      const loaded = loadedRun();
+      await st.start(serial, skip, { loaded });
+      run = { started: new Date(), skip, loaded, station: $('#station', root).value.trim(), operator: $('#op', root).value.trim(), finished: false, last: null };
       report = null; answered = '';
       $('#done', root).hidden = true; $('#saved', root).textContent = '';
       toast(`Testing ${serial}`);
@@ -205,7 +221,7 @@ export async function render(root) {
   // a test that was already running (page reopened) is picked up again; its report is kept when it ends
   try {
     const s0 = await st.status();
-    if (s0.state === 'running') run = { started: new Date(Date.now() - (s0.elapsed_s || 0) * 1000), skip: [], station: $('#station', root).value, operator: $('#op', root).value, finished: false, last: s0 };
+    if (s0.state === 'running') run = { started: new Date(Date.now() - (s0.elapsed_s || 0) * 1000), skip: [], loaded: false, station: $('#station', root).value, operator: $('#op', root).value, finished: false, last: s0 };
   } catch (e) { /* */ }
   poll();
 }

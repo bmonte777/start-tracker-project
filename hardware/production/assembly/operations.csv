@@ -63,4 +63,5 @@ S4,Serial and QR labels,label,2,20,0.67
 S5,End-of-line test: set up and start,eol_connect,1,120,2.0
 S5,End-of-line test: operator prompts,eol_prompts,1,150,2.5
 S5,"End-of-line test: report, labels, disconnect",eol_close,1,60,1.0
+S5,"Loaded sample check with the payload dummy, 1 head in 25 (D111)",loaded_check,0.04,120,0.08
 S6,"Box: foam, head, wedge, pack, lead, quick guide, label",box,1,420,7.0

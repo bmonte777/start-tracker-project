@@ -5,7 +5,8 @@
 // Options: --speed N (simulated seconds per real second), --lat --lon --elev, --eq (equatorial on the wedge),
 //          --payload 1..5, --raw-encoder (encoders without their map, for cal.encoder), --soc N (battery at start), --data DIR (keep PEC tables,
 //          encoder maps and the fault log in files there, as the head does in flash, D78), --http-port, --alpaca-port, --lx-port, --seconds S (run S simulated seconds and exit),
-//          --station (a simulated test-station operator: plugs the USB-C charger in when the factory test asks for it, Phase 8).
+//          --station (a simulated test-station operator: plugs the USB-C charger in when the factory test asks for it, and moves
+//          the payload dummy's mass to +30 mm for the loaded sample check, Phase 8 D111).
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -135,6 +136,9 @@ int main(int argc, char **argv)
                 bool running = cJSON_IsString(stt) && std::string(stt->valuestring) == "running";
                 if (running && cJSON_IsString(stp) && std::string(stp->valuestring) == "charge") sim.charger = true;
                 else if (!running) sim.charger = false;
+                // D111: the dummy's mass sits at +30 mm from the Shift prompt until the Unload prompt: 3.80 kg x 9.81 x 0.030 m
+                std::string sn = cJSON_IsString(stp) ? stp->valuestring : "";
+                sim.alt_unbalance_nm = running && (sn == "shift" || sn == "balance" || sn == "loaded_tracking") ? 1.118 : 0.0;
                 cJSON_Delete(o);
             }
         }

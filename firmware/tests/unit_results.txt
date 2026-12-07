@@ -58,6 +58,24 @@ factory_pec_runin_trains_all_three_axes
 factory_pec_runin_fails_a_rough_reducer
     final state failed, reason: pec.roll.pp; p-p az 40.3" roll 90.1"
   PASS
+factory_loaded_sample_check_passes
+    first prompt: load -- Fit the payload dummy ST-904 in the clamp (rail centred, clamp tight) with the mass ST-905 on its centre mark. Done?
+    final state passed 
+    cal.balance imbalance: centred 0.000, +30 mm 0.060, shift 0.060 (limit >= 0.030, pending P1)
+    loaded tracking RMS az 5.42" alt 5.47"
+      step power                1.1 s
+      step load                 2.0 s
+      step balance_centre      15.3 s
+      step shift                0.7 s
+      step balance             13.0 s
+      step loaded_tracking    631.2 s
+      step unload               0.8 s
+      step park                25.1 s
+      head time 11.5 min, prompts answered at once
+  PASS
+factory_loaded_check_fails_a_head_that_cannot_feel_the_load
+    final state failed, reason: balance.shift; shift 0.010
+  PASS
 link_crc16_check_value
   PASS
 link_round_trip_random_payloads
@@ -127,4 +145,4 @@ proto_websocket_api
     state event: 1120 bytes
   PASS
 
-35 passed, 0 failed
+37 passed, 0 failed

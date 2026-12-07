@@ -408,7 +408,7 @@ The full report, with every contributor and its source, is `hardware/production/
 
 ## Numbers pending P1
 
-Nineteen numbers in this phase wait on Phase 7. Each row says which measurement or order fills it and what it changes here.
+Twenty numbers in this phase wait on Phase 7. Each row says which measurement or order fills it and what it changes here.
 
 | # | Number waiting | Filled by | What it sets in Phase 8 |
 | --- | --- | --- | --- |
@@ -431,6 +431,7 @@ Nineteen numbers in this phase wait on Phase 7. Each row says which measurement 
 | 17 | Real CNC, MJF and board prices | P0 and P1 orders | Calibrates every estimate in the cost model |
 | 18 | Laifual input-side drawing | Laifual reply (D85) | ST-205 and the cartridge housings in the CAD revision |
 | 19 | Raw periodic error per axis and what PEC gains with the encoder loop on | P0 M6 (T3), P1 (T4) | PEC run-in limits `pec.pp` ≤ 60″ and `pec.noise_rms` ≤ 8″; whether the run-in stays 30 min |
+| 20 | Balance reading per N·m of altitude unbalance (StallGuard and current through 300:1) | P1, payload dummy ST-904/905 at −30, 0 and +30 mm | Loaded sample check limit `balance.shift` ≥ 0.030 (D111); whether the customer's 8 % "balanced" threshold sits near 1.4 N·m as estimated |
 
 IPX4 (T12) is a P2 test by plan, so it is not on this list.
 

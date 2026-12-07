@@ -21,6 +21,7 @@ struct Station {                                 // the station app: sends ops, 
     WsApi ws{h.head()};
     int id = 1;
     std::map<std::string, std::vector<int16_t>> flash;   // the head's LittleFS, for PEC tables and maps (D78)
+    double dummy_nm = 1.118;                     // payload dummy ST-905 at +30 mm: 3.80 kg x 9.81 x 0.030 m (D111)
     Station()
     {
         ws.services().store = [this](const std::string &k, const std::vector<int16_t> &v) { flash[k] = v; return true; };
@@ -47,6 +48,8 @@ struct Station {                                 // the station app: sends ops, 
             std::string state = str(s, "state"), step = str(s, "step");
             if (state != "running") return s;
             if (step == "charge") h.charger = true;
+            // D111: the operator slides the dummy's mass to +30 mm at the Shift prompt and takes the dummy off at Unload
+            h.alt_unbalance_nm = (step == "shift" || step == "balance" || step == "loaded_tracking") ? dummy_nm : 0.0;
             if (cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(s, "needs_answer")) && answer) {
                 bool ok = !(refuse_step && step == refuse_step);
                 op("factory.confirm", "{\"step\":\"" + step + "\",\"ok\":" + (ok ? "true" : "false") + ",\"note\":\"station test\"}");
@@ -288,4 +291,64 @@ TEST(factory_pec_runin_fails_a_rough_reducer)
     HeadState hs = A.h.head().state();
     CHECK(std::fabs(hs.ax[0].rate_dps) < 1e-6 && std::fabs(hs.ax[1].rate_dps) < 1e-6 && std::fabs(hs.ax[2].rate_dps) < 1e-6);
     CHECK(A.flash.empty());                         // nothing saved from a broken-off run-in
+}
+
+// --------------------------------------------------------------------------------------------- loaded sample check (D111)
+// The station app's "loaded sample check" preset: power, the six loaded steps and park, after a full test passed.
+static const char *LOADED_SKIP = "[\"charge\",\"buttons\",\"display\",\"led\",\"port_b\",\"shutter\",\"radio\",\"encoders\","
+                                 "\"calibration\",\"range\",\"lost_motion\",\"tracking\",\"pec\"]";
+
+TEST(factory_loaded_sample_check_passes)
+{
+    Station S;
+    S.h.advance(1.0);
+    std::string lim = S.op("factory.limits");
+    CHECK(lim.find("\"loaded_steps\"") != std::string::npos && lim.find("balance.shift") != std::string::npos);
+    CHECK(S.op("factory.start", "{\"serial\":\"CAN-P2-0008\",\"loaded\":1}").find("\"ok\":false") != std::string::npos);   // not a bool
+    CHECK(S.op("factory.start", std::string("{\"serial\":\"CAN-P2-0008\",\"loaded\":true,\"skip\":") + LOADED_SKIP + "}").find("\"ok\":true") != std::string::npos);
+    S.h.advance(2.0);
+    cJSON *mid = S.status();
+    NOTE("first prompt: %s -- %s", Station::str(mid, "step").c_str(), Station::str(mid, "prompt").c_str());
+    CHECK(Station::str(mid, "step") == "load" && cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(mid, "needs_answer")));
+    CHECK((int)cJSON_GetObjectItemCaseSensitive(mid, "steps")->valuedouble == 8);   // power, 6 loaded steps, park
+    cJSON_Delete(mid);
+    cJSON *st = S.run(true, 1800);
+    std::string state = Station::str(st, "state");
+    NOTE("final state %s %s", state.c_str(), Station::str(st, "reason").c_str());
+    CHECK(state == "passed");
+    double c = value_of(st, "balance_centre", "imbalance"), o = value_of(st, "balance", "imbalance"), sh = value_of(st, "balance", "shift");
+    NOTE("cal.balance imbalance: centred %.3f, +30 mm %.3f, shift %.3f (limit >= 0.030, pending P1)", c, o, sh);
+    CHECK(std::fabs(c) < 0.01 && sh > 0.03 && sh < 0.1);
+    NOTE("loaded tracking RMS az %.2f\" alt %.2f\"", value_of(st, "loaded_tracking", "rms_az"), value_of(st, "loaded_tracking", "rms_alt"));
+    CHECK(value_of(st, "loaded_tracking", "faults") == 0);
+    cJSON *tm = cJSON_GetObjectItemCaseSensitive(st, "step_s"), *t;
+    double total = 0;
+    cJSON_ArrayForEach(t, tm) { NOTE("  step %-16s %7.1f s", t->string, t->valuedouble); total += t->valuedouble; }
+    NOTE("  head time %.1f min, prompts answered at once", total / 60);
+    CHECK(total < 15 * 60);
+    CHECK(S.h.head().state().at_park);
+    CHECK(S.h.head().settings().payload == 3 && !S.h.head().settings().pier_extension);   // customer settings back
+    cJSON_Delete(st);
+}
+
+TEST(factory_loaded_check_fails_a_head_that_cannot_feel_the_load)
+{
+    // a head whose balance reading does not move with the load (StallGuard not tuned, or a dragging reducer that hides it)
+    Station S;
+    S.dummy_nm = 0.2;                             // as if only 0.2 N.m reached the reading
+    S.h.advance(1.0);
+    S.op("factory.start", std::string("{\"serial\":\"CAN-P2-0009\",\"loaded\":true,\"skip\":") + LOADED_SKIP + "}");
+    cJSON *st = S.run(true, 1800);
+    NOTE("final state %s, reason: %s; shift %.3f", Station::str(st, "state").c_str(), Station::str(st, "reason").c_str(),
+         value_of(st, "balance", "shift"));
+    CHECK(Station::str(st, "state") == "failed");
+    CHECK(Station::str(st, "reason").find("balance.shift") == 0);
+    cJSON_Delete(st);
+    // operator answers Fail at the Load prompt (dummy will not seat in the clamp): the head fails at "load"
+    Station F;
+    F.h.advance(1.0);
+    F.op("factory.start", std::string("{\"serial\":\"CAN-P2-0010\",\"loaded\":true,\"skip\":") + LOADED_SKIP + "}");
+    st = F.run(true, 1800, "load");
+    CHECK(Station::str(st, "state") == "failed" && Station::str(st, "reason").find("load.operator") == 0);
+    cJSON_Delete(st);
 }

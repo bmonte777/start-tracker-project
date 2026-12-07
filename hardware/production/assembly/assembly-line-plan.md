@@ -70,7 +70,7 @@ Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rf
 
 ## 3. End-of-line test
 
-The head tests itself: the factory-test mode is part of the normal firmware (WebSocket API 1.2, ops `factory.start`, `factory.status`, `factory.confirm`, `factory.abort`, `factory.limits`; `docs/05-firmware.md` section 6.3). The station app (the Factory test page of the Windows app, `app/ui/screens/factory.js`) starts it with the serial number, shows the prompts with Pass/Fail buttons, saves the report as JSON and PDF per serial in Documents\\Canopus factory, appends `factory-log.csv` and prints the serial label (samples in `station/`). The same code runs in the simulator, where it is tested: 35 of 35 firmware tests pass, six of them on the factory test (two on the PEC run-in) (a new head passes; a reducer with 60″ wind-up fails at `lost_motion.alt`; a noisy roll encoder and an operator's "no" fail; refusals and abort work).
+The head tests itself: the factory-test mode is part of the normal firmware (WebSocket API 1.2, ops `factory.start`, `factory.status`, `factory.confirm`, `factory.abort`, `factory.limits`; `docs/05-firmware.md` section 6.3). The station app (the Factory test page of the Windows app, `app/ui/screens/factory.js`) starts it with the serial number, shows the prompts with Pass/Fail buttons, saves the report as JSON and PDF per serial in Documents\\Canopus factory, appends `factory-log.csv` and prints the serial label (samples in `station/`). The same code runs in the simulator, where it is tested: 37 of 37 firmware tests pass, eight of them on the factory test (two on the PEC run-in, two on the loaded sample check) (a new head passes; a reducer with 60″ wind-up fails at `lost_motion.alt`; a noisy roll encoder and an operator's "no" fail; refusals and abort work).
 
 While it runs, the head uses a factory envelope: no payload on it, so the widest roll travel any payload allows (P1: −172° to +6°), no tripod or altitude cap, alt-az. The customer settings are put back at the end. (The simulator showed why: a roll map made only over P3's travel left the roll axis slipping past −99°.)
 
@@ -90,7 +90,7 @@ While it runs, the head uses a factory envelope: no payload on it, so the widest
 
 ### Limits
 
-28 limits, read from the firmware into `eol-limits.csv`. **13 are pending P1**: they are working values from the spec and datasheets until the P0/P1 measurement named in brackets ("Numbers pending P1" row) sets them. Two are recorded only.
+34 limits, read from the firmware into `eol-limits.csv` (28 for the full test, 6 for the loaded sample check). **18 are pending P1**: they are working values from the spec and datasheets until the P0/P1 measurement named in brackets ("Numbers pending P1" row) sets them. Two are recorded only.
 
 | Item | Pass band | Basis | State |
 | --- | --- | --- | --- |
@@ -120,6 +120,28 @@ Simulator results on a new head (for scale, not a measurement): map residual 15.
 
 **PEC run-in (step 15, added 7 Dec 2026):** limits `pec.pp` ≤ 60″ and `pec.noise_rms` ≤ 8″ per axis (pending P1, row 19), no new fault in the run-in, three tables saved. In the simulator a 40″ reducer reads 39.9–41.4″ p-p with 1.3″ left by the fit; a 90″ roll reducer fails. With the encoder correction on, the simulator shows no tracking gain from PEC (the loop already holds about 2″); the real gain is measured on P1.
 
+### Loaded sample check (D111, added 7 Dec 2026, fifth session)
+
+The end-of-line test runs with no payload, so the clamp, the torque margin and the balance reading are only checked loaded on a sample. **Which heads:** 1 in 25 during P2 and the first 100 production heads (numbers 0001, 0026, 0051, 0076 of each batch), then 1 in 50 (0001, 0051) once those all passed; back to 1 in 25 after any failure. The station app says when a head is due, after its full test passes.
+
+**How:** on the head that has just passed, choose the **Loaded sample check** preset (factory.start with `"loaded": true`, every standard step skipped except `power` and `park`). The head asks three times and measures the rest:
+
+| # | Step | What happens | Head time (simulator) |
+| --- | --- | --- | --- |
+| 1 | `power` | as in the full test | 1 s |
+| 2 | `load` | prompt: fit the payload dummy ST-904 in the clamp, mass ST-905 on its centre mark (the head switches to the P3 envelope) | 2 s + the operator |
+| 3 | `balance_centre` | roll 0°, altitude 15°, `cal.balance` (±5°): reading with the mass centred (recorded: the head's own up/down asymmetry) | 15 s |
+| 4 | `shift` | prompt: slide the mass to +30 mm and lock it: 3.80 kg × 9.81 × 0.030 m = 1.12 N·m of altitude unbalance | 1 s + the operator |
+| 5 | `balance` | `cal.balance` again; **`balance.shift`** = this reading minus the centred one, must be ≥ 0.030 (front-heavy) | 13 s |
+| 6 | `loaded_tracking` | 10 min sidereal at azimuth 180°, altitude 45°, mass still at +30 mm: RMS ≤ 15″ on both axes, no fault | 631 s |
+| 7 | `unload` | prompt: take the dummy off (empty-head envelope again) | 1 s + the operator |
+| 8 | `park` | parks | 25 s |
+| | | **Total** | **11.5 min** on the stand, about 2 min of the operator |
+
+**The balance limit is an estimate (pending P1, new row 20).** Through 300:1 at 70 % × 95 % efficiency, 1.12 N·m at the output is only 5.4 mN·m at the motor (× cos 15°), against about 21 mN·m of wave-generator drag. With StallGuard taken as linear up to the 0.20 N·m the altitude motor has at its run current, that moves `cal.balance`'s `imbalance` by about **0.054** (the simulator's load model gives 0.060). The limit is half of that, 0.030. Two things follow: the customer's "balanced" threshold (8 %) sits at about 1.4 N·m, between the spec's 0.58 N·m (balanced within 10 mm) and 1.95 N·m (off balance), so it is consistent with spec 2.5; but the dummy at +30 mm alone reads "balanced", which is why the check compares two readings instead of trusting the verdict. P1 measures the real reading per N·m with the dummy at −30, 0 and +30 mm.
+
+Cost: 2 min of operator time and 11.5 min on the stand per head checked, i.e. 0.08 operator min and 0.46 stand min per head at 1 in 25. Labour per head does not change at two decimals (3.22 / 2.48 / 2.23 h). Simulator tests: `factory_loaded_sample_check_passes` (centred 0.000, +30 mm 0.060, loaded tracking 5.4″ RMS) and `factory_loaded_check_fails_a_head_that_cannot_feel_the_load` (a head whose reading moves by 0.010 fails at `balance.shift`; an operator "no" at `load` fails at `load.operator`); node test "the loaded sample check preset".
+
 **Not in the test yet:** the go-to pointing check ("pending P1" row 13), IPX4 (a P2 type test, not per head), runtime (a type test).
 
 ### When a head fails
@@ -142,6 +164,7 @@ Every pack is charged to storage voltage on the rack and its gauge read before i
 | --- | --- |
 | Every standard time in the model | P1 build, stopwatch per step (row 16) |
 | 11 end-of-line limits | P0 M1, M2, M4, M5, M7, M9 and P1 T4 (rows 2–5, 7, 9, 12) |
+| Loaded check: `balance.shift` ≥ 0.030 and the loaded tracking limits | P1 with the payload dummy at −30, 0 and +30 mm (row 20) |
 | Whether 2°/s calibration gives the same map as 0.5°/s | P0 M5 (run both) |
 | Roll map edge: P4's travel reaches +12°, 6° past the factory map (the map holds its edge value there; with the simulator's ±250″ first-harmonic encoder error that leaves about 26″, inside the 180″ slip limit) | P1, with a P4-class payload |
 | Equipment prices | equipment RFQ (next session) |

@@ -55,7 +55,9 @@ TIMES = {
     "eol_connect": (120, "head on the test stand, charger and test plugs in, start the test with the serial"),
     "eol_prompts": (150, "answer the six operator prompts (buttons, display, LED, port B, shutter, radio)"),
     "eol_close": (60, "save the report, disconnect, pass label or rework tag"),
+    "loaded_check": (120, "loaded sample check (D111): start the preset, fit the payload dummy, slide the mass at the prompt, take it off, save"),
 }
+LOADED_SHARE = 1 / 25                  # D111: 1 head in 25 at P2 and the first 100 (1 in 50 later; costed at 1 in 25)
 ALLOWANCE = 0.15                       # personal, fatigue and delay allowance on operator time
 LEARNING = {100: 1.30, 500: 1.00, 1000: 0.90}   # first 100 heads slower; at 1,000 fixtures and an electric driver
 HOURS_PER_DAY = 7.0
@@ -129,6 +131,7 @@ def operations():
         ("S5", "End-of-line test: set up and start", "eol_connect", 1),
         ("S5", "End-of-line test: operator prompts", "eol_prompts", 1),
         ("S5", "End-of-line test: report, labels, disconnect", "eol_close", 1),
+        ("S5", "Loaded sample check with the payload dummy, 1 head in 25 (D111)", "loaded_check", LOADED_SHARE),
         ("S6", "Box: foam, head, wedge, pack, lead, quick guide, label", "box", 1),
     ]
     rows = []
@@ -137,7 +140,7 @@ def operations():
             el, sec = el
         else:
             sec = TIMES[el][0]
-        rows.append(dict(station=st, operation=name, element=el, count=n, sec_each=sec, minutes=round(n * sec / 60, 2)))
+        rows.append(dict(station=st, operation=name, element=el, count=round(n, 3), sec_each=sec, minutes=round(n * sec / 60, 2)))
     return rows, inserts
 
 
@@ -147,6 +150,13 @@ def eol_machine_minutes():
     m = re.search(r"factory_full_pass_new_head.*?total ([0-9.]+) s", txt, re.S)
     steps = dict(re.findall(r"step (\w+)\s+([0-9.]+) s", txt[txt.index("factory_full_pass_new_head"):]))
     return float(m.group(1)) / 60.0, {k: float(v) for k, v in steps.items()}
+
+
+def loaded_machine_minutes():
+    """Head time of the loaded sample check (D111), from the simulator run (test factory_loaded_sample_check_passes)."""
+    txt = open(os.path.join(ROOT, "firmware", "tests", "unit_results.txt"), encoding="utf-8").read()
+    m = re.search(r"factory_loaded_sample_check_passes.*?head time ([0-9.]+) min", txt, re.S)
+    return float(m.group(1))
 
 
 def eol_limits():
@@ -178,6 +188,9 @@ def summary(rows):
         per_station_min={k: round(v, 1) for k, v in per_st.items()},
         per_person_min={k: round(v * (1 + ALLOWANCE), 1) for k, v in person.items()},
         eol_machine_min=round(eol_min, 1), eol_steps_s=eol_steps, pack_machine_min=pack_machine_min,
+        loaded_check=dict(share=LOADED_SHARE, machine_min=loaded_machine_minutes(),
+                          machine_min_per_head=round(loaded_machine_minutes() * LOADED_SHARE, 2),
+                          operator_min=TIMES["loaded_check"][0] / 60.0),
         allowance=ALLOWANCE, learning=LEARNING,
         labour_hours={str(n): round(op_min * (1 + ALLOWANCE) * f / 60.0, 2) for n, f in LEARNING.items()},
     )
@@ -225,6 +238,7 @@ def selftest(rows, inserts, s):
     from stcad import joints
     n_screws = sum(j[5] for j in joints.JOINTS if j[2] != "-")
     n_rows = sum(r["count"] for r in rows if r["element"] in ("screw", "screw_thumb"))
+    assert 8 < s["loaded_check"]["machine_min"] < 16, s["loaded_check"]   # D111: about 12 min on the stand
     assert n_screws == n_rows, (n_screws, n_rows)
     assert inserts == {"M3": 22, "M4": 8, "M5": 4}, inserts
     assert abs(sum(s["per_station_min"].values()) - s["operator_min_per_head"]) < 0.5

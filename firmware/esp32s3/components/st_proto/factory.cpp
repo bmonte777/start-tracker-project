@@ -54,6 +54,15 @@ const FactoryLimit FACTORY_LIMITS[] = {
     {"pec.noise_rms", 0, 8.0, "arcsec", "what the fit leaves per bin: encoder noise and non-periodic error; a rough reducer or slipping belt fails it; [19]", true, false},
     {"pec.faults", 0, 0, "", "no new slip, stall, driver or thermal fault during the 29 min run-in (early failures)", false, false},
     {"pec.saved", 1, 1, "", "three PEC tables saved in flash and playing", false, false},
+    // loaded sample check (D111): payload dummy ST-904/905 (3.96 kg) on the clamp, 1 head in 25 at P2 and the first 100.
+    // The mass slides from the centre mark to +30 mm: 3.80 kg x 9.81 x 0.030 = 1.12 N.m of altitude unbalance (x cos 15 deg
+    // in the balance pose). Estimated reading through 300:1 at 70 % x 95 % against 21 mN.m of drag at the motor: 0.054.
+    {"balance_centre.imbalance", NAN, NAN, "", "cal.balance with the dummy's mass on its centre mark (record: the head's own up/down asymmetry)", true, true},
+    {"balance.imbalance", NAN, NAN, "", "cal.balance with the mass at +30 mm (record)", true, true},
+    {"balance.shift", 0.030, NAN, "", "+30 mm reading minus centre reading: the head must see 1.1 N.m as front-heavy; estimate 0.054, limit half that; [20]", true, false},
+    {"loaded_tracking.rms_az", 0, 15.0, "arcsec", "10 min sidereal with the dummy at +30 mm, encoder-minus-command RMS; as tracking; [12]", true, false},
+    {"loaded_tracking.rms_alt", 0, 15.0, "arcsec", "as azimuth, the axis carrying the unbalance; [12]", true, false},
+    {"loaded_tracking.faults", 0, 0, "", "no slip, stall, driver or thermal fault while tracking loaded", false, false},
 };
 const int FACTORY_LIMITS_N = (int)(sizeof FACTORY_LIMITS / sizeof FACTORY_LIMITS[0]);
 
@@ -66,18 +75,41 @@ static const char *PROMPT[] = {
     "The shutter tester on the 2.5 mm jack should blink focus and release three times. Did it?",
     "The station app shows the head's Wi-Fi and BLE signal. Are both above -70 dBm at 1 m?",
 };
+static const char *LOADED_PROMPT[] = {          // Load, BalanceCentre, Shift, Balance, LoadedTracking, Unload (D111)
+    "Fit the payload dummy ST-904 in the clamp (rail centred, clamp tight) with the mass ST-905 on its centre mark. Done?",
+    "",
+    "Slide the mass to the +30 mm mark (towards the front of the rail) and lock it. Done?",
+    "", "",
+    "Take the payload dummy off the clamp. Done?",
+};
+static const char *prompt_text(Factory::Step s)
+{
+    if ((int)s >= (int)Factory::Step::Charge && (int)s <= (int)Factory::Step::Radio) return PROMPT[(int)s];
+    if ((int)s >= (int)Factory::Step::Load && (int)s <= (int)Factory::Step::Unload) {
+        const char *t = LOADED_PROMPT[(int)s - (int)Factory::Step::Load];
+        return t[0] ? t : nullptr;
+    }
+    return nullptr;
+}
+
+bool Factory::is_prompt(Step s)
+{
+    return (s >= Step::Buttons && s <= Step::Radio) || s == Step::Load || s == Step::Shift || s == Step::Unload;
+}
 
 const char *Factory::step_name(Step s)
 {
     static const char *n[] = {"power", "charge", "buttons", "display", "led", "port_b", "shutter", "radio", "encoders",
-                              "calibration", "range", "lost_motion", "tracking", "park", "pec"};
+                              "calibration", "range", "lost_motion", "tracking", "park", "pec",
+                              "load", "balance_centre", "shift", "balance", "loaded_tracking", "unload"};
     return (int)s < (int)Step::Count ? n[(int)s] : "?";
 }
 
 double Factory::step_nominal_s(Step s)
 {
-    // simulator head times (test_factory.cpp, operator prompts answered at once); PEC: moves + lead-in + 2 x 862 s + park
-    static const double t[] = {1, 2, 1, 1, 1, 1, 1, 1, 6, 425, 181, 52, 70, 25, 1800};
+    // simulator head times (test_factory.cpp, operator prompts answered at once); PEC: moves + lead-in + 2 x 862 s + park;
+    // loaded sample check: pose + swing, swing, goto + 600 s
+    static const double t[] = {1, 2, 1, 1, 1, 1, 1, 1, 6, 425, 181, 52, 70, 25, 1800, 1, 15, 1, 13, 631, 1};
     return (int)s < (int)Step::Count ? t[(int)s] : 0;
 }
 
@@ -133,12 +165,22 @@ std::string Factory::start(cJSON *args)
         if (!known) return std::string("invalid step ") + it->valuestring;
         skip.push_back(it->valuestring);
     }
+    cJSON *ld = args ? cJSON_GetObjectItemCaseSensitive(args, "loaded") : nullptr;
+    if (ld && !cJSON_IsBool(ld)) return "invalid arguments: loaded (true/false)";
+    loaded_ = cJSON_IsTrue(ld);
+    // order: power .. tracking, [the loaded sample check], park, pec
+    std::vector<Step> order;
+    for (int i = (int)Step::Power; i <= (int)Step::Tracking; i++) order.push_back((Step)i);
+    if (loaded_) for (int i = (int)Step::Load; i <= (int)Step::Unload; i++) order.push_back((Step)i);
+    order.push_back(Step::Park);
+    order.push_back(Step::Pec);
     plan_.clear();
-    for (int i = 0; i < (int)Step::Count; i++)
-        if (std::find(skip.begin(), skip.end(), step_name((Step)i)) == skip.end()) plan_.push_back((Step)i);
+    for (Step st : order)
+        if (std::find(skip.begin(), skip.end(), step_name(st)) == skip.end()) plan_.push_back(st);
     if (plan_.empty()) return "invalid arguments: every step skipped";
     serial_ = sn->valuestring;
     results_.clear(); step_times_.clear(); reason_.clear();
+    bal_centre_ = NAN;
     // factory envelope: no payload on the head, so the widest roll travel any payload allows (P1, -172 to +6 deg) and
     // no tripod or altitude cap; the encoder maps then cover what every customer setting can reach. Put back at the end.
     saved_ = head_.settings();
@@ -159,7 +201,7 @@ std::string Factory::confirm(const std::string &step, bool ok, const std::string
     if (st_ != State::Running) return "invalid state: no factory test running";
     if (step != step_name(plan_[idx_])) return "invalid state: the current step is " + std::string(step_name(plan_[idx_]));
     Step s = plan_[idx_];
-    if (s < Step::Buttons || s > Step::Radio) return "invalid state: step " + step + " needs no answer";
+    if (!is_prompt(s)) return "invalid state: step " + step + " needs no answer";
     answered_ = true; answer_ok_ = ok; answer_note_ = note;
     return "";
 }
@@ -174,6 +216,7 @@ std::string Factory::abort()
     head_.intervalometer().stop();
     if (plan_[idx_] == Step::Calibration) svc_.cal_abort();
     if (plan_[idx_] == Step::LostMotion) raw_loop(axis_, false);
+    if (plan_[idx_] == Step::BalanceCentre || plan_[idx_] == Step::Balance) svc_.cal_abort();
     head_.apply_settings(saved_);
     st_ = State::Aborted;
     reason_ = "aborted at step " + std::string(step_name(plan_[idx_]));
@@ -290,12 +333,19 @@ void Factory::step_tick(double now, const HeadState &s)
         if (s.ext_power) { check("detect_s", dt); end_step(now); }
         else if (dt > 60) { check("detect_s", dt, "charger not seen"); end_step(now); }
         return;
-    case Step::Buttons: case Step::Display: case Step::Led: case Step::PortB: case Step::Shutter: case Step::Radio: {
+    case Step::Buttons: case Step::Display: case Step::Led: case Step::PortB: case Step::Shutter: case Step::Radio:
+    case Step::Load: case Step::Shift: case Step::Unload: {
         if (answered_) {
             Result r; r.step = step_name(st); r.item = "operator"; r.value = answer_ok_ ? 1 : 0; r.lo = r.hi = 1;
             r.verdict = answer_ok_ ? "pass" : "fail"; r.note = answer_note_;
             results_.push_back(r);
             if (st == Step::Shutter) head_.intervalometer().stop();
+            if (st == Step::Load || st == Step::Unload) {
+                // the dummy is P3 class (D40): its envelope while it is on, the empty-head envelope again once it is off
+                Settings fs = head_.settings();
+                fs.payload = st == Step::Load ? 3 : 1;
+                head_.apply_settings(fs);
+            }
             end_step(now);
         } else if (dt > 300) {
             if (st == Step::Shutter) head_.intervalometer().stop();
@@ -416,8 +466,55 @@ void Factory::step_tick(double now, const HeadState &s)
         }
         return;
     }
-    case Step::Tracking: {
-        // sidereal tracking for 60 s at azimuth 180, altitude 45 (any clear pose works: the head tracks the sky there)
+    case Step::BalanceCentre: case Step::Balance: {
+        // D111: the customer's balance check (cal.balance, spec 2.5) at altitude 15, roll 0; first with the dummy's mass
+        // centred, then (after the Shift prompt) at +30 mm. The difference must read front-heavy.
+        double sp = head_.settings().slew_dps;
+        switch (phase_) {
+        case 0: move_to(2, 0.0, sp); next_phase(1); return;
+        case 1: if (arrived(s, 2, 0.0)) { move_to(1, BAL_ALT_DEG, sp); next_phase(2); } else if (dt > 120) end_step(now, "roll did not reach the balance pose"); return;
+        case 2:
+            if (!arrived(s, 1, BAL_ALT_DEG)) { if (dt > 120) end_step(now, "altitude did not reach the balance pose"); return; }
+            if (dt < 1.0) return;                    // settle
+            { std::string e = svc_.cal_balance(BAL_SWING_DEG); if (!e.empty()) { end_step(now, "cal.balance refused: " + e); return; } }
+            next_phase(3);
+            return;
+        case 3: {
+            cJSON *c = cJSON_CreateObject();
+            svc_.cal_json(c);
+            cJSON *stj = cJSON_GetObjectItemCaseSensitive(c, "state");
+            std::string cs = cJSON_IsString(stj) ? stj->valuestring : "";
+            if (cs == "done") {
+                cJSON *res = cJSON_GetObjectItemCaseSensitive(c, "result");
+                cJSON *v = res ? cJSON_GetObjectItemCaseSensitive(res, "imbalance") : nullptr;
+                double imb = cJSON_IsNumber(v) ? v->valuedouble : NAN;
+                cJSON *vd = res ? cJSON_GetObjectItemCaseSensitive(res, "verdict") : nullptr;
+                std::string verdict = cJSON_IsString(vd) ? vd->valuestring : "";
+                check("imbalance", imb, verdict);
+                if (st == Step::BalanceCentre) bal_centre_ = imb;
+                else if (std::isnan(bal_centre_)) check("shift", NAN, "no centred reading (balance_centre skipped)");
+                else check("shift", imb - bal_centre_);
+                cJSON_Delete(c);
+                end_step(now);
+                return;
+            }
+            if (cs == "failed" || cs == "idle") {
+                cJSON *rs = cJSON_GetObjectItemCaseSensitive(c, "reason");
+                std::string why = cJSON_IsString(rs) ? rs->valuestring : cs;
+                cJSON_Delete(c);
+                end_step(now, "cal.balance " + why);
+                return;
+            }
+            cJSON_Delete(c);
+            if (dt > 120) { svc_.cal_abort(); end_step(now, "cal.balance took longer than 2 min"); }
+            return;
+        }
+        }
+        return;
+    }
+    case Step::Tracking: case Step::LoadedTracking: {
+        // sidereal tracking for 60 s (loaded: 600 s) at azimuth 180, altitude 45 (any clear pose works: the head tracks the sky there)
+        const size_t want = st == Step::Tracking ? 600 : (size_t)(LOADED_TRACK_S * 10);
         switch (phase_) {
         case 0: {
             std::string e = head_.goto_altaz(180.0, 45.0);
@@ -430,10 +527,14 @@ void Factory::step_tick(double now, const HeadState &s)
         case 3:
             if (dt < 5.0) return;
             for (int i = 0; i < 2; i++) buf_[i].push_back(wrap180(s.ax[i].enc_deg - s.ax[i].cmd_deg) * 3600.0);
-            if (buf_[0].size() >= 600) {
+            if (buf_[0].size() >= want) {
                 head_.set_tracking(false);
                 check("rms_az", rms_about_mean(buf_[0]));
                 check("rms_alt", rms_about_mean(buf_[1]));
+                if (st == Step::LoadedTracking) {
+                    uint32_t nf = s.motion_faults & ~faults0_;
+                    check("faults", nf ? 1 : 0, nf ? "fault bits 0x" + hexs(nf) : "");
+                }
                 end_step(now);
             }
             return;
@@ -550,7 +651,7 @@ double Factory::step_progress(double now) const
         double el = now - pec_t0_;
         return std::fmin(0.99, (60.0 + std::fmin(el, lead + rec)) / (60.0 + lead + rec + 30.0));
     }
-    if (s >= Step::Buttons && s <= Step::Radio) return 0;      // waits on the operator
+    if (is_prompt(s)) return 0;                                // waits on the operator
     return std::fmin(0.99, (now - t_step_) / step_nominal_s(s));
 }
 
@@ -567,9 +668,9 @@ void Factory::status_json(cJSON *o)
         cJSON_AddStringToObject(o, "step", step_name(s));
         cJSON_AddNumberToObject(o, "step_no", (double)idx_ + 1);
         cJSON_AddNumberToObject(o, "steps", (double)plan_.size());
-        if (s >= Step::Charge && s <= Step::Radio) cJSON_AddStringToObject(o, "prompt", PROMPT[(int)s]);
+        if (prompt_text(s)) cJSON_AddStringToObject(o, "prompt", prompt_text(s));
         else cJSON_AddNullToObject(o, "prompt");
-        cJSON_AddBoolToObject(o, "needs_answer", s >= Step::Buttons && s <= Step::Radio);
+        cJSON_AddBoolToObject(o, "needs_answer", is_prompt(s));
         cJSON_AddNumberToObject(o, "elapsed_s", r2(now - t_start_));
         cJSON_AddNumberToObject(o, "step_elapsed_s", r2(now - t_step_));
         cJSON_AddNumberToObject(o, "step_progress", r2(step_progress(now)));
@@ -620,11 +721,13 @@ void Factory::limits_json(cJSON *o)
         cJSON_AddItemToArray(arr, x);
     }
     cJSON *st = cJSON_AddArrayToObject(o, "steps");
-    for (int i = 0; i < (int)Step::Count; i++) cJSON_AddItemToArray(st, cJSON_CreateString(step_name((Step)i)));
+    for (int i = 0; i <= (int)Step::Pec; i++) cJSON_AddItemToArray(st, cJSON_CreateString(step_name((Step)i)));   // the standard run
     cJSON *nm = cJSON_AddObjectToObject(o, "step_nominal_s");
     for (int i = 0; i < (int)Step::Count; i++) cJSON_AddNumberToObject(nm, step_name((Step)i), step_nominal_s((Step)i));
     cJSON *pr = cJSON_AddObjectToObject(o, "prompts");
-    for (int i = (int)Step::Charge; i <= (int)Step::Radio; i++) cJSON_AddStringToObject(pr, step_name((Step)i), PROMPT[i]);
+    for (int i = 0; i < (int)Step::Count; i++) if (prompt_text((Step)i)) cJSON_AddStringToObject(pr, step_name((Step)i), prompt_text((Step)i));
+    cJSON *ls = cJSON_AddArrayToObject(o, "loaded_steps");
+    for (int i = (int)Step::Load; i <= (int)Step::Unload; i++) cJSON_AddItemToArray(ls, cJSON_CreateString(step_name((Step)i)));
 }
 
 }  // namespace st
