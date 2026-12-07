@@ -22,6 +22,7 @@ You are the lead engineer on my Star Tracker Project, now named **Canopus**, car
    - What has been ordered for P0, has arrived, or has been measured?
    - Has Laifual or any other supplier replied (Phase 7 quote, or RFQ CAN-RFQ-001)?
    - Has any quote come back (reducers, equipment CAN-RFQ-002, foam CAN-RFQ-004, if I sent them)?
+   - Do I approve Q98 (working book scope and format), and did anything look wrong in the printed book?
    - Have I installed the Turned builds (Android APK, Windows installer, 0.6.0 of 7 Dec) and is anything wrong on my phone or PC?
 
 ## What the seventh session did (graphics, D118)
@@ -29,6 +30,7 @@ You are the lead engineer on my Star Tracker Project, now named **Canopus**, car
 - I rejected style guide Edition 1 as generic. Twelve directions were shown (`docs/style/graphics-directions.html`); I chose **Turned**: bead-blast #E3E4E2, panels #F3F3F1, ink #23262A, gunmetal #2B2E33, titanium #8D939A, one accent anodised violet #5B3F9E; Instrument Sans (Inter fills in ′ ″; JetBrains Mono for code only); lathe rings as the only ornament. Night stays red #FF3B30 on black (D7). Apps: Day (bead-blast), Night (gunmetal, default), Red (the gunmetal layout under the #B80000 multiply layer).
 - **Single source:** `tools/style/turned.py` (tokens, contrast check, generated `docs/style/turned/turned.css`, `fonts.css`, `tokens.json`, matplotlib and Graphviz styles, `rings_svg`). Documents: `tools/style/turned_doc.py`. Guides: `tools/guides/guide_style.py`. Drawing kit for fixed-layout figures: `tools/figures/turned_draw.py`. The app's `app/ui/tokens.css` is a copy of `turned.css`: after changing `turned.py`, run it and copy again.
 - **Regenerated in Turned:** website study (3 pages, fonts bundled), app UI (97 screenshots in `docs/img/06-screens/`), Android colours and icons, Windows splash and icons, station report, box label and board test PDFs, all Graphviz diagrams (04/05/06), new generators for the 02 and 09 figures (`tools/figures/`), charts and production figures (08), 22 CAD renders and sheets, 104 A4 drawings, guides (build guide pictures re-rendered by `tools/guides/build_guide_renders.py`), 4 RFQs, pack plan, board viewer, packaging, quick-start card, foam drawings. `render.py` `tess()` fix: large faces with many holes rendered see-through on current OCCT.
+- **Working book (task 3):** `docs/book/canopus-working-book.pdf`, Edition 1, 484 pages, built by `tools/book/build_book.py` from the repository (README in `docs/book/`). After changing any document, drawing or plan, rebuild it, raise the edition when the content changed, and send it to me.
 - **Style guide Edition 2:** `docs/style/canopus-style-guide.pdf`, built by `docs/style/build_guide.py` (pictures by `docs/style/capture_pictures.mjs`).
 - Tests after the restyle: node 64/64 (one new: report embeds fonts), check-api 47/47, check_all 40/40, contrast 63/63, stack-ups 13/13, line/P2/foam/jig/fixture self-tests pass. Task 2 (same session): the "Firmware and apps" workflow built `Canopus-Android-0.6.0.apk` and `Canopus-Windows-0.6.0-setup.exe` in Turned (run 47886907446, all jobs green) and they were sent to me; not yet checked on a real phone or PC (see `app/PROGRESS.md` row 12).
 - **Not changed:** the claude.ai artifact copies (website design canvas, build guide, bring-up companion, order-plan Sheet) still show the old look; the repo is the source of truth. KiCad board plots keep KiCad colours. `docs/02-engineering-spec.md` still says a 12 V motor rail (the electronics doc says 10 V / 16 V); the 02 figure follows the spec. The "Phase 3 CAD build" workflow does not rebuild `sheets` by default.
@@ -36,10 +38,11 @@ You are the lead engineer on my Star Tracker Project, now named **Canopus**, car
 
 ## Open questions (carried on as "pending approval")
 
+- **Q98:** working book scope and format: A4, both sides, one volume of 484 pages (print shop may split it in two binders); leaves out hand-off prompts, progress notes, code, Gerber/drill files, CNC duplicates of drawings, the website study and the bench logger. Recommended: approve as built.
 - **Q95:** board serials: the JLCPCB 2D code where the board has one; otherwise a 24 × 12 mm station label `ST501-<batch>-<nnnn>` (ST520-, ST602-) on TZe-231 tape; linked into the head's report.
 - **Q96:** buy the T10/T11 gear with the P1 order (wave 3, EUR 483) and reuse it in P2.
 
-Record what I approve as **D119** onwards. The next new question is **Q98**.
+Record what I approve as **D119** onwards. The next new question is **Q99**.
 
 ## Next, in order
 
@@ -64,7 +67,7 @@ Record what I approve as **D119** onwards. The next new question is **Q98**.
 
 As in `CLAUDE.md` section 2:
 - Point-and-click steps for anything I do, never terminal commands.
-- Ask before decisions not in the log (next question Q98, next decision D119).
+- Ask before decisions not in the log (next question Q99, next decision D119).
 - No legal or regulatory caveats.
 - Web research with sources for parts and prices.
 - You commit, push and merge.

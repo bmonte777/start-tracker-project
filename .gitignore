@@ -27,3 +27,4 @@ tycho2/
 __pycache__/
 *_analysis/
 docs/measurements/*/analysis/
+tools/book/_work/
