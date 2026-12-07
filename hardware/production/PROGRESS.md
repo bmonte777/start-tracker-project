@@ -2,6 +2,20 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `claude/phase-8-prompt.md`). Document: `docs/08-production.md` (Project copy `claude/09-production.md`; Docs version "Phase 8 — Design for mass production", https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M).
 
+## State (7 Dec 2026 — fourth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 7 Dec: nothing new ordered, arrived or measured; no supplier reply; no quote. So the "nothing arrived" path of `docs/prompts/phase-8-continue-5-prompt.md` ran in full.
+- **Repo:** branch `claude/trusting-brown-s7ahr0` from `main`.
+- **PEC run-in (D110):** step 15 `pec` in `factory.cpp` (roll to mid-travel, altitude 30°, three axes at sidereal with flags 0, 20 s lead-in, 2 × 862 s recorded, harmonics 1–12, `pec_install` saves `pec0`–`pec2`, park). Limits `pec.pp` ≤ 60″, `pec.noise_rms` ≤ 8″ (pending P1, row 19), `pec.faults` 0, `pec.saved` 1. Motion-core fix: the encoder error no longer contains the PEC offset (`pec_us`). Firmware unit 35/35. EOL head time 42.5 min.
+- **Station app (deliverable 8 part 2):** `app/ui/screens/factory.js`, `app/shared/factory.js`, `qr.js`, `pdfmini.js`; Windows backend `factorySave`/`factoryOpenFolder`; simulator `--station`. Label 62 × 36 mm on TZe-261. Node 47/47, backend 39 + 3 skipped, check-api 47/47. Samples in `hardware/production/assembly/station/`.
+- **Equipment RFQ CAN-RFQ-002 (D108):** `tools/production/equipment_rfq.py` → `hardware/production/rfq/equipment/`. One set EUR 3,985.80 excl. VAT (EUR 1,477.73 of it not read on the shop page), +EUR 661 at 1,000 heads. To Bechtle PT, Bürklin, RS, keenlab.
+- **Packs (D109):** `tools/production/pack_plan.py` → `hardware/production/packs/` (build plan, cost, record template) and `hardware/production/rfq/battery-pack/` (CAN-RFQ-003 to Jauch and AceOn; drawings zip). Own pack EUR 50.18 / 35.68 / 32.12; break-even bought pack EUR 22.48 / 20.44 (their cells) or 5.18 / 4.37 (ours). Line model: new op "program and calibrate the gauge" (120 s).
+- **Fixtures ST-9xx (deliverable 7):** `tools/production/fixtures.py` → `hardware/production/fixtures/` (STEP, STL, A4 drawings, iso, CSV/JSON, fit check). ST-901/902 cartridge nests, ST-903 test plates ×2, ST-904/905 payload dummy, ST-911–913 insert nests, ST-921 pack nest, ST-922 spec only. EUR 648. Needs `numba` for the drawings' iso renders. ST-901/902 pockets must be re-cut from the CNC housing (deliverable 2).
+- **Cost model:** tooling lines now equipment (from `equipment_rfq.py`), fixtures (from `fixtures.json`), board jigs USD 3,000 est, electric driver at 1,000. Labour 3.22 / 2.48 / 2.23 h. Landed case 1: EUR 1,424 / 1,191 / 1,068; case 2: 1,717 / 1,443 / 1,278.
+- **Open questions (pending approval, carried on as recommended):** Q88 loaded sample check with the payload dummy (1 in 25); Q89 serial and label format (`CAN-<batch>-<nnnn>`, `CANPK-…`, 62 × 36 mm TZe-261). Next question **Q90**, next decision **D111**.
+- **Checks:** firmware unit 35/35, check_all 40/40, node 47/47, backend 39 + 3 skipped, check-api 47/47, measure tests pass, stack-ups self-test, line model self-test, pack plan self-test, fixtures fit check 6/6.
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-6-prompt.md`.
+
 ## State (6 Dec 2026, night — third Claude Code session)
 
 - **Still on hold for P0.** Bruno, 6 Dec (night): nothing ordered, arrived or measured; no supplier reply; no quote. Q82–Q84 approved → D105–D107.
@@ -54,14 +68,14 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
 | 4 Production board revisions | sourcing plan done (D90); sealed USB-C done: ST-501 rev B routed and checked, ST-315 rev D (D105, 6 Dec night); rev B fab files made 7 Dec; panel/jig changes not started |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |
-| 6 RFQ folders | skeleton in `hardware/production/rfq/` with a README per package; reducer package complete (PDF, Excel form, message, steps) |
-| 7 Tooling and fixtures ST-9xx | not started |
-| 8 Assembly, end-of-line test, factory-test firmware | part 1 done 6 Dec night: line plan, station list, timings, EOL limits, factory-test mode + 4 simulator tests; part 2 (station app, equipment RFQ, PEC run-in) next |
-| 9 Pack production | assemblers found; not started |
+| 6 RFQ folders | reducers (CAN-RFQ-001), equipment (CAN-RFQ-002) and packs (CAN-RFQ-003) complete (PDF, Excel form, message, steps) |
+| 7 Tooling and fixtures ST-9xx | assembly and test fixtures done 7 Dec (`hardware/production/fixtures/`); moulds priced, drawn with deliverable 2 |
+| 8 Assembly, end-of-line test, factory-test firmware | done in the simulator 7 Dec: line plan rev B, factory test with the PEC run-in, station app, equipment RFQ |
+| 9 Pack production | build plan and RFQ CAN-RFQ-003 done 7 Dec |
 | 10 Packaging | not started |
 | 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; labour from the line plan (6 Dec night); price recommendation waits for CAN-RFQ-001 |
 | 12 P2 pilot plan | not started |
-| 13 Phase 8 report | the doc is its first instalment |
+| 13 Phase 8 report | the doc is at its sixth instalment (7 Dec) |
 
 ## Key numbers so far (all estimates or list prices, read 24 Nov)
 

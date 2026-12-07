@@ -12,7 +12,7 @@ Read this first in every session. It replaces the claude.ai Project "Star Tracke
 
 1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D110 are fixed unless Bruno changes them. New questions are numbered from **Q88**, new decisions from **D111**.
 2. The progress notes for the area you touch: `PROGRESS.md` (Phase 7), `hardware/production/PROGRESS.md` (Phase 8), `docs/PROGRESS-phase-9a.md`, `hardware/cad/PROGRESS.md`, `hardware/electronics/PROGRESS.md`, `firmware/PROGRESS.md`, `app/PROGRESS.md`.
-3. The newest hand-off prompt: `docs/prompts/phase-8-continue-5-prompt.md` (6 Dec 2026, after the third Claude Code session).
+3. The newest hand-off prompt: `docs/prompts/phase-8-continue-6-prompt.md` (7 Dec 2026, after the fourth Claude Code session).
 
 ## 2. Bruno's working rules (follow in every session)
 
@@ -93,3 +93,5 @@ Live claude.ai artifacts named in the docs (Docs, Sheets, viewers, guides, the w
 - Report test counts honestly; never call anything "working" that has not run on a real head.
 
 **Update 6 Dec 2026, night (third Claude Code session):** still nothing ordered or measured. Q82–Q84 approved → D105–D107. Done: ST-501 rev B production board with sealed USB-C (`hardware/electronics/mainboard-prod/`, routed and checked; fab files in `hardware/electronics/fab/st-501-prod/`, approved 7 Dec), ST-315 bezel rev D (`hardware/production/drawings/`), TMC2209 C2150710 in the P0 files (D106), deliverable 8 part 1: assembly line plan (`hardware/production/assembly/`, 2.44 labour h per head at 500), factory-test mode (API 1.2 `factory.*`) with 4 simulator tests. Tests: firmware unit 33/33, protocol 18/18, app 40/40, check-api 47/47, check_all 40/40. Landed EUR 1,066 per head at 1,000 with component sets. Q85–Q87 approved 7 Dec → D108–D110 (equipment list, packs, PEC at the factory). Next question **Q88**, next decision **D111**. Next prompt: `docs/prompts/phase-8-continue-5-prompt.md`.
+
+**Update 7 Dec 2026 (fourth Claude Code session):** still nothing ordered or measured. Done: PEC run-in as factory step 15 (D110; motion-core fix so the encoder loop no longer undoes PEC), the station app (Factory test page of the Windows app: JSON/PDF report per serial, 62 × 36 mm QR label), equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, EUR 3,986 one set), pack build plan + RFQ CAN-RFQ-003 (`hardware/production/packs/`, `rfq/battery-pack/`, D109), fixtures ST-901–922 (`hardware/production/fixtures/`, deliverable 7, EUR 648). End-of-line test 42.5 min; labour 3.22 / 2.48 / 2.23 h; landed EUR 1,068 per head at 1,000 with component sets. Tests: firmware unit 35/35, check_all 40/40, node 47/47, backend 39 + 3 skipped, check-api 47/47. Open: Q88 (loaded sample check), Q89 (serial/label format). Next question **Q90**, next decision **D111**. Next prompt: `docs/prompts/phase-8-continue-6-prompt.md`.
