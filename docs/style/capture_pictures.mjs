@@ -1,6 +1,7 @@
 // Screenshots of project pages for the style guide (docs/style/img/).
 // Usage: node docs/style/capture_pictures.mjs   (Playwright + Chromium)
-import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
