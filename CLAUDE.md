@@ -114,3 +114,10 @@ Live claude.ai artifacts named in the docs (Docs, Sheets, viewers, guides, the w
 - **Working book Edition 2.**
 
 Tests: firmware unit 37/37, protocol 18/18, check_all 40/40, node 64/64, check-api 47/47, backend 66. Open for P1: LM4040B30 stock; bring-up menu 9 cannot hold 10/16 V; no RP2354A version line in the release console. Next question **Q99**, next decision **D122**. Next prompt: `docs/prompts/phase-8-continue-10-prompt.md`.
+
+**Update 7 Dec 2026, late night (ninth Claude Code session):** still nothing ordered, measured or quoted; ST-934 picture approved as drawn; 0.6.0 builds not installed yet. Done:
+- **Station hooks in the firmware:** bring-up menu item **H** holds the motor rail (RP2354A test 16, `rail_hold.c`); the release image prints `RP2354A firmware x.y.z (MOTR), link protocol n`; the ESP32 console is now UART0 (J5) + USB (the station on J5 saw nothing before). `boardtest.js`, `jigsim.js`, `jig_station.py` follow.
+- **P2 order plan and order guides** (deliverable 12): `tools/production/p2_order_plan.py` → `hardware/production/pilot/p2-order-plan.*` and `p2-order-guides.pdf`: 198 lines, 22 orders A–V, EUR 17,745 (EUR 8,597 ◆ P1). Spare P2 boards now get their chips (+EUR 49).
+- **Working book Edition 3** (518 pages).
+
+Tests: firmware unit 43/43, protocol 18/18, check_all 40/40, node 64/64, check-api 47/47, backend 64 + 3 skipped; workflow run 47931520392 green. Open for P1: LM4040B30 stock; KA3305P 1 mA steps; ST-930 frame plates not drawn. Next question **Q99**, next decision **D122**. Next prompt: `docs/prompts/phase-8-continue-11-prompt.md`.

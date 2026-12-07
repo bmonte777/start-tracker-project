@@ -183,9 +183,12 @@ export async function runBoardTest(link, opts = {}) {
       const l = await cmd('uart L');                                           // RP2354A image over its own SWD lines
       st.rp_by_menu = !!l.pass;
       add('bringup_menu', 'menu_L', l.pass ? 1 : 0, l.pass ? 'RP2354A loaded by the ESP32' : 'falls back to the Debug Probe (step 6)');
-      await cmd('uart 9 10'); await wait(300); add('bringup_menu', 'VMOT_10', await adc('VMOT'));
-      await cmd('uart 9 16'); await wait(300); add('bringup_menu', 'VMOT_16', await adc('VMOT'));
-      await cmd('uart 9 0');
+      // menu item H: the RP2354A holds the rail at one level (120 s at most) while ST-934 reads TP30
+      for (const v of [10, 16]) {
+        const h = await cmd(`uart H ${v}`); await wait(300);
+        add('bringup_menu', `VMOT_${v}`, await adc('VMOT'), (h.lines || []).slice(-1)[0] || '');
+      }
+      await cmd('uart H 0');
     },
     async rp_fallback() {
       if (st.rp_by_menu) { st.path = 'menu'; add('rp_fallback', 'written', 1, 'by the bring-up menu (L)'); return; }
@@ -292,7 +295,7 @@ export async function runBoardTest(link, opts = {}) {
   } catch (e) {
     st.state = aborted ? 'aborted' : 'failed'; st.reason = e.message; emit(); return st;
   }
-  const safeOff = async () => { for (const l of ['uart 9 0', 'relay 1 0', 'relay 2 0', 'relay 3 0', 'psu off']) { try { await link.cmd(l); } catch (e) { /* */ } } };
+  const safeOff = async () => { for (const l of ['uart H 0', 'relay 1 0', 'relay 2 0', 'relay 3 0', 'psu off']) { try { await link.cmd(l); } catch (e) { /* */ } } };
   for (let i = 0; i < steps.length; i++) {
     const k = steps[i];
     st.step = k; st.step_no = i + 1; emit();

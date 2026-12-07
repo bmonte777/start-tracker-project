@@ -117,16 +117,19 @@ class FakeConsole(FakePort):
         super().__init__(name)
         self.fail_key, self.boot = fail_key, boot or ["I (312) app_init: App version:      0.6.0",
                                                       "I (1200) ota: RP2354A silent: rewriting its last good image",
-                                                      "I (5200) link: RP2354A motion 0.6.0 answered"]
+                                                      "I (5200) ota: RP2354A firmware 0.6.0 (MOTR), link protocol 1"]
         self.asked = None
 
     def answer(self, data):
         k = data.decode()
-        if k == "9":
-            self.rx += b"C1  motor rail 10 V / 16 V\r\nvolts? 10 or 16 \r\n"
-            self.asked = "9"
-        elif self.asked == "9" and k.endswith("\r"):
-            self.rx += f"motor rail {k.strip()} V\r\nPASS  rail in range\r\n".encode()
+        if k == "H":                                           # bring-up menu item H as in st_sys/bringup.cpp
+            self.rx += b"--- C1  hold motor rail 0/10/16 V (station) ---\r\nvolts? 0 = off, 10 or 16 (held 120 s, or until 0)  [Enter = 0]\r\n"
+            self.asked = "H"
+        elif self.asked == "H" and k.endswith("\r"):
+            v = k.strip()
+            ok = v in ("0", "10", "16")
+            self.rx += (f"{v}\r\nPASS  motor rail held at {v} V: VMOT {v}.04 V; off after 120 s or on 0\r\n" if ok
+                        else f"{v}\r\nFAIL  rail hold: volts must be 0, 10 or 16 (got {v})\r\n").encode()
             self.asked = None
         elif k in "128L":
             v = "FAIL" if k == self.fail_key else "PASS"
@@ -273,8 +276,9 @@ def test_bringup_menu_keys_read_pass_and_fail(station):
     st, _, _ = station(console=FakeConsole("COM5", fail_key="2"))
     assert st.cmd("uart 1") == {"pass": True, "lines": ["running 1", "noise line", "PASS  item 1"]}
     assert st.cmd("uart 2")["pass"] is False
-    r = st.cmd("uart 9 10")
-    assert r["pass"] is True and r["lines"][-1].startswith("PASS")
+    r = st.cmd("uart H 10")
+    assert r["pass"] is True and r["lines"][-1].startswith("PASS  motor rail held at 10 V")
+    assert st.cmd("uart H 12")["pass"] is False
 
 
 def test_versions_from_the_start_up_log_and_flash_rp_through_the_esp(station):
@@ -285,6 +289,18 @@ def test_versions_from_the_start_up_log_and_flash_rp_through_the_esp(station):
     st2, _, _ = station(console=FakeConsole("COM5", boot=["I (300) app_init: App version: 0.6.0", "E (9000) ota: new RP2354A image failed: restoring"]))
     r = st2.cmd("flash rp esp release")
     assert r["ok"] is False and "failed" in r["note"]
+
+
+def test_rp_version_only_from_the_version_line(station):
+    # the old loose pattern would take a number from any line that names the RP2354A; the release image prints one line
+    boot = ["I (300) app_init: App version: 0.6.0", "W (3300) ota: RP2354A silent: rewriting its last good image",
+            "I (3400) wifi: 1.2.3 driver", "E (6400) ota: RP2354A firmware check failed: no answer on the link"]
+    st, _, _ = station(console=FakeConsole("COM5", boot=boot))
+    v = st.cmd("uart v")
+    assert v["esp"] == "0.6.0" and v["rp"] == ""
+    r = st.cmd("flash rp esp release")
+    assert r["ok"] is False and "check failed" in r["note"]
+    assert js.RE_RP_VER.search("I (5200) ota: RP2354A firmware 0.1.0 (MOTR), link protocol 1").group(1) == "0.1.0"
 
 
 def test_bridge_jig_command_uses_the_station(tmp_path, monkeypatch):

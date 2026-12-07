@@ -8,5 +8,5 @@ foreach(f rp_bringup.bin rp_motion.bin rp_flashstub.bin)
 endforeach()
 idf_component_register(SRCS "bringup.cpp" "swd.cpp"
                        INCLUDE_DIRS "include"
-                       REQUIRES st_hal st_common esp_driver_usb_serial_jtag esp_driver_gpio esp_partition esp_app_format esp_timer
+                       REQUIRES st_hal st_common esp_driver_usb_serial_jtag esp_driver_uart esp_driver_gpio esp_partition esp_app_format esp_timer
                        EMBED_FILES "${EMBED}/rp_bringup.bin" "${EMBED}/rp_motion.bin" "${EMBED}/rp_flashstub.bin")

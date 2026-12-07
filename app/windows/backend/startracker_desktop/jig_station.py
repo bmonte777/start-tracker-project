@@ -48,10 +48,13 @@ JIG_COMMANDS = {"id", "mux", "adc", "ishunt", "relay", "vload", "spi", "smb", "p
 PICO_VID = 0x2E8A
 CP210X = (0x10C4, 0xEA60)
 
-# What the ESP32-S3 prints. Release image: ESP-IDF prints "App version: x" at boot. The RP2354A version line and the
-# bring-up menu's "hold the motor rail" form are to be confirmed at the P1 bring-up (hardware/production/PROGRESS.md).
+# What the ESP32-S3 prints on its console (UART0 on J5 and USB port A). Release image: ESP-IDF prints
+# "App version: x" at boot; after the RP2354A check, st_app/ota.cpp prints the one line
+# "RP2354A firmware 0.1.0 (MOTR), link protocol 1" (st_link_version_line), or "RP2354A firmware check failed: ...".
+# Bring-up image: menu item 7 prints the same line; menu item H holds the motor rail ("uart H 10|16|0").
+# firmware/tests/unit/test_bringup.cpp reads RE_RP_VER from this file and checks it against the firmware's line.
 RE_ESP_VER = re.compile(r"(?:App version:\s*|ESP32-S3 image\s+)(\S+)")
-RE_RP_VER = re.compile(r"RP2354A\D{0,40}?(\d+\.\d+\.\d+[\w.+-]*)")
+RE_RP_VER = re.compile(r"RP2354A firmware\s+(\d+\.\d+\.\d+[\w.+-]*)")
 RE_VERDICT = re.compile(r"\b(PASS|FAIL)\b")
 
 
@@ -352,8 +355,8 @@ class Station:
                 # silent or older (st_app/ota.cpp). Reset the ESP32 and read its start-up log.
                 lines = self._boot_log(float(to["boot"]), lambda t: bool(RE_RP_VER.search(t)) or "failed" in t.lower())
                 bad = [l for l in lines if "failed" in l.lower() or "damaged" in l.lower()]
-                ok = not bad and any("RP2354A" in l for l in lines)
-                return {"ok": ok, "verified": ok, "image": name, **({} if ok else {"note": (bad or ["no RP2354A line in the start-up log"])[-1]})}
+                ok = not bad and bool(RE_RP_VER.search("\n".join(lines)))
+                return {"ok": ok, "verified": ok, "image": name, **({} if ok else {"note": (bad or ["no RP2354A version line in the start-up log"])[-1]})}
         return {"err": "flash esp <image> | flash rp swd|usb|esp <image>"}
 
     # -- the ESP32-S3 console on J5

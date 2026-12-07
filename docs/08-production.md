@@ -35,6 +35,8 @@ No prices have been quoted to us yet. Every price below is either a list price w
 
 **7 Dec 2026 (ninth instalment).** Still nothing ordered, measured or quoted. You approved Q95–Q96 and Q98 (D119–D121; D119 adds the TZe-231 board-label tape to the equipment list as line E26). Done: the **ST-934 jig interface board** rev A, designed, routed and checked (four layers, ERC clean, DRC 0 errors / 0 unconnected, power paths ≥ 0.8 mm), with fab files for JLCPCB; its **Pico 2 firmware** (`firmware/jig/`, tested on the host); and the **Windows station driver** behind the Board test page (`jig_station.py`: ST-934, the Korad KA3305P, esptool, OpenOCD and picotool), tested against fake serial ports. ST-934 is priced from its own BOM: EUR 110 for two assembled boards, so the jigs come to **EUR 1,235** and the P2 pilot to about **EUR 17,700**. Landed cost: **EUR 1,472 / 1,229 / 1,105** (EUR 1 more at 100 heads). Nothing has run on real hardware. No new question.
 
+**7 Dec 2026 (tenth instalment, ninth Claude Code session).** Still nothing ordered, measured or quoted; ST-934 rev A approved as drawn. Done: the two firmware gaps of the board-test station closed (bring-up menu item **H** holds the motor rail at 0/10/16 V; the release image prints the line `RP2354A firmware x.y.z (MOTR), link protocol n`), and a third one found and fixed: the ESP32 console was on USB port A only, so the station's adapter on J5 would have seen nothing. The console is now UART0 (J5) with USB as a second output. **Deliverable 12, next part:** the **P2 order plan** (198 lines, 22 supplier orders, EUR 17,745 before VAT, EUR 8,597 of it ◆ P1) and the **order guides** per supplier (PDF, 27 pages). The spare boards of P2 now get their chips (+EUR 49). Landed cost unchanged. Firmware unit tests 43/43. No new question.
+
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
 Bruno approved all six recommendations on 24 Nov ("Q67-Q72 - Approved recommendations"). They are D87–D92 in `docs/02-decisions-log.md` and the Project's `claude/02-decisions-log.md`.
@@ -442,9 +444,21 @@ The figures:
 **Open points for P1:**
 
 - The LM4040B30 reference had only 10 in stock at LCSC on 7 Dec. LM4040QEEM3-3.0 (C2870540) is the alternative.
-- The bring-up firmware's menu item 9 cannot hold the 10 V and 16 V motor rails for the station script.
-- The release image prints no RP2354A version line on the console, so the script cannot check the RP2354A image yet.
+- ~~The bring-up firmware's menu item 9 cannot hold the 10 V and 16 V motor rails~~: closed in the tenth instalment (menu item H).
+- ~~The release image prints no RP2354A version line~~: closed in the tenth instalment (`RP2354A firmware x.y.z …`; console on J5 as well).
 - The KA3305P reads current in 1 mA steps, so the cell-simulator current is recorded only, not judged.
+
+## Board-test station firmware hooks and the P2 order plan (7 Dec 2026, tenth instalment)
+
+**Station hooks in the firmware.** Two gaps left by the ST-934 work are closed, and a third found on the way:
+
+- **Rail hold.** Bring-up menu item **H** asks for 0, 10 or 16 V and the RP2354A holds the motor rail there (test 16, `RT_RAIL_HOLD`, logic in `firmware/rp2354a/motion/rail_hold.c`). The station sends `uart H 10`, reads VMOT at TP30 through ST-934, then `uart H 16`, then `uart H 0`. The hold drops by itself after 120 s, on 0, on abort, or when another RP2354A test starts, so a forgotten hold never leaves the rail up. Item 9 (the C1 bench test) is unchanged.
+- **RP2354A version line.** After its start-up check of the RP2354A, the release image prints one line, `RP2354A firmware 0.1.0 (MOTR), link protocol 1`, or `RP2354A firmware check failed: no answer on the link`. The station reads the version from that line only; the old pattern could have taken a number from any line naming the RP2354A.
+- **Console on J5.** The ESP32-S3 console was on the USB-serial/JTAG of port A only, but the station talks to the board through its USB-serial adapter on the J5 pads (UART0). So neither the bring-up menu nor the start-up log would have reached the station. The console is now UART0, with the USB-serial/JTAG as a second output, and the menu reads keys from both. The USB pins stay with the USB-serial/JTAG (D69), so the web flasher still works.
+
+Tests: firmware unit 43/43 (+6: hold levels, limits and timer; menu and RP2354A agree on test 16; the version line matched with the station's own pattern read from `jig_station.py`; console settings), station script node 15/15 (+1), Windows backend 64 passed + 3 skipped (+1). The "Firmware and apps" workflow built the RP2354A and ESP32-S3 images with the changes (run 47931520392). None of it has run on a board.
+
+**P2 order plan and order guides (deliverable 12, next part).** `hardware/production/pilot/p2-order-plan.csv` / `.xlsx` and `p2-order-guides.pdf`, written by `tools/production/p2_order_plan.py`. 198 lines in 22 supplier orders A–V in four waves, EUR 17,745 before VAT (checked against the pilot budget). EUR 8,597 (48 %) rests on a P1 result and is marked ◆ P1 with the reason: reducer sets and bearings, the 60T pulley, the machined and MJF product parts (deliverable 2 drawings, real prices from the P1 invoices), the three production boards, and fixtures ST-901/902. The guides give, for each order, why and when, the repo files to download, the point-and-click steps (JLCPCB parts and boards with every option, JLCCNC, JLC3DP, the set maker's confirmation text, the nozzle inquiry, the shops), the lines, and what to check before paying. Writing it found that the spare mainboard and cartridge board had no chips in the quantities (+EUR 49, fixed and self-tested).
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -543,7 +557,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
-| 12 P2 pilot plan | Draft rev B (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget about EUR 17,700 (EUR 17,696 with ST-934 priced) | P1 report (everything marked ◆ P1); then the order plan and order guides per supplier |
+| 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,745; **order plan** (198 lines, 22 orders A–V) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
 | 13 Phase 8 report | This doc, ninth instalment | All of the above |
 
 **For you, in this order:**

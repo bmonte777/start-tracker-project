@@ -13,10 +13,6 @@
 #include "motion.h"
 #include "rp_app.h"
 
-#define FW_MAJOR 0
-#define FW_MINOR 1
-#define FW_PATCH 0
-
 /* ---------------------------------------------------------------- core 0 -> core 1 message queue */
 #define MQ 16
 typedef struct { uint8_t type; uint8_t len; uint8_t pl[ST_LINK_MAX_PAYLOAD]; } msg_t;

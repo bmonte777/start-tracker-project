@@ -202,8 +202,8 @@
     2106.36
    ],
    "Electronics (ST-5xx)": [
-    495.6,
-    668.59
+    536.31,
+    717.45
    ],
    "Battery pack (ST-6xx)": [
     317.31,
@@ -218,16 +218,16 @@
     491.58
    ]
   },
-  "parts_floor": 7874.7,
-  "parts_est": 10700.92,
-  "per_head_floor": 1312.45,
-  "per_head_est": 1783.49,
+  "parts_floor": 7915.41,
+  "parts_est": 10749.78,
+  "per_head_floor": 1319.23,
+  "per_head_est": 1791.63,
   "one_off": 5962.94,
   "tests": 218.64,
   "test_kit": 813.32,
   "test_kit_bought_at_p1": 482.66,
-  "total_floor": 14869.6,
-  "total_est": 17695.82
+  "total_floor": 14910.31,
+  "total_est": 17744.68
  },
  "schedule": [
   {

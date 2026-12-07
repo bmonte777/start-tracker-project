@@ -1,5 +1,6 @@
 /* Star Tracker — link framing: CRC-16/CCITT-FALSE + COBS. Shared by both processors and the simulator. */
 #include "st_link.h"
+#include <stdio.h>
 #include <string.h>
 
 uint16_t st_crc16(const uint8_t *p, size_t n, uint16_t crc)
@@ -117,4 +118,13 @@ void st_link_rx_feed(st_link_rx_t *rx, const uint8_t *data, size_t n)
         if (rx->cb)
             rx->cb(rx->ctx, raw[0], seq, raw + 2, m - 4);
     }
+}
+
+int st_link_version_line(const st_hello_t *h, char *buf, size_t n)
+{
+    if (!h) return snprintf(buf, n, "RP2354A firmware check failed: no answer on the link");
+    char role[5] = {0};
+    for (int i = 0; i < 4; i++) role[i] = (h->role[i] >= 32 && h->role[i] < 127) ? h->role[i] : '?';
+    return snprintf(buf, n, "RP2354A firmware %u.%u.%u (%s), link protocol %u", h->fw_major, h->fw_minor, h->fw_patch, role,
+                    h->proto);
 }

@@ -1,6 +1,6 @@
 # Canopus working book
 
-`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 2 is dated 7 Dec 2026 (Edition 1 the same day, before the ST-934 board). It is 490 pages in the "Turned" style (D118); D121 keeps its scope and format.
+`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 3 is dated 7 Dec 2026 (Editions 1 and 2 the same day; Edition 3 adds the P2 order plan and order guides, the tenth instalment of Phase 8 and the firmware changes for the board-test station). It is 518 pages in the "Turned" style (D118); D121 keeps its scope and format.
 
 ## What is in it
 
@@ -14,7 +14,7 @@
 | 5 Firmware | Phase 5 document; ST-934 jig interface firmware |
 | 6 Apps | Phase 6 document |
 | 7 Prototype and bench | Phase 7 document, measurement procedures M1–M9, P0 build guide, P0 bring-up companion |
-| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings; ST-315 rev D; packaging, foam layers, packaging prints; P2 pilot plan; RFQs CAN-RFQ-001 to 004 |
+| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings; ST-315 rev D; packaging, foam layers, packaging prints; P2 pilot plan with its order plan and order guides; RFQs CAN-RFQ-001 to 004 |
 | 9 User guide | The operating chapters |
 | Appendices | Master parts list, production parts list, P0/P1 order plan, style guide Edition 2, index of part numbers |
 

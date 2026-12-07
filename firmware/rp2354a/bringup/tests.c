@@ -14,6 +14,7 @@
 #include "pico/stdlib.h"
 #include "hw.h"
 #include "motion.h"
+#include "rail_hold.h"
 #include "rp_app.h"
 
 #if RP_IS_BRINGUP
@@ -46,6 +47,13 @@ typedef struct {
 } tstate_t;
 static float rawbuf[1000];
 static tstate_t T;
+static rail_hold_t H;                 /* the station's rail hold (RT_RAIL_HOLD); outlives the test that set it */
+
+static void drop_hold(void)
+{
+    if (H.level) hw_rail_set(RAIL_OFF);
+    rail_hold_clear(&H);
+}
 
 static void say(const char *fmt, ...)
 {
@@ -132,10 +140,12 @@ void rp_test_request(const uint8_t *pl, size_t len)
     if (len < sizeof(st_test_t)) return;
     const st_test_t *q = (const st_test_t *)pl;
     if (q->test == RT_ABORT) {
+        drop_hold();
         if (T.active) { stop_axis(T.axis); finish(false, "aborted"); }
         return;
     }
     if (T.active) { say("busy with test %d", T.test); return; }
+    if (q->test != RT_RAIL_HOLD) drop_hold();           /* any other test takes the rail over */
     memset(&T, 0, sizeof T);
     T.active = true;
     T.test = q->test;
@@ -149,19 +159,24 @@ void rp_test_request(const uint8_t *pl, size_t len)
 }
 
 bool rp_test_active(void) { return T.active; }
-bool rp_test_owns_rail(void) { return T.active && T.owns_rail; }
+bool rp_test_owns_rail(void) { return (T.active && T.owns_rail) || H.level != 0; }
 
 static const char *AX[3] = {"azimuth", "altitude", "roll"};
 
 void rp_test_poll(void)
 {
-    if (!T.active) return;
     uint64_t now = time_us_64();
+    if (rail_hold_expired(&H, now)) {                   /* a forgotten hold never leaves the rail on */
+        drop_hold();
+        st_test_result_t r = {RT_RAIL_HOLD, 0, 0, 0, "motor rail hold ran out: rail off"};
+        hw_link_send(ST_MSG_TEST_RESULT, &r, sizeof r);
+    }
+    if (!T.active) return;
     if (now < T.tnext) return;
 
     switch (T.test) {
     case RT_INFO:
-        say("RP2354A bring-up image %d.%d.%d, link protocol %d", 0, 1, 0, ST_LINK_VERSION);
+        say("RP2354A bring-up image %d.%d.%d, link protocol %d", FW_MAJOR, FW_MINOR, FW_PATCH, ST_LINK_VERSION);
         say("PPS edges seen: %lu, crystal error %.1f ppm", (unsigned long)hw_time_pps_count(), hw_time_ppm());
         finish(true, "info");
         break;
@@ -666,6 +681,29 @@ void rp_test_poll(void)
             }
         } else {
             T.phase = 3;
+        }
+        break;
+    }
+
+    case RT_RAIL_HOLD: {                                /* board-test station, ST-931 step 5: set the level and keep it */
+        uint8_t lvl;
+        uint32_t secs;
+        char why[160];
+        if (!rail_hold_parse(T.arg2, T.arg, &lvl, &secs)) { finish(false, "rail hold: volts must be 0, 10 or 16 (got %ld)", (long)T.arg2); break; }
+        if (T.phase == 0) {
+            if (lvl == 0) { drop_hold(); hw_rail_set(RAIL_OFF); }
+            else if (!hw_rail_set((rail_level_t)lvl)) {
+                drop_hold();
+                finish(false, "motor rail did not come up (VMOT %.2f V)", hw_vmot());
+                break;
+            }
+            rail_hold_start(&H, lvl, secs, now);       /* owns the rail from here, so the motion core leaves it alone */
+            T.phase = 1; T.tnext = now + 100000;        /* 100 ms to settle, as in RT_RAIL */
+        } else {
+            bool ok = rail_hold_check(lvl, hw_vmot(), secs, why, sizeof why);
+            if (!ok) drop_hold();
+            T.owns_rail = false;                        /* finish() must not switch the held rail off */
+            finish(ok, "%s", why);
         }
         break;
     }

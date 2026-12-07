@@ -22,6 +22,7 @@ set(FW ${CMAKE_CURRENT_LIST_DIR}/..)
 add_library(stcore STATIC
   ${FW}/common/src/st_link.c
   ${FW}/rp2354a/motion/motion.c
+  ${FW}/rp2354a/motion/rail_hold.c
   ${FW}/esp32s3/components/st_core/astro.cpp
   ${FW}/esp32s3/components/st_core/mount.cpp
   ${FW}/esp32s3/components/st_core/head.cpp
