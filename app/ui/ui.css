@@ -4,7 +4,7 @@
  * tools/style/turned.py). Flat solid surfaces: page ground --bg, cards --panel with a 1 px --line edge,
  * 12 px cards, 8 px tiles and fields, pill buttons. No glass, gradients, glows or scene.
  * Violet (--accent) only for the primary action, the active screen and the one value that matters.
- * Night (default) is the gunmetal layout; Red is the red-on-black token set under a dim-red multiply veil (theme.js, D7).
+ * Night (default) is the gunmetal layout; Red is that same layout under a dim-red #B80000 multiply veil (theme.js, D7).
  * Every class name here is used by app.js and screens/*.js: restyle freely, rename nothing.
  */
 :root{
@@ -13,10 +13,14 @@
   --on-well:#ECEDEE; --well-mut:#989DA3; --well-line:#3D4248; --well-accent:#A994E6; --well-ok:#6CCB93; --well-warn:#E2A54E;
   --shadow-pop:0 6px 18px rgba(0,0,0,.16);
 }
+/* Red (D7): the Night layout under the dim-red veil (theme.js). The veil keeps only about 70 % of the red channel, so the
+   faint greys are lifted here to stay readable: muted text, placeholders, disabled controls, chart and sky-map lines. */
 html[data-theme=red]{
-  --on-well:#FF3B30; --well-mut:#FF3B30; --well-line:#5A120D; --well-accent:#FF3B30; --well-ok:#FF3B30; --well-warn:#FF3B30;
-  --shadow-pop:none;
+  --muted:#C9CDD1; --faint:#BEC2C6; --line:#555B62; --titanium:#A8ADB3;
+  --well-mut:#C9CDD1; --well-line:#6A7077;
 }
+html[data-theme=red] button:disabled{opacity:.7}
+::placeholder{color:var(--faint);opacity:1}
 
 *{box-sizing:border-box}
 html,body{margin:0}

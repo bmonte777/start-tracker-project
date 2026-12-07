@@ -4,6 +4,9 @@
 // Logic: app/shared/boxlabel.js (tested in tests/boardtest.test.mjs).
 import { $, esc, pageHead, prefs, toast } from '../app.js';
 import { BOX, boxLabelData, boxLabelHtml, boxLabelPdf, isoDate } from '../../shared/boxlabel.js';
+import { loadPdfFonts } from '../../shared/pdfmini.js';
+
+const FONTS = new URL('fonts/', location.href).href;   // Turned fonts for the label page and the PDF (D118)
 import { nextSerial, validSerial } from '../../shared/factory.js';
 import { qrSvg } from '../../shared/qr.js';
 
@@ -18,6 +21,7 @@ function printHtml(html) {
 }
 
 export async function render(root) {
+  loadPdfFonts('fonts/');
   const last = prefs.get('box-last-serial', '');
   root.innerHTML = pageHead('Station S6', 'Box label',
     'The label for the shipping box: head serial and QR code, the pack fitted inside the head, packing date, contents, weight and box size.') + `
@@ -40,7 +44,7 @@ export async function render(root) {
     const s = $('#serial', root).value.trim().toUpperCase();
     if (!validSerial(s)) { $('#prev', root).innerHTML = ''; $('#msg', root).textContent = 'Serial: CAN-<batch>-<4 digits>'; return null; }
     const d = read();
-    const html = boxLabelHtml(d, qrSvg);
+    const html = boxLabelHtml(d, qrSvg, FONTS);
     $('#prev', root).innerHTML = `<iframe title="Label preview" style="width:100mm;height:150mm;border:0;transform:scale(.62);transform-origin:0 0;margin-bottom:-57mm"></iframe>`;
     const f = $('#prev iframe', root);
     f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
@@ -52,7 +56,7 @@ export async function render(root) {
   $('#print', root).onclick = () => {
     const d = preview();
     if (!d) { toast('Scan the head serial first', 'bad'); return; }
-    printHtml(boxLabelHtml(d, qrSvg));
+    printHtml(boxLabelHtml(d, qrSvg, FONTS));
     toast(`Label for ${d.serial}`);
     done(d);
   };

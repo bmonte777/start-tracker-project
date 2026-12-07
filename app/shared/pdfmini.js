@@ -108,6 +108,10 @@ export function textWidth(s, size, bold = false, mono = false) {
   return (w / 1000) * size * (bold && !mono ? 1.06 : 1) / MM;
 }
 
+/** "Turned" print colours (D118, tools/style/turned.py, Day): pages print light. */
+export const TURNED = { ink: '#23262A', muted: '#53585E', faint: '#5F6469', line: '#BEC2C6', panel: '#F3F3F1', ground: '#E3E4E2',
+  titanium: '#8D939A', accent: '#5B3F9E', accentSoft: '#E9E4F4', ok: '#266B42', okSoft: '#E2EFE6', warn: '#8A4E00', bad: '#B42318', badSoft: '#F7E1DE' };
+
 const num = (v) => (Math.round(v * 100) / 100).toString();
 function rgb(c) {
   if (!c) return [0, 0, 0];
@@ -129,17 +133,32 @@ class Page {
     const xx = opt.align === 'right' ? x - w : opt.align === 'center' ? x - w / 2 : x;
     const bytes = winAnsi(s, k).map((c) => (c === 40 || c === 41 || c === 92 ? '\\' + String.fromCharCode(c) : c < 32 || c > 126 ? '\\' + c.toString(8).padStart(3, '0') : String.fromCharCode(c))).join('');
     const [r, g, b] = rgb(opt.color);
-    this.ops.push(`BT /${k} ${num(sz)} Tf ${tr ? `${num(tr)} Tc ` : ''}${num(r)} ${num(g)} ${num(b)} rg ${num(xx * MM)} ${num(this._y(y))} Td (${bytes}) Tj ET`);
+    // Tc (letter spacing) lives on after ET, so every text run sets it
+    this.ops.push(`BT /${k} ${num(sz)} Tf ${num(tr)} Tc ${num(r)} ${num(g)} ${num(b)} rg ${num(xx * MM)} ${num(this._y(y))} Td (${bytes}) Tj ET`);
     return w;
   }
+  /** Rectangle, top-left x, y. opt: fill, stroke, lw, r (corner radius, mm). */
   rect(x, y, w, h, opt = {}) {
-    const p = `${num(x * MM)} ${num(this._y(y + h))} ${num(w * MM)} ${num(h * MM)} re`;
+    let p = `${num(x * MM)} ${num(this._y(y + h))} ${num(w * MM)} ${num(h * MM)} re`;
+    if (opt.r) {
+      const r = Math.min(opt.r, w / 2, h / 2), k = 0.4477 * r, X = (v) => num(v * MM), Y = (v) => num(this._y(v));
+      p = `${X(x + r)} ${Y(y)} m ${X(x + w - r)} ${Y(y)} l ${X(x + w - k)} ${Y(y)} ${X(x + w)} ${Y(y + k)} ${X(x + w)} ${Y(y + r)} c ` +
+        `${X(x + w)} ${Y(y + h - r)} l ${X(x + w)} ${Y(y + h - k)} ${X(x + w - k)} ${Y(y + h)} ${X(x + w - r)} ${Y(y + h)} c ` +
+        `${X(x + r)} ${Y(y + h)} l ${X(x + k)} ${Y(y + h)} ${X(x)} ${Y(y + h - k)} ${X(x)} ${Y(y + h - r)} c ` +
+        `${X(x)} ${Y(y + r)} l ${X(x)} ${Y(y + k)} ${X(x + k)} ${Y(y)} ${X(x + r)} ${Y(y)} c h`;
+    }
     if (opt.fill) { const [r, g, b] = rgb(opt.fill); this.ops.push(`${num(r)} ${num(g)} ${num(b)} rg ${p} f`); }
     if (opt.stroke) { const [r, g, b] = rgb(opt.stroke); this.ops.push(`${num(opt.lw ?? 0.3)} w ${num(r)} ${num(g)} ${num(b)} RG ${p} S`); }
   }
   line(x1, y1, x2, y2, opt = {}) {
     const [r, g, b] = rgb(opt.color);
     this.ops.push(`${num(opt.lw ?? 0.3)} w ${num(r)} ${num(g)} ${num(b)} RG ${num(x1 * MM)} ${num(this._y(y1))} m ${num(x2 * MM)} ${num(this._y(y2))} l S`);
+  }
+  /** A closed polygon through [[x, y], …] (mm). opt: fill, stroke, lw. */
+  poly(pts, opt = {}) {
+    const p = pts.map(([x, y], i) => `${num(x * MM)} ${num(this._y(y))} ${i ? 'l' : 'm'}`).join(' ') + ' h';
+    if (opt.fill) { const [r, g, b] = rgb(opt.fill); this.ops.push(`${num(r)} ${num(g)} ${num(b)} rg ${p} f`); }
+    if (opt.stroke) { const [r, g, b] = rgb(opt.stroke); this.ops.push(`${num(opt.lw ?? 0.3)} w ${num(r)} ${num(g)} ${num(b)} RG ${p} S`); }
   }
   /** A filled circle (and/or outline), centre x, y, radius r (mm). opt: fill, stroke, lw. */
   circle(x, y, r, opt = {}) {
@@ -149,6 +168,12 @@ class Page {
       `${X(x + k)} ${Y(y + r)} ${X(x + r)} ${Y(y + k)} ${X(x + r)} ${Y(y)} c h`;
     if (opt.fill) { const [r1, g, b] = rgb(opt.fill); this.ops.push(`${num(r1)} ${num(g)} ${num(b)} rg ${p} f`); }
     if (opt.stroke) { const [r1, g, b] = rgb(opt.stroke); this.ops.push(`${num(opt.lw ?? 0.3)} w ${num(r1)} ${num(g)} ${num(b)} RG ${p} S`); }
+  }
+  /** Lathe-ring glyph (the one Turned ornament) centred at x, y, outer radius r mm; violet boss unless boss is false. */
+  rings(x, y, r, opt = {}) {
+    const col = opt.color || TURNED.ink, n = opt.n || 3;
+    for (let i = 0; i < n; i++) this.circle(x, y, r * (1 - i / (n + 0.6)), { stroke: col, lw: opt.lw ?? 0.35 });
+    if (opt.boss !== false) this.circle(x, y, r * 0.3, { fill: opt.boss || TURNED.accent });
   }
   /** A QR code from qr.js, `cell` mm per module, top-left at x, y (no quiet zone drawn). */
   qr(x, y, q, cell) {
