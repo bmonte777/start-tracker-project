@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-7 Dec 2026 · Bruno · Sixth instalment (D108–D110 applied: station app, PEC run-in, equipment and pack RFQs, pack build plan, fixtures ST-9xx)
+7 Dec 2026 · Bruno · Ninth instalment (D119–D121 applied; ST-934 jig interface board, its firmware and the station driver)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -32,6 +32,8 @@ No prices have been quoted to us yet. Every price below is either a list price w
 **7 Dec 2026 (seventh instalment).** Still nothing ordered, measured or quoted. You approved Q88–Q89 (D111, D112). Done: the **loaded sample check** in the factory test and the station app; **deliverable 4, the rest**: pogo-pin board test and programming jigs ST-930 to ST-934 for all three boards, generated from the KiCad files (EUR 1,169, replacing the USD 3,000 estimate); **deliverable 10**: box, foam insert, box artwork, quick-start card and box label (EUR 35–59 per head, foam an upper estimate); **deliverable 12, draft**: the P2 pilot plan (six heads, gates G0–G2, about EUR 16,600). Labour 3.27 / 2.52 / 2.27 h per head; landed cost **EUR 1,471 / 1,229 / 1,105** at 100 / 500 / 1,000 heads with component sets. Five questions, Q90–Q94, are carried on as "pending approval" (section "Loaded sample check, board jigs, packaging and the P2 pilot").
 
 **7 Dec 2026 (eighth instalment).** Still nothing ordered, measured or quoted. You approved Q90–Q94 (D113–D117). Done: the station app's **Board test** page (S1), which runs the jig script on a simulated station until ST-934 exists, and its **Box label** page (S6); the foam **RFQ CAN-RFQ-004** to Epoli, Polyformes and GWP Protective; the **P2 test kit** priced (EUR 813 at G0, plus EUR 483 of T10/T11 gear moved to the P1 order); the P2 pilot plan at rev B (about **EUR 17,600** before VAT). Landed cost unchanged: **EUR 1,471 / 1,229 / 1,105**. Two new questions, Q95 and Q96 (section "Board test page, box label, foam RFQ and the P2 test kit").
+
+**7 Dec 2026 (ninth instalment).** Still nothing ordered, measured or quoted. You approved Q95–Q96 and Q98 (D119–D121; D119 adds the TZe-231 board-label tape to the equipment list as line E26). Done: the **ST-934 jig interface board** rev A, designed, routed and checked (four layers, ERC clean, DRC 0 errors / 0 unconnected, power paths ≥ 0.8 mm), with fab files for JLCPCB; its **Pico 2 firmware** (`firmware/jig/`, tested on the host); and the **Windows station driver** behind the Board test page (`jig_station.py`: ST-934, the Korad KA3305P, esptool, OpenOCD and picotool), tested against fake serial ports. ST-934 is priced from its own BOM: EUR 110 for two assembled boards, so the jigs come to **EUR 1,235** and the P2 pilot to about **EUR 17,700**. Landed cost: **EUR 1,472 / 1,229 / 1,105** (EUR 1 more at 100 heads). Nothing has run on real hardware. No new question.
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -406,6 +408,40 @@ Price: EUR 648. The MJF parts are priced by weight; the CNC parts are estimates 
 | Q95 | Board serial numbers | **Use the JLCPCB 2D code on the board where the order has one; otherwise the station prints a 24 × 12 mm label `ST501-<batch>-<nnnn>` (ST520-, ST602-), batch as the head's (D112)**, on TZe-231 tape in the S5 label printer; the board serial goes into the head's report when the board is fitted | Every board report needs a key that the head record can point to; the station label covers boards ordered without a code | None |
 | Q96 | T10/T11 test gear | **Buy the fan, anemometer, heated-box parts and thermocouple logger with the P1 order (wave 3, EUR 483), and reuse them in P2** | P1 runs T10 and T11 first and the P1 plan had nothing for them | None |
 
+## ST-934 jig interface board, firmware and station driver (deliverable 4; 7 Dec 2026)
+
+![ST-934 rev A, routed: front and back](img/08-st934-board.png)
+
+**Board** (`hardware/electronics/jig-interface/`, fab files in `hardware/electronics/fab/st-934/`). It is the board-test station's link to the test plates ST-931–933 (D113). A Raspberry Pi Pico 2 H plugs into two sockets, and its USB port goes to the station PC. The board carries:
+- two 16-way analogue multiplexers into one buffered ADC input: the plate's 16 lines A0–A15 and the board's own supply nodes, all through 100 k / 10 k dividers (1:11, 33 V full scale), ground channels for the offset check, and a plate-ID resistor that tells ST-931, ST-932 and ST-933 apart;
+- a 3.0 V reference;
+- a 0.1 Ω shunt with an INA181A1 (1.5 A full scale);
+- three relays: BOOTSEL to ground, a wake pulse on the pack terminals, and a 10 Ω load;
+- SPI, SMBus and PWM-in lines to the plate;
+- a 2 × 20 IDC header to the plate and a terminal block for the Korad supply.
+
+The figures:
+- 100 × 90 mm, four layers: inner ground and 3.3 V planes. Two layers left ground islands that could not be joined.
+- 126 parts, 114 of them placed by JLCPCB; BOM 22 lines, all with LCSC numbers.
+- ERC clean; DRC 0 errors and 0 unconnected. Ten warnings remain: silkscreen overlaps and one ground-pour sliver at a corner.
+- The supply and load paths are at least 0.8 mm wide (1.0 mm on VIN and VDUT). By IPC-2221 an outer 35 µm track 0.8 mm wide carries 2.0 A at 10 °C rise, against 1.5 A full scale.
+
+**Firmware** (`firmware/jig/`, version 1.0.0, Pico SDK). One text line in, one JSON line out: `id`, `mux`, `adc`, `ishunt`, `relay`, `vload`, `spi`, `smb`, `pwm`, `pin`, `status`, `help`.
+- The wake and load relays drop by themselves after 5 s.
+- Everything switches off when the USB host goes away.
+- Host test: 90 checks of the command layer, plus 44 checks that every pin and scale matches the board generator.
+- The "Firmware and apps" workflow builds the UF2 file.
+
+**Station driver** (`app/windows/backend/startracker_desktop/jig_station.py`, behind `jigCommand`). It finds the ST-934, the Korad KA3305P and the USB-serial adapter by their USB IDs. It drives the KA3305P over its serial commands: the two channels in series for up to 10 V, read back with `VOUT`, `IOUT` and `STATUS?`. It flashes the ESP32-S3 with esptool and the RP2354A with OpenOCD (SWD) or picotool (USB), and reads versions from the boot log. Settings are in `station.json` and the ADC calibration in `station-cal.json` in the factory folder. 14 tests run against fake serial ports.
+
+**Cost.** `tools/production/st934_cost.py` prices the BOM at LCSC prices read on 7 Dec with JLCPCB's assembly fees: **EUR 110.26 for two boards** (one a spare). The four-layer bare board is an estimate until the JLCPCB quote. The Pico 2 H is bought separately (EUR 5.36). The station line of the jigs is EUR 358; all jigs come to EUR 1,235.
+
+**Open points for P1:**
+- The LM4040B30 reference had only 10 in stock at LCSC on 7 Dec. LM4040QEEM3-3.0 (C2870540) is the alternative.
+- The bring-up firmware's menu item 9 cannot hold the 10 V and 16 V motor rails for the station script.
+- The release image prints no RP2354A version line on the console, so the script cannot check the RP2354A image yet.
+- The KA3305P reads current in 1 mA steps, so the cell-simulator current is recorded only, not judged.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.
@@ -495,7 +531,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,169; D113); station app Board test page done on a simulated station | ST-934 in KiCad with its firmware and driver; JLCCNC/JLCPCB quotes for the jigs |
+| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003 and foam inserts CAN-RFQ-004 written and ready to send | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
@@ -504,7 +540,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Draft rev B (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget about EUR 17,700 (EUR 17,696 with ST-934 priced) | P1 report (everything marked ◆ P1); then the order plan and order guides per supplier |
-| 13 Phase 8 report | This doc, eighth instalment | All of the above |
+| 13 Phase 8 report | This doc, ninth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -518,11 +554,13 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q88–Q89 (approved 7 Dec, D111–D112).
 - [x] Answer Q90–Q94 (approved 7 Dec, D113–D117).
 - [x] Answer Q95–Q96 (board serials; T10/T11 test gear with the P1 order): approved 7 Dec 2026, D119–D120.
+- [x] Answer Q98 (working book as built): approved 7 Dec 2026, D121.
+- [ ] Look at the ST-934 board picture (section "ST-934 jig interface board") and say if anything should change before it is ordered with P1.
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
 
-**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night); ST-501 rev B fab files made and Q85–Q87 approved (7 Dec, D108–D110); next deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive. Sixth instalment (7 Dec): station app, PEC run-in, equipment RFQ CAN-RFQ-002, pack build plan and CAN-RFQ-003, fixtures ST-9xx (deliverable 7); next: `docs/prompts/phase-8-continue-6-prompt.md`. Seventh instalment (7 Dec): loaded sample check (D111), board jigs ST-930–934 (deliverable 4), packaging (deliverable 10), P2 pilot plan draft (deliverable 12); next: `docs/prompts/phase-8-continue-7-prompt.md`. Eighth instalment (7 Dec): D113–D117, Board test and Box label pages, foam RFQ CAN-RFQ-004, P2 test kit, pilot plan rev B; next: `docs/prompts/phase-8-continue-8-prompt.md`.
+**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night); ST-501 rev B fab files made and Q85–Q87 approved (7 Dec, D108–D110); next deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive. Sixth instalment (7 Dec): station app, PEC run-in, equipment RFQ CAN-RFQ-002, pack build plan and CAN-RFQ-003, fixtures ST-9xx (deliverable 7); next: `docs/prompts/phase-8-continue-6-prompt.md`. Seventh instalment (7 Dec): loaded sample check (D111), board jigs ST-930–934 (deliverable 4), packaging (deliverable 10), P2 pilot plan draft (deliverable 12); next: `docs/prompts/phase-8-continue-7-prompt.md`. Eighth instalment (7 Dec): D113–D117, Board test and Box label pages, foam RFQ CAN-RFQ-004, P2 test kit, pilot plan rev B; next: `docs/prompts/phase-8-continue-8-prompt.md`. Ninth instalment (7 Dec): D119–D121, ST-934 board, firmware and station driver; next: `docs/prompts/phase-8-continue-10-prompt.md`.
 
 ## Sources
 
