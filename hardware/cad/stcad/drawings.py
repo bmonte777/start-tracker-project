@@ -264,6 +264,18 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
         ax.annotate("", xy=(bx, by + 5), xytext=(bx, by), arrowprops=dict(arrowstyle="->", lw=0.3, color="tab:blue"))
         ax.text(bx + 5.4, by - 0.8, ax_l[0], fontsize=4.5, color="tab:blue")
         ax.text(bx - 1.0, by + 5.6, ax_l[1], fontsize=4.5, color="tab:blue")
+        # datum feature symbols (ISO 5459): filled triangle on the feature, leader, letter in a square
+        for dl, dv, dpos, dnorm, _txt in getattr(pd, "datums", []):
+            if dv != v:
+                continue
+            fx, fy, fz = (dpos[0] - d0[0], dpos[1] - d0[1], dpos[2] - d0[2])
+            if v == "front":
+                px, py = ox + (fx - bb.min.X) * s, oy + (fz - bb.min.Z) * s
+            elif v == "top":
+                px, py = ox + (fx - bb.min.X) * s, oy + (fy - bb.min.Y) * s
+            else:
+                px, py = ox + (bb.max.Y - fy) * s, oy + (fz - bb.min.Z) * s
+            _datum_symbol(ax, px, py, _paper_dir(v, dnorm), dl)
         # diameter callouts for bores/pins whose axis looks at the viewer
         look = {"front": "Y", "top": "Z", "left": "X"}[v]
         k = 0
@@ -295,7 +307,107 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
         ia.imshow(plt.imread(iso_png))
         ia.axis("off")
         ax.text(PANEL[0] + 2, PANEL[1] + 48.5, "ISOMETRIC (not to scale)", fontsize=5)
-    # projection symbol (first angle)
+    _title(ax, pd, SCALE_TXT.get(s, f"{s}"), f"{sheet_no} / {sheet_total}" if not pd.gdt else "1 / 2")
+    # panel: notes + feature table
+    _panel(ax, pd, d0)
+    fn = os.path.join(out_dir, f"{pd.pid}.pdf")
+    if pd.gdt:
+        from matplotlib.backends.backend_pdf import PdfPages
+        fig2 = _gdt_sheet(pd, SCALE_TXT.get(s, f"{s}"))
+        with PdfPages(fn) as pp:
+            pp.savefig(fig)
+            pp.savefig(fig2)
+        png2 = os.path.join(out_dir, "png", f"{pd.pid}-2.png")
+        os.makedirs(os.path.dirname(png2), exist_ok=True)
+        fig2.savefig(png2, dpi=110)
+        plt.close(fig2)
+    else:
+        fig.savefig(fn)
+    png = os.path.join(out_dir, "png", f"{pd.pid}.png")
+    os.makedirs(os.path.dirname(png), exist_ok=True)
+    fig.savefig(png, dpi=110)
+    plt.close(fig)
+    return fn, s
+
+
+def _paper_dir(view, norm):
+    """Unit direction on the paper of a part-frame normal ('X', '-Z' ...), or (0, 0) if it points at the viewer."""
+    sg = -1.0 if norm.startswith("-") else 1.0
+    a = norm.strip("-")
+    m = {"front": {"X": (1, 0), "Z": (0, 1), "Y": (0, 0)}, "top": {"X": (1, 0), "Y": (0, 1), "Z": (0, 0)},
+         "left": {"Y": (-1, 0), "Z": (0, 1), "X": (0, 0)}}[view][a]
+    return (sg * m[0], sg * m[1])
+
+
+def _datum_symbol(ax, px, py, d, letter):
+    """ISO 5459 datum feature symbol: filled triangle with its base on the feature at (px, py), leader along d, letter box."""
+    dx, dy = d
+    if dx == 0 and dy == 0:
+        return
+    nx, ny = -dy, dx
+    b, h, L, q = 1.3, 2.0, 5.0, 4.0
+    ax.add_patch(MPoly([(px + nx * b, py + ny * b), (px - nx * b, py - ny * b), (px + dx * h, py + dy * h)], closed=True,
+                       fc=INK, ec=INK, lw=0.3, zorder=5))
+    ex, ey = px + dx * (h + L), py + dy * (h + L)
+    ax.plot([px + dx * h, ex], [py + dy * h, ey], color=INK, lw=0.35, zorder=5)
+    cx, cy = ex + dx * q / 2, ey + dy * q / 2
+    ax.add_patch(Rectangle((cx - q / 2, cy - q / 2), q, q, fill=True, fc="white", ec=INK, lw=0.4, zorder=5))
+    ax.text(cx, cy - 0.05, letter, fontsize=6.2, ha="center", va="center", fontweight=600, zorder=6)
+
+
+def _gdt_sym(ax, kind, cx, cy, h=2.6):
+    """Geometric characteristic symbols of ISO 1101 drawn as lines (no font dependence)."""
+    k = dict(color=INK, lw=0.4)
+    r = h / 2
+    if kind == "flatness":
+        ax.add_patch(MPoly([(cx - r, cy - r * 0.45), (cx + r * 0.45, cy - r * 0.45), (cx + r, cy + r * 0.45),
+                            (cx - r * 0.45, cy + r * 0.45)], closed=True, fill=False, ec=INK, lw=0.4))
+    elif kind == "parallelism":
+        for o in (-0.35 * r, 0.35 * r):
+            ax.plot([cx + o - 0.35 * r, cx + o + 0.35 * r], [cy - r, cy + r], **k)
+    elif kind == "perpendicularity":
+        ax.plot([cx - r, cx + r], [cy - r, cy - r], **k)
+        ax.plot([cx, cx], [cy - r, cy + r], **k)
+    elif kind == "position":
+        ax.add_patch(MCircle((cx, cy), r * 0.62, fill=False, ec=INK, lw=0.4))
+        ax.plot([cx - r, cx + r], [cy, cy], **k)
+        ax.plot([cx, cx], [cy - r, cy + r], **k)
+    elif kind == "profile":
+        t = np.linspace(0, math.pi, 20)
+        ax.plot(cx + r * np.cos(t), cy - r * 0.45 + r * np.sin(t), **k)
+        ax.plot([cx - r, cx + r], [cy - r * 0.45, cy - r * 0.45], **k)
+    elif kind == "circularity":
+        ax.add_patch(MCircle((cx, cy), r * 0.8, fill=False, ec=INK, lw=0.4))
+    elif kind == "runout":
+        ax.annotate("", xy=(cx + r * 0.7, cy + r), xytext=(cx - r * 0.7, cy - r),
+                    arrowprops=dict(arrowstyle="-|>", lw=0.4, color=INK, mutation_scale=4))
+    else:
+        ax.text(cx, cy, kind[:2], fontsize=4.5, ha="center", va="center")
+
+
+def _gdt_frame(ax, x, y, g):
+    """One ISO 1101 tolerance frame at (x, y) = lower left; returns its width."""
+    hh = 4.0
+    cells = [("sym", 5.0)]
+    tol = ("Ø" if g.get("dia") else "") + f"{g['tol']}" + (" Ⓜ" if g.get("mod") == "M" else "")
+    cells.append(("tol", max(9.0, 1.45 * len(tol) + 3.0)))
+    for d in g.get("datums", []):
+        cells.append((d, 4.6))
+    cx = x
+    for name, w in cells:
+        ax.add_patch(Rectangle((cx, y), w, hh, fill=False, ec=INK, lw=0.4))
+        if name == "sym":
+            _gdt_sym(ax, g["sym"], cx + w / 2, y + hh / 2)
+        elif name == "tol":
+            ax.text(cx + w / 2, y + hh / 2 - 0.1, tol, fontsize=5.4, ha="center", va="center")
+        else:
+            ax.text(cx + w / 2, y + hh / 2 - 0.1, name, fontsize=5.4, ha="center", va="center", fontweight=600)
+        cx += w
+    return cx - x
+
+
+def _title(ax, pd, scale_txt, sheet_txt):
+    """Projection symbol, title block and wordmark (Turned)."""
     _first_angle_symbol(ax, TB[0] + 150, TB[1] + 6)
     # title block text
     m = P.MAT.get(pd.material, {})
@@ -314,8 +426,8 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
     rx = TB[0] + 128
     rev, rdate = P.PART_REV.get(pd.pid, (P.REV, P.DATE))
     revised = pd.pid in P.PART_REV            # revised after the set revision: the one violet mark on the sheet
-    for i, (lab, val) in enumerate([("Scale", SCALE_TXT.get(s, f"{s}")), ("Rev", rev), ("Date", rdate),
-                                    ("Sheet", f"{sheet_no} / {sheet_total}"), ("Units", "mm")]):
+    for i, (lab, val) in enumerate([("Scale", scale_txt), ("Rev", rev), ("Date", rdate),
+                                    ("Sheet", sheet_txt), ("Units", "mm")]):
         yy = y0 - i * 4.85
         ax.text(rx, yy, lab, fontsize=5, color=MUTED)
         hot = revised and lab == "Rev"
@@ -331,15 +443,59 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
     for xx in (TB[0] + 126,):
         ax.plot([xx, xx], [TB[1] + 4, TB[3]], color=INK, lw=0.3)
     ax.plot([TB[0], TB[2]], [TB[1] + 4, TB[1] + 4], color=INK, lw=0.3)
-    # panel: notes + feature table
-    _panel(ax, pd, d0)
-    fn = os.path.join(out_dir, f"{pd.pid}.pdf")
-    fig.savefig(fn)
-    png = os.path.join(out_dir, "png", f"{pd.pid}.png")
-    os.makedirs(os.path.dirname(png), exist_ok=True)
-    fig.savefig(png, dpi=110)
-    plt.close(fig)
-    return fn, s
+
+
+def _gdt_sheet(pd, scale_txt):
+    """Page 2 of a drawing with GD&T: datums, tolerance frames (ISO 1101) and the production (DFM) record."""
+    fig = plt.figure(figsize=(A4[0] / 25.4, A4[1] / 25.4))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.set_xlim(0, A4[0])
+    ax.set_ylim(0, A4[1])
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.add_patch(Rectangle((FRAME[0], FRAME[1]), FRAME[2] - FRAME[0], FRAME[3] - FRAME[1], fill=False, lw=0.7, ec=INK))
+    ax.add_patch(Rectangle((TB[0], TB[1]), TB[2] - TB[0], TB[3] - TB[1], fill=False, lw=0.6, ec=INK))
+    _title(ax, pd, scale_txt, "2 / 2 (GD&T)")
+    x, y = 26.0, 192.0
+    ax.text(x, y, "GEOMETRICAL TOLERANCES", fontsize=9, fontweight=600)
+    ax.text(x, y - 4.6, "ISO 1101 tolerance frames, ISO 5459 datums, ISO 8015 independency. Features not toleranced here: "
+            + (pd.tol or "general tolerance") + ".", fontsize=5.6, color=MUTED)
+    y -= 12
+    ax.text(x, y, "DATUMS", fontsize=6.5, fontweight="bold")
+    y -= 5.2
+    for dl, _v, _p, _n, txt in pd.datums:
+        ax.add_patch(Rectangle((x, y - 1.2), 4.0, 4.0, fill=False, ec=INK, lw=0.4))
+        ax.text(x + 2.0, y + 0.8, dl, fontsize=6.2, ha="center", va="center", fontweight=600)
+        ax.text(x + 6.5, y + 0.2, txt, fontsize=6.0)
+        y -= 5.6
+    y -= 3
+    ax.text(x, y, "TOLERANCE FRAMES", fontsize=6.5, fontweight="bold")
+    y -= 2
+    for g in pd.gdt:
+        y -= 6.0
+        w = _gdt_frame(ax, x, y, g)
+        ax.text(x + 48, y + 1.4, g.get("feature", ""), fontsize=6.0)
+    y -= 9
+    make = getattr(pd, "make", None) or []
+    if make:
+        ax.text(x, y, "HOW IT IS MADE", fontsize=6.5, fontweight="bold")
+        y -= 4.6
+        for i, d in enumerate(make, 1):
+            for j, line in enumerate(_wrap(d, 150)):
+                ax.text(x + (0 if j == 0 else 4), y, (f"{i}. " if j == 0 else "") + line, fontsize=5.6)
+                y -= 3.2
+            y -= 0.8
+        y -= 3
+    dfm = getattr(pd, "dfm", None) or []
+    if dfm:
+        ax.text(x, y, "PRODUCTION REVISION: WHAT CHANGED FOR MANUFACTURE (DFM)", fontsize=6.5, fontweight="bold")
+        y -= 4.6
+        for i, d in enumerate(dfm, 1):
+            for j, line in enumerate(_wrap(d, 150)):
+                ax.text(x + (0 if j == 0 else 4), y, (f"{i}. " if j == 0 else "") + line, fontsize=5.6)
+                y -= 3.2
+            y -= 0.8
+    return fig
 
 
 def _first_angle_symbol(ax, x, y):
@@ -384,6 +540,8 @@ def _panel(ax, pd, d0):
     elif pd.kind == "turned":
         notes = ["General tolerance ISO 2768-m. Surface Ra 1.6.", "Threads ISO metric coarse, 6H."] + notes
     notes.append("Feature positions: from datum O, in the axes shown on each view. STEP file is the master geometry.")
+    if pd.gdt:
+        notes.append("Datums A-" + pd.datums[-1][0] + " are marked on the views; the tolerance frames are on the GD&T sheet (page 2).")
     for n in notes:
         for line in _wrap(n, 62):
             ax.text(x, y, line, fontsize=4.7)

@@ -44,6 +44,14 @@ class PartDef:
     scale: str | None = None
     group: str = ""
     color: tuple = (0.6, 0.6, 0.6)
+    # GD&T (ISO 1101 / ISO 5459), drawn by drawings.draw_part. datums: (letter, view, (x, y, z) on the datum feature in the
+    # part frame, normal direction 'X' '-X' 'Y' '-Y' 'Z' '-Z', what the feature is). gdt: dicts with sym (flatness,
+    # parallelism, perpendicularity, position, profile, circularity, runout), tol (mm), dia (True: cylindrical zone),
+    # mod ('M' maximum material) and datums (list of letters), feature (text: what it controls; feature-table row).
+    datums: list = field(default_factory=list)
+    gdt: list = field(default_factory=list)
+    dfm: list = field(default_factory=list)          # production record: what changed for manufacture (sheet 2)
+    make: list = field(default_factory=list)         # how it is made: set-ups, assembly steps (sheet 2)
 
     def get(self) -> Part:
         if self.shape is None:

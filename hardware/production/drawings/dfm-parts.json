@@ -1,0 +1,32 @@
+{
+ "ST-331": {
+  "id": "ST-331",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Wedge top plate, production",
+  "process": "CNC 6061-T6 at every volume (D88): 3-axis mill, four set-ups",
+  "dfm": [
+   "Lightening pockets: every corner R3.2 minimum, so one 6 mm end mill cuts them at 6 mm depth (L/D 1). Rev C had sharp corners where the ribs meet; they could not be cut.",
+   "Dowel holes 4 H7 through, not blind 6 deep: a blind press-fit hole traps air, and 8 mm of plate leaves no run-out for the reamer. The dowels still stand 4 mm proud.",
+   "M5 side taps called out as 8 full thread on a 4.2 x 11 drill (rev C: 10, which a 11 mm drill cannot give).",
+   "Set-ups and work-holding stated (notes 1-4), so every shop quotes the same plan.",
+   "Unchanged: top face, dowel positions, centre hole, hinge axis, side taps. No other part changes; no stack-up row changes (S8 wedge dowels: E7 hole + slot in ST-303, pass)."
+  ],
+  "mass_g": 126.7,
+  "mass_p1_g": 125.6,
+  "size_mm": "115.0 x 92.0 x 24.0",
+  "gdt": 8,
+  "datums": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-331-rev-D.pdf",
+   "hardware/production/drawings/ST-331-rev-D.step",
+   "hardware/production/drawings/ST-331-rev-D.png",
+   "hardware/production/drawings/ST-331-rev-D-2.png"
+  ]
+ }
+}
