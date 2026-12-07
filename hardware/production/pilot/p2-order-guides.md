@@ -2,7 +2,7 @@
 
 Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing here is ordered before gate G0** (the P1 report, `hardware/production/pilot/README.md` section 4). Lines whose price rests on a P1 result are marked **◆ P1**, with the reason in the plan (`p2-order-plan.csv`, column *Pending P1*).
 
-**Total before VAT: EUR 17,745** in 198 lines and 22 orders: parts for six heads EUR 10,750; line equipment, jigs, fixtures and label printer EUR 5,963; test kit EUR 813; shipping EUR 219. EUR 8,597 of it (48 %) is ◆ P1. Not in it: what P1 already bought and P2 reuses (bench tools, the T10/T11 gear of D120), and freight and duty on the reducer sets and the nozzle.
+**Total before VAT: EUR 17,843** in 201 lines and 22 orders: parts for six heads EUR 10,750; line equipment, jigs, fixtures and label printer EUR 6,061; test kit EUR 813; shipping EUR 219. EUR 8,597 of it (48 %) is ◆ P1. Not in it: what P1 already bought and P2 reuses (bench tools, the T10/T11 gear of D120), and freight and duty on the reducer sets and the nozzle.
 
 ## 1. The orders
 
@@ -14,7 +14,7 @@ Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing
 | **D** | Foam converter chosen from CAN-RFQ-004 (Epoli, Polyformes or GWP) + RAJA boxes | 1 | 1 | 468.24 | — | foam from the quote; RAJA boxes from stock |
 | **E** | IPX4 spray nozzle, Shenzhen Chuangxin (Made-in-China) | 1 | 2 | 708.20 | — | about 2-4 weeks with courier freight (est) |
 | **F** | JLCPCB boards (PCB + assembly) | 2 | 4 | 347.76 | 3 | 5-7 days + assembly, once the parts of order B are in the account |
-| **G** | JLCCNC machined parts | 2 | 28 | 2,992.81 | 14 | from the instant quote |
+| **G** | JLCCNC machined parts | 2 | 29 | 3,058.54 | 14 | from the instant quote |
 | **H** | JLC3DP printed parts (MJF PA12, TPU) | 2 | 20 | 1,437.37 | 16 | about 72 h build + shipping (P1 plan) |
 | **I** | StepperOnline, Germany warehouse | 3 | 2 | 120.44 | — | ships within 24 h from the DE warehouse (P1 plan) |
 | **J** | Pulleys, belts and pins (Misumi Europe; Gates belt distributor) | 3 | 9 | 363.39 | 1 | stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing |
@@ -26,7 +26,7 @@ Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing
 | **P** | Loose electronics: GNSS antenna, OLED, harness parts, shutter jack | 3 | 6 | 108.49 | — | stock items, 1-2 weeks (est) |
 | **Q** | NKON (cells, nickel strip) and the blade connectors | 3 | 4 | 187.57 | — | cells from stock (EU); connectors: part number first |
 | **R** | Accessories in the box: hex keys, USB-C cables, quick-start cards, QR labels | 3 | 4 | 23.34 | — | stock items; Onlineprinters about 1 week |
-| **S** | Board-jig bought parts: TME (INGUN probes, Pico 2 H, Debug Probe), DigiKey, welectron, partao | 3 | 23 | 652.80 | — | INGUN KS-050 sockets had 0 in stock at TME on 7 Dec: order first |
+| **S** | Board-jig bought parts: TME (INGUN probes, Pico 2 H, Debug Probe), DigiKey, welectron, partao | 3 | 25 | 685.53 | — | INGUN KS-050 sockets had 0 in stock at TME on 7 Dec: order first |
 | **T** | P2 test kit, EU shops (Thomann, expondo, paulimot, local hardware store) | 3 | 5 | 105.12 | — | stock items, 1-2 weeks |
 | **U** | Munbyn EU (box label printer) | 3 | 1 | 69.96 | — | stock item |
 | **V** | Eurosender (transit test and field-use shipping) | 4 | 2 | 218.64 | — | booked on the pilot day it is needed |
@@ -236,7 +236,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 **Files:**
 
 - `hardware/fab/cnc/ (P1 revisions: ST-207, 208, 215, 301, 302, 303 rev D, 305, 312 rev D, 313 rev D, 331); the cartridge housings ST-210/211 in aluminium come with deliverable 2`
-- `hardware/production/board-jigs/step/ and drawings/ (ST-931-1 to ST-933-3, ST-932-4)`
+- `hardware/production/board-jigs/step/ and drawings/ (frame ST-930-1 to -8; jigs ST-931-1 to ST-933-3, ST-932-4)`
 - `hardware/production/fixtures/step/ and drawings/ (ST-901 to ST-905)`
 
 **Steps:**
@@ -244,8 +244,9 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 - **1.** Open **jlccnc.com**, click **Instant quote**, drag in the STEP files of one group (product, jigs, fixtures).
 - **2.** Product parts: **Material** *Aluminum 6061-T6*; **Surface finish** *Bead blasting + Anodizing, black* (production colour, D88); ST-301 *Hard anodizing*. **Tolerance** *ISO 2768-m* and **Upload 2D drawing** = the matching PDF. **Threads** *Yes, as per drawing*. Quantities from the table.
 - **3.** Jig plates ST-931/932/933 -1 to -3: **Material** *POM (Acetal), white or black*, no finish, ISO 2768-m with the PDF. ST-932-4 spindle: *Stainless steel 304*.
-- **4.** Fixtures ST-901 to ST-904: *Aluminum 6061-T6*, *Anodizing, clear*; ST-905: *Stainless steel 304*, no finish.
-- **5.** Click **Add to cart**. If the page asks about a thread or a tolerance, send me a screenshot before answering. Pay.
+- **4.** Frame ST-930-1 to -8: *Aluminum 6061-T6*, *Anodizing, clear*, ISO 2768-m with the PDF; quantities: -4, -5 and -6 two each, the rest one each.
+- **5.** Fixtures ST-901 to ST-904: *Aluminum 6061-T6*, *Anodizing, clear*; ST-905: *Stainless steel 304*, no finish.
+- **6.** Click **Add to cart**. If the page asks about a thread or a tolerance, send me a screenshot before answering. Pay.
 
 | ID | Item | Qty | Part no. / file | EUR | ◆ P1 |
 |---|---|---|---|---|---|
@@ -271,15 +272,16 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-933-1 | ST-933-1 POM-C plate (JLCCNC) | 1 | — | 32.40 |  |
 | ST-933-2 | ST-933-2 POM-C plate (JLCCNC) | 1 | — | 41.66 |  |
 | ST-933-3 | ST-933-3 POM-C plate (JLCCNC) | 1 | — | 37.03 |  |
-| ST-930 | ST-930 frame: base, top platen and bridge, 6061, JLCCNC | 1 | — | 138.87 |  |
+| ST-930-1 | ST-930-1 base, -2 platen, -3 bridge, -8 upright: 6061 plates, JLCCNC | 1 | — | 152.76 |  |
+| ST-930-4/-5 | ST-930-4/-5 pillars (4), -6 stop sleeves (2), -7 coupling: 6061 turned, JLCCNC | 1 | — | 51.84 |  |
 | ST-901 | Cartridge assembly nest, size 17 (fixture, S2) | 1 | hardware/production/fixtures/step/ST-901.step | 69.44 | ◆ |
 | ST-902 | Cartridge assembly nest, size 14 (fixture, S2) | 1 | hardware/production/fixtures/step/ST-902.step | 64.81 | ◆ |
 | ST-903 | Test-stand base plate (fixture, S5) | 2 | hardware/production/fixtures/step/ST-903.step | 74.06 |  |
 | ST-904 | Payload dummy rail (Arca-type) (fixture, S5, type tests) | 1 | hardware/production/fixtures/step/ST-904.step | 27.77 |  |
 | ST-905 | Payload dummy mass (fixture, S5, type tests) | 1 | hardware/production/fixtures/step/ST-905.step | 41.66 |  |
-| | **Order G** | | | **2,992.81** | |
+| | **Order G** | | | **3,058.54** | |
 
-**Check before paying:** Do not order the product parts or ST-901/902 before I tell you the deliverable 2 files are released (◆ P1). The ST-930 frame plates are not drawn yet: they come with the next jig revision. **Send me:** The quote page as a PDF (the instant quote's **Download quote**), then the order confirmation.
+**Check before paying:** Do not order the product parts or ST-901/902 before I tell you the deliverable 2 files are released (◆ P1). Check that the frame's stop sleeves ST-930-6 come as a pair of equal length (84.20 +-0.02). **Send me:** The quote page as a PDF (the instant quote's **Download quote**), then the order confirmation.
 
 ## Order H — JLC3DP printed parts (MJF PA12, TPU)
 
@@ -612,15 +614,17 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-933 | [ST-933: INGUN KS-050 30 E08](https://www.tme.eu/pt/details/ks-05030e08/) | 4 | — | 7.84 |  |
 | ST-933 | [ST-933: INGUN KS-100 30 G](https://www.tme.eu/pt/details/ks-10030g/test-probe-sockets/ingun/ks-100-30-g/) | 7 | — | 4.27 |  |
 | ST-933 | ST-933: Tooling pins ISO 8734 3 m6 x 10, PU pads, hook-up wire, connector to ST-934 | 1 | — | 10.00 |  |
-| ST-930 | [ST-930: Destaco DE201 vertical toggle clamp (closes the press)](https://partao.com/destaco-de201-vertical-tensioner-destaco.html) | 1 | — | 30.40 |  |
-| ST-930 | ST-930: Guide posts 12 h6 x 120 and two flanged linear bushings, platen return springs, hard stops | 1 | — | 60.00 |  |
-| ST-930 | ST-930: M4 standoffs 30 mm and shims for the probe plates | 1 | — | 8.00 |  |
+| ST-930 | [ST-930: Destaco 603-M straight-line toggle clamp, 31.8 mm stroke, 2,670 N (Partao, in stock)](https://partao.com/destaco-de603m-clamp-destaco.html) | 1 | — | 74.37 |  |
+| ST-930 | [ST-930: Linear ball bushing LMF12UU, round flange (DHM 04050403)](https://www.dhm-online.com/en/linear-bushings-with-round-flange/315-round-flange-linear-bearing-lmf12uu.html) | 2 | — | 9.76 |  |
+| ST-930 | [ST-930: Guide post 12 h6 x 165, hardened and ground, M6 both ends (cncshop.at, cut to length)](https://www.cncshop.at/Linearwelle-Praezisionswelle-O-12-mm-gehaertet-millimetergenauer-Zuschnitt) | 2 | — | 24.00 |  |
+| ST-930 | ST-930: Hex standoffs M4 female-female 30 mm (4) and 25 mm (4), brass; shims 0.1 mm | 1 | — | 8.00 |  |
+| ST-930 | ST-930: Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 lock nut, PU 90A washer, 4 rubber feet M6 | 1 | — | 15.00 |  |
 | station | [station: Raspberry Pi Pico 2 H SC1632 (plugs into ST-934's sockets)](https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/) | 1 | — | 5.36 |  |
 | station | [station: Raspberry Pi Debug Probe SC0889 (SWD to the RP2354A)](https://www.tme.eu/pt/details/sc0889/) | 1 | — | 11.11 |  |
 | station | [station: Pololu 1317 CP2102N USB-UART with DTR + RTS (ESP32 auto-boot)](https://www.digikey.pt/en/products/detail/pololu/1317/18069949) | 1 | — | 13.27 |  |
 | station | station: Korad KA3305P two-channel programmable supply, USB (board power; in series = the ST-602 cell simulator) | 1 | — | 217.65 |  |
 | ST-922 | Pack blade adapter (fixture, S1) | 1 | specification only | 13.89 |  |
-| | **Order S** | | | **652.80** | |
+| | **Order S** | | | **685.53** | |
 
 **Check before paying:** Probe counts per jig as in board-jigs-cost.csv. **Send me:** The confirmations.
 

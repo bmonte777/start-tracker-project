@@ -1,9 +1,9 @@
 {
  "date": "7 Dec 2026",
  "totals": {
-  "all": 17744.68,
+  "all": 17843.14,
   "parts": 10749.78,
-  "oneoff": 5962.94,
+  "oneoff": 6061.4,
   "kit": 813.32,
   "ship": 218.64,
   "pending": 8597.4
@@ -86,8 +86,8 @@
    "key": "jlccnc",
    "supplier": "JLCCNC machined parts",
    "wave": "2 - at G0, once the drawings are released: made parts",
-   "lines": 28,
-   "eur": 2992.81,
+   "lines": 29,
+   "eur": 3058.54,
    "pending_lines": 14,
    "pending_eur": 2363.29,
    "lead": "from the instant quote",
@@ -230,8 +230,8 @@
    "key": "jig_parts",
    "supplier": "Board-jig bought parts: TME (INGUN probes, Pico 2 H, Debug Probe), DigiKey, welectron, partao",
    "wave": "3 - at G0: stock items, to arrive by pilot day 1",
-   "lines": 23,
-   "eur": 652.8,
+   "lines": 25,
+   "eur": 685.53,
    "pending_lines": 0,
    "pending_eur": 0,
    "lead": "INGUN KS-050 sockets had 0 in stock at TME on 7 Dec: order first",

@@ -277,3 +277,10 @@ The reasoning is in `docs/08-production.md`, section "Board test page, box label
 | D119 | Board serials (Q95) | Every board tested at S1 is keyed by the JLCPCB 2D code printed on it where the order has one; otherwise the station prints a 24 × 12 mm label `ST501-<batch>-<nnnn>` (`ST520-`, `ST602-`), batch as the head's (D112), black on white laminated 12 mm tape (Brother TZe-231, equipment line E26) in the E20 label printer. The board serial goes into the head's report when the board is fitted. Approved: "Approve both" |
 | D120 | T10/T11 test gear (Q96) | The fan (Trotec TTV 4500 S), BA16 anemometer, heated-box parts (ITC-308, 150 W ceramic emitter, XPS board) and UNI-T UT325 thermocouple logger, EUR 483, are bought with the P1 order (wave 3) and reused in P2. Approved: "Approve both" |
 | D121 | Working book (Q98) | The working book `docs/book/canopus-working-book.pdf` stays as built: A4, printed both sides, one volume (the print shop may split it into two binders); it leaves out hand-off prompts, progress notes, code, Gerber and drill files, CNC duplicates of drawings, the website study and the bench logger. Rebuilt with `tools/book/build_book.py` after any document, drawing or plan changes, edition raised when the content changed. Approved: "Approve as built" |
+
+## 8 Dec 2026 (tenth Claude Code session) — Phase 8 deliverable 2 before the reducer drawings (Bruno: Q99 "Yes")
+
+| # | Topic | Decision |
+|---|---|---|
+| D122 | Deliverable 2 before the reducer reply (Q99) | Deliverable 2 (DFM revisions, STEP, A4 drawings with GD&T) starts now on the parts that do not touch the reducers: covers, bezel, battery door, handle, wedge. One part is done end to end and shown first (ST-331 wedge top plate, production rev D, 8 Dec 2026), then the rest in the same form. The reducer reply then changes only the cartridge parts. Approved: "Yes (Recommended)" |
+

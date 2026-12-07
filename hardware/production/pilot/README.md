@@ -11,7 +11,7 @@ Files in this folder:
 | `p2-test-kit.csv` | The test equipment P2 needs beyond the P0/P1 kit and the line equipment, with prices and sources |
 | `p2-tests.csv` | Every test of the pilot: on which heads, how, the pass mark, and whether it waits on P1 |
 | `p2-pilot.json` | Batch, budget and schedule (written by `tools/production/p2_pilot.py`, self-tested) |
-| `p2-order-plan.csv`, `.xlsx`, `.json` | **Order plan:** every thing to buy for P2 (198 lines) in 22 supplier orders A–V, with quantity, price, price basis, lead time and the **◆ P1** reason where the price rests on a P1 result (written by `tools/production/p2_order_plan.py`, self-tested against this budget) |
+| `p2-order-plan.csv`, `.xlsx`, `.json` | **Order plan:** every thing to buy for P2 (201 lines) in 22 supplier orders A–V, with quantity, price, price basis, lead time and the **◆ P1** reason where the price rests on a P1 result (written by `tools/production/p2_order_plan.py`, self-tested against this budget) |
 | `p2-order-guides.pdf` (+ `.md`, `.html`) | **Order guides:** point-and-click steps for each supplier order, the files to download, what to check before paying |
 
 ## 1. Summary
@@ -23,7 +23,7 @@ Files in this folder:
 | Built on | The production line itself: stations S1–S6, board jigs ST-930–934, fixtures ST-901–922, the equipment of D108, the station app |
 | Gates | G0 start (needs the P1 report) → G1 first article (after head 0001) → G2 pilot sign-off (after the type tests and field use) |
 | Time | L + about 42 working days, where L is the longest lead time in the quotes ◆ P1 |
-| Cost | Parts EUR 7,915 (floor, 100-head prices) to **EUR 10,750 (estimate)**, EUR 1,319–1,792 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,963; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,700 before VAT in all** (EUR 17,745; rev C adds EUR 49: the spare mainboard and cartridge board now get their chips) |
+| Cost | Parts EUR 7,915 (floor, 100-head prices) to **EUR 10,750 (estimate)**, EUR 1,319–1,792 per head; one-off line equipment, jigs, fixtures and label printer EUR 6,062; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,800 before VAT in all** (EUR 17,843; rev C added EUR 49 for the spare boards' chips, rev D EUR 98 for the ST-930 frame as drawn) |
 | What it decides | Production end-of-line limits; D87 confirmed (component sets or housed units); the line times and the labour cost; the order of the first 100 heads |
 
 ## 2. Batch size and what each head is for (D115)
@@ -211,12 +211,12 @@ From `p2-order-quantities.csv` (parts list prices of 6–7 Dec 2026). The floor 
 | **Parts** | **7,915** | **10,750** |
 | Per head | 1,319 | 1,792 |
 | Line equipment, one set (D108, CAN-RFQ-002; E26 tape D119) | 4,010 | 4,010 |
-| Board jigs ST-930–934 (ST-934 from its BOM) | 1,235 | 1,235 |
+| Board jigs ST-930–934 (ST-934 from its BOM; ST-930 frame drawn, rev B) | 1,334 | 1,334 |
 | Fixtures ST-901–922 | 648 | 648 |
 | Box label printer | 70 | 70 |
 | P2 test kit (below; T10/T11 gear bought with P1) | 813 | 813 |
 | Transit test and field shipping (Eurosender) | 219 | 219 |
-| **Total before VAT** | **14,910** | **17,745** |
+| **Total before VAT** | **15,009** | **17,843** |
 
 **P2 test kit** (`p2-test-kit.csv`, written by `p2_pilot.py`): what the test matrix needs that neither the P0/P1 order plan nor the line equipment (D108) has. Prices read 7 Dec 2026, EUR excl. VAT; "page" = shop page read, "snippet" = search result only, "est" = estimate.
 
@@ -262,7 +262,7 @@ Nothing now: P2 waits for the P1 report. At G0, order from `p2-order-guides.pdf`
 
 ## 12. Order plan and order guides (rev C)
 
-`tools/production/p2_order_plan.py` turns the quantities above, the line equipment (CAN-RFQ-002), the board jigs, the fixtures, the test kit and the shipping into one order plan: **198 lines in 22 supplier orders, EUR 17,745 before VAT**, the same total as section 8 (the script checks it). Each line has its supplier part number or repo file, the price and where the price comes from, the lead time, and, where the price rests on a P1 result, **◆ P1** and the reason.
+`tools/production/p2_order_plan.py` turns the quantities above, the line equipment (CAN-RFQ-002), the board jigs, the fixtures, the test kit and the shipping into one order plan: **201 lines in 22 supplier orders, EUR 17,843 before VAT**, the same total as section 8 (the script checks it). Each line has its supplier part number or repo file, the price and where the price comes from, the lead time, and, where the price rests on a P1 result, **◆ P1** and the reason.
 
 | Wave | Orders | When |
 | --- | --- | --- |
@@ -273,5 +273,6 @@ Nothing now: P2 waits for the P1 report. At G0, order from `p2-order-guides.pdf`
 
 **◆ P1 lines: EUR 8,597 (48 %).** The reducer sets and bearings (rows 1 and 18: sets or the housed fall-back, and the sample price), the 60T pulley (row 18), every machined product part (drawings from deliverable 2, price from the P1 invoice: row 17), every MJF and TPU product part (row 17 and the D98 grooves), the three production boards (row 17), and fixtures ST-901/902 (pockets from the deliverable 2 housing).
 
-**Found while writing it:** the quantities gave the spare mainboard and the spare cartridge board no chips (7 boards with 6 sets, 19 with 18). `p2_pilot.py` now orders them (+EUR 49) and its self-test checks it. The D98 cord gaskets are one 3.0 mm NBR 70 cord: two 8.5 m reels of RS PRO 159-1490 cover all of them. The ST-930 press-frame plates are priced but not drawn yet; they are drawn with the next jig revision, before G0.
+**Found while writing it:** the quantities gave the spare mainboard and the spare cartridge board no chips (7 boards with 6 sets, 19 with 18). `p2_pilot.py` now orders them (+EUR 49) and its self-test checks it. The D98 cord gaskets are one 3.0 mm NBR 70 cord: two 8.5 m reels of RS PRO 159-1490 cover all of them. The ST-930 press-frame plates were priced but not drawn; they were drawn on 8 Dec 2026 (rev D of this plan, below).
 
+**Rev D (8 Dec 2026):** the ST-930 press frame is drawn (`hardware/production/board-jigs/`, section 3 of its README): eight 6061 parts for JLCCNC, a Destaco 603-M straight-line clamp instead of the DE201 (Q100, pending approval), two LMF12UU bushings, two 12 h6 × 165 posts. The frame now costs EUR 336 (was EUR 237 estimated), the jigs EUR 1,334, the pilot EUR 17,843 (+EUR 98). The order plan has 201 lines (the frame's parts are separate lines now); the JLCCNC frame plates are estimates until the instant quote.

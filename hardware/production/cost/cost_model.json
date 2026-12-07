@@ -34,19 +34,19 @@
      "duty": 23.98,
      "labour": 81.75,
      "cogs": 1412.61,
-     "tooling_total": 5962.94,
-     "tooling_per_head": 59.63,
-     "landed": 1472.24,
+     "tooling_total": 6061.4,
+     "tooling_per_head": 60.61,
+     "landed": 1473.22,
      "reducers": 486.04,
      "retail": {
-      "2.0x": 2944.0,
-      "2.5x": 3681.0,
-      "3.5x": 5153.0
+      "2.0x": 2946.0,
+      "2.5x": 3683.0,
+      "3.5x": 5156.0
      },
      "retail_vat": {
-      "2.0x": 3622.0,
-      "2.5x": 4527.0,
-      "3.5x": 6338.0
+      "2.0x": 3624.0,
+      "2.5x": 4530.0,
+      "3.5x": 6342.0
      }
     },
     "500": {
@@ -56,18 +56,18 @@
      "duty": 19.96,
      "labour": 60.48,
      "cogs": 1168.4,
-     "tooling_total": 30148.58,
-     "tooling_per_head": 60.3,
-     "landed": 1228.69,
+     "tooling_total": 30247.04,
+     "tooling_per_head": 60.49,
+     "landed": 1228.89,
      "reducers": 448.55,
      "retail": {
-      "2.0x": 2457.0,
+      "2.0x": 2458.0,
       "2.5x": 3072.0,
-      "3.5x": 4300.0
+      "3.5x": 4301.0
      },
      "retail_vat": {
       "2.0x": 3023.0,
-      "2.5x": 3778.0,
+      "2.5x": 3779.0,
       "3.5x": 5290.0
      }
     },
@@ -78,14 +78,14 @@
      "duty": 18.45,
      "labour": 49.94,
      "cogs": 1074.13,
-     "tooling_total": 30809.58,
-     "tooling_per_head": 30.81,
-     "landed": 1104.94,
+     "tooling_total": 30908.04,
+     "tooling_per_head": 30.91,
+     "landed": 1105.03,
      "reducers": 411.06,
      "retail": {
       "2.0x": 2210.0,
-      "2.5x": 2762.0,
-      "3.5x": 3867.0
+      "2.5x": 2763.0,
+      "3.5x": 3868.0
      },
      "retail_vat": {
       "2.0x": 2718.0,
@@ -136,19 +136,19 @@
      "duty": 29.26,
      "labour": 81.75,
      "cogs": 1705.48,
-     "tooling_total": 5962.94,
-     "tooling_per_head": 59.63,
-     "landed": 1765.11,
+     "tooling_total": 6061.4,
+     "tooling_per_head": 60.61,
+     "landed": 1766.1,
      "reducers": 749.9,
      "retail": {
-      "2.0x": 3530.0,
-      "2.5x": 4413.0,
-      "3.5x": 6178.0
+      "2.0x": 3532.0,
+      "2.5x": 4415.0,
+      "3.5x": 6181.0
      },
      "retail_vat": {
-      "2.0x": 4342.0,
-      "2.5x": 5428.0,
-      "3.5x": 7599.0
+      "2.0x": 4345.0,
+      "2.5x": 5431.0,
+      "3.5x": 7603.0
      }
     },
     "500": {
@@ -158,19 +158,19 @@
      "duty": 24.49,
      "labour": 60.48,
      "cogs": 1419.65,
-     "tooling_total": 30148.58,
-     "tooling_per_head": 60.3,
-     "landed": 1479.95,
+     "tooling_total": 30247.04,
+     "tooling_per_head": 60.49,
+     "landed": 1480.15,
      "reducers": 674.91,
      "retail": {
       "2.0x": 2960.0,
       "2.5x": 3700.0,
-      "3.5x": 5180.0
+      "3.5x": 5181.0
      },
      "retail_vat": {
       "2.0x": 3641.0,
       "2.5x": 4551.0,
-      "3.5x": 6371.0
+      "3.5x": 6372.0
      }
     },
     "1000": {
@@ -180,19 +180,19 @@
      "duty": 22.23,
      "labour": 49.94,
      "cogs": 1283.76,
-     "tooling_total": 30809.58,
-     "tooling_per_head": 30.81,
-     "landed": 1314.57,
+     "tooling_total": 30908.04,
+     "tooling_per_head": 30.91,
+     "landed": 1314.67,
      "reducers": 599.92,
      "retail": {
       "2.0x": 2629.0,
-      "2.5x": 3286.0,
+      "2.5x": 3287.0,
       "3.5x": 4601.0
      },
      "retail_vat": {
       "2.0x": 3234.0,
-      "2.5x": 4042.0,
-      "3.5x": 5659.0
+      "2.5x": 4043.0,
+      "3.5x": 5660.0
      }
     }
    },
@@ -246,7 +246,7 @@
   },
   {
    "name": "Board test and programming jigs ST-930 to ST-934 (pogo-pin, ST-501 / ST-520 / ST-602; frame, interface board, station tools)",
-   "amount": 1235.2,
+   "amount": 1333.66,
    "currency": "EUR",
    "from_heads": 100
   },

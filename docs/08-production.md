@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-7 Dec 2026 · Bruno · Ninth instalment (D119–D121 applied; ST-934 jig interface board, its firmware and the station driver)
+8 Dec 2026 · Bruno · Eleventh instalment (D122; ST-930 press frame drawn; deliverable 2 started with ST-331 rev D)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -36,6 +36,8 @@ No prices have been quoted to us yet. Every price below is either a list price w
 **7 Dec 2026 (ninth instalment).** Still nothing ordered, measured or quoted. You approved Q95–Q96 and Q98 (D119–D121; D119 adds the TZe-231 board-label tape to the equipment list as line E26). Done: the **ST-934 jig interface board** rev A, designed, routed and checked (four layers, ERC clean, DRC 0 errors / 0 unconnected, power paths ≥ 0.8 mm), with fab files for JLCPCB; its **Pico 2 firmware** (`firmware/jig/`, tested on the host); and the **Windows station driver** behind the Board test page (`jig_station.py`: ST-934, the Korad KA3305P, esptool, OpenOCD and picotool), tested against fake serial ports. ST-934 is priced from its own BOM: EUR 110 for two assembled boards, so the jigs come to **EUR 1,235** and the P2 pilot to about **EUR 17,700**. Landed cost: **EUR 1,472 / 1,229 / 1,105** (EUR 1 more at 100 heads). Nothing has run on real hardware. No new question.
 
 **7 Dec 2026 (tenth instalment, ninth Claude Code session).** Still nothing ordered, measured or quoted; ST-934 rev A approved as drawn. Done: the two firmware gaps of the board-test station closed (bring-up menu item **H** holds the motor rail at 0/10/16 V; the release image prints the line `RP2354A firmware x.y.z (MOTR), link protocol n`), and a third one found and fixed: the ESP32 console was on USB port A only, so the station's adapter on J5 would have seen nothing. The console is now UART0 (J5) with USB as a second output. **Deliverable 12, next part:** the **P2 order plan** (198 lines, 22 supplier orders, EUR 17,745 before VAT, EUR 8,597 of it ◆ P1) and the **order guides** per supplier (PDF, 27 pages). The spare boards of P2 now get their chips (+EUR 49). Landed cost unchanged. Firmware unit tests 43/43. No new question.
+
+**8 Dec 2026 (eleventh instalment, tenth Claude Code session).** Still nothing ordered, measured or quoted; the 0.6.0 builds not installed yet; the P2 order guides and the working book Edition 3 read right. You approved Q99 (D122: deliverable 2 starts on the parts that do not touch the reducers). Done: the **ST-930 press frame** drawn (eight 6061 parts, STEP, A4 drawings, JLCCNC steps; checked closed and open with all three jigs), with a **Destaco 603-M** straight-line clamp in place of the DE201, which cannot drive the platen (Q100, pending approval); the jigs come to **EUR 1,334** and the P2 pilot to **EUR 17,843**. The **ST-934 silkscreen warnings** are cleared (copper unchanged, DRC 0/0). **Deliverable 2 started:** GD&T in the drawing generator, and the first part end to end, **ST-331 wedge top plate rev D**, sent to you for review. Landed cost: EUR 1,473 / 1,229 / 1,105 (EUR 1 more at 100 heads).
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -460,6 +462,14 @@ Tests: firmware unit 43/43 (+6: hold levels, limits and timer; menu and RP2354A 
 
 **P2 order plan and order guides (deliverable 12, next part).** `hardware/production/pilot/p2-order-plan.csv` / `.xlsx` and `p2-order-guides.pdf`, written by `tools/production/p2_order_plan.py`. 198 lines in 22 supplier orders A–V in four waves, EUR 17,745 before VAT (checked against the pilot budget). EUR 8,597 (48 %) rests on a P1 result and is marked ◆ P1 with the reason: reducer sets and bearings, the 60T pulley, the machined and MJF product parts (deliverable 2 drawings, real prices from the P1 invoices), the three production boards, and fixtures ST-901/902. The guides give, for each order, why and when, the repo files to download, the point-and-click steps (JLCPCB parts and boards with every option, JLCCNC, JLC3DP, the set maker's confirmation text, the nozzle inquiry, the shops), the lines, and what to check before paying. Writing it found that the spare mainboard and cartridge board had no chips in the quantities (+EUR 49, fixed and self-tested).
 
+## ST-930 press frame and deliverable 2, first part (8 Dec 2026, eleventh instalment)
+
+**ST-930 press frame (deliverable 4).** Drawn in build123d beside the jig plates (`tools/production/board_jigs_frame.py`, run by `board_jigs.py`; files in `hardware/production/board-jigs/`, section 3 of its README). Base, platen, bridge and clamp upright in 6061 plate, four locating pillars, two stop sleeves and a plunger coupling turned; two 12 h6 × 165 posts with LMF12UU bushings. All three pressure plates now have their top face at one height (ST-932-3 and ST-933-3 thicker), so the frame closes to one fixed stop for every jig. Checks, run with every jig: closed height, probe stroke (all 53 probes at 4.3 mm), probe reach read from the plate solids, loading gap when open (ST-931 16.6 mm, the least), receptacle tails, clamp force and stroke, bushings on the posts: all pass. Frame EUR 336 (clamp and bushings page prices; the JLCCNC parts estimated, as JLCCNC gives a price only after upload and sign-in); jigs EUR 1,334; P2 EUR 17,843 (+EUR 98).
+
+**Q100 (new, pending approval; carried on as recommended).** Rev A of the jig README named a Destaco **DE201** vertical hold-down clamp for the press. That clamp (Destaco 201-U) holds 440 N and reaches only 15.9 mm under its bar (Destaco catalogue MC-VHD 11–12), so it cannot drive the platen through the 30 mm the operator needs to lay a board on its pins. Recommended: a **Destaco 603-M** straight-line (push-pull) clamp: 31.8 mm travel, 2,670 N, M8 plunger (catalogue MC-SLA 5–6), EUR 74.37 excl. VAT at Partao, in stock (read 7 Dec 2026). Its plunger is screwed to the platen, so it also lifts it: no return springs. Other options: Destaco 608-M (41.3 mm, no EU price found), Bessey STC-IHH25 (35 mm, about EUR 23, self-adjusting, a different action). +EUR 44 against the DE201.
+
+**Deliverable 2, first part (D122).** The drawing generator now draws GD&T: datum symbols (ISO 5459) on the views, and a second sheet with the tolerance frames (ISO 1101), how the part is made and what changed for manufacture. First part end to end: **ST-331 wedge top plate, production rev D** (`tools/production/dfm_parts.py` → `hardware/production/drawings/ST-331-rev-D.pdf/.step`). CNC 6061 at every volume (D88). Changes: pocket corners R3.2 for a 6 mm cutter (the rib junctions were sharp), dowel holes 4 H7 through instead of blind, M5 taps called out 8 full thread on an 11 mm drill, four set-ups stated. Datums: A top face, B and C the dowel holes, D the hinge bore; eight frames (flatness 0.03 of A, dowel holes Ø0.05 to A, hinge bore parallel 0.05 to A and Ø0.1 to A|B|C, and so on). Mass 126.7 g (rev C 125.6 g). Nothing another part sees moves, so no stack-up row changes. P1 keeps rev C. The rest of the non-reducer parts follow in this form once you have looked at it.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.
@@ -547,9 +557,9 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | Deliverable (brief) | State | Waiting on |
 | --- | --- | --- |
 | 1 Process per part | Done (section 3, D88) | — |
-| 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
+| 2 DFM revisions, STEP, A4 drawings with GD&T | Started 8 Dec (D122): GD&T in the drawing generator; ST-331 wedge top plate rev D done and sent for review | Your look at ST-331; then covers, bezel, door, handle, wedge parts; the cartridge parts wait on the reducer drawings (D87) and Laifual (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
+| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003 and foam inserts CAN-RFQ-004 written and ready to send | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
@@ -557,8 +567,8 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
-| 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,745; **order plan** (198 lines, 22 orders A–V) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, ninth instalment | All of the above |
+| 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,843 (rev D, frame drawn); **order plan** (201 lines, 22 orders A–V) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
+| 13 Phase 8 report | This doc, eleventh instalment | All of the above |
 
 **For you, in this order:**
 
@@ -573,7 +583,10 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q90–Q94 (approved 7 Dec, D113–D117).
 - [x] Answer Q95–Q96 (board serials; T10/T11 test gear with the P1 order): approved 7 Dec 2026, D119–D120.
 - [x] Answer Q98 (working book as built): approved 7 Dec 2026, D121.
-- [ ] Look at the ST-934 board picture (section "ST-934 jig interface board") and say if anything should change before it is ordered with P1.
+- [x] Answer Q99 (deliverable 2 before the reducer reply): approved 8 Dec 2026, D122.
+- [ ] Look at the ST-331 rev D drawing (deliverable 2, first part) and say if the form is right for the other parts.
+- [ ] Answer Q100 (Destaco 603-M straight-line clamp for the ST-930 frame instead of the DE201).
+- [x] Look at the ST-934 board picture: approved as drawn (7 Dec).
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
