@@ -7,6 +7,9 @@ Sources, all read on 7 Dec 2026 (TME Portugal prices are net, without VAT; 'page
     https://ingun.com/media/d2/19/7b/1752274247/INGUN_KS-050_E08_KS-050E08_EN_Datasheet.pdf  (hole 0.98-1.00 mm)
     https://ingun.com/KS-100-30-G/KS-10030G  (KS-100 30 G: hole 1.69-1.70 mm in FR4)
   Prices: TME Portugal product pages (see the url in each entry).
+  ST-930 frame (read 7 Dec 2026): Destaco 603/608 catalogue MC-SLA 5-6
+    https://s3.us-west-2.amazonaws.com/catsy.1004/603_608+Series+-+Catalog+Pages+-+EN+A4+-+3217.pdf ; THK LMF table
+    https://tech.thk.com/en/products/pdfs/en_a04_052.pdf ; INGUN KS-100 30 G / KS-050 30 E08 datasheets (lengths).
 """
 TME = "https://www.tme.eu/pt/details/"
 
@@ -32,7 +35,10 @@ PART_PRICES = {
     "INGUN GKS-050 214 050 A 2000": (3.23, 10, "TME PT", TME + "gks-050-0002/", "page"),
     "INGUN KS-100 30 G": (0.61, 10, "TME PT", TME + "ks-10030g/test-probe-sockets/ingun/ks-100-30-g/", "page"),
     "INGUN KS-050 30 E08": (1.96, 10, "TME PT (0 in stock on 7 Dec: order early)", TME + "ks-05030e08/", "page"),
-    "Destaco DE201 vertical toggle clamp": (30.40, 1, "Partao", "https://partao.com/destaco-de201-vertical-tensioner-destaco.html", "page"),
+    # ST-930 frame, rev B (8 Dec 2026). The Destaco DE201 (201-U) of rev A is dropped: 440 N and 15.9 mm under its bar
+    # (Destaco catalogue MC-VHD 11-12) cannot drive the platen's 30+ mm stroke (Q100).
+    "Destaco 603-M straight-line toggle clamp": (74.37, 1, "Partao (DE603M, in stock)", "https://partao.com/destaco-de603m-clamp-destaco.html", "page"),
+    "LMF12UU flanged linear bushing": (4.88, 1, "DHM (IT)", "https://www.dhm-online.com/en/linear-bushings-with-round-flange/315-round-flange-linear-bearing-lmf12uu.html", "page"),
     "Raspberry Pi Debug Probe SC0889": (11.11, 1, "TME PT", TME + "sc0889/", "page"),
     "Pololu 1317 CP2102N USB-UART (DTR + RTS)": (13.27, 1, "DigiKey PT", "https://www.digikey.pt/en/products/detail/pololu/1317/18069949", "page"),
     "TI EV2400 gauge interface": (234.36, 1, "DigiKey PT", "https://www.digikey.pt/en/products/detail/texas-instruments/EV2400/2749408", "page"),

@@ -50,7 +50,7 @@
   },
   {
    "item": "Board test and programming jigs ST-930 to ST-934 (D113)",
-   "eur": 1235.2,
+   "eur": 1333.66,
    "where": "hardware/production/board-jigs/"
   },
   {
@@ -222,12 +222,12 @@
   "parts_est": 10749.78,
   "per_head_floor": 1319.23,
   "per_head_est": 1791.63,
-  "one_off": 5962.94,
+  "one_off": 6061.4,
   "tests": 218.64,
   "test_kit": 813.32,
   "test_kit_bought_at_p1": 482.66,
-  "total_floor": 14910.31,
-  "total_est": 17744.68
+  "total_floor": 15008.77,
+  "total_est": 17843.14
  },
  "schedule": [
   {

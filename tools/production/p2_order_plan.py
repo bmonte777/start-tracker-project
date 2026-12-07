@@ -165,16 +165,14 @@ def jig_lines():
     out = []
     for r in csv.DictReader(open(os.path.join(ROOT, "hardware/production/board-jigs/board-jigs-cost.csv"), encoding="utf-8")):
         item, jig = r["item"], r["jig"]
-        if "(JLCCNC" in item or "JLCCNC" in item and "frame" in item:
+        if "JLCCNC" in item:
             order, pid = "jlccnc", item.split()[0] if item.startswith("ST-9") else jig
         elif item.startswith("ST-934 rev A"):
             order, pid = "jlcpcb", "ST-934"
         else:
             order, pid = "jig_parts", jig
-        if pid == "ST-930":
-            note = "frame plates not drawn yet: drawn before G0 (est price)"
-        elif order == "jlccnc":
-            note = "STEP + PDF in hardware/production/board-jigs/"
+        if order == "jlccnc":
+            note = "STEP + PDF in hardware/production/board-jigs/ (price: estimate until the instant quote)"
         else:
             note = ""
         out.append(dict(order=order, id=pid, item=f"{jig}: {item}" if not item.startswith(jig) else item, qty=int(r["qty"]),
@@ -338,7 +336,7 @@ GUIDE = {
             "deliverable 2, released after the P1 report: until then the files listed are the P1 revisions and must not be ordered.",
         files=["hardware/fab/cnc/ (P1 revisions: ST-207, 208, 215, 301, 302, 303 rev D, 305, 312 rev D, 313 rev D, 331); "
                "the cartridge housings ST-210/211 in aluminium come with deliverable 2",
-               "hardware/production/board-jigs/step/ and drawings/ (ST-931-1 to ST-933-3, ST-932-4)",
+               "hardware/production/board-jigs/step/ and drawings/ (frame ST-930-1 to -8; jigs ST-931-1 to ST-933-3, ST-932-4)",
                "hardware/production/fixtures/step/ and drawings/ (ST-901 to ST-905)"],
         steps=["Open **jlccnc.com**, click **Instant quote**, drag in the STEP files of one group (product, jigs, fixtures).",
                "Product parts: **Material** *Aluminum 6061-T6*; **Surface finish** *Bead blasting + Anodizing, black* (production "
@@ -346,10 +344,12 @@ GUIDE = {
                "**Threads** *Yes, as per drawing*. Quantities from the table.",
                "Jig plates ST-931/932/933 -1 to -3: **Material** *POM (Acetal), white or black*, no finish, ISO 2768-m with the PDF. "
                "ST-932-4 spindle: *Stainless steel 304*.",
+               "Frame ST-930-1 to -8: *Aluminum 6061-T6*, *Anodizing, clear*, ISO 2768-m with the PDF; quantities: -4, -5 and -6 "
+               "two each, the rest one each.",
                "Fixtures ST-901 to ST-904: *Aluminum 6061-T6*, *Anodizing, clear*; ST-905: *Stainless steel 304*, no finish.",
                "Click **Add to cart**. If the page asks about a thread or a tolerance, send me a screenshot before answering. Pay."],
         check="Do not order the product parts or ST-901/902 before I tell you the deliverable 2 files are released (◆ P1). "
-              "The ST-930 frame plates are not drawn yet: they come with the next jig revision.",
+              "Check that the frame's stop sleeves ST-930-6 come as a pair of equal length (84.20 +-0.02).",
         send="The quote page as a PDF (the instant quote's **Download quote**), then the order confirmation."),
     "jlc3dp": dict(
         why="The MJF PA12 body, tower, covers, bezels, carriers and pack shells (dyed black, D88), the TPU parts, and the four "

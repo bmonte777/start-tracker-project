@@ -158,9 +158,14 @@ def build_head_base():
 
 
 # ============================================================================== ST-331 wedge top plate (D39)
-def build_wedge_upper():
+def build_wedge_upper(prod=False):
     """Wedge accessory: hinged top plate. The head stands on it, located by 2 dowels and held by one
-    3/8"-16 coin-slot screw ST-332 from below. Latitude arcs bolt to its sides."""
+    3/8"-16 coin-slot screw ST-332 from below. Latitude arcs bolt to its sides.
+
+    prod=True: production revision D (Phase 8 deliverable 2, D122; CNC 6061 at every volume, D88). Changes for machining:
+    pocket corners R3.2 for a 6 mm cutter (rib junctions were sharp), dowel holes 4 H7 through (blind press holes trap
+    air and leave no ream run-out in 8 mm), M5 side taps called out 8 full thread on a 4.2 x 11 drill. Geometry that
+    another part sees (top face, dowel positions, hinge axis, side taps, centre hole) does not move."""
     z0, z1 = P.Z_UPPER_BOT, P.Z_UPPER_PLATE_TOP
     hx, hz = P.WEDGE_HINGE_X, P.WEDGE_HINGE_Z
     s = Pos(-4, 0, z0) * extrude(RectangleRounded(96, P.WEDGE_W, 8), z1 - z0)
@@ -168,18 +173,26 @@ def build_wedge_upper():
     s += box(hx - 9, hx + 9, -18.3, 18.3, z1, hz)
     s += cyl(9.0, 36.6, hx, -18.3, hz, "Y")
     s -= cyl(4.0, 120, hx, -60, hz, "Y")
-    feat("bore", "8 H7", (hx, -18, hz), "Y", None, "hinge knuckle")
+    feat("bore", "8 H7", (hx, -18, hz), "Y", None, "hinge knuckle" + ("; datum D" if prod else ""))
     s -= cyl(5.1, 20, z=z0 - 1)
     s -= cyl(9.7, 4.6, z=z0 - 0.01)
     feat("cbore", "10.2 / 19.4x4.6", (0, 0, z0), "Z", None, "3/8in-16 x 10 coin-slot screw ST-332 from below holds the head")
     for a in P.WEDGE_PIN_ANG:
         x, y = P.WEDGE_PIN_R * math.cos(math.radians(a)), P.WEDGE_PIN_R * math.sin(math.radians(a))
-        s -= cyl(1.98, 6.0, x, y, z1 - 6.0 + 0.01)
-    feat("bore", "4 M6 press", (32.4, 6.4, z1), "-Z", 6.0, "2x dowel 4 m6 x 10 (ST-333) pressed, 4 mm proud", 2)
+        if prod:
+            s -= cyl(2.0, z1 - z0 + 2, x, y, z0 - 1)
+        else:
+            s -= cyl(1.98, 6.0, x, y, z1 - 6.0 + 0.01)
+    if prod:
+        feat("bore", "4 H7", (32.4, 6.4, z1), "-Z", None, "2x through; dowel ISO 8734 4 m6 x 10 (ST-333) pressed from the top, "
+             "4 mm proud, Loctite 641; datums B (at 11.25 deg) and C (at 191.25 deg)", 2)
+    else:
+        feat("bore", "4 M6 press", (32.4, 6.4, z1), "-Z", 6.0, "2x dowel 4 m6 x 10 (ST-333) pressed, 4 mm proud", 2)
     for sy in (-1, 1):
         for x in (-46.0, -34.0):
             s -= cyl(P.TAP["M5"] / 2, 11, x, sy * (P.WEDGE_W / 2 + 0.01), 26.0, "-Y" if sy > 0 else "Y")
-    feat("tap", "M5", (-46, P.WEDGE_W / 2, 26.0), "-Y", 10, "4x side faces at X -46 / -34, Z 26; latitude arcs", 4)
+    feat("tap", "M5", (-46, P.WEDGE_W / 2, 26.0), "-Y", 8 if prod else 10,
+         "4x side faces at X -46 / -34, Z 26; latitude arcs" + ("; 8 full thread, drill 4.2 x 11" if prod else ""), 4)
     reg = Pos(-4, 0) * RectangleRounded(88, 84, 4)
     reg -= Rectangle(200, 5) + Rectangle(5, 200)
     reg -= Circle(13.0)
@@ -187,9 +200,15 @@ def build_wedge_upper():
         reg -= Pos(P.WEDGE_PIN_R * math.cos(math.radians(a)), P.WEDGE_PIN_R * math.sin(math.radians(a))) * Circle(5.0)
     for sy in (-1, 1):
         reg -= Pos(-40, sy * 40) * Rectangle(22, 16)
+    if prod:
+        reg = offset(offset(reg, -POCKET_R), POCKET_R)                         # every pocket corner R3.2 (6 mm cutter)
     s -= Pos(0, 0, z0 - 0.01) * extrude(reg, (z1 - z0) - 2.0)
-    feat("pocket", "ribbed", (31, 28, z0), "Z", (z1 - z0) - 2.0, "4 ribbed lightening pockets from below, 2 mm skin, 5 mm ribs (W3)", 4)
+    feat("pocket", "ribbed", (31, 28, z0), "Z", (z1 - z0) - 2.0, "4 ribbed lightening pockets from below, 2 mm skin, 5 mm ribs (W3)"
+         + ("; corners R3.2 min, floor corners sharp or R0.5" if prod else ""), 4)
     return s
+
+
+POCKET_R = 3.2                       # production pockets: corner radius for a 6 mm end mill (L/D 1 at 6 mm depth)
 
 
 # ============================================================================== ST-305 latitude arc

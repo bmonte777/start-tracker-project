@@ -3,6 +3,10 @@
 Last update: 7 Dec 2026 (ST-934, eighth Claude Code session); Phase 4 text below from 23 Nov 2026, 19:30 UTC (sixth Phase 4 chat). Branch `phase-4-electronics`, pull request #6 (draft). Phase 4 is complete except for the open points listed under "State at the end of the sixth chat".
 Bruno does not use KiCad: nothing is left for him to finish by hand in it. Everything is done from `design.py`, the router and the routes files.
 
+## 8 Dec 2026, tenth Claude Code session (ST-934 silkscreen)
+- `jig-interface/design.py`: `tidy_silk()` moves the U5 and J4 references to the first clear spot; TP4 uses the new `ST:TestPoint_Pad_D1.0mm_NoSilk` (`tools/stfp.py`, the library pad without its ring). Placement and routes unchanged (`layout.py jig-interface` lays the committed routes). DRC 0 errors, 0 unconnected; warnings 2 (the pre-existing 0.09 mm ground-pour sliver; DRC reports it at the zone's corner vertex, and an opening test of the F.Cu fill finds no neck there). `pathwidth.py` all ok. Fab files regenerated.
+- KiCad here: 9.0.8 from Ubuntu resolute in a chroot at `/opt/kc` (`debootstrap --variant=minbase resolute`, then `apt install kicad kicad-footprints kicad-symbols python3-numpy python3-pil librsvg2-bin poppler-utils`; bind-mount `/home/user`, `/proc`, `/dev`, `/tmp/claude-0`; copy the template lib tables to `/root/.config/kicad/9.0/`).
+
 ## 7 Dec 2026, eighth Claude Code session (Phase 8, ST-934)
 - **ST-934 jig interface board rev A** in `jig-interface/` (board-test station S1, D113; spec `hardware/production/board-jigs/README.md` section 3): Pico 2 H on two 1×20 sockets, two CD74HC4067 muxes into a TLV9062 buffer, 23 dividers 100 k / 10 k (1:11), LM4040 3.0 V reference, INA181A1 on a 0.1 Ω shunt, three HK4100F relays (BOOTSEL, wake, 10 Ω load), IDC 2×20 to the test plates, KA3305P terminal block. 126 parts, 99 nets.
 - **Four layers**, 100 × 90 mm: In1 ground, In2 +3.3 V, ground pours on both outer faces with `stitch_gnd()` joining every pocket. Two layers left ground pockets that could not be joined.

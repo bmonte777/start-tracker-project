@@ -204,7 +204,8 @@ def build():
     s.note(350, 160, "Test points for calibration and bring-up", 1.6)
     s.lane(355, 170, cols=1, dx=0, dy=7.62)
     for i, net in enumerate(["VREF", "+3V3", "+5V", "VDUT", "BUF_MUX", "ADC_ISH", "GND", "GND"]):
-        s.tp(f"TP{i + 1}", net)
+        # TP4: no silk ring (it met J1's outline; DRC silk_overlap, cleared 8 Dec 2026)
+        s.tp(f"TP{i + 1}", net, **({"footprint": "ST:TestPoint_Pad_D1.0mm_NoSilk"} if i == 3 else {}))
     s.note(400, 160, "Mounting: 4 x M3", 1.6)
     for i in range(4):
         s.part("Mechanical:MountingHole", f"H{i + 1}", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, x=405 + 12 * i, y=175)
@@ -304,11 +305,63 @@ def finish(pcb):
     pcb.zone("GND", "B", full, clearance=0.3)
     pcb.zone("GND", "F", full, clearance=0.3)
     pcb.text("ST-934 A  jig interface", -10.0, -26.0, 1.2, layer=pcbnew.F_SilkS)
+    tidy_silk(pcb)
     for fp in pcb.board.GetFootprints():                   # through-hole ground pins join the pours solidly
         for pad in fp.Pads():
             if pad.GetNetname() == "GND" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
                 pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     stitch_gnd(pcb)
+
+
+def tidy_silk(pcb):
+    """Silkscreen only (copper unchanged), 8 Dec 2026: DRC warned of overlaps at U5/R52, J4/R66 and TP4/J1. The U5 and J4
+    references move to the first nearby spot clear of every silk line, pad and other text. TP4 uses the library pad
+    without its silk ring (ST:TestPoint_Pad_D1.0mm_NoSilk), set in the schematic."""
+    import pcbnew
+    for ref in ("U5", "J4"):
+        place_ref_clear(pcb, ref)
+
+
+def place_ref_clear(pcb, ref, gap=0.25):
+    import pcbnew
+    fp = pcb.fps[ref]
+    txt = fp.Reference()
+    obst = []
+    for f in pcb.board.GetFootprints():
+        for g in f.GraphicalItems():
+            if g.GetLayer() == pcbnew.F_SilkS and g is not txt:
+                obst.append(g.GetBoundingBox())
+        for pd in f.Pads():
+            if pd.IsOnLayer(pcbnew.F_Cu) or pd.IsOnLayer(pcbnew.F_Mask):
+                obst.append(pd.GetBoundingBox())
+        if f is not fp and f.Reference().IsVisible():
+            obst.append(f.Reference().GetBoundingBox())
+    for d in pcb.board.GetDrawings():
+        if d.GetLayer() == pcbnew.F_SilkS:
+            obst.append(d.GetBoundingBox())
+    edge = pcb.board.GetBoardEdgesBoundingBox()
+    m = pcbnew.FromMM(gap)
+    bb = fp.GetBoundingBox(False)
+    cx, cy = bb.GetCenter().x, bb.GetCenter().y
+    tb = txt.GetBoundingBox()
+    hw, hh = tb.GetWidth() // 2, tb.GetHeight() // 2
+    cands = []
+    for k in range(0, 40):
+        s_ = pcbnew.FromMM(0.5 * k)
+        for (x, y) in ((cx + s_, bb.GetTop() - hh - m), (cx - s_, bb.GetTop() - hh - m), (cx + s_, bb.GetBottom() + hh + m),
+                       (cx - s_, bb.GetBottom() + hh + m), (bb.GetLeft() - hw - m, cy + s_), (bb.GetLeft() - hw - m, cy - s_),
+                       (bb.GetRight() + hw + m, cy + s_), (bb.GetRight() + hw + m, cy - s_)):
+            cands.append((x, y))
+    for x, y in cands:
+        txt.SetPosition(pcbnew.VECTOR2I(int(x), int(y)))
+        t = txt.GetBoundingBox()
+        t.Inflate(m)
+        if not edge.Contains(t):
+            continue
+        if any(t.Intersects(o) for o in obst):
+            continue
+        return True
+    raise SystemExit(f"no clear place for the {ref} reference")
 
 
 def stitch_gnd(pcb, rounds=4):

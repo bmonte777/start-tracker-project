@@ -39,8 +39,8 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 3"
-DATE = datetime.date(2026, 12, 7)
+EDITION = "Edition 4"
+DATE = datetime.date(2026, 12, 8)
 D = T.DAY
 MM = 72 / 25.4
 A4W, A4H = 210 * MM, 297 * MM
@@ -132,6 +132,7 @@ BOOK = [
         md("hardware/production/board-jigs/README.md", "Board test and programming jigs ST-930 to ST-934"),
         *drawings("hardware/production/board-jigs/drawings", "Jig"),
         pdf("hardware/production/drawings/ST-315-rev-D.pdf", "ST-315 front bezel, rev D (production)"),
+        pdf("hardware/production/drawings/ST-331-rev-D.pdf", "ST-331 wedge top plate, rev D (production, deliverable 2)"),
         md("hardware/production/packaging/README.md", "Packaging"),
         pdf("hardware/production/packaging/foam-layers.pdf", "Foam insert layers"),
         gen("packaging", "Packaging prints: box, labels, quick-start card"),

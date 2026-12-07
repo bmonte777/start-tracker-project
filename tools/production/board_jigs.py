@@ -7,7 +7,8 @@
           on a hand spindle above the MT6835, at the product's gap.
   ST-933  ST-602 battery board jig: 11 probes from below on the cell tabs, pack pads, SMBus pads and test points;
           the board is located by a pocket (it has no holes).
-  ST-930  The common press frame they drop into (bought, see FRAME) and the station controller (STATION).
+  ST-930  The common press frame they drop into (drawn here from rev B: board_jigs_frame.py) and the station controller
+          (STATION).
 
 Every probe position is read from the KiCad file (tools/production/board_jigs_pads.py), so a board change moves the
 probes with it. The board lies face-down: F side on the bottom probes. Per jig three plates in POM-C (JLCCNC):
@@ -39,7 +40,7 @@ import board_jigs_pads as BP  # noqa: E402
 from stcad import params as P  # noqa: E402
 
 OUT = os.path.join(ROOT, "hardware", "production", "board-jigs")
-REV = ("A", "2026-12-07")
+REV = ("B", "2026-12-08")          # rev B: ST-930 frame drawn; pressure plates to one top height
 USD_EUR = round(1 / 1.0801, 4)        # ECB 4 Dec 2026, as the cost model
 EC = os.path.join(ROOT, "hardware", "electronics")
 
@@ -305,7 +306,10 @@ def d_side(d, ref):
 H_FREE = 8.0
 STROKE_W = 4.3                  # INGUN GKS-100 / GKS-050 recommended working stroke (datasheets)
 G = H_FREE - STROKE_W           # nest thickness, 3.7
-T_PRESS = 10.0                  # pressure plate thickness
+T_PRESS = 10.0                  # pressure plate thickness, the least (ST-931); the others are thicker (t_press)
+# Every pressure plate's top face is at Z_PP_TOP, so the ST-930 frame closes to one fixed hard stop for all three jigs and
+# the platen carries the same spacers for each (rev B, 8 Dec 2026: ST-932-3 and ST-933-3 thicker, nothing else moves).
+Z_PP_TOP = 21.5
 LIP = 1.0                       # nest lip around the board pocket (locates the board; ST-933 has no holes)
 POCKET_CL = 0.3                 # board pocket clearance
 PLATE_CL_ABOVE = 2.0            # pressure plate face above the tallest back-side part
@@ -320,6 +324,13 @@ MAG_D, MAG_H = 6.0, 2.5         # the product's encoder magnet (params CART magn
 def z_press(pl):
     hb = max([q["h"] for q in pl["parts_b"]] + [0.0])
     return round(BP.BOARD_T + hb + PLATE_CL_ABOVE, 2)
+
+
+def t_press(pl):
+    """Pressure plate thickness: its face at z_press, its top at Z_PP_TOP (the frame's fixed closed height)."""
+    t = round(Z_PP_TOP - z_press(pl), 2)
+    assert t >= T_PRESS - 1e-6, (pl["jig"]["id"], t)
+    return t
 
 
 def _outline_cut(pl, grow, z0, z1):
@@ -407,7 +418,8 @@ def build_pressure_plate(pl):
     from stcad.core import box, cyl, feat
     W, H = PLATE
     zp = z_press(pl)
-    s = box(-W / 2, W / 2, -H / 2, H / 2, zp, zp + T_PRESS)
+    T = t_press(pl)
+    s = box(-W / 2, W / 2, -H / 2, H / 2, zp, zp + T)
     for x, y, dia, zc in pl["fingers"]:
         z = BP.BOARD_T + zc
         s += cyl(dia / 2, zp - z + 0.01, x, y, z)
@@ -423,23 +435,23 @@ def build_pressure_plate(pl):
     for p in tops:
         z = BP.BOARD_T + G
         s -= cyl(NEST_HOLE[p["cls"]] / 2, 2.0, p["x"], p["y"], z - 0.5)
-        s -= cyl(PROBES[p["cls"]]["hole_d"] / 2, zp + T_PRESS - z, p["x"], p["y"], z + 1.0)
+        s -= cyl(PROBES[p["cls"]]["hole_d"] / 2, zp + T - z, p["x"], p["y"], z + 1.0)
     if tops:
-        feat("ream", "receptacles", (0, 0, zp + T_PRESS), "-Z", None, "top probes in bosses: receptacles pressed from the top face, "
+        feat("ream", "receptacles", (0, 0, zp + T), "-Z", None, "top probes in bosses: receptacles pressed from the top face, "
              "boss face 3.7 above the board", len(tops))
     if pl["jig"]["magnet"]:
         u = pl["magnet_xy"]
-        s -= cyl(SPINDLE_D / 2, T_PRESS + 30, u[0], u[1], zp - 20)
-        feat("ream", "8 H7", (u[0], u[1], zp + T_PRESS), "-Z", None, "magnet spindle bore over the MT6835 (spindle -4 runs in the POM)", 1)
-    return _plate_common(s, zp, zp + T_PRESS)
+        s -= cyl(SPINDLE_D / 2, T + 30, u[0], u[1], zp - 20)
+        feat("ream", "8 H7", (u[0], u[1], zp + T), "-Z", None, "magnet spindle bore over the MT6835 (spindle -4 runs in the POM)", 1)
+    return _plate_common(s, zp, zp + T)
 
 
 def build_spindle(pl):
     from stcad.core import cyl, feat
     zp = z_press(pl)
     z_m = BP.BOARD_T + pl["magnet_h"] + MAGNET_GAP
-    L = zp + T_PRESS - z_m
-    s = cyl(SPINDLE_D / 2 - 0.01, L, 0, 0, z_m) + cyl(8.0, 12.0, 0, 0, zp + T_PRESS)
+    L = zp + t_press(pl) - z_m
+    s = cyl(SPINDLE_D / 2 - 0.01, L, 0, 0, z_m) + cyl(8.0, 12.0, 0, 0, zp + t_press(pl))
     s -= cyl(MAG_D / 2 + 0.025, MAG_H, 0, 0, z_m)
     feat("pocket", "6.05", (0, 0, z_m), "Z", MAG_H, "magnet pocket: the product's diametric magnet, glued (Loctite AA 330)", 1)
     feat("turn", "8 g6", (0, 0, z_m), "Z", round(L, 2), "shaft, runs in the pressure plate bore; knurled knob 16 x 12", 1)
@@ -469,6 +481,57 @@ def plate_defs(pl):
                             tol="ISO 2768-m; shaft 8 g6", notes=["Turned by hand during the test: the board reads a full turn."],
                             group="93x", color=(0.7, 0.7, 0.72)))
     return defs
+
+
+def frame_defs(plans):
+    """PartDefs of the ST-930 press frame (board_jigs_frame.py), in the jig frame where they are fitted (pillars,
+    sleeves and coupling in their own frame, placed by frame_place())."""
+    import board_jigs_frame as F
+    from stcad.core import PartDef
+    Z = F.geometry(Z_PP_TOP, G, T_PROBE_PLATE)
+    mat = P.MAT["6061"]["finish"]
+    common = ["Coordinates: the jig frame (board_jigs.py): Z 0 = the board's front face on the nest islands; +Y = back.",
+              "Generated by tools/production/board_jigs.py + board_jigs_frame.py; re-run after any jig change."]
+    D = [
+        ("ST-930-1", "Frame base plate", lambda: F.build_base(Z, SCREWS, DOWELS), (0.75, 0.76, 0.78),
+         "ISO 2768-m; top face flat within 0.05; post seats square to it within 0.02"),
+        ("ST-930-2", "Frame platen", lambda: F.build_platen(Z, SCREWS, DOWELS), (0.75, 0.76, 0.78),
+         "ISO 2768-m; bushing bores 21 H7 at 200.00 +-0.02 apart; underside flat within 0.05"),
+        ("ST-930-3", "Frame bridge", lambda: F.build_bridge(Z), (0.75, 0.76, 0.78),
+         "ISO 2768-m; post holes 200.00 +-0.05 apart"),
+        ("ST-930-4", "Lower locating pillar (x2)", lambda: F.build_pillar(F.LOWER_STANDOFF), (0.7, 0.7, 0.72),
+         "ISO 2768-m; length 30.00 +-0.02, spigot square within 0.02"),
+        ("ST-930-5", "Upper locating pillar (x2)", lambda: F.build_pillar(F.UPPER_SPACER), (0.7, 0.7, 0.72),
+         "ISO 2768-m; length 25.00 +-0.02, spigot square within 0.02"),
+        ("ST-930-6", "Stop sleeve (x2)", lambda: F.build_sleeve(Z["sleeve_len"]), (0.7, 0.7, 0.72),
+         f"ISO 2768-m; length {Z['sleeve_len']:.2f} +-0.02, ends parallel 0.02"),
+        ("ST-930-7", "Plunger coupling", lambda: F.build_coupling(), (0.7, 0.7, 0.72), "ISO 2768-m"),
+        ("ST-930-8", "Clamp upright", lambda: F.build_upright(), (0.75, 0.76, 0.78), "ISO 2768-m; front face square to the base within 0.1"),
+    ]
+    qty = {"ST-930-4": 2, "ST-930-5": 2, "ST-930-6": 2}
+    defs = []
+    for pid, name, fn, col, tol in D:
+        kind = "turned" if pid in ("ST-930-4", "ST-930-5", "ST-930-6", "ST-930-7") else "machined"
+        defs.append(PartDef(pid, name, kind, "6061", qty.get(pid, 1), fn, finish=mat, tol=tol, notes=common, group="93x", color=col))
+    return defs, Z
+
+
+def frame_place(pid, shape, Z):
+    """Move a frame part from its build frame to where it sits in the closed jig."""
+    from build123d import Pos
+    import board_jigs_frame as F
+    if pid == "ST-930-4":
+        return [Pos(x, y, Z["base_top"]) * shape for x, y in DOWELS]
+    if pid == "ST-930-5":
+        from build123d import Rot
+        return [Pos(x, y, Z["platen_bot_closed"]) * (Rot(180, 0, 0) * shape) for x, y in DOWELS]
+    if pid == "ST-930-6":
+        return [Pos(sx * F.POST_X, 0, Z["base_top"]) * shape for sx in (-1, 1)]
+    if pid == "ST-930-7":
+        return [Pos(0, 0, Z["platen_top_closed"]) * shape]
+    if pid == "ST-930-8":
+        return [Pos(0, 0, Z["bridge_top"]) * shape]
+    return [shape]
 
 
 def stack_checks(pl):
@@ -546,13 +609,27 @@ def wiring(p, n_mux):
 from st934_cost import estimate as _st934_estimate  # noqa: E402
 _ST934 = _st934_estimate()
 
-FRAME = [
-    # item, qty, EUR each, basis, source
-    ("Destaco DE201 vertical toggle clamp (closes the press)", 1, 30.40, "page", "https://partao.com/destaco-de201-vertical-tensioner-destaco.html"),
-    ("ST-930 frame: base, top platen and bridge, 6061, JLCCNC", 1, 150.0 * USD_EUR, "est", "three plates, as the ST-9xx fixture estimates"),
-    ("Guide posts 12 h6 x 120 and two flanged linear bushings, platen return springs, hard stops", 1, 60.0, "est", "to price with the frame"),
-    ("M4 standoffs 30 mm and shims for the probe plates", 1, 8.0, "est", ""),
-]
+def frame_rows(Z):
+    """ST-930 parts list with prices (read 7 Dec 2026 unless 'est'). JLCCNC prices are estimates until the instant
+    quote: its quote page gives a price only after upload and sign-in (https://jlccnc.com/cnc-machining-quote)."""
+    pl = Z["post_len"]
+    return [
+        ("Destaco 603-M straight-line toggle clamp, 31.8 mm stroke, 2,670 N (Partao, in stock)", 1,
+         PRICES["Destaco 603-M straight-line toggle clamp"][0], "page", PRICES["Destaco 603-M straight-line toggle clamp"][3]),
+        ("Linear ball bushing LMF12UU, round flange (DHM 04050403)", 2, PRICES["LMF12UU flanged linear bushing"][0], "page",
+         PRICES["LMF12UU flanged linear bushing"][3]),
+        (f"Guide post 12 h6 x {pl:.0f}, hardened and ground, M6 both ends (cncshop.at, cut to length)", 2, 12.0, "est",
+         "https://www.cncshop.at/Linearwelle-Praezisionswelle-O-12-mm-gehaertet-millimetergenauer-Zuschnitt"),
+        ("ST-930-1 base, -2 platen, -3 bridge, -8 upright: 6061 plates, JLCCNC", 1, 165.0 * USD_EUR, "est",
+         "JLCCNC instant quote to confirm (upload the STEP files)"),
+        ("ST-930-4/-5 pillars (4), -6 stop sleeves (2), -7 coupling: 6061 turned, JLCCNC", 1, 56.0 * USD_EUR, "est",
+         "JLCCNC instant quote to confirm"),
+        ("Hex standoffs M4 female-female 30 mm (4) and 25 mm (4), brass; shims 0.1 mm", 1, 8.0, "est", ""),
+        ("Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 lock nut, PU 90A washer, 4 rubber feet M6",
+         1, 15.0, "est", ""),
+    ]
+
+
 STATION = [
     ("ST-934 rev A jig interface board, JLCPCB assembled: two boards (one spare), parts, fees and shipping (st934_cost.py)", 1,
      _ST934["order_eur"], "BOM", "LCSC prices + JLCPCB assembly fees, read 7 Dec 2026"),
@@ -565,7 +642,7 @@ STATION = [
 SPARES = 0.2                     # 20 % spare probes (they wear: INGUN rates them for a number of cycles, swap at the first bad contact)
 
 
-def costs(plans):
+def costs(plans, Z):
     rows = []
     for pl in plans:
         jid = pl["jig"]["id"]
@@ -586,7 +663,7 @@ def costs(plans):
                              qty=1, eur_each=round(usd * USD_EUR, 2), eur=round(usd * USD_EUR, 2), basis="est (JLCCNC instant quote to confirm)", url=""))
         rows.append(dict(jig=jid, item="Tooling pins ISO 8734 3 m6 x 10, PU pads, hook-up wire, connector to ST-934", qty=1, eur_each=10.0,
                          eur=10.0, basis="est", url=""))
-    for item, q, eur, basis, src in FRAME:
+    for item, q, eur, basis, src in frame_rows(Z):
         rows.append(dict(jig="ST-930", item=item, qty=q, eur_each=round(eur, 2), eur=round(eur * q, 2), basis=basis, url=src if src.startswith("http") else ""))
     for item, q, eur, basis, key in STATION:
         if eur is None:
@@ -661,6 +738,34 @@ def stack_image(pl, defs, path):
     im.save(path)
 
 
+def frame_image(fdefs, Z, pl, jdefs, path):
+    """ST-930 with the ST-931 insert set, open (platen up by the stroke), board on its pins."""
+    from build123d import Pos
+    from stcad.render import tess, render
+    S = Z["stroke"]
+    items = []
+    moving = ("ST-930-2", "ST-930-5", "ST-930-7")
+    for pd in fdefs:
+        for sh in frame_place(pd.pid, pd.get(), Z):
+            dz = S if pd.pid in moving else 0.0
+            v, t = tess(Pos(0, 0, dz) * sh, 0.3, 0.5)
+            items.append((v, t, tuple(min(1.0, c * 1.1 + 0.05) for c in pd.color), 0))
+    for pd in jdefs:
+        dz = S if pd.pid.endswith("-3") else 0.0
+        if pd.pid.endswith("-4"):
+            continue
+        v, t = tess(Pos(0, 0, dz) * pd.get(), 0.3, 0.5)
+        items.append((v, t, tuple(min(1.0, c * 1.2 + 0.1) for c in pd.color), 0))
+    v, t = tess(_outline_cut(pl, 0.0, 0.0, BP.BOARD_T), 0.2, 0.4)
+    items.append((v, t, (0.15, 0.45, 0.25), 0))
+    import board_jigs_frame as F
+    for sh, col in F.bought_solids(Z, SCREWS, DOWELS):
+        v, t = tess(sh, 0.3, 0.5)
+        items.append((v, t, col, 0))
+    im, _ = render(items, -35, 18, 900, 1000, ssaa=2, margin=0.04)
+    im.save(path)
+
+
 def main():
     check_only = "--check" in sys.argv
     load_probe_data()
@@ -681,6 +786,15 @@ def main():
                            unknown_heights=pl["checks"]["unknown_heights"])
         print(f"{jid}: {len(pl['probes'])} probes, {len(pl['islands'])} islands, {len(pl['fingers'])} fingers; "
               f"checks {'ok' if not bad else 'FAILED ' + ', '.join(bad)}")
+    import board_jigs_frame as F
+    fdefs, FZ = frame_defs(plans)
+    fchk = F.checks(FZ, plans, PROBES, H_FREE, STROKE_W, BP.BOARD_T, z_press, t_press, Z_PP_TOP, SCREWS, DOWELS)
+    bad = [k for k, v in fchk.items() if not v["ok"]]
+    failed += [f"ST-930:{k}" for k in bad]
+    report["ST-930"] = dict(name="Press frame", z=FZ, clamp=F.CLAMP, checks=fchk)
+    print(f"ST-930: stroke {FZ['stroke']} mm, posts {FZ['post_len']} mm, sleeves {FZ['sleeve_len']} mm; loading gaps "
+          + ", ".join(f"{r['jig']} {r['gap_mm']}" for r in fchk["loading_gap"]["jigs"])
+          + f"; tails least {fchk['receptacle_tails']['least_mm']} mm; checks {'ok' if not bad else 'FAILED ' + ', '.join(bad)}")
     if failed:
         print("FAILED:", failed)
         sys.exit(1)
@@ -690,7 +804,7 @@ def main():
     from stcad import drawings as D
     for sub in ("step", "drawings", "iso", "maps"):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
-    defs = [pd for pl in plans for pd in plate_defs(pl)]
+    defs = fdefs + [pd for pl in plans for pd in plate_defs(pl)]
     parts_rows = []
     for i, pd in enumerate(defs, 1):
         P.PART_REV[pd.pid] = REV
@@ -707,6 +821,30 @@ def main():
                                size_mm=f"{bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f}", mass_kg=round(pd.mass_kg, 3),
                                features=len(pd.features)))
         print(f"  {pd.pid:<9} {pd.name:<36} {parts_rows[-1]['size_mm']:>22} {pd.mass_kg:.3f} kg")
+    # probe reach, read from the plate solids: every probe axis is open through its plates (probe plate and nest from
+    # below; pressure plate and boss from above), and the free tip stands proud of the plate face by exactly the stroke
+    from build123d import Vector
+    reach = {}
+    for pl in plans:
+        jid = pl["jig"]["id"]
+        shp = {pd.pid[-2:]: pd.get() for pd in defs if pd.pid.startswith(jid)}
+        bad = []
+        zp = z_press(pl)
+        for p in pl["probes"]:
+            if p["side"] == "bot":
+                pts = [("-2", -G - T_PROBE_PLATE / 2), ("-1", -G / 2)]
+            else:
+                pts = [("-3", BP.BOARD_T + G + 2.0), ("-3", zp + t_press(pl) - 1.0)]
+            for k, zz in pts:
+                if shp[k].is_inside(Vector(p["x"], p["y"], zz)):
+                    bad.append(f"{p['ref']}.{p['pad']} blocked in {jid}{k} at Z {zz:.1f}")
+        reach[jid] = dict(ok=not bad, probes=len(pl["probes"]), blocked=bad)
+    report["ST-930"]["checks"]["probe_reach"] = dict(ok=all(v["ok"] for v in reach.values()), jigs=reach)
+    print("probe reach from the plate solids:", {k: ("ok" if v["ok"] else v["blocked"]) for k, v in reach.items()})
+    if not all(v["ok"] for v in reach.values()):
+        sys.exit("probe reach FAILED")
+    frame_image([pd for pd in defs if pd.pid.startswith("ST-930")], FZ, plans[0],
+                [pd for pd in defs if pd.pid.startswith("ST-931")], os.path.join(OUT, "iso", "ST-930-assembly.png"))
     for pl in plans:
         stack_image(pl, [pd for pd in defs if pd.pid.startswith(pl["jig"]["id"])], os.path.join(OUT, "iso", f"{pl['jig']['id']}-stack.png"))
     for pl in plans:
@@ -722,7 +860,7 @@ def main():
                 w.writerow([k, p["ref"], p["pad"], p["net"], p["role"], "bottom" if p["side"] == "bot" else "top",
                             f"{p['x']:.3f}", f"{p['y']:.3f}", p["cls"], c["probe"], c["receptacle"], col, ch])
         report[jid]["mux_channels"] = n_mux[0]
-    rows = costs(plans)
+    rows = costs(plans, FZ)
     with open(os.path.join(OUT, "board-jigs-cost.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["jig", "item", "qty", "eur_each", "eur", "basis", "url"])
         w.writeheader()

@@ -2247,7 +2247,7 @@
   {
    "ref": "TP4",
    "value": "VDUT",
-   "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+   "footprint": "ST:TestPoint_Pad_D1.0mm_NoSilk",
    "lib_id": "Connector:TestPoint",
    "dnp": false,
    "bom": false,
