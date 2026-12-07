@@ -274,3 +274,50 @@ def finish(pcb):
     pcb.zone("GND", "B", full, clearance=0.3)
     pcb.zone("GND", "F", full, clearance=0.3)
     pcb.text("ST-934 A  jig interface", -10.0, -26.0, 1.2, layer=pcbnew.F_SilkS)
+    for fp in pcb.board.GetFootprints():                   # through-hole ground pins join the pours solidly
+        for pad in fp.Pads():
+            if pad.GetNetname() == "GND" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
+                pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    stitch_gnd(pcb)
+
+
+def stitch_gnd(pcb, rounds=3):
+    """Every piece of the front ground pour that holds no ground via or through-hole ground pin gets a via to the back
+    pour, at a spot where the via sits wholly inside both fills (so it keeps the pours' clearance to other copper)."""
+    import math
+    import pcbnew
+    gnd = pcb.board.GetNetcodeFromNetname("GND")
+    for _ in range(rounds):
+        pcb.fill()
+        zf = [z for z in pcb.board.Zones() if z.GetNetCode() == gnd and z.GetLayer() == pcbnew.F_Cu][0]
+        zb = [z for z in pcb.board.Zones() if z.GetNetCode() == gnd and z.GetLayer() == pcbnew.B_Cu][0]
+        pf, pb = zf.GetFilledPolysList(pcbnew.F_Cu), zb.GetFilledPolysList(pcbnew.B_Cu)
+        anchors = [t.GetPosition() for t in pcb.board.GetTracks() if t.GetNetCode() == gnd and t.GetClass() == "PCB_VIA"]
+        anchors += [pad.GetPosition() for fp in pcb.board.GetFootprints() for pad in fp.Pads()
+                    if pad.GetNetCode() == gnd and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+        added = 0
+        for i in range(pf.OutlineCount()):
+            if any(pf.Contains(a, i) for a in anchors):
+                continue
+            bb = pf.Outline(i).BBox()
+            best = None
+            step = pcbnew.FromMM(0.25)
+            r = pcbnew.FromMM(0.65)
+            cx, cy = bb.GetCenter().x, bb.GetCenter().y
+            x = bb.GetX()
+            while x <= bb.GetRight():
+                y = bb.GetY()
+                while y <= bb.GetBottom():
+                    ring = [pcbnew.VECTOR2I(int(x + r * math.cos(k * math.pi / 6)), int(y + r * math.sin(k * math.pi / 6))) for k in range(12)]
+                    c = pcbnew.VECTOR2I(int(x), int(y))
+                    if pf.Contains(c, i) and all(pf.Contains(q, i) for q in ring) and pb.Contains(c) and all(pb.Contains(q) for q in ring):
+                        d = (x - cx) ** 2 + (y - cy) ** 2
+                        if best is None or d < best[0]:
+                            best = (d, c)
+                    y += step
+                x += step
+            if best:
+                pcb.via("GND", pcb.xy(best[1]))
+                added += 1
+        if not added:
+            break
