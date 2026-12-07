@@ -41,9 +41,9 @@ S1,Step 10: Pack shell halves ST-605/612 (gasket ST-610),screw,4,14,0.93
 S1,Step 10: Battery tray ST-317 to door ST-318,screw,2,14,0.47
 S1,"Kit check (head kit, board kit, fastener kit)",kit_check,1,300,5.0
 S1,"Heat-set inserts into body and tower (22 M3, 8 M4, 4 M5)",insert,34,10,5.67
-S1,Board test and programming: mainboard on ST-931 (Q90),board_501,1,45,0.75
-S1,Board test: three cartridge boards on ST-932 (Q90),board_520,3,20,1.0
-S1,Board test: battery board on ST-933 (Q90),board_602,1,25,0.42
+S1,Board test and programming: mainboard on ST-931 (D113),board_501,1,45,0.75
+S1,Board test: three cartridge boards on ST-932 (D113),board_520,3,20,1.0
+S1,Board test: battery board on ST-933 (D113),board_602,1,25,0.42
 S1,Battery pack: check cells,cell_check,4,10,0.67
 S1,Battery pack: spot-weld nickel strips (2S2P),spot_weld,16,5,1.33
 S1,Battery pack: solder the pack board to the strips,solder_joint,5,20,1.67

@@ -47,7 +47,7 @@ FACTOR = {
 # One-off buys at gate G0 (all already priced in the repo).
 ONE_OFF = [
     ("Line and test-station equipment, one set (D108, CAN-RFQ-002)", 3985.80, "hardware/production/rfq/equipment/"),
-    ("Board test and programming jigs ST-930 to ST-934 (Q90)", 1168.91, "hardware/production/board-jigs/"),
+    ("Board test and programming jigs ST-930 to ST-934 (D113)", 1168.91, "hardware/production/board-jigs/"),
     ("Assembly and test fixtures ST-901 to ST-922 incl. payload dummy ST-904/905", 648.00, "hardware/production/fixtures/"),
     ("Box label printer Munbyn RW403B", 69.96, "hardware/production/packaging/"),
 ]
@@ -95,20 +95,20 @@ TEST_KIT = [
 KIT_REUSED = "dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter " \
              "from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)"
 
-# Head allocation (Q92) and the tests on each. "every" rows run on all six heads.
+# Head allocation (D115) and the tests on each. "every" rows run on all six heads.
 TESTS = [
     # id, heads, test, method, pass mark, depends on the P1 report?
     ("FAI", "parts", "First-article inspection of every made part",
      "First piece of each made part from each supplier measured against its drawing: the critical sizes of the stack-ups "
      "(S1 encoder gap, S2 offset, S4-S6 pulleys, S7 set concentricity, S9 clamp seat, S10/S11 bezel windows, cord grooves)",
      "Inside drawing tolerance; stack-ups re-run with the measured values still pass", "partly: drawings rev from deliverable 2"),
-    ("BRD", "boards", "Board test on the pogo-pin jigs (Q90)", "ST-931/932/933 on every ST-501, ST-520 and ST-602",
+    ("BRD", "boards", "Board test on the pogo-pin jigs (D113)", "ST-931/932/933 on every ST-501, ST-520 and ST-602",
      "All board-test limits; first-pass yield recorded", "partly: 2 limits pending P1 (idle current, gauge accuracy)"),
     ("PACK", "packs", "Pack build and rack test (D109)", "Cell match, weld, gauge programmed, 90 min on the rack",
      "Cells within 30 mV, gauge answers, SoH 100 %", "yes: 30 mV limit (row 9)"),
     ("EOL", "every", "End-of-line test with the PEC run-in (D110)", "factory.start on the test stand, 42.5 min",
      "All end-of-line limits; P2 logs every value", "yes: 18 of 34 limits pending P1"),
-    ("LOAD", "every", "Loaded sample check (D111; every P2 head: Q93)", "Payload dummy ST-904/905 centred, then +30 mm; 10 min tracking",
+    ("LOAD", "every", "Loaded sample check (D111; every P2 head: D116)", "Payload dummy ST-904/905 centred, then +30 mm; 10 min tracking",
      "balance.shift >= 0.030; tracking under the limit", "yes: row 20"),
     ("TIME", "every", "Stopwatch on every operation", "Operator times per operation into operations.csv format",
      "None: replaces TIMES in assembly_line.py", "no"),
@@ -130,7 +130,7 @@ TESTS = [
     ("LIFE", "0003", "Endurance, 500 h", "Slew cycles and sidereal tracking around the clock; T1 and T2 again after",
      "Backlash and periodic error within 20 % of the start", "no"),
     ("CYCLE", "pack 7", "Pack cycle test", "100 charge-discharge cycles on the rack", "Capacity >= 90 % of new", "no"),
-    ("FIELD", "0004-0006", "Field use, 6 weeks (Q94)",
+    ("FIELD", "0004-0006", "Field use, 6 weeks (D117)",
      "Lent to three outside users with different payloads (P1/P2, P3, P4/P5); issue form; EOL on return",
      "No hardware fault; every issue logged", "no"),
 ]

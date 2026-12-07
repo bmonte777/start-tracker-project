@@ -22,13 +22,13 @@
 
 | Item | Mass | Place |
 |---|---|---|
-| Head, park pose (alt 0°, roll 0°), **pack inside** (question Q91) | 5.92 kg | Stands on its base plate on layer L0; the body's flat underside 1 mm above L1 |
+| Head, park pose (alt 0°, roll 0°), **pack inside** (D114) | 5.92 kg | Stands on its base plate on layer L0; the body's flat underside 1 mm above L1 |
 | Wedge, on edge | 0.55 kg | Pocket 140 × 49 × 121 mm through L2–L4, 25 mm from the box wall, 15 mm from the head; the L4 slug, trimmed to 29 mm, goes back on top of it |
 | Accessory bag: hex keys 2 / 2.5 / 3 mm, USB-C cable 1 m, shutter cable | about 0.2 kg | Pocket 110 × 40 × 95 mm through L2–L3, beside the arm |
 | Quick-start card | — | On top of L7, face up |
 | Box with foam, gross | **9.2 kg** | Size weight (÷ 5,000) 12.4 kg |
 
-**Why the pack ships inside the head (Q91, recommendation).** One pocket less, no loose pack to rattle, and the customer starts with a head that switches on. The pack leaves the line at storage charge after its charger-rack check (pack build plan, D109). The alternative is a pocket of its own beside the head (the box would grow to 450 × 350 × 400 mm, RAJA CAD59 size).
+**Why the pack ships inside the head (D114, approved 7 Dec 2026).** One pocket less, no loose pack to rattle, and the customer starts with a head that switches on. The pack leaves the line at storage charge after its charger-rack check (pack build plan, D109). The alternative is a pocket of its own beside the head (the box would grow to 450 × 350 × 400 mm, RAJA CAD59 size).
 
 ## 2. Foam layers
 
