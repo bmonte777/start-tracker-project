@@ -2,6 +2,8 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `claude/phase-8-prompt.md`). Document: `docs/08-production.md` (Project copy `claude/09-production.md`; Docs version "Phase 8 — Design for mass production", https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M).
 
+**7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
+
 ## State (7 Dec 2026 — sixth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7 Dec: Q90–Q94 approved ("Approve all") → D113–D117; nothing ordered, arrived or measured; no supplier reply; no quote. The "nothing arrived" path of `docs/prompts/phase-8-continue-7-prompt.md` ran, except task 5 (ST-934 in KiCad), left for the next session.

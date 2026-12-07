@@ -596,27 +596,28 @@ def costs(plans):
 
 
 def probe_map(pl, path):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    sys.path.insert(0, os.path.join(ROOT, "tools", "style"))
+    import turned as T  # Canopus "Turned" look (D118)
+    plt = T.mpl()
     from matplotlib.patches import Rectangle, Circle
+    D = T.DAY
     b = pl["board"]
     fig, ax = plt.subplots(figsize=(8.0, 8.0 * (b["h"] + 14) / (b["w"] + 14)))
     if b["round_d"]:
-        ax.add_patch(Circle((0, 0), b["round_d"] / 2, fill=False, lw=1.5, color="#333"))
+        ax.add_patch(Circle((0, 0), b["round_d"] / 2, fill=False, lw=1.5, color=D["gunmetal"]))
     else:
-        ax.add_patch(Rectangle((-b["w"] / 2, -b["h"] / 2), b["w"], b["h"], fill=False, lw=1.5, color="#333"))
+        ax.add_patch(Rectangle((-b["w"] / 2, -b["h"] / 2), b["w"], b["h"], fill=False, lw=1.5, color=D["gunmetal"]))
     for q in pl["parts_f"]:
         x0, x1, y0, y1 = q["bbox"]
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=True, alpha=0.18, color="#4a7fb5", lw=0))
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=True, alpha=0.35, color=D["titanium"], lw=0))
     for q in pl["parts_b"]:
         x0, x1, y0, y1 = q["bbox"]
-        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ls="--", lw=0.5, color="#999"))
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ls="--", lw=0.5, color=D["muted"]))
     for x, y, dia, zc in pl["islands"]:
-        ax.add_patch(Circle((x, y), dia / 2, color="#2e8b57", alpha=0.5))
+        ax.add_patch(Circle((x, y), dia / 2, color=D["ok"], alpha=0.45))
     for x, y, dia, zc in pl["fingers"]:
-        ax.add_patch(Circle((x, y), dia / 2, fill=False, color="#b8860b", lw=1.4, ls="-" if zc == 0 else ":"))
-    col = {"std": "#c0392b", "power": "#8e44ad", "fine": "#e67e22"}
+        ax.add_patch(Circle((x, y), dia / 2, fill=False, color=D["warn"], lw=1.4, ls="-" if zc == 0 else ":"))
+    col = {"std": D["bad"], "power": D["accent"], "fine": "#D9822B"}
     for p in pl["probes"]:
         mk = "o" if p["side"] == "bot" else "s"
         ax.plot(p["x"], p["y"], mk, ms=5 if p["cls"] != "fine" else 3.5, color=col[p["cls"]], mfc=col[p["cls"]] if p["side"] == "bot" else "white")
@@ -624,18 +625,19 @@ def probe_map(pl, path):
             ax.annotate(f"{p['ref']}" if p["ref"] in ("J5", "J6") else f"{p['ref']}.{p['pad']}" if p["ref"].startswith("J") else p["ref"],
                         (p["x"], p["y"]), xytext=(3, 3), textcoords="offset points", fontsize=6.5)
     for ref, (hx, hy) in pl["holes"].items():
-        ax.add_patch(Circle((hx, hy), 1.6, fill=False, color="k", lw=0.8))
+        ax.add_patch(Circle((hx, hy), 1.6, fill=False, color=D["ink"], lw=0.8))
         if pl["jig"]["locate"] and ref in pl["jig"]["locate"]:
-            ax.add_patch(Circle((hx, hy), 1.5, color="k"))
+            ax.add_patch(Circle((hx, hy), 1.5, color=D["ink"]))
     ax.set_xlim(-b["w"] / 2 - 7, b["w"] / 2 + 7)
     ax.set_ylim(b["h"] / 2 + 7, -b["h"] / 2 - 7)        # KiCad y down: the map reads like the board file, seen from the back
     ax.set_aspect("equal")
     ax.set_xlabel("x, mm (jig frame, board centre)")
-    ax.set_title(f"{pl['jig']['id']} probe map, {pl['jig']['board']}: seen from above, board face-down", fontsize=9)
+    ax.set_title(f"{pl['jig']['id']} probe map, {pl['jig']['board']}: seen from above, board face-down", fontsize=10, fontweight=600)
     fig.text(0.5, 0.005, "red = 2.54 mm class, orange = 1.27 mm class, purple = power probe; dot = from below, open square = "
-             "from above\ngreen disc = nest island; gold ring = pressure finger (dotted: on a part body); blue = front-side "
-             "part; dashed = back-side part; filled black = tooling pin", ha="center", va="bottom", fontsize=6.5)
-    ax.grid(alpha=0.2)
+             "from above\ngreen disc = nest island; bronze ring = pressure finger (dotted: on a part body); grey = front-side "
+             "part; dashed = back-side part; filled black = tooling pin", ha="center", va="bottom", fontsize=6.5, color=D["muted"])
+    ax.grid(True)
+    ax.spines[["top", "right"]].set_visible(True)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(path, dpi=160)
     plt.close(fig)

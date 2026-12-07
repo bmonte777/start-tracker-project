@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, "hardware", "cad"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "style"))
 import turned as T  # noqa: E402  (Canopus "Turned" look, D118: Instrument Sans, gunmetal / violet, red cut lines)
 plt = T.mpl()
+plt.rcParams["pdf.fonttype"] = 42   # embed Instrument Sans as TrueType in the PDF sheets
 from matplotlib.backends.backend_pdf import PdfPages  # noqa: E402
 from shapely.geometry import box as sbox, Polygon  # noqa: E402
 from shapely.ops import unary_union  # noqa: E402

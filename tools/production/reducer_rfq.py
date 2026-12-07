@@ -168,7 +168,7 @@ ol li::marker{color:var(--muted)}
 @media print{.wrap{padding:0;max-width:none}.plate{margin-top:0}h2{break-after:avoid}table,svg,.box,.plate{break-inside:avoid}
   @page{size:A4;margin:16mm 15mm}}
 """
-CSS = TD.font_faces() + TD.VARS_CSS + TD.BASE_CSS + RFQ_CSS
+CSS = TD.font_faces(mono=True) + TD.VARS_CSS + TD.BASE_CSS + RFQ_CSS
 JS = TD.theme_js("canopus-theme")
 
 

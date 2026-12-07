@@ -68,7 +68,7 @@ No maker's cushion curve could be read (the Sealed Air pages refused the request
 
 | File | What | Use |
 |---|---|---|
-| `artwork/box-dieline.pdf` | 1:1 dieline (FEFCO 0201) with one-colour artwork, navy #0B1020 on kraft: the Canopus wordmark, "Motorised three-axis astro head", the contents on both ends, handling marks (this way up, fragile, keep dry) and the place for the box label | Corrugator's flexo quote at 500+ |
+| `artwork/box-dieline.pdf` | 1:1 dieline (FEFCO 0201) with one-colour artwork, gunmetal #2B2E33 on kraft (Turned, D118): the Canopus wordmark, lathe-facing rings, "Motorised three-axis astro head", the contents on both ends, handling marks (this way up, fragile, keep dry) and the place for the box label | Corrugator's flexo quote at 500+ |
 | `artwork/box-panel-label.pdf` | The front panel as a 150 × 100 mm thermal label | Plain RAJA boxes at 100 heads |
 | `artwork/box-preview.png` | Flat preview of the dieline | — |
 | `quick-start-card.pdf` | A6, two sides, 3 mm bleed. Side 1: six steps (charge, mount, load, connect, locate, point and track) and night mode. Side 2: screen pages, light, ports, battery, stopping, the wedge, and a QR code to the user guide | Onlineprinters A6 postcard |
