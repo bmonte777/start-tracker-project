@@ -51,8 +51,25 @@ def md(path, title=None):
     return {"kind": "md", "src": path, "title": title}
 
 
-def pdf(path, title, pages=None, parts=None):
-    return {"kind": "pdf", "src": path, "title": title, "pages": pages, "parts": parts}
+def pdf(path, title, pages=None, parts=None, halves=False):
+    """halves: a sheet too big for A4 (an A2 schematic) is printed as its left and right halves, 12 mm overlapping."""
+    return {"kind": "pdf", "src": path, "title": title, "pages": pages, "parts": parts, "halves": halves}
+
+
+def split_halves(src, out, overlap_mm=12):
+    w = pypdf.PdfWriter()
+    for k in range(len(pypdf.PdfReader(str(src)).pages)):
+        mb = pypdf.PdfReader(str(src)).pages[k].mediabox
+        x0, y0, x1, y1 = float(mb.left), float(mb.bottom), float(mb.right), float(mb.top)
+        mid, ov = (x0 + x1) / 2, overlap_mm * MM / 2
+        for a, b in ((x0, mid + ov), (mid - ov, x1)):
+            # a reader per half: the same page added twice would be one object, and its box and folio would be shared
+            new = w.add_page(pypdf.PdfReader(str(src)).pages[k])
+            box = pypdf.generic.RectangleObject([a, y0, b, y1])
+            new.mediabox = box
+            new.cropbox = box
+    with open(out, "wb") as f:
+        w.write(f)
 
 
 def html(path, title):
@@ -89,7 +106,7 @@ BOOK = [
         pdf("hardware/electronics/fab/st-501-prod/st-501-prod-schematic.pdf", "Schematic ST-501 mainboard, rev B (production)"),
         pdf("hardware/electronics/fab/st-520/st-520-schematic.pdf", "Schematic ST-520 cartridge board"),
         pdf("hardware/electronics/fab/st-602/st-602-schematic.pdf", "Schematic ST-602 battery board"),
-        pdf("hardware/electronics/fab/st-934/st-934-schematic.pdf", "Schematic ST-934 jig interface board (board-test station)"),
+        pdf("hardware/electronics/fab/st-934/st-934-schematic.pdf", "Schematic ST-934 jig interface board (board-test station)", halves=True),
     ]),
     ("5", "Firmware", "Motion processor, system processor, the link between them, the simulator and the tests.", [
         md("docs/05-firmware.md", "Firmware (Phase 5)"),
@@ -562,6 +579,9 @@ def main():
                 hp.write_text(gen_page(it["src"], kick, it["title"]), encoding="utf-8")
                 it["pdf"] = WORK / "pdf" / f"{it['id']}.pdf"
                 jobs.append({"html": str(hp), "pdf": str(it["pdf"])})
+            elif it["kind"] == "pdf" and it.get("halves"):
+                it["pdf"] = WORK / "pdf" / f"{it['id']}.pdf"
+                split_halves(ROOT / it["src"], it["pdf"])
             elif it["kind"] == "pdf":
                 it["pdf"] = ROOT / it["src"]
     print_jobs(jobs)
@@ -596,9 +616,9 @@ def main():
                 elif "schematic" in it["src"]:
                     pn = re.search(r"st-(\d{3})", it["src"]).group(1)
                     if i == 0:
-                        nm = {"501": "Mainboard", "520": "Cartridge board", "602": "Battery board"}[pn]
+                        nm = {"501": "Mainboard", "520": "Cartridge board", "602": "Battery board", "934": "Jig interface board"}[pn]
                         rev = " rev B (production)" if "prod" in it["src"] else ""
-                        sheet_parts.append((it, i, f"ST-{pn}", nm + rev, f"schematic, {it['n']} sheet{'s' if it['n'] > 1 else ''}"))
+                        sheet_parts.append((it, i, f"ST-{pn}", nm + rev, "schematic, one A2 sheet in two halves" if it.get("halves") else f"schematic, {it['n']} sheet{'s' if it['n'] > 1 else ''}"))
     n_index = 2  # placeholder; measured below
 
     # layout: front matter = cover + verso + about + contents (measured) ; parts each start on a right page

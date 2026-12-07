@@ -1,20 +1,20 @@
 # Canopus working book
 
-`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 1 is dated 7 Dec 2026. It is 484 pages in the "Turned" style (D118).
+`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 2 is dated 7 Dec 2026 (Edition 1 the same day, before the ST-934 board). It is 490 pages in the "Turned" style (D118); D121 keeps its scope and format.
 
 ## What is in it
 
 | Part | Contents |
 |---|---|
 | Front | Cover; about this book (status, how to read part numbers, D/Q numbers and the payloads); contents with every section and its page |
-| 1 Project | Research report, decisions log (D1–D118), name shortlist |
+| 1 Project | Research report, decisions log (D1–D121), name shortlist |
 | 2 Engineering specification | Phase 2 specification |
 | 3 Mechanical design | Phase 3 document; P1 drawing set (index and 34 A4 sheets) |
-| 4 Electronics | Phase 4 document, wiring harness, ST-501 open connections; schematics ST-501 rev A and rev B, ST-520, ST-602 |
-| 5 Firmware | Phase 5 document |
+| 4 Electronics | Phase 4 document, wiring harness, ST-501 open connections; schematics ST-501 rev A and rev B, ST-520, ST-602, ST-934 (an A2 sheet, printed as two overlapping halves) |
+| 5 Firmware | Phase 5 document; ST-934 jig interface firmware |
 | 6 Apps | Phase 6 document |
 | 7 Prototype and bench | Phase 7 document, measurement procedures M1–M9, P0 build guide, P0 bring-up companion |
-| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-931–933 with drawings; ST-315 rev D; packaging, foam layers, packaging prints; P2 pilot plan; RFQs CAN-RFQ-001 to 004 |
+| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings; ST-315 rev D; packaging, foam layers, packaging prints; P2 pilot plan; RFQs CAN-RFQ-001 to 004 |
 | 9 User guide | The operating chapters |
 | Appendices | Master parts list, production parts list, P0/P1 order plan, style guide Edition 2, index of part numbers |
 
@@ -30,8 +30,15 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 
 - A4, both sides, flip on the long edge, at actual size (100 %).
 - Colour is best (violet marks and the coloured schematics); black and white still reads.
-- 484 pages = 242 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
+- 490 pages = 245 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
 
 ## Rebuilding
 
 `tools/book/build_book.py` builds the book from the repository. The list of what goes in is the `BOOK` table at the top of that file, so a new document is one line. It needs Chromium (Playwright), pypdf, markdown, mdx_truly_sane_lists and pdftoppm. Rebuild after any document changes, and raise the edition number when the content changes.
+
+## Editions
+
+| Edition | Date | Changes |
+|---|---|---|
+| 1 | 7 Dec 2026 | First edition, 484 pages |
+| 2 | 7 Dec 2026 | 490 pages. ST-934 jig interface board schematic and firmware; decisions D119–D121; jig, pilot and cost figures with ST-934 priced from its BOM; Phase 8 document at its ninth instalment |

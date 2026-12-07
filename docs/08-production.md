@@ -413,6 +413,7 @@ Price: EUR 648. The MJF parts are priced by weight; the CNC parts are estimates 
 ![ST-934 rev A, routed: front and back](img/08-st934-board.png)
 
 **Board** (`hardware/electronics/jig-interface/`, fab files in `hardware/electronics/fab/st-934/`). It is the board-test station's link to the test plates ST-931–933 (D113). A Raspberry Pi Pico 2 H plugs into two sockets, and its USB port goes to the station PC. The board carries:
+
 - two 16-way analogue multiplexers into one buffered ADC input: the plate's 16 lines A0–A15 and the board's own supply nodes, all through 100 k / 10 k dividers (1:11, 33 V full scale), ground channels for the offset check, and a plate-ID resistor that tells ST-931, ST-932 and ST-933 apart;
 - a 3.0 V reference;
 - a 0.1 Ω shunt with an INA181A1 (1.5 A full scale);
@@ -421,12 +422,14 @@ Price: EUR 648. The MJF parts are priced by weight; the CNC parts are estimates 
 - a 2 × 20 IDC header to the plate and a terminal block for the Korad supply.
 
 The figures:
+
 - 100 × 90 mm, four layers: inner ground and 3.3 V planes. Two layers left ground islands that could not be joined.
 - 126 parts, 114 of them placed by JLCPCB; BOM 22 lines, all with LCSC numbers.
 - ERC clean; DRC 0 errors and 0 unconnected. Ten warnings remain: silkscreen overlaps and one ground-pour sliver at a corner.
 - The supply and load paths are at least 0.8 mm wide (1.0 mm on VIN and VDUT). By IPC-2221 an outer 35 µm track 0.8 mm wide carries 2.0 A at 10 °C rise, against 1.5 A full scale.
 
 **Firmware** (`firmware/jig/`, version 1.0.0, Pico SDK). One text line in, one JSON line out: `id`, `mux`, `adc`, `ishunt`, `relay`, `vload`, `spi`, `smb`, `pwm`, `pin`, `status`, `help`.
+
 - The wake and load relays drop by themselves after 5 s.
 - Everything switches off when the USB host goes away.
 - Host test: 90 checks of the command layer, plus 44 checks that every pin and scale matches the board generator.
@@ -437,6 +440,7 @@ The figures:
 **Cost.** `tools/production/st934_cost.py` prices the BOM at LCSC prices read on 7 Dec with JLCPCB's assembly fees: **EUR 110.26 for two boards** (one a spare). The four-layer bare board is an estimate until the JLCPCB quote. The Pico 2 H is bought separately (EUR 5.36). The station line of the jigs is EUR 358; all jigs come to EUR 1,235.
 
 **Open points for P1:**
+
 - The LM4040B30 reference had only 10 in stock at LCSC on 7 Dec. LM4040QEEM3-3.0 (C2870540) is the alternative.
 - The bring-up firmware's menu item 9 cannot hold the 10 V and 16 V motor rails for the station script.
 - The release image prints no RP2354A version line on the console, so the script cannot check the RP2354A image yet.
