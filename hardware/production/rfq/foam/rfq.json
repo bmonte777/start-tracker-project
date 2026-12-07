@@ -1,0 +1,118 @@
+{
+ "rfq": "CAN-RFQ-004",
+ "date": "7 December 2026",
+ "reply_by": "15 January 2027",
+ "volumes": [
+  100,
+  500,
+  1000
+ ],
+ "p2_sets": 8,
+ "layers": [
+  {
+   "name": "L0",
+   "t": 50.0,
+   "tray": "bottom tray",
+   "foam_cm2": 1567.0,
+   "cut": "outline only",
+   "die": false
+  },
+  {
+   "name": "L1",
+   "t": 5.0,
+   "tray": "bottom tray",
+   "foam_cm2": 1490.0,
+   "cut": "base-plate pocket",
+   "die": true
+  },
+  {
+   "name": "L2",
+   "t": 50.0,
+   "tray": "bottom tray",
+   "foam_cm2": 880.0,
+   "cut": "head, wedge and accessory pockets",
+   "die": true
+  },
+  {
+   "name": "L3",
+   "t": 50.0,
+   "tray": "bottom tray",
+   "foam_cm2": 861.0,
+   "cut": "head, wedge and accessory pockets",
+   "die": true
+  },
+  {
+   "name": "L4",
+   "t": 50.0,
+   "tray": "bottom tray",
+   "foam_cm2": 848.0,
+   "cut": "head and wedge pockets",
+   "die": true
+  },
+  {
+   "name": "L5",
+   "t": 50.0,
+   "tray": "lid tray",
+   "foam_cm2": 1049.0,
+   "cut": "head (top half)",
+   "die": true
+  },
+  {
+   "name": "L6",
+   "t": 45.0,
+   "tray": "lid tray",
+   "foam_cm2": 1183.0,
+   "cut": "head (top)",
+   "die": true
+  },
+  {
+   "name": "L7",
+   "t": 50.0,
+   "tray": "lid tray",
+   "foam_cm2": 1567.0,
+   "cut": "outline only",
+   "die": false
+  }
+ ],
+ "zip": [
+  "L0.dxf",
+  "L1.dxf",
+  "L2.dxf",
+  "L3.dxf",
+  "L4.dxf",
+  "L5.dxf",
+  "L6.dxf",
+  "L7.dxf",
+  "foam-insert.step",
+  "foam-layers.pdf",
+  "packaging-open.png"
+ ],
+ "foam_l": 39.9,
+ "lines": [
+  {
+   "line": "A",
+   "title": "Insert set, CNC-cut (or water-jet / knife), 100 sets a year",
+   "scope": "Eight layers cut from our DXF files, laminated into two trays (bottom L0-L4, lid L5-L7), flat-packed in pairs; no tooling"
+  },
+  {
+   "line": "B",
+   "title": "Insert set, die-cut, 500 and 1,000 sets a year",
+   "scope": "As A, layers L1-L6 die-cut (L0 and L7 are plain sheets cut to size); please also quote A at these volumes for comparison"
+  },
+  {
+   "line": "D",
+   "title": "Cutting dies for L1-L6",
+   "scope": "Steel-rule dies (or your tooling) for line B, one-off price, life in cuts, who owns them"
+  },
+  {
+   "line": "S",
+   "title": "Samples: 8 sets for our pilot batch",
+   "scope": "8 complete sets to line A, for drop and transit tests in Q1-Q2 2027"
+  },
+  {
+   "line": "G",
+   "title": "Option: your equivalent foam grade",
+   "scope": "If you would rather use your own PE grade (e.g. 33-37 kg/m\u00b3 non-crosslinked or crosslinked), quote it as an option with its datasheet"
+  }
+ ]
+}
