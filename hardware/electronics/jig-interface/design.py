@@ -226,7 +226,7 @@ FIXED = {
     "U5": (-20.5, 26.5, 0),
     "K1": (-14.0, 40.5, 0), "K2": (3.0, 40.5, 0), "K3": (20.0, 40.5, 0),
     "R_L1": (19.0, 23.5, 90), "R_L2": (23.0, 23.5, 90), "R_L3": (27.0, 23.5, 90), "R_L4": (31.0, 23.5, 90),
-    "U2": (14.0, -2.0, 0), "U3": (-33.0, 8.0, 0),
+    "U2": (14.0, -2.0, 0), "U3": (-33.0, 4.0, 270),
     "U4": (-12.0, -8.0, 0), "U6": (-28.0, -13.5, 0),
     "H1": (-46.0, -41.0, 0), "H2": (46.0, -41.0, 0), "H3": (-46.0, 41.0, 0), "H4": (46.0, 41.0, 0),
 }
@@ -238,7 +238,8 @@ def layout(pcb):
     for ref_, (x, y, rot) in FIXED.items():
         pcb.place(ref_, x, y, rot=rot, ref_text=ref_[0] in "UJKA")
     pcb.block("F", (44.8, -30.0, 50.0, 31.0))           # nothing between the IDC connector and the board edge
-    rest = [p["ref"] for p in pcb.model["parts"] if p["ref"] not in FIXED]
+    place_dividers(pcb)
+    rest = [p["ref"] for p in pcb.model["parts"] if p["ref"] not in FIXED and p["ref"] not in pcb.fps]
     rank = {"Q": 0, "D": 1, "C": 2, "R": 3, "T": 4}
     rest.sort(key=lambda r_: (rank.get(r_[0], 5), r_))
     failed = pcb.autoplace(rest, both_sides=False)
@@ -247,8 +248,34 @@ def layout(pcb):
     return pcb
 
 
+def place_dividers(pcb):
+    """The seven 1:11 dividers of mux B by hand: one pair of upright 0402 resistors over each input pin of U3 (pins 3-9 face
+    up), 100 k on the left and 10 k on the right, their node pads at the bottom side by side; the 10 k's top pad is ground."""
+    pins = {p["ref"]: p["pins"] for p in pcb.model["parts"]}
+    u3 = pcb.fps["U3"]
+    pad_x = {pad.GetNumber(): pcb.xy(pad.GetPosition()) for pad in u3.Pads()}
+    nodes = list(MUXB_SRC)                                     # channel order: pin 9 (I0) to pin 3 (I6)
+    xs = sorted(pad_x[str(9 - k)][0] for k in range(7))
+    top = max(pad_x[str(9 - k)][1] for k in range(7))
+    centre = sum(xs) / len(xs)
+    pitch = 2.3
+    order = sorted(range(7), key=lambda k: pad_x[str(9 - k)][0])
+    for col, k in enumerate(order):
+        node, src = nodes[k], MUXB_SRC[nodes[k]]
+        r_hi = [r for r, pn in pins.items() if r.startswith("R") and set(pn.values()) == {src, node}][0]
+        r_lo = [r for r, pn in pins.items() if r.startswith("R") and set(pn.values()) == {node, "GND"}][0]
+        cx = centre + (col - 3) * pitch
+        y = top + 4.2
+        # pad 1 of the 100 k is the source: up; pad 1 of the 10 k is the node: down
+        pcb.place(r_hi, cx - 0.55, y, rot=270, ref_text=False)
+        pcb.place(r_lo, cx + 0.55, y, rot=90, ref_text=False)
+
+
 POWER = ["VIN", "VDUT", "PACKP", "PACKN", "LOAD_H", "LOAD_M1", "LOAD_M2", "MID"]
-POWER_PATHS = {"VIN": (["J2.1", "R_SH.1"], 1.0), "VDUT": (["R_SH.2", "J1.1"], 1.0), "PACKP": (["K2.1", "J1.5"], 0.8),
+# Widths: the supply is limited to 1.5 A (the shunt's full scale). IPC-2221, outer layer, 35 um copper:
+# I = 0.048 * dT^0.44 * A^0.725 (A in mil^2) gives 2.0 A for 0.8 mm at 10 degC rise, so 0.8 mm is the floor on every
+# path. VIN and VDUT are routed at 1.0 mm; this raster check reads a 1.0 mm track as 0.95 (0.025 mm grid).
+POWER_PATHS = {"VIN": (["J2.1", "R_SH.1"], 0.8), "VDUT": (["R_SH.2", "J1.1"], 0.8), "PACKP": (["K2.1", "J1.5"], 0.8),
                "PACKN": (["R_L2.2", "J1.7"], 0.8), "LOAD_H": (["K3.1", "R_L1.1"], 0.8)}
 
 

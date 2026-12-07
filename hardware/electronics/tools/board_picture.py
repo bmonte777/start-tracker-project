@@ -50,10 +50,10 @@ def power_board(pcb, nets, tmp):
     tracks = [t for t in b.GetTracks() if t.GetNetname() not in keep]
     for item in zones + tracks:
         b.Remove(item)
-    for fp in b.GetFootprints():
-        for p in fp.Pads():
-            if p.GetNetname() not in keep:
-                p.SetLayerSet(pcbnew.LSET())
+    # through-hole pads keep their copper whatever their layer set says, so they go; list them all before any change
+    drop = [(fp, p) for fp in list(b.GetFootprints()) for p in list(fp.Pads()) if p.GetNetname() not in keep]
+    for fp, p in drop:
+        fp.Remove(p)
     out = os.path.join(tmp, "power.kicad_pcb")
     b.Save(out)
     return out
