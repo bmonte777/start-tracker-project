@@ -11052,7 +11052,7 @@
 		(uuid "2e048c03-de45-50bc-ac53-76747b4632a9")
 		(property "Reference" "TP4" (at 355.6 190.84 90) (effects (font (size 1 1))))
 		(property "Value" "VDUT" (at 355.6 195.24 90) (effects (font (size 1 1))))
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "ST:TestPoint_Pad_D1.0mm_NoSilk"
 			(at 355.6 193.04 90)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
