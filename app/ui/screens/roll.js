@@ -6,10 +6,10 @@ export function leave() { if (off) off(); }
 
 function frameArt(pa) {
   return `<svg viewBox="0 0 200 200" style="width:100%;max-width:260px;display:block;margin:0 auto" aria-hidden="true">
-    <circle cx="100" cy="100" r="92" style="fill:var(--well);stroke:var(--tile-line)"/>
-    <text x="100" y="22" text-anchor="middle" style="fill:var(--muted);font:600 12px var(--font)">N</text><text x="20" y="104" text-anchor="middle" style="fill:var(--muted);font:600 12px var(--font)">E</text>
-    <g transform="rotate(${-pa} 100 100)"><rect x="52" y="68" width="96" height="64" rx="4" style="fill:none;stroke:var(--accent);stroke-width:3"/>
-    <path d="M100 68 L100 56" style="stroke:var(--accent);stroke-width:3"/></g></svg>`;
+    <circle cx="100" cy="100" r="92" style="fill:var(--well);stroke:var(--line)"/>
+    <text x="100" y="22" text-anchor="middle" style="fill:var(--well-mut);font:500 12px var(--font)">N</text><text x="20" y="104" text-anchor="middle" style="fill:var(--well-mut);font:500 12px var(--font)">E</text>
+    <g transform="rotate(${-pa} 100 100)"><rect x="52" y="68" width="96" height="64" rx="4" style="fill:none;stroke:var(--well-accent);stroke-width:3"/>
+    <path d="M100 68 L100 56" style="stroke:var(--well-accent);stroke-width:3"/></g></svg>`;
 }
 
 export async function render(root) {

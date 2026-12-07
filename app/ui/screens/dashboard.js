@@ -45,12 +45,12 @@ export async function render(root) {
       <h2>Battery</h2>
       <div class="hero"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50" fill="none" stroke-width="10"/>
         <circle id="socring" class="val" cx="60" cy="60" r="50" fill="none" stroke-width="10" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="0 400"/>
-        <text id="soc" x="60" y="68" text-anchor="middle" style="fill:var(--ink);font:700 26px var(--font)">—</text></svg>
+        <text id="soc" x="60" y="68" text-anchor="middle" style="fill:var(--ink);font:600 26px var(--font);letter-spacing:-.02em">—</text></svg>
         <table><tr><td>Pack</td><td id="bv">—</td></tr><tr><td>Temperature</td><td id="bt">—</td></tr><tr><td>USB-C power in</td><td id="bext">—</td></tr><tr><td>Motion budget</td><td id="bud">—</td></tr></table></div>
       <div id="battwarn"></div>
     </section>
     <section class="card span3">
-      <div class="row between"><h2 style="margin:0">Axes</h2><span class="small">amber: commanded · dashed: encoder</span></div>
+      <div class="row between"><h2 style="margin:0">Axes</h2><span class="small">solid: commanded · dashed: encoder</span></div>
       <div class="axes mt">${AX.map(([k, n, w]) => `<div class="axis" id="ax-${k}"><div class="name"><span>${n} <span class="dim" style="letter-spacing:0;text-transform:none">· ${w}</span></span><span class="pill-num" data-f="mode">—</span></div>
         <div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><div class="ang" data-f="pos">—</div><div class="enc" data-f="enc">—</div>
         <div class="enc" data-f="rate">—</div></div><div style="width:96px" data-f="dial"></div></div>
@@ -79,7 +79,7 @@ export async function render(root) {
     q('az').textContent = st.altaz.az_d.toFixed(3) + '°'; q('alt').textContent = st.altaz.alt_d.toFixed(3) + '°';
     q('pa').textContent = st.radec.rot_d.toFixed(2) + '°'; q('frame').textContent = st.frame === 'eq' ? 'EQ (wedge)' : 'Alt-az';
     q('trk').textContent = st.tracking ? 'Tracking: on' : 'Tracking: off';
-    q('trk').classList.toggle('primary', st.tracking);
+    q('trk').classList.toggle('active', st.tracking); q('trk').setAttribute('aria-pressed', String(!!st.tracking));
     q('park').textContent = st.parked ? 'Unpark' : 'Park';
     for (const [k] of AX) {
       const a = st.axes[k], el = q('ax-' + k), f = (n) => el.querySelector(`[data-f="${n}"]`);

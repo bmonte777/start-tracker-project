@@ -2,7 +2,7 @@
 // (API 1.2 factory.*, firmware/esp32s3/components/st_proto/factory.cpp), builds the report kept per serial (JSON and
 // PDF) and the serial label (62 × 36 mm, QR code). Used by the "Factory test" page (app/ui/screens/factory.js) and by
 // the node tests against the simulator (app/tests/factory.test.mjs). Plan: hardware/production/assembly/assembly-line-plan.md.
-import { Pdf, textWidth } from './pdfmini.js';
+import { Pdf, TURNED, textWidth } from './pdfmini.js';
 import { qrEncode } from './qr.js';
 
 /** Serial numbers (D112): CAN-<batch>-<4 digits>, e.g. CAN-P2-0001 (P2 pilot), CAN-2701-0042 (production batch 2027-01).
@@ -176,26 +176,29 @@ const UNIT = { arcsec: '″', C: '°C', '': '' };
 export const fmtUnit = (u) => (u in UNIT ? UNIT[u] : ` ${u}`);
 export const fmtBand = band;
 
-/** The A4 report as PDF bytes (prints light; one or more pages). */
+/** The A4 report as PDF bytes (prints light; one or more pages). Graphic system "Turned" (D118): Instrument Sans, ink and
+ *  muted text, thin steel rules, violet only for the overall PASS; pass and fail items in the ok and bad colours. */
 export function reportPdf(rep) {
+  const T = TURNED;
   const pdf = new Pdf({ title: `Canopus end-of-line test ${rep.serial}`, date: new Date(rep.finished).toISOString?.() });
   const ok = rep.verdict === 'PASS';
-  const accent = ok ? '#1E7A3C' : '#B3261E';
   let pg, y, pageNo = 0;
   const L = 15, R = 195;
   const head = () => {
     pg = pdf.page(210, 297);
     pageNo++;
-    pg.text(L, 18, 9, rep.loaded ? 'CANOPUS · LOADED SAMPLE CHECK REPORT' : 'CANOPUS · END-OF-LINE TEST REPORT', { bold: true, color: '#555555' });
-    pg.text(R, 18, 9, `${rep.serial} · page ${pageNo}`, { align: 'right', color: '#555555' });
-    pg.line(L, 20.5, R, 20.5, { color: '#999999', lw: 0.3 });
-    y = 28;
+    pg.rings(L + 2.6, 16.4, 2.6);
+    pg.text(L + 7, 18, 11, 'Canopus', { bold: true, color: T.ink, track: -0.33 });
+    pg.text(L + 25, 18, 9, rep.loaded ? 'Loaded sample check report' : 'End-of-line test report', { color: T.muted });
+    pg.text(R, 18, 9, `${rep.serial} · page ${pageNo}`, { align: 'right', color: T.muted });
+    pg.line(L, 21.5, R, 21.5, { color: T.line, lw: 0.4 });
+    y = 29;
   };
   head();
-  pg.text(L, 38, 24, rep.serial, { bold: true });
-  pg.rect(150, 26, 45, 15, { fill: accent });
-  pg.text(172.5, 37, 18, rep.verdict, { bold: true, color: '#FFFFFF', align: 'center' });
-  y = 47;
+  pg.text(L, 39, 24, rep.serial, { bold: true, color: T.ink, track: -0.4 });
+  pg.rect(150, 28, 45, 14, { fill: ok ? T.accent : T.bad, r: 7 });
+  pg.text(172.5, 38, 17, rep.verdict, { bold: true, color: '#FFFFFF', align: 'center' });
+  y = 49;
   const kv = [
     ['Finished', rep.finished.replace('T', ' ')], ['Started', rep.started.replace('T', ' ')],
     ['Head time', `${(rep.head_time_s / 60).toFixed(1)} min`], ['Station / operator', `${rep.station || '—'} / ${rep.operator || '—'}`],
@@ -207,45 +210,47 @@ export function reportPdf(rep) {
   if (rep.pack_serial) kv.push(['Pack in the box', rep.pack_serial]);
   if (rep.reason) kv.push(['First failure', rep.reason]);
   for (const [k, v] of kv) {
-    pg.text(L, y, 9.5, k, { color: '#555555' });
-    pg.text(L + 38, y, 9.5, v, { bold: k === 'First failure', color: k === 'First failure' ? accent : '#000000', maxW: R - L - 38 });
-    y += 5.2;
+    const first = k === 'First failure';
+    pg.text(L, y, 9.5, k, { color: T.muted });
+    pg.text(L + 38, y, 9.5, v, { bold: first, color: first ? T.bad : T.ink, maxW: R - L - 38 });
+    y += 5.4;
   }
   // step times
-  y += 3;
-  pg.text(L, y, 11, 'Steps', { bold: true });
-  y += 5;
+  y += 4;
+  pg.text(L, y, 12, 'Steps', { bold: true, color: T.ink, track: -0.24 });
+  y += 6;
   const steps = Object.entries(rep.step_s);
   const colW = (R - L) / 3;
   steps.forEach(([k, s], i) => {
-    const cx = L + (i % 3) * colW, cy = y + Math.floor(i / 3) * 4.6;
+    const cx = L + (i % 3) * colW, cy = y + Math.floor(i / 3) * 4.8;
     const fails = rep.results.some((r) => r.step === k && r.verdict === 'fail');
-    pg.text(cx, cy, 9, `${fails ? '✗' : '•'}  ${STEP_LABEL[k] || k}`, { color: fails ? accent : '#000000', bold: fails });
-    pg.text(cx + colW - 6, cy, 9, s >= 90 ? `${(s / 60).toFixed(1)} min` : `${s.toFixed(0)} s`, { align: 'right', color: '#555555' });
+    pg.circle(cx + 1.2, cy - 1.1, 1.1, { fill: fails ? T.bad : T.ok });
+    pg.text(cx + 4, cy, 9, STEP_LABEL[k] || k, { color: fails ? T.bad : T.ink, bold: fails });
+    pg.text(cx + colW - 6, cy, 9, s >= 90 ? `${(s / 60).toFixed(1)} min` : `${s.toFixed(0)} s`, { align: 'right', color: T.muted });
   });
-  y += Math.ceil(steps.length / 3) * 4.6 + 4;
+  y += Math.ceil(steps.length / 3) * 4.8 + 5;
   // results
   const cols = [L, L + 26, L + 74, L + 106, L + 140, L + 160];   // step, item, value, band, verdict, note
   const tableHead = () => {
-    pg.text(L, y, 11, 'Results', { bold: true });
-    y += 5;
-    pg.rect(L, y - 3.6, R - L, 5, { fill: '#ECECEC' });
-    ['Step', 'Item', 'Value', 'Pass band', 'Verdict', 'Note'].forEach((h, i) => pg.text(cols[i] + 1, y, 8.5, h, { bold: true }));
-    y += 5;
+    pg.text(L, y, 12, 'Results', { bold: true, color: T.ink, track: -0.24 });
+    y += 5.5;
+    pg.rect(L, y - 3.7, R - L, 5.2, { fill: T.panel, r: 1 });
+    ['Step', 'Item', 'Value', 'Pass band', 'Verdict', 'Note'].forEach((h, i) => pg.text(cols[i] + 1.5, y, 8.5, h, { color: T.muted }));
+    y += 5.2;
   };
   tableHead();
   for (const r of rep.results) {
     if (y > 280) { head(); tableHead(); }
     const fail = r.verdict === 'fail';
-    if (fail) pg.rect(L, y - 3.4, R - L, 4.6, { fill: '#FBE9E7' });
+    if (fail) pg.rect(L, y - 3.4, R - L, 4.6, { fill: T.badSoft });
     const u = fmtUnit(r.unit || '');
-    pg.text(cols[0] + 1, y, 8.5, STEP_LABEL[r.step] || r.step, { maxW: 24 });
-    pg.text(cols[1] + 1, y, 8.5, r.item + (r.pending_p1 ? ' *' : ''), { maxW: 46 });
-    pg.text(cols[2] + 1, y, 8.5, `${Number(r.value).toFixed(2)}${u}`, { maxW: 30 });
-    pg.text(cols[3] + 1, y, 8.5, band(r) === 'record' ? '—' : `${band(r)}${u}`, { maxW: 32 });
-    pg.text(cols[4] + 1, y, 8.5, r.verdict.toUpperCase(), { bold: fail, color: fail ? accent : r.verdict === 'record' ? '#555555' : '#1E7A3C' });
-    if (r.note) pg.text(cols[5] + 1, y, 7.5, r.note, { color: '#555555', maxW: R - cols[5] - 2 });
-    pg.line(L, y + 1.2, R, y + 1.2, { color: '#DDDDDD', lw: 0.15 });
+    pg.text(cols[0] + 1.5, y, 8.5, STEP_LABEL[r.step] || r.step, { maxW: 24, color: T.ink });
+    pg.text(cols[1] + 1.5, y, 8.5, r.item + (r.pending_p1 ? ' *' : ''), { maxW: 46, color: T.ink });
+    pg.text(cols[2] + 1.5, y, 8.5, `${Number(r.value).toFixed(2)}${u}`, { maxW: 30, color: T.ink });
+    pg.text(cols[3] + 1.5, y, 8.5, band(r) === 'record' ? '—' : `${band(r)}${u}`, { maxW: 32, color: T.ink });
+    pg.text(cols[4] + 1.5, y, 8.5, r.verdict.toUpperCase(), { bold: true, color: fail ? T.bad : r.verdict === 'record' ? T.muted : T.ok });
+    if (r.note) pg.text(cols[5] + 1.5, y, 7.5, r.note, { color: T.muted, maxW: R - cols[5] - 2 });
+    pg.line(L, y + 1.2, R, y + 1.2, { color: T.line, lw: 0.2 });
     y += 4.6;
   }
   if (y > 270) head();
@@ -254,14 +259,14 @@ export function reportPdf(rep) {
     '* Working limit until the P0/P1 measurements set it (docs/08-production.md, "Numbers pending P1").',
     'Report kept against the serial number with its JSON twin. Limits and steps: hardware/production/assembly/assembly-line-plan.md.',
   ];
-  for (const f of foot) { pg.text(L, y, 7.5, f, { color: '#555555', maxW: R - L }); y += 4; }
+  for (const f of foot) { pg.text(L, y, 7.5, f, { color: T.muted, maxW: R - L }); y += 4; }
   return pdf.bytes();
 }
 
 /**
  * The serial label, 62 × 36 mm on Brother TZe-261 laminated tape (36 mm, black on white; PT-P900W, D108 equipment list).
  * The printer's printable band on 36 mm tape is 27 mm, so everything sits in the middle 27 mm: QR code of the serial,
- * name, serial, result and firmware.
+ * name, serial, result and firmware. Turned type (D118): "Canopus" wordmark and serial in Instrument Sans SemiBold.
  */
 export const LABEL_MM = { w: 62, h: 36, band: 27 };
 export function labelPdf(rep) {
@@ -272,10 +277,10 @@ export function labelPdf(rep) {
   const cell = 25 / (q.size + 2);
   pg.qr(2.5 + cell, top + 1 + cell, q, cell);
   const x = 29;
-  pg.text(x, top + 6, 8, 'CANOPUS', { bold: true });
+  pg.text(x, top + 6, 9, 'Canopus', { bold: true, track: -0.27 });
   pg.text(x, top + 13.5, 11, rep.serial, { bold: true, maxW: 31 });
   pg.text(x, top + 19.5, 6.5, `${rep.loaded ? 'Loaded check' : 'End-of-line'} ${rep.verdict} ${String(rep.finished).slice(0, 10)}`, { maxW: 31 });
-  pg.text(x, top + 24.5, 6.5, `fw ${rep.head?.fw || '—'} · ${rep.operator || ''}`.trim(), { maxW: 31, color: '#333333' });
+  pg.text(x, top + 24.5, 6.5, `fw ${rep.head?.fw || '—'} · ${rep.operator || ''}`.trim(), { maxW: 31 });
   return pdf.bytes();
 }
 

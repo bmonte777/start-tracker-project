@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canopus graphic directions</title>
+<meta name="claude:search" content="Twelve graphic directions for the Canopus 3-axis camera head, side by side. Each direction shows its palette, type, wordmark, an app status tile, a state diagram, a chart, a guide step, a box label and its red night version. A Day/Night switch turns the whole page red on black. A brand exploration board, mood board or style comparison sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&family=Archivo+Narrow:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;600&family=Chivo:wght@400;700;900&family=Chivo+Mono:wght@400;600&family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600;800&family=Geist+Mono:wght@400;600;800&family=Anybody:wdth,wght@50..150,400..900&family=Overpass:wght@400;700&family=Instrument+Sans:wght@400;600;700&family=Unbounded:wght@400;700&family=Schibsted+Grotesk:wght@400;600;800&family=Saira+Stencil+One&family=Saira:wght@400;600&family=Jost:wght@400;600;800&family=B612:wght@400;700&family=B612+Mono:wght@400;700&family=Albert+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a comparison sheet Bruno chooses from, one band per direction
+   IDEA a printer's proof sheet: the same six real project items set in twelve systems
+   PICTURE the contact sheet of twelve swatch cards on top, then one band per direction
+   COLOUR page chrome neutral white/black so each direction brings its own colour
+   TYPE chrome in system-ui; each direction loads its own Google Fonts pair
+   LAYOUT sheet grid on top, bands full width, specimens in an auto-fit grid; stacks on a phone */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:#FFFFFF;color:#141414;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);background:#FFFFFF;border-bottom:1px solid #DDDDDD}
+.top b{font-size:15px}
+.tog{display:flex;border:1px solid #141414;border-radius:6px;overflow:hidden}
+.tog button{font:600 14px/1 system-ui,sans-serif;padding:10px 14px;min-height:40px;border:0;background:#FFFFFF;color:#141414;cursor:pointer}
+.tog button[aria-pressed=true]{background:#141414;color:#FFFFFF}
+.tog button:focus-visible{outline:3px solid #2233FF;outline-offset:-3px}
+.intro{padding:clamp(24px,4vw,48px) max(4vw,16px) 20px;max-width:1320px;margin:0 auto}
+.intro h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.intro p{max-width:68ch;margin:0 0 10px;color:#3A3A3A}
+.sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px;padding:8px max(4vw,16px) 28px;max-width:1320px;margin:0 auto}
+.chip{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:132px;padding:14px;text-decoration:none;background:var(--bg);color:var(--ink);border:1px solid rgba(0,0,0,.12);border-radius:var(--rc)}
+.chip:hover{outline:2px solid #141414}
+.chip .cn{font-family:var(--hf);font-weight:var(--hw);font-size:24px;line-height:1;text-transform:var(--tt);letter-spacing:var(--hls)}
+.chip .cs{display:flex;gap:4px}
+.chip .cs i{width:22px;height:22px;border-radius:var(--rc);border:1px solid rgba(0,0,0,.15)}
+.chip small{font-family:var(--bf);font-size:13px;color:var(--mut)}
+.keep{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.keep div{border-top:2px solid #141414;padding-top:10px;font-size:15px}
+.keep h3{margin:0 0 6px;font-size:16px}
+.keep ul{margin:0;padding-left:18px}
+
+/* ---------- a direction band ---------- */
+.dir{background:var(--bg);color:var(--ink);font-family:var(--bf);padding:clamp(28px,4vw,56px) max(4vw,16px);border-top:1px solid rgba(0,0,0,.15)}
+.dw{max-width:1320px;margin:0 auto}
+.dh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-bottom:24px}
+.dh h2{font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);letter-spacing:var(--hls);font-size:clamp(34px,4.5vw,54px);line-height:1;margin:0 0 12px}
+.dh p{margin:0 0 8px;max-width:62ch;font-size:16px}
+.dh .from{color:var(--mut);font-size:15px}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:14px}
+.sw{font-family:var(--mf);font-size:12px;line-height:1.3;color:var(--mut)}
+.sw i{display:block;height:44px;border-radius:var(--rs);border:1px solid var(--ln);margin-bottom:4px}
+.sw b{display:block;color:var(--ink);font-weight:600;font-family:var(--bf);font-size:13px}
+.tp{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-end;border-top:var(--bw) solid var(--ln);padding-top:12px}
+.tp .aa{font-family:var(--hf);font-weight:var(--hw);font-size:52px;line-height:.9;text-transform:var(--tt)}
+.tp div{font-size:14px;color:var(--mut)}
+.tp div b{color:var(--ink);font-weight:600}
+.tp .num{font-family:var(--mf);font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--pn);border:var(--bw) var(--bs) var(--ln);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.cap{font-size:13px;color:var(--mut);font-family:var(--bf);margin:0}
+.wide{grid-column:span 2}
+@media(max-width:700px){.wide{grid-column:auto}.dh{grid-template-columns:minmax(0,1fr)}}
+
+/* plate (wordmark + motif) */
+.plate{min-height:230px;background:var(--pl);color:var(--plink);border-radius:var(--r);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;border:var(--bw) var(--bs) var(--ln)}
+.plate svg.mo{position:absolute;inset:0;width:100%;height:100%}
+.wm{position:relative;font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);letter-spacing:var(--wls);font-size:clamp(40px,6vw,64px);line-height:1;margin:0}
+.tag{position:relative;font-family:var(--bf);font-size:15px;margin:8px 0 0;max-width:40ch;align-self:flex-start;background:var(--pl);padding-right:8px}
+.wm{align-self:flex-start;background:var(--pl);padding-right:10px}
+.nf .wm{font-size:clamp(30px,3.4vw,44px)}
+.wide{display:flex;flex-direction:column}.wide .plate{flex:1}
+.t-axes .b2{border:2px solid var(--ink)}
+
+/* app tile */
+.tile{display:flex;flex-direction:column;gap:12px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{display:flex;align-items:center;gap:8px;font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);font-size:20px}
+.st i{width:10px;height:10px;border-radius:var(--dot);background:var(--a1)}
+.ax{display:grid;gap:6px}
+.ax div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ln);padding-bottom:5px;gap:8px}
+.ax span{color:var(--mut);font-size:14px;display:flex;align-items:center;gap:6px}
+.ax b{font-family:var(--mf);font-weight:500;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gl{display:none;width:12px;height:12px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kp div{background:var(--kpb);border-radius:var(--rs);padding:8px 10px;border:1px solid var(--ln)}
+.kp b{display:block;font-family:var(--mf);font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--kpi)}
+.kp span{font-size:13px;color:var(--mut)}
+.bt{display:flex;gap:8px}
+.bt button{flex:1;min-height:44px;font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);font-size:16px;border-radius:var(--rb);cursor:pointer;letter-spacing:var(--hls)}
+.b1{background:var(--a1);color:var(--ona);border:var(--bw) solid var(--a1)}
+.b2{background:transparent;color:var(--ink);border:var(--bw) solid var(--ink)}
+
+/* diagram */
+.dg{width:100%;height:auto;display:block}
+.dg .nd{fill:var(--nfill);stroke:var(--ln2);stroke-width:var(--sw);rx:calc(var(--nr) * 1px)}
+.dg .on .nd{fill:var(--a1);stroke:var(--a1)}
+.dg .nt{fill:var(--ink);font:600 12px var(--bf)}
+.dg .ns{fill:var(--mut);font:10px var(--bf)}
+.dg .on .nt,.dg .on .ns{fill:var(--ona)}
+.dg .ed{fill:none;stroke:var(--ln2);stroke-width:var(--sw);stroke-dasharray:var(--dash)}
+.dg .el{fill:var(--mut);font:italic 10px var(--bf);paint-order:stroke;stroke:var(--pn);stroke-width:4px}
+.dg .ah{fill:var(--ln2)}
+pre.asc{font-family:var(--mf);font-size:11.5px;line-height:1.35;margin:0;overflow-x:auto;color:var(--ink)}
+pre.asc em{font-style:normal;color:var(--a1);font-weight:600}
+
+/* chart */
+.ch h4{font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);font-size:17px;line-height:1.2;margin:0 0 10px;letter-spacing:var(--hls)}
+.br{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.2em;align-items:center;gap:8px;font-size:13px;margin-bottom:6px}
+.br span{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br i{display:block;height:var(--barh);background:var(--bar);border-radius:var(--barr)}
+.br.lead i{background:var(--a1);background-image:var(--barpat)}
+.br b{font-family:var(--mf);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+
+/* guide step */
+.ph{position:relative;background:var(--imgbg);border-radius:var(--rs);overflow:hidden;border:1px solid var(--ln)}
+.ph img{display:block;width:100%;height:auto;filter:var(--imgf);mix-blend-mode:var(--imgbl)}
+.ph::after{content:"";position:absolute;inset:0;background:var(--imgov);mix-blend-mode:multiply;pointer-events:none}
+.sn{display:flex;align-items:baseline;gap:10px}
+.sn b{font-family:var(--hf);font-weight:var(--hw);font-size:30px;line-height:1;color:var(--stc);background:var(--stb);padding:var(--stp);border-radius:var(--rs);min-width:1.4em;text-align:center}
+.sn h4{margin:0;font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);font-size:19px;line-height:1.15;letter-spacing:var(--hls)}
+.step p{margin:0;font-size:15px}
+
+/* label 62 x 36 mm, black on white tape (D112) */
+.lab{aspect-ratio:62/36;background:#FFFFFF;color:#000000;border:1px solid #BBBBBB;border-radius:3px;padding:6% 6%;display:grid;grid-template-columns:1fr auto;gap:6%;align-items:center;max-width:340px;width:100%;font-family:var(--bf)}
+.lab .lw{font-family:var(--hf);font-weight:var(--hw);text-transform:var(--tt);letter-spacing:var(--wls);font-size:28px;line-height:1}
+.lab .ls{font-family:var(--mf);font-size:15px;margin-top:6px;font-weight:600;white-space:nowrap}
+.lab .ll{font-size:12px;margin-top:2px}
+.lab svg{width:84px;height:84px}
+
+/* night thumbnail always red */
+.nt-wrap{display:flex;flex-direction:column;gap:8px}
+
+/* ---------- the twelve directions ---------- */
+.t-datum{--bg:#FFFFFF;--pn:#FFFFFF;--ink:#111111;--mut:#555555;--ln:#111111;--ln2:#111111;--a1:#111111;--a2:#D9D9D4;--a3:#111111;--ona:#FFFFFF;--hf:"IBM Plex Sans Condensed",sans-serif;--bf:"IBM Plex Sans Condensed",sans-serif;--mf:"IBM Plex Mono",monospace;--hw:600;--tt:uppercase;--hls:.02em;--wls:.18em;--r:0;--rs:0;--rb:0;--rc:0;--bw:1px;--bs:solid;--dot:0;--pl:#FFFFFF;--plink:#111111;--nfill:#FFFFFF;--sw:1;--nr:0;--dash:none;--bar:#FFFFFF;--barh:14px;--barr:0;--barpat:none;--kpb:#FFFFFF;--kpi:#111111;--imgbg:#FFFFFF;--imgf:grayscale(1) contrast(1.35);--imgbl:normal;--imgov:transparent;--stc:#111111;--stb:transparent;--stp:0}
+.t-datum .br i{border:1px solid #111111;background-image:repeating-linear-gradient(135deg,#111111 0 1px,transparent 1px 5px)}
+.t-datum .br.lead i{background:#111111}
+.t-service{--bg:#FFFFFF;--pn:#FFFFFF;--ink:#101010;--mut:#4A4A4A;--ln:#101010;--ln2:#101010;--a1:#0093D0;--a2:#E2F2FA;--a3:#101010;--ona:#000000;--hf:"Archivo Narrow",sans-serif;--bf:"Source Serif 4",Georgia,serif;--mf:"Archivo Narrow",sans-serif;--hw:700;--tt:none;--hls:0;--wls:-.01em;--r:0;--rs:0;--rb:0;--rc:0;--bw:1.5px;--bs:solid;--dot:50%;--pl:#0093D0;--plink:#000000;--nfill:#FFFFFF;--sw:1.4;--nr:0;--dash:none;--bar:#101010;--barh:12px;--barr:0;--barpat:none;--kpb:#E2F2FA;--kpi:#101010;--imgbg:#FFFFFF;--imgf:grayscale(1) contrast(1.2);--imgbl:normal;--imgov:transparent;--stc:#FFFFFF;--stb:#101010;--stp:4px 8px}
+.t-service .ch h4,.t-service .sn h4{background:#101010;color:#FFFFFF;padding:4px 8px;display:inline-block}
+.t-bench{--bg:#D6D2C8;--pn:#E7E3DA;--ink:#1E1E1C;--mut:#4A4741;--ln:#9A958A;--ln2:#3C3A35;--a1:#E5601A;--a2:#C3CCB0;--a3:#2B2F28;--ona:#1E1E1C;--hf:"Chivo",sans-serif;--bf:"Chivo",sans-serif;--mf:"Chivo Mono",monospace;--hw:900;--tt:none;--hls:0;--wls:0;--r:8px;--rs:4px;--rb:6px;--rc:6px;--bw:1px;--bs:solid;--dot:50%;--pl:#2B2D2A;--plink:#E7E3DA;--nfill:#E7E3DA;--sw:1.2;--nr:4;--dash:none;--bar:#9A958A;--barh:12px;--barr:2px;--barpat:none;--kpb:#C3CCB0;--kpi:#20251D;--imgbg:#E7E3DA;--imgf:grayscale(1);--imgbl:multiply;--imgov:transparent;--stc:#1E1E1C;--stb:#E5601A;--stp:4px 8px}
+.t-bench .card{box-shadow:inset 0 1px 0 #F6F3EC,0 1px 0 #A9A498}
+.t-lockout{--bg:#FFD100;--pn:#FFFFFF;--ink:#111111;--mut:#333333;--ln:#111111;--ln2:#111111;--a1:#111111;--a2:#FFD100;--a3:#111111;--ona:#FFD100;--hf:"Big Shoulders Display",sans-serif;--bf:"Public Sans",sans-serif;--mf:"Public Sans",sans-serif;--hw:900;--tt:uppercase;--hls:.01em;--wls:0;--r:0;--rs:0;--rb:0;--rc:0;--bw:3px;--bs:solid;--dot:0;--pl:#FFD100;--plink:#111111;--nfill:#FFFFFF;--sw:2.5;--nr:0;--dash:none;--bar:#BDBDBD;--barh:18px;--barr:0;--barpat:none;--kpb:#FFD100;--kpi:#111111;--imgbg:#FFFFFF;--imgf:grayscale(1) contrast(1.4);--imgbl:normal;--imgov:transparent;--stc:#FFD100;--stb:#111111;--stp:4px 10px;--k:#111111}
+.t-lockout .ax b,.t-lockout .kp b{font-weight:800}
+.t-plain{--bg:#FFFFFF;--pn:#FFFFFF;--ink:#111111;--mut:#5C5C5C;--ln:#111111;--ln2:#111111;--a1:#0000EE;--a2:#F2F2F2;--a3:#111111;--ona:#FFFFFF;--hf:"Geist Mono",monospace;--bf:"Geist Mono",monospace;--mf:"Geist Mono",monospace;--hw:800;--tt:lowercase;--hls:-.02em;--wls:-.04em;--r:0;--rs:0;--rb:0;--rc:0;--bw:1px;--bs:dashed;--dot:0;--pl:#FFFFFF;--plink:#111111;--nfill:#FFFFFF;--sw:1;--nr:0;--dash:none;--bar:#111111;--barh:12px;--barr:0;--barpat:none;--kpb:#FFFFFF;--kpi:#111111;--imgbg:#FFFFFF;--imgf:grayscale(1);--imgbl:normal;--imgov:transparent;--stc:#111111;--stb:transparent;--stp:0}
+.t-plain .dh h2::before{content:"# "}
+.t-plain .sn h4::before,.t-plain .ch h4::before{content:"## "}
+.t-plain .b1{text-decoration:underline}
+.t-riso{--bg:#F4F0E6;--pn:#FBF8F1;--ink:#1D1A33;--mut:#4F4A60;--ln:#1D1A33;--ln2:#1D1A33;--a1:#FF48B0;--a2:#00838A;--a3:#1D1A33;--ona:#1D1A33;--hf:"Anybody",sans-serif;--bf:"Overpass",sans-serif;--mf:"Overpass",sans-serif;--hw:850;--tt:none;--hls:-.01em;--wls:-.02em;--r:0;--rs:0;--rb:0;--rc:0;--bw:2px;--bs:solid;--dot:50%;--pl:#F4F0E6;--plink:#1D1A33;--nfill:#FBF8F1;--sw:2;--nr:0;--dash:none;--bar:#00838A;--barh:16px;--barr:0;--barpat:radial-gradient(#1D1A33 1px,transparent 1.4px) 0 0/5px 5px;--kpb:#FFD6EC;--kpi:#1D1A33;--imgbg:#F4F0E6;--imgf:grayscale(1) contrast(1.25);--imgbl:multiply;--imgov:#FF48B0;--stc:#1D1A33;--stb:#FF48B0;--stp:4px 8px}
+.t-riso .dh h2,.t-riso .wm{font-stretch:125%;text-shadow:3px 2px 0 rgba(0,131,138,.7)}
+.t-riso .ph::after{opacity:.45}
+.t-turned{--bg:#E3E4E2;--pn:#F3F3F1;--ink:#23262A;--mut:#53585E;--ln:#B3B7BB;--ln2:#53585E;--a1:#5B3F9E;--a2:#8D939A;--a3:#23262A;--ona:#FFFFFF;--hf:"Instrument Sans",sans-serif;--bf:"Instrument Sans",sans-serif;--mf:"Instrument Sans",sans-serif;--hw:600;--tt:none;--hls:-.02em;--wls:-.03em;--r:12px;--rs:8px;--rb:999px;--rc:10px;--bw:1px;--bs:solid;--dot:50%;--pl:#2B2E33;--plink:#F3F3F1;--nfill:#F3F3F1;--sw:1.2;--nr:8;--dash:none;--bar:#B3B7BB;--barh:10px;--barr:999px;--barpat:none;--kpb:#E3E4E2;--kpi:#23262A;--imgbg:#F3F3F1;--imgf:grayscale(1);--imgbl:multiply;--imgov:transparent;--stc:#FFFFFF;--stb:#5B3F9E;--stp:4px 10px}
+.t-flex{--bg:#FFFFFF;--pn:#FFFFFF;--ink:#0E0E12;--mut:#50505A;--ln:#D4D6EE;--ln2:#0E0E12;--a1:#2233FF;--a2:#E8EAFF;--a3:#0E0E12;--ona:#FFFFFF;--hf:"Unbounded",sans-serif;--bf:"Schibsted Grotesk",sans-serif;--mf:"Schibsted Grotesk",sans-serif;--hw:700;--tt:none;--hls:-.02em;--wls:-.03em;--r:20px;--rs:14px;--rb:999px;--rc:18px;--bw:1px;--bs:solid;--dot:50%;--pl:#2233FF;--plink:#FFFFFF;--nfill:#FFFFFF;--sw:1.4;--nr:18;--dash:none;--bar:#E8EAFF;--barh:14px;--barr:999px;--barpat:none;--kpb:#E8EAFF;--kpi:#0E0E12;--imgbg:#FFFFFF;--imgf:grayscale(1);--imgbl:multiply;--imgov:rgba(34,51,255,.22);--stc:#FFFFFF;--stb:#2233FF;--stp:4px 12px}
+.t-flex .tp .aa,.t-flex .st,.t-flex .sn h4,.t-flex .ch h4{font-size:90%}
+.t-field{--bg:#E6E1D2;--pn:#F1EDE2;--ink:#262B20;--mut:#4F5546;--ln:#262B20;--ln2:#262B20;--a1:#FF5A1F;--a2:#3B4632;--a3:#262B20;--ona:#1A1D16;--hf:"Saira Stencil One",sans-serif;--bf:"Saira",sans-serif;--mf:"Saira",sans-serif;--hw:400;--tt:uppercase;--hls:.02em;--wls:.04em;--r:4px;--rs:3px;--rb:4px;--rc:4px;--bw:2px;--bs:dashed;--dot:0;--pl:#3B4632;--plink:#F1EDE2;--nfill:#F1EDE2;--sw:1.6;--nr:3;--dash:5 3;--bar:#3B4632;--barh:14px;--barr:2px;--barpat:none;--kpb:#E6E1D2;--kpi:#262B20;--imgbg:#F1EDE2;--imgf:grayscale(1) sepia(.35);--imgbl:multiply;--imgov:transparent;--stc:#1A1D16;--stb:#FF5A1F;--stp:4px 8px}
+.t-axes{--bg:#FFFFFF;--pn:#F4F3EF;--ink:#111111;--mut:#4A4A4A;--ln:#D8D6CF;--ln2:#111111;--a1:#1E4FD8;--a2:#FFC20E;--a3:#F0442C;--ona:#FFFFFF;--hf:"Jost",sans-serif;--bf:"Jost",sans-serif;--mf:"Jost",sans-serif;--hw:600;--tt:none;--hls:-.01em;--wls:-.02em;--r:0;--rs:0;--rb:0;--rc:0;--bw:0px;--bs:solid;--dot:50%;--pl:#F4F3EF;--plink:#111111;--nfill:#FFFFFF;--sw:1.6;--nr:0;--dash:none;--bar:#111111;--barh:14px;--barr:0;--barpat:none;--kpb:#FFFFFF;--kpi:#111111;--imgbg:#FFFFFF;--imgf:none;--imgbl:normal;--imgov:transparent;--stc:#FFFFFF;--stb:#111111;--stp:4px 10px}
+.t-axes .gl{display:inline-block}
+.t-cockpit{--bg:#0B0D10;--pn:#13171C;--ink:#F1F3F5;--mut:#A9B4BF;--ln:#33404C;--ln2:#2FD3F0;--a1:#39E07A;--a2:#2FD3F0;--a3:#FF4FD8;--ona:#0B0D10;--hf:"B612",sans-serif;--bf:"B612",sans-serif;--mf:"B612 Mono",monospace;--hw:700;--tt:uppercase;--hls:.03em;--wls:.08em;--r:2px;--rs:2px;--rb:2px;--rc:2px;--bw:1px;--bs:solid;--dot:0;--pl:#05070A;--plink:#F1F3F5;--nfill:#13171C;--sw:1.4;--nr:2;--dash:none;--bar:#33404C;--barh:10px;--barr:0;--barpat:none;--kpb:#05070A;--kpi:#39E07A;--imgbg:#000000;--imgf:grayscale(1) invert(1) contrast(1.2);--imgbl:normal;--imgov:transparent;--stc:#0B0D10;--stb:#2FD3F0;--stp:3px 8px}
+.t-cockpit .ax b{color:#39E07A}.t-cockpit .ax span{color:#2FD3F0}
+.t-cockpit .dg .on .nd{fill:transparent;stroke:#39E07A;stroke-width:2}.t-cockpit .dg .on .nt{fill:#39E07A}.t-cockpit .dg .on .ns{fill:#A9B4BF}
+.t-appliance{--bg:#ECEAE5;--pn:#FAF9F6;--ink:#2A2A28;--mut:#5E5C57;--ln:#CFCBC2;--ln2:#8A877F;--a1:#2E7D4A;--a2:#9A978F;--a3:#2A2A28;--ona:#FFFFFF;--hf:"Albert Sans",sans-serif;--bf:"Albert Sans",sans-serif;--mf:"Albert Sans",sans-serif;--hw:600;--tt:lowercase;--hls:-.01em;--wls:-.04em;--r:18px;--rs:12px;--rb:999px;--rc:14px;--bw:1px;--bs:solid;--dot:50%;--pl:#FAF9F6;--plink:#2A2A28;--nfill:#FAF9F6;--sw:1;--nr:12;--dash:none;--bar:#CFCBC2;--barh:8px;--barr:999px;--barpat:none;--kpb:#ECEAE5;--kpi:#2A2A28;--imgbg:#FAF9F6;--imgf:grayscale(.3);--imgbl:multiply;--imgov:transparent;--stc:#2A2A28;--stb:#ECEAE5;--stp:4px 10px}
+.t-appliance .wm{font-weight:300}
+
+/* ---------- night: red #FF3B30 on black and nothing else (D7) ---------- */
+html.night body,html.night .top,html.night .tog button{background:#000000;color:#FF3B30}
+html.night .top{border-color:#5A120D}
+html.night .tog{border-color:#FF3B30}
+html.night .tog button[aria-pressed=true]{background:#FF3B30;color:#000000}
+html.night .intro p,html.night .keep div{color:#FF3B30;border-color:#FF3B30}
+html.night .chip{border-color:#5A120D}
+html.night .dir,html.night .chip,.nf{--bg:#000000;--pn:#000000;--ink:#FF3B30;--mut:#FF3B30;--ln:#5A120D;--ln2:#FF3B30;--a1:#FF3B30;--a2:#5A120D;--a3:#FF3B30;--ona:#000000;--pl:#000000;--plink:#FF3B30;--nfill:#000000;--bar:#5A120D;--kpb:#000000;--kpi:#FF3B30;--imgbg:#000000;--imgf:grayscale(1) invert(1) brightness(.85);--imgbl:normal;--imgov:#FF3B30;--stc:#000000;--stb:#FF3B30;--k:#000000}
+html.night .dir{border-color:#5A120D}
+html.night .lab,.nf .lab{background:#000000;color:#FF3B30;border-color:#5A120D}
+html.night .lab svg rect,.nf .lab svg rect{fill:#FF3B30}
+html.night .ph::after,.nf .ph::after{opacity:1}
+html.night .t-riso .dh h2,html.night .t-riso .wm,.nf.t-riso .wm{text-shadow:none}
+html.night .t-cockpit .ax b,html.night .t-cockpit .ax span{color:#FF3B30}
+html.night .t-cockpit .dg .on .nd{stroke:#FF3B30}html.night .t-cockpit .dg .on .nt,html.night .t-cockpit .dg .on .ns{fill:#FF3B30}
+html.night .t-service .ch h4,html.night .t-service .sn h4{background:#FF3B30;color:#000000}
+html.night .t-datum .br i{border-color:#FF3B30;background-image:repeating-linear-gradient(135deg,#FF3B30 0 1px,transparent 1px 5px)}
+html.night .t-datum .br.lead i{background:#FF3B30}
+html.night .t-bench .card{box-shadow:none}
+.nf.plate{border-color:#5A120D}
+.mo .f1{fill:var(--a1)}.mo .f2{fill:var(--a2)}.mo .f3{fill:var(--a3)}.mo .fi{fill:var(--plink)}.mo .fb{fill:var(--pl)}
+.mo .s1{stroke:var(--a1)}.mo .si{stroke:var(--plink)}.mo .sl{stroke:var(--ln)}
+.mo text{font-family:var(--mf);fill:var(--plink)}
+.gl .f1{fill:var(--a1)}.gl .f2{fill:var(--a2)}.gl .f3{fill:var(--a3)}
+
+table.cmp{border-collapse:collapse;width:100%;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid #DDDDDD}
+.cmp th{font-size:13px;color:#555555;font-weight:600}
+html.night .cmp th,html.night .cmp td{border-color:#5A120D;color:#FF3B30}
+.end{max-width:1320px;margin:0 auto;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.end h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 0 14px}
+.end p{max-width:70ch}
+.scroll{overflow-x:auto}
+footer{padding:20px max(4vw,16px) 40px;font-size:13px;color:#555555;max-width:1320px;margin:0 auto}
+html.night footer{color:#FF3B30}
+@media(max-width:600px){.cmp{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #DDDDDD}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:600;flex:none;width:7em}}
+</style>
+</head>
+<body>
+<div class="top"><b>Canopus · graphic directions</b>
+<div class="tog" role="group" aria-label="Day or night"><button id="bd" type="button" aria-pressed="true">Day</button><button id="bn" type="button" aria-pressed="false">Night</button></div></div>
+
+<header class="intro">
+<h1>Twelve directions for every Canopus graphic</h1>
+<p>Each band below sets the same real project items in one system: wordmark, palette and type, an app status tile, the axis state diagram, the assembly-line chart, a guide step, the 62 × 36 mm box label and the same plate at night. Pick one, or name two to combine; the final system then replaces the four looks of the current style guide everywhere.</p>
+<p>No navy-and-amber, no frosted glass, no mountains, no stars, nothing from Portugal. Ideas come from how the head is made and used: drawings, workshops, instruments, the reducer itself.</p>
+</header>
+
+<nav class="sheet" id="sheet" aria-label="The twelve directions"></nav>
+
+<section class="keep" aria-label="What every direction keeps">
+<div><h3>Kept in all twelve</h3><ul><li>Night is red #FF3B30 on black and nothing else (D7); identity has to survive on type and shape alone.</li><li>Day/Night switch on every HTML page.</li><li>Text contrast 4.5 : 1 or more.</li></ul></div>
+<div><h3>Fixed by other decisions</h3><ul><li>Box and serial labels print black on white tape (Brother TZe-261, D112), so only type and layout change there.</li><li>CAD geometry, part numbers, file names and generator scripts stay.</li></ul></div>
+<div><h3>What "all graphics" covers</h3><ul><li>Website, Android and Windows apps (17 screens and station pages), guides and PDFs, about 25 generated diagrams, charts, render settings, drawing title blocks, packaging, quick-start card, labels.</li></ul></div>
+</section>
+
+<main id="dirs"></main>
+
+<section class="end" id="compare">
+<h2>How they compare</h2>
+<div class="scroll"><table class="cmp stack" id="cmp"><thead><tr><th>Direction</th><th>Feels like</th><th>Strongest at</th><th>Risk</th><th>At night</th></tr></thead><tbody></tbody></table></div>
+<h2 style="margin-top:36px">My recommendation</h2>
+<p><b>Flexspline</b>, with the axis shapes from <b>Three Axes</b> added. Flexspline is the only one nobody else can own: its picture is the strain-wave reducer that makes the head work, its moiré is literally two tooth counts beating against each other, and it is drawn in lines, so it turns red at night without losing anything. The circle, triangle and square from Three Axes would then mark azimuth, altitude and roll everywhere (app, diagrams, cartridge labels, guide steps), which also helps repair because a cartridge can be told apart in red light.</p>
+<p>Second choice: <b>Turned</b> (quieter, closest to the machined product). Third: <b>Service Manual</b> (best for guides and the repair story, weaker for the app).</p>
+</section>
+<footer>Sample values in the app tiles (angles, RMS, battery). Chart: person-minutes per head by station at the 500-head pace, from tools/production/assembly_line.py. Renders: hardware/cad/stcad/render.py. Generated by docs/style/build.py.</footer>
+
+<script>
+{
+const IMG = {head: "__HEAD__", cart: "__CART__"};
+const D = [
+ {k:"datum", n:"Datum", f:"Technical drawing", idea:"Everything drawn like an ISO part drawing: hairlines, dimension arrows, zone letters, a title block. No colour at all; hierarchy comes from line weight and hatching.", from:"The 104 A4 part drawings the project already makes.", pal:[["Paper","#FFFFFF"],["Ink","#111111"],["Hatch","#D9D9D4"],["Mid","#555555"]], hf:"IBM Plex Sans Condensed", bf:"IBM Plex Sans Condensed", mf:"IBM Plex Mono", best:"Drawings, diagrams, guides, RFQs; looks serious to suppliers", risk:"Can feel cold on the website and in the app", night:"Excellent: already line-only"},
+ {k:"service", n:"Service Manual", f:"Workshop manual", idea:"A repair manual from the days when machines came with one: numbered callouts, figure numbers, black heading bars, one process-cyan spot colour, serif body text for long reading.", from:"User-repairable is the product's promise; the manual is the brand.", pal:[["Paper","#FFFFFF"],["Black","#101010"],["Process cyan","#0093D0"],["Cyan tint","#E2F2FA"]], hf:"Archivo Narrow", bf:"Source Serif 4", mf:"Archivo Narrow", best:"Build guide, user guide, quick-start card, exploded views", risk:"Print-first; the app needs care to not look like paper", night:"Good: callouts and bars stay readable"},
+ {k:"bench", n:"Bench", f:"Test instrument", idea:"A bench instrument front panel: warm grey enclosure, a reflective LCD window, legends printed above hard keys, one orange key for the action that matters.", from:"The P0 bench and the factory test station.", pal:[["Enclosure","#D6D2C8"],["Panel","#E7E3DA"],["LCD","#C3CCB0"],["Key","#E5601A"],["Legend","#1E1E1C"]], hf:"Chivo", bf:"Chivo", mf:"Chivo Mono", best:"Apps, station app, OLED screens; very tactile", risk:"Retro hi-fi feel if overdone", night:"Good: panel layout survives"},
+ {k:"lockout", n:"Lockout", f:"Industrial safety", idea:"Signal yellow and black, heavy condensed capitals, hazard stripes for warnings only. Loud, unmistakable, readable across a field at dusk.", from:"Machine-shop signage and lockout tags; motors, belts and 7 kg on a tripod.", pal:[["Signal yellow","#FFD100"],["Black","#111111"],["White","#FFFFFF"],["Grey","#BDBDBD"]], hf:"Big Shoulders Display", bf:"Public Sans", mf:"Public Sans", best:"Packaging, labels, warnings, trade-show presence", risk:"Shouts; tiring on long app sessions", night:"Fair: loses its yellow, keeps its weight"},
+ {k:"plain", n:"Plaintext", f:"Open-source README", idea:"Everything in one monospace face, like a well-kept repository: lower-case headings with #, dashed rules, link-blue for actions, diagrams drawn in text.", from:"The project is open source and lives in a Git repo.", pal:[["White","#FFFFFF"],["Ink","#111111"],["Link blue","#0000EE"],["Grey","#5C5C5C"]], hf:"Geist Mono", bf:"Geist Mono", mf:"Geist Mono", best:"Docs, firmware pages, makers and contributors", risk:"Reads as a hobby project to camera buyers", night:"Excellent: text only"},
+ {k:"riso", n:"Riso", f:"Two-ink print", idea:"Risograph printing: fluorescent pink and teal overprinting each other, halftone dots, slight misregistration, wide grotesque headlines. Friendly and handmade.", from:"Repair cafés, zines and small-batch makers.", pal:[["Paper","#F4F0E6"],["Fluo pink","#FF48B0"],["Teal","#00838A"],["Ink","#1D1A33"]], hf:"Anybody", bf:"Overpass", mf:"Overpass", best:"Website, social posts, quick-start card", risk:"Playful; can undercut a EUR 1,700 precision price", night:"Fair: depends on colour, red flattens it"},
+ {k:"turned", n:"Turned", f:"Machined metal", idea:"Taken from the head's own materials: bead-blasted aluminium, gunmetal, titanium grey and one anodised violet. Concentric lathe-facing rings are the only ornament.", from:"The JLCCNC parts, clear and black anodise.", pal:[["Bead-blast","#E3E4E2"],["Gunmetal","#2B2E33"],["Titanium","#8D939A"],["Anodised violet","#5B3F9E"]], hf:"Instrument Sans", bf:"Instrument Sans", mf:"Instrument Sans", best:"Website, box, app; premium and calm", risk:"Closest to a generic hardware look", night:"Good: rings and type carry it"},
+ {k:"flex", n:"Flexspline", f:"The reducer itself", idea:"The strain-wave reducer as the brand: a flexible toothed ring pushed into an ellipse. Ultramarine fields, white line gratings whose moiré beat is the two tooth counts meeting, pill shapes everywhere.", from:"Strain-wave reducers on every axis, about 300 : 1.", pal:[["White","#FFFFFF"],["Ultramarine","#2233FF"],["Ink","#0E0E12"],["Mist","#E8EAFF"]], hf:"Unbounded", bf:"Schibsted Grotesk", mf:"Schibsted Grotesk", best:"Ownable picture for website, box and app splash", risk:"Moiré must be used sparingly or it buzzes", night:"Excellent: line-based"},
+ {k:"field", n:"Field Kit", f:"Outdoor equipment", idea:"Rugged gear for nights outside: stone and moss, signal orange for the one thing to find in the dark bag, stencil lettering, stitched dashed borders.", from:"Carried to remote sites, set up on tripods, used in the cold.", pal:[["Stone","#E6E1D2"],["Moss","#3B4632"],["Signal orange","#FF5A1F"],["Ink","#262B20"]], hf:"Saira Stencil One", bf:"Saira", mf:"Saira", best:"Packaging, case, field guide, accessories", risk:"Can read as military surplus", night:"Good: stencil and dashes survive"},
+ {k:"axes", n:"Three Axes", f:"Functional code", idea:"One shape and colour per axis, used everywhere: azimuth a yellow circle, altitude a blue triangle, roll a red square. Geometric type, flat colour, nothing else.", from:"The head's azimuth → altitude → roll stack and its three cartridges.", pal:[["Azimuth","#FFC20E"],["Altitude","#1E4FD8"],["Roll","#F0442C"],["Ink","#111111"],["Ground","#F4F3EF"]], hf:"Jost", bf:"Jost", mf:"Jost", best:"Apps, diagrams, guides, cartridge labels; helps repair", risk:"Primary colours look toy-like if not kept strict", night:"Excellent: shapes still tell the axes apart"},
+ {k:"cockpit", n:"Cockpit", f:"Avionics display", idea:"Glass-cockpit display rules: black screens, green for what is active, cyan for labels, magenta for the target, amber only for caution. The B612 type was made for cockpit screens.", from:"A screen read in the dark, at a glance, by someone busy.", pal:[["Screen","#0B0D10"],["Active","#39E07A"],["Label","#2FD3F0"],["Target","#FF4FD8"],["Caution","#FFB000"]], hf:"B612", bf:"B612", mf:"B612 Mono", best:"The app above all; very legible numbers", risk:"Dark even by day; weak for print", night:"Good: layout carries over, colours drop"},
+ {k:"appliance", n:"Appliance", f:"Quiet product design", idea:"Calm product design: warm light greys, rounded keys, lower-case names, a dot grille, and one green power-light colour for 'running'. Almost nothing decorative.", from:"A device you leave running unattended all night.", pal:[["Shell","#ECEAE5"],["Panel","#FAF9F6"],["Grey","#9A978F"],["Run green","#2E7D4A"],["Ink","#2A2A28"]], hf:"Albert Sans", bf:"Albert Sans", mf:"Albert Sans", best:"Website, app, box; calm and premium", risk:"Very quiet; little that is ownable", night:"Good: simple shapes"}
+];
+
+const glyph = a => a==="az" ? '<svg class="gl" viewBox="0 0 12 12" aria-hidden="true"><circle class="f2" cx="6" cy="6" r="6"/></svg>'
+ : a==="alt" ? '<svg class="gl" viewBox="0 0 12 12" aria-hidden="true"><path class="f1" d="M6 0 12 12H0z"/></svg>'
+ : '<svg class="gl" viewBox="0 0 12 12" aria-hidden="true"><rect class="f3" width="12" height="12"/></svg>';
+
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+function motif(k,u){
+ let s = "";
+ if(k==="datum"){
+  s += '<g class="sl" stroke-width="1" fill="none"><path d="M0 40H2000" stroke-dasharray="18 4 3 4"/></g>';
+  s += '<g class="si" stroke-width="1"><path d="M20 70V100M300 70V100M20 85H300"/><path d="M20 85l8-3v6zM300 85l-8-3v6z" class="fi"/></g><text x="130" y="80" font-size="11">7 kg · 300 : 1</text>';
+  s += '<text x="10" y="18" font-size="10">A</text><text x="10" y="220" font-size="10">B</text><text x="96%" y="18" font-size="10">1</text>';
+  s += '<rect x="62%" y="12" width="34%" height="46" fill="none" class="si" stroke-width="1"/><text x="63.5%" y="30" font-size="10">CAN-000 rev A</text><text x="63.5%" y="48" font-size="10">scale 1:1 · mm</text>';
+ } else if(k==="service"){
+  const pts=[[78,"1","Azimuth"],[50,"2","Altitude"],[22,"3","Roll"]];
+  pts.forEach(([y,n,t],i)=>{ s+=`<path d="M${60+i*70} ${y+8}L${170+i*60} 104" class="si" stroke-width="1.2"/><circle cx="${60+i*70}" cy="${y}" r="11" class="fi"/><text x="${60+i*70}" y="${y+4}" text-anchor="middle" font-size="12" style="fill:var(--pl);font-weight:700">${n}</text><text x="${76+i*70}" y="${y+4}" font-size="12">${t}</text>`; });
+  s += '<text x="96%" y="22" text-anchor="end" font-size="12">Fig. 1-1</text>';
+ } else if(k==="bench"){
+  s += '<rect x="20" y="20" width="56%" height="64" rx="4" class="f2"/><text x="34" y="62" font-size="26" style="fill:var(--kpi);font-weight:600">TRK 0.4″</text>';
+  s += '<svg x="64%" y="0" width="34%" height="62%" viewBox="0 0 140 120" preserveAspectRatio="xMidYMid meet">';
+  ["AZ","ALT","ROLL","PARK"].forEach((t,i)=>{ const x=10+(i%2)*66, y=22+Math.floor(i/2)*50; s+=`<rect x="${x}" y="${y}" width="56" height="28" rx="5" class="${i===3?"f1":"fi"}"/><text x="${x+28}" y="${y-6}" text-anchor="middle" font-size="10">${t}</text>`; });
+  s += '</svg>';
+  [[12,12],[12,218],["97%",12],["97%",218]].forEach(([x,y])=>{ s+=`<circle cx="${x}" cy="${y}" r="5" class="sl" fill="none" stroke-width="1.5"/>`; });
+ } else if(k==="lockout"){
+  s += '<defs><pattern id="hz${u}" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" style="fill:var(--plink)"/></pattern></defs><rect x="0" y="0" width="100%" height="26" fill="url(#hz${u})"/>';
+  s += '<rect x="65%" y="44" width="31%" height="40" class="fi"/><text x="80.5%" y="70" text-anchor="middle" font-size="15" style="fill:var(--pl);font-weight:800;font-family:var(--bf)">7 KG RATED</text>';
+ } else if(k==="plain"){
+  s += '<text x="20" y="34" font-size="13">canopus/</text><text x="20" y="54" font-size="13">├── az → alt → roll</text><text x="20" y="74" font-size="13">├── 7 kg rated</text><text x="20" y="94" font-size="13">└── repair it yourself</text>';
+ } else if(k==="riso"){
+  s += '<g style="mix-blend-mode:multiply"><circle cx="70%" cy="40%" r="90" class="f1" opacity=".9"/><circle cx="84%" cy="62%" r="70" class="f2" opacity=".85"/></g>';
+  s += '<defs><pattern id="ht${u}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" class="fb"/></pattern></defs><circle cx="70%" cy="40%" r="90" fill="url(#ht${u})" opacity=".5"/>';
+ } else if(k==="turned"){
+  for(let r=8;r<240;r+=5) s+=`<circle cx="76%" cy="38%" r="${r}" fill="none" class="si" stroke-width=".6" opacity="${.12+.18*((r/5)%2)}"/>`;
+  s += '<circle cx="76%" cy="38%" r="22" class="f1"/>';
+ } else if(k==="flex"){
+  const cx=200, cy=120; s += '<svg x="40%" y="0" width="60%" height="100%" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMid slice">';
+  for(let i=0;i<120;i++){ const a=i/120*Math.PI*2; s+=`<path d="M${cx} ${cy}L${cx+300*Math.cos(a)} ${cy+300*Math.sin(a)}" class="si" stroke-width=".7" opacity=".55"/>`; }
+  for(let i=0;i<122;i++){ const a=i/122*Math.PI*2; s+=`<path d="M${cx+30} ${cy}L${cx+30+300*Math.cos(a)} ${cy+300*Math.sin(a)}" class="si" stroke-width=".7" opacity=".55"/>`; }
+  s += `<ellipse cx="${cx+15}" cy="${cy}" rx="64" ry="44" class="fb"/><ellipse cx="${cx+15}" cy="${cy}" rx="64" ry="44" fill="none" class="si" stroke-width="2"/></svg>`;
+ } else if(k==="field"){
+  s += '<rect x="8" y="8" fill="none" class="si" stroke-width="1.5" stroke-dasharray="7 5" style="width:calc(100% - 16px);height:calc(100% - 16px)"/>';
+  s += '<svg x="52%" y="0" width="46%" height="50%" viewBox="0 0 200 90" preserveAspectRatio="xMaxYMid meet"><g transform="rotate(-4 100 45)"><rect x="30" y="26" width="160" height="38" class="f1"/><text x="110" y="51" text-anchor="middle" font-size="16" style="fill:var(--ona);font-weight:600;font-family:var(--bf)">7 KG · 3 AXES</text></g></svg>';
+  ["A1","A2","A3"].forEach((t,i)=>{ s+=`<text x="${24+i*60}" y="32" font-size="11">${t}</text>`; });
+ } else if(k==="axes"){
+  s += '<svg x="48%" y="0" width="50%" height="62%" viewBox="0 0 230 140" preserveAspectRatio="xMaxYMid meet"><circle cx="56" cy="76" r="50" class="f2"/><path d="M128 16L182 122H74z" class="f1"/><rect x="160" y="62" width="60" height="60" class="f3"/></svg>';
+ } else if(k==="cockpit"){
+  for(let i=0;i<=40;i++){ const x=20+i*16; s+=`<path d="M${x} 20V${i%5?30:38}" class="si" stroke-width="1.2"/>`; if(i%5===0) s+=`<text x="${x}" y="54" text-anchor="middle" font-size="11">${(170+i)%360}</text>`; }
+  s += '<path d="M196 14h16l-8 10z" style="fill:var(--a3)"/><rect x="66%" y="70" width="27%" height="30" fill="none" class="s1" stroke-width="1.5"/><text x="68%" y="90" font-size="13" style="fill:var(--a1)">TRK SID</text>';
+ } else if(k==="appliance"){
+  for(let y=0;y<9;y++) for(let x=0;x<14;x++) s+=`<circle cx="${62+x*2.4}%" cy="${26+y*13}" r="3" class="sl" style="fill:var(--ln)"/>`;
+  s += '<circle cx="28" cy="28" r="6" class="f1"/>';
+ }
+ return `<svg class="mo" aria-hidden="true" preserveAspectRatio="xMinYMin slice">${s}</svg>`;
+}
+
+function plate(d, night){
+ const tag = d.k==="plain" ? "open, repairable 3-axis head" : "3-axis motorised head · 7 kg · repairable by you";
+ return `<div class="plate${night?" nf t-"+d.k:""}">${motif(d.k, night?"n":"d")}<p class="wm">Canopus</p><p class="tag">${tag}</p></div>`;
+}
+
+function tile(){
+ return `<div class="tile"><div class="trow"><span class="st"><i></i>Tracking</span><span class="cap">sidereal · 2h 14m</span></div>
+ <div class="ax"><div><span>${glyph("az")}Azimuth</span><b>182° 14′ 06″</b></div><div><span>${glyph("alt")}Altitude</span><b>38° 41′ 52″</b></div><div><span>${glyph("roll")}Roll</span><b>0° 00′ 12″</b></div></div>
+ <div class="kp"><div><b>0.4″</b><span>tracking RMS</span></div><div><b>78 %</b><span>battery</span></div></div>
+ <div class="bt"><button class="b1" type="button">Stop</button><button class="b2" type="button">Park</button></div></div>`;
+}
+
+function diagram(d){
+ if(d.k==="plain") return `<pre class="asc">[disabled] --on--> [holding] --track--> <em>[tracking]</em>
+                       |    ^
+                     goto  done
+                       v    |
+                     [ moving ]</pre>`;
+ const id = "ah-" + d.k;
+ const N = [["Disabled","drivers off",8,78,84],["Holding","hold current",130,78,84],["Tracking","sidereal + PEC",250,18,88,1],["Moving","S-curve",250,138,88]];
+ let s = `<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>`;
+ const E = [["M92 96H128","on",110,90],["M214 86L248 46","track",222,58],["M214 106L248 148","goto",214,140],["M250 166C200 182 180 150 172 116","done",196,182]];
+ E.forEach(([p,l,x,y])=>{ s+=`<path class="ed" d="${p}" marker-end="url(#${id})"/><text class="el" x="${x}" y="${y}" text-anchor="middle">${l}</text>`; });
+ N.forEach(([t,sub,x,y,w,on])=>{ s+=`<g${on?' class="on"':""}><rect class="nd" x="${x}" y="${y}" width="${w}" height="38" rx="0"/><text class="nt" x="${x+w/2}" y="${y+16}" text-anchor="middle">${t}</text><text class="ns" x="${x+w/2}" y="${y+30}" text-anchor="middle">${sub}</text></g>`; });
+ return `<svg class="dg" viewBox="0 0 346 192" role="img" aria-label="Axis states: Disabled, Holding, Tracking, Moving">${s}</svg>`;
+}
+
+const BAL = [["S2 Cartridges",58],["S3 Mechanics",43],["S1 Kit check",26],["S4 Electronics",10],["S6 Box, ship",8],["S5 Final test",6]];
+function chart(d){
+ const h = '<h4>Cartridges are the longest station: 58 min</h4>';
+ if(d.k==="plain") return h + '<pre class="asc">' + BAL.map(([l,v],i)=>(l.padEnd(15)+" "+"█".repeat(Math.round(v/2.6))+" "+v)).map((r,i)=>i?r:"<em>"+r+"</em>").join("\n") + '</pre>';
+ return h + BAL.map(([l,v],i)=>`<div class="br${i?"":" lead"}"><span>${l}</span><i style="width:${(v/58*100).toFixed(1)}%"></i><b>${v}</b></div>`).join("") + '<p class="cap">Person-minutes per head, 500-head pace</p>';
+}
+
+function step(){
+ return `<div class="step" style="display:flex;flex-direction:column;gap:10px"><div class="sn"><b>4</b><h4>Fit the altitude cartridge</h4></div>
+ <div class="ph"><img src="${IMG.cart}" alt="Exploded cartridge: motor, belt, reducer housing and seal" loading="lazy"></div>
+ <p>Plug the 15-way JST-GH lead first, then slide the cartridge home.</p></div>`;
+}
+
+function qr(){
+ seed = 11; let s = "";
+ for(let y=0;y<21;y++) for(let x=0;x<21;x++){
+  const f = (x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+  let on;
+  if(f){ const cx=x>13?x-14:x, cy=y>13?y-14:y; on = cx===0||cx===6||cy===0||cy===6||(cx>1&&cx<5&&cy>1&&cy<5); }
+  else on = rnd() > .52;
+  if(on) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#000000"/>`;
+ }
+ return `<svg viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="QR code (placeholder pattern)">${s}</svg>`;
+}
+
+function label(){
+ return `<div class="lab"><div><div class="lw">Canopus</div><div class="ls">CAN-2701-0042</div><div class="ll">3-axis head · 7 kg</div></div>${qr()}</div>`;
+}
+
+function band(d){
+ const pal = d.pal.map(([n,h])=>`<div class="sw"><i style="background:${h}"></i><b>${n}</b>${h}</div>`).join("");
+ return `<section class="dir t-${d.k}" id="${d.k}"><div class="dw">
+ <div class="dh"><div><h2>${d.n}</h2><p>${d.idea}</p><p class="from">Comes from: ${d.from}</p></div>
+ <div><div class="pal">${pal}</div><div class="tp"><span class="aa">Aa</span><div><b>${d.hf}</b> headings<br><b>${d.bf}</b> text</div><span class="num">12° 30′ 15″</span></div></div></div>
+ <div class="gr">
+  <div class="wide">${plate(d,false)}</div>
+  <div class="card">${tile()}</div>
+  <div class="card"><p class="cap">Axis states (firmware diagram)</p>${diagram(d)}</div>
+  <div class="card ch">${chart(d)}</div>
+  <div class="card">${step()}</div>
+  <div class="card"><p class="cap">Render treatment</p><div class="ph"><img src="${IMG.head}" alt="Canopus head, three-quarter view (CAD render)" loading="lazy"></div><p class="cap">Same render, this direction's filter; photos follow after P1.</p></div>
+  <div class="card"><p class="cap">Box label, 62 × 36 mm, black on white tape</p>${label()}<p class="cap" style="margin-top:6px">Only type and layout change here (D112).</p></div>
+  <div class="card nt-wrap"><p class="cap">Same plate at night</p>${plate(d,true)}</div>
+ </div></div></section>`;
+}
+
+document.getElementById("dirs").innerHTML = D.map(band).join("");
+document.getElementById("sheet").innerHTML = D.map(d=>`<a class="chip t-${d.k}" href="#${d.k}"><span class="cn">${d.n}</span><span class="cs">${d.pal.slice(0,4).map(p=>`<i style="background:${p[1]}"></i>`).join("")}</span><small>${d.f}</small></a>`).join("");
+document.querySelector("#cmp tbody").innerHTML = D.map(d=>`<tr><td data-l="Direction"><a href="#${d.k}"><b>${d.n}</b></a></td><td data-l="Feels like">${d.f}</td><td data-l="Strongest at">${d.best}</td><td data-l="Risk">${d.risk}</td><td data-l="At night">${d.night}</td></tr>`).join("");
+
+const root = document.documentElement, bd = document.getElementById("bd"), bn = document.getElementById("bn");
+function setMode(m){
+ root.classList.toggle("night", m==="night");
+ bd.setAttribute("aria-pressed", m!=="night"); bn.setAttribute("aria-pressed", m==="night");
+ try{ localStorage.setItem("canopus-style-mode", m); }catch(e){}
+}
+bd.addEventListener("click",()=>setMode("day"));
+bn.addEventListener("click",()=>setMode("night"));
+let saved = "day"; try{ saved = localStorage.getItem("canopus-style-mode") || "day"; }catch(e){}
+setMode(saved);
+}
+</script>
+</body>
+</html>

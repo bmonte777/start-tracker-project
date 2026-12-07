@@ -11,6 +11,7 @@ import {
   overallProgress, packSerial, planSteps, reportBase, reportPdf, validSerial,
 } from '../shared/factory.js';
 import { qrEncode, qrSvg } from '../shared/qr.js';
+import { setPdfFonts } from '../shared/pdfmini.js';
 import { startSim } from './sim.mjs';
 
 let sim, c, data;
@@ -74,6 +75,16 @@ describe('serials, labels and reports (no head)', () => {
     }
     assert.ok(pdfText(reportPdf(rep)).includes('(CAN-P2-0099) Tj') && pdfText(reportPdf(rep)).includes('(FAIL) Tj'));
     assert.match(pdfText(labelPdf(rep)), /MediaBox \[0 0 175\.75 102\.05\]/);   // 62 x 36 mm (TZe-261)
+  });
+  test('report PDF carries the Turned fonts (D118) once they are set', () => {
+    const font = (f) => fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../ui/fonts', f));
+    setPdfFonts({ regular: font('instrument-sans-latin-400-normal.ttf'), bold: font('instrument-sans-latin-600-normal.ttf'),
+      mono: font('jetbrains-mono-latin-400-normal.ttf') });
+    const rep = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), '../../hardware/production/assembly/station/sample-report-CAN-P2-0001.json'), 'utf8'));
+    const t = pdfText(reportPdf(rep));
+    for (const s of ['/BaseFont /InstrumentSans-Regular', '/BaseFont /InstrumentSans-SemiBold', '/BaseFont /JetBrainsMono-Regular', '/FontFile2', '(CAN-P2-0001) Tj', '(PASS) Tj']) assert.ok(t.includes(s), s);
+    const offs = [...t.matchAll(/^(\d{10}) 00000 n $/gm)].map((m) => parseInt(m[1], 10));
+    offs.forEach((o, i) => assert.equal(t.slice(o, o + `${i + 1} 0 obj`.length), `${i + 1} 0 obj`));
   });
 });
 
@@ -147,7 +158,7 @@ describe('end-of-line test on the simulator', () => {
     const rep = buildReport(st, { station: 'S5-A', operator: 'BM', info: c.info, skip: RETEST.loaded_sample, loaded: true });
     assert.equal(rep.pack_serial, 'CANPK-P2-0101');
     const pdf = pdfText(reportPdf(rep));
-    assert.ok(pdf.includes('LOADED SAMPLE CHECK') && pdf.includes('(PASS) Tj') && pdf.includes('CANPK-P2-0101'));
+    assert.ok(/loaded sample check/i.test(pdf) && pdf.includes('(PASS) Tj') && pdf.includes('CANPK-P2-0101'));
     assert.ok(pdfText(labelPdf(rep)).includes('Loaded check PASS'));
   });
 

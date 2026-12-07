@@ -678,7 +678,7 @@ The same firmware source builds for a PC, with `hal` replaced by a simulated hea
 
 ### 7.5 App architecture (Android and Windows)
 
-One shared web UI in your Blue Hour design, with Day, Night and Red modes, runs inside a thin native shell on each platform.
+One shared web UI (look: "Turned", D118, since 7 Dec 2026; Blue Hour before), with Day, Night and Red modes, runs inside a thin native shell on each platform.
 
 | Layer | Content | Source |
 | --- | --- | --- |

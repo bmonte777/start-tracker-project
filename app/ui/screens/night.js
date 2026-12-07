@@ -23,7 +23,7 @@ export async function render(root) {
   root.innerHTML = pageHead('Planner', 'Night', `Tonight at ${site.lat.toFixed(2)}°, ${site.lon.toFixed(2)}° (the head’s site)`) + `
   <div class="grid three">
     <section class="card lead span2"><h2>Altitude tonight</h2><canvas id="nchart" class="chart" width="1200" height="440"></canvas>
-      <div class="legend"><span><i style="background:#ffcf4a"></i>Sun</span><span><i style="background:#dfe6f0"></i>Moon</span><span><i style="background:#b9a7ff"></i>Milky Way core</span><span><i style="background:var(--accent)"></i>Where the head points</span></div></section>
+      <div class="legend"><span><i style="background:var(--well-warn)"></i>Sun</span><span><i style="background:var(--titanium)"></i>Moon</span><span><i style="background:var(--on-well);box-shadow:0 0 0 1px var(--titanium)"></i>Milky Way core</span><span><i style="background:var(--well-accent)"></i>Where the head points</span></div></section>
     <section class="card"><h2>Darkness</h2><table id="dark"></table></section>
     <section class="card"><h2>Moon</h2><table id="moon"></table><div class="btns"><button id="trkmoon">Track the Moon</button></div></section>
     <section class="card"><h2>Milky Way core</h2><table id="core"></table><div class="btns"><button id="gocore">Go to the core</button></div>
@@ -52,16 +52,17 @@ export async function render(root) {
   const cv = $('#nchart', root), g = cv.getContext('2d');
   const draw = () => {
     const W = cv.width, H = cv.height, x = (d) => (d - from) / (18 * 3600000) * W, y = (a) => H / 2 - a / 90 * (H / 2 - 20);
+    const css = getComputedStyle(document.documentElement), v = (k, d) => css.getPropertyValue(k).trim() || d;
     g.clearRect(0, 0, W, H);
-    for (let m = 0; m <= 18 * 60; m += 10) { const d = new Date(from.getTime() + m * 60000), a = sunAlt(d); g.fillStyle = a > 0 ? 'rgba(120,160,220,.10)' : a > -18 ? 'rgba(70,90,140,.10)' : 'rgba(0,0,0,0)'; g.fillRect(x(d), 0, W / 108 + 1, H); }
-    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y(0)); g.lineTo(W, y(0)); g.stroke();
-    g.fillStyle = '#9fb0c8'; g.font = '600 22px Inter, sans-serif';
+    for (let m = 0; m <= 18 * 60; m += 10) { const d = new Date(from.getTime() + m * 60000), a = sunAlt(d); g.fillStyle = a > 0 ? 'rgba(141,147,154,.16)' : a > -18 ? 'rgba(141,147,154,.07)' : 'rgba(0,0,0,0)'; const x0 = Math.round(x(d)); g.fillRect(x0, 0, Math.round(x(new Date(d.getTime() + 600000))) - x0, H); }
+    g.strokeStyle = v('--titanium', '#8D939A'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, y(0)); g.lineTo(W, y(0)); g.stroke();
+    g.fillStyle = v('--well-mut', '#989DA3'); g.font = '500 22px "Instrument Sans", Inter, sans-serif';
     for (let h = 0; h <= 18; h += 2) { const d = new Date(from.getTime() + h * 3600000); g.fillText(d.getHours() + 'h', x(d) + 4, H - 8); }
     const line = (f, col) => { g.strokeStyle = col; g.lineWidth = 4; g.beginPath(); for (let m = 0; m <= 18 * 60; m += 10) { const d = new Date(from.getTime() + m * 60000); const px = x(d), py = y(f(d)); m ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); };
-    line(sunAlt, '#ffcf4a'); line(moonAlt, '#dfe6f0'); line(coreAlt, '#b9a7ff');
+    line(sunAlt, v('--well-warn', '#E2A54E')); line(moonAlt, v('--titanium', '#8D939A')); line(coreAlt, v('--on-well', '#ECEDEE'));
     const st = store.state;
-    if (st) { g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent'); g.beginPath(); g.arc(x(new Date()), y(st.altaz.alt_d), 9, 0, 7); g.fill(); }
-    g.strokeStyle = 'rgba(255,255,255,.5)'; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(x(new Date()), 0); g.lineTo(x(new Date()), H); g.stroke(); g.setLineDash([]);
+    if (st) { g.fillStyle = v('--well-accent', '#A994E6'); g.beginPath(); g.arc(x(new Date()), y(st.altaz.alt_d), 9, 0, 7); g.fill(); }
+    g.strokeStyle = v('--well-mut', '#989DA3'); g.setLineDash([6, 6]); g.beginPath(); g.moveTo(x(new Date()), 0); g.lineTo(x(new Date()), H); g.stroke(); g.setLineDash([]);
   };
   draw();
   off = store.on((s, p) => { if ('state' in p && Math.random() < 0.1) draw(); });

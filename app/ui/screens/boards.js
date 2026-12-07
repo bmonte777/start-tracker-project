@@ -11,7 +11,7 @@ import {
 import { SimJig } from '../../shared/jigsim.js';
 import { validSerial } from '../../shared/factory.js';
 import { qrSvg } from '../../shared/qr.js';
-import { toBase64 } from '../../shared/pdfmini.js';
+import { loadPdfFonts, toBase64 } from '../../shared/pdfmini.js';
 
 let ac = null, alive = false;
 export function leave() { alive = false; if (ac) ac.abort(); ac = null; window.onkeydown = null; }
@@ -37,18 +37,21 @@ function printBoardLabel(serial) {
   const f = document.createElement('iframe');
   f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   document.body.appendChild(f);
-  const d = f.contentDocument;
+  const d = f.contentDocument, F = new URL('fonts/', location.href).href;
   d.open();
   d.write(`<!doctype html><html><head><title>${esc(serial)}</title><style>@page{size:24mm 12mm;margin:0}
-    html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+    @font-face{font-family:'Instrument Sans';font-weight:600;src:url(${F}instrument-sans-latin-600-normal.woff2) format('woff2')}
+    @font-face{font-family:'JetBrains Mono';font-weight:400;src:url(${F}jetbrains-mono-latin-400-normal.woff2) format('woff2')}
+    html,body{margin:0;background:#fff;color:#000;font-family:"Instrument Sans",Inter,Arial,sans-serif}
     .l{width:24mm;height:12mm;display:flex;align-items:center;gap:1mm;padding:0 1mm;box-sizing:border-box;overflow:hidden}
-    .l svg{width:9mm;height:9mm;flex:none} b{display:block;font-size:4.6pt} i{font-style:normal;font-size:4.6pt}</style></head>
+    .l svg{width:9mm;height:9mm;flex:none} b{display:block;font-size:4.8pt;font-weight:600} i{font-style:normal;font-size:4.6pt;font-family:"JetBrains Mono",Consolas,monospace}</style></head>
     <body><div class="l">${qrSvg(serial, 1)}<div><b>${esc(serial.split('-')[0])}</b><i>${esc(serial.split('-').slice(1).join('-'))}</i></div></div></body></html>`);
   d.close();
   setTimeout(() => { f.contentWindow.focus(); f.contentWindow.print(); setTimeout(() => f.remove(), 60000); }, 200);
 }
 
 export async function render(root) {
+  loadPdfFonts('fonts/');   // report PDFs in the Turned fonts (D118)
   const board0 = prefs.get('board-kind', 'ST-501');
   root.innerHTML = pageHead('Test station S1', 'Board test',
     'Each mainboard, cartridge board and battery board on its pogo-pin jig before it goes into a head (D113): short check, rails, programming, encoder and gauge checks.') + `

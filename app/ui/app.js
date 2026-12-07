@@ -107,6 +107,16 @@ const ICON = {
   boxlabel: '<path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
 };
+/** Lathe-facing rings, the one ornament of "Turned" (D118; pattern of rings_svg in tools/style/turned.py): concentric thin
+ *  circles of alternating strength around a small violet boss. Brand glyph, Connect screen, empty states; never behind text. */
+export function rings(size = 120, step = 5, boss = 0) {
+  const c = size / 2;
+  let g = '';
+  for (let r = step + (size > 60 ? 3 : 1), i = 0; r < c - 0.5; r += step, i++) g += `<circle class="rg" cx="${c}" cy="${c}" r="${r}" stroke-width="${size > 60 ? 0.8 : 1.1}" opacity="${size > 60 ? (0.16 + 0.22 * (i % 2)).toFixed(2) : (0.45 + 0.4 * (i % 2)).toFixed(2)}"/>`;
+  if (boss) g += `<circle class="boss" cx="${c}" cy="${c}" r="${boss}"/>`;
+  return `<svg class="rings" viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">${g}</svg>`;
+}
+
 export const SCREENS = [
   ['dashboard', 'Dashboard', true], ['sky', 'Sky', true], ['camera', 'Camera & jobs', true], ['night', 'Night', true],
   ['align', 'Alignment', false], ['rig', 'Rig', false], ['roll', 'Roll', false], ['gallery', 'Gallery', false],
@@ -129,10 +139,7 @@ function bar() {
   el.className = 'appbar';
   el.innerHTML = `
     <a class="pill brand" href="#/dashboard" aria-label="Canopus">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="st-ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243c"/><stop offset=".65" stop-color="#3b5a85"/><stop offset="1" stop-color="#c88f5a"/></linearGradient></defs>
-        <rect width="100" height="100" rx="24" fill="url(#st-ig)"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-opacity=".5" stroke-width="2.4"><circle cx="50" cy="44" r="22"/><circle cx="50" cy="44" r="12"/></g>
-        <path d="M50 22 L52.6 41.4 L72 44 L52.6 46.6 L50 66 L47.4 46.6 L28 44 L47.4 41.4Z" fill="#ffb43d"/>
-        <path d="M0 80 L22 66 L36 72 L54 58 L70 70 L100 78 L100 100 L0 100Z" fill="#1d2738"/></svg>
+      ${rings(30, 4, 3.4)}
       <b>Canopus</b><span class="sl">/</span><span class="here"></span></a>
     <nav class="pill screens" aria-label="Screens">${prim.map(link).join('')}
       <details class="more"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></summary>

@@ -27,6 +27,32 @@ SCALE_TXT = {5: "5:1", 2: "2:1", 1: "1:1", 0.5: "1:2", 0.4: "1:2.5", 0.25: "1:4"
 VIEWDEF = {"front": ((0, -1, 0), (0, 0, 1)), "top": ((0, 0, 1), (0, 1, 0)), "left": ((-1, 0, 0), (0, 0, 1))}
 LW_VIS, LW_HID, LW_THIN = 0.45, 0.2, 0.18
 
+# Sheet frame and title block in the Canopus "Turned" style (D118, tools/style/turned.py): Instrument Sans with Inter
+# filling in the glyphs it lacks, ink lines, muted labels, a small Canopus wordmark, violet only for a revised part's
+# revision. View geometry, dimensions, tolerances and part data are drawn as before.
+INK, MUTED, LINE, VIOLET = "#23262A", "#53585E", "#BEC2C6", "#5B3F9E"
+_FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "docs", "style", "turned", "fonts")
+_RC = {"font.family": ["Instrument Sans", "Inter", "DejaVu Sans"], "text.color": INK, "pdf.fonttype": 42}
+
+
+def _fonts():
+    from matplotlib import font_manager
+    known = {f.fname for f in font_manager.fontManager.ttflist}
+    for f in sorted(os.listdir(_FONT_DIR)) if os.path.isdir(_FONT_DIR) else []:
+        fp = os.path.join(_FONT_DIR, f)
+        if f.endswith(".ttf") and fp not in known and not f.startswith("jetbrains"):
+            font_manager.fontManager.addfont(fp)
+
+
+def _wordmark(ax, x, y, size=6.6):
+    """Small Canopus wordmark: three lathe rings round a solid boss, then the name. (x, y) = left baseline, mm."""
+    r0 = size * 0.19
+    cx, cy = x + r0, y + size * 0.13
+    for k, rr in enumerate((r0, r0 * 0.72, r0 * 0.46)):
+        ax.add_patch(MCircle((cx, cy), rr, fill=False, lw=0.25, color=INK))
+    ax.add_patch(MCircle((cx, cy), r0 * 0.24, fill=True, lw=0, color=INK))
+    ax.text(x + 2 * r0 + 1.0, y, "Canopus", fontsize=size, fontweight=600, color=INK, va="baseline")
+
 # per-part drawing options: datum and view set
 OPTS = {
     "ST-310": dict(views=("front", "top"), datum="bbox"),
@@ -158,6 +184,8 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
         alt = tuple(v for v in views if v != "left")
         if fit(alt) >= 2 * s:
             views, s = alt, fit(alt)
+    _fonts()
+    plt.rcParams.update(_RC)
     fig = plt.figure(figsize=(A4[0] / 25.4, A4[1] / 25.4))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, A4[0])
@@ -165,9 +193,9 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
     ax.set_aspect("equal")
     ax.axis("off")
     # frame and title block
-    ax.add_patch(Rectangle((FRAME[0], FRAME[1]), FRAME[2] - FRAME[0], FRAME[3] - FRAME[1], fill=False, lw=0.7))
-    ax.add_patch(Rectangle((TB[0], TB[1]), TB[2] - TB[0], TB[3] - TB[1], fill=False, lw=0.6))
-    ax.plot([PANEL[0], PANEL[0]], [PANEL[1], PANEL[3]], color="k", lw=0.4)
+    ax.add_patch(Rectangle((FRAME[0], FRAME[1]), FRAME[2] - FRAME[0], FRAME[3] - FRAME[1], fill=False, lw=0.7, ec=INK))
+    ax.add_patch(Rectangle((TB[0], TB[1]), TB[2] - TB[0], TB[3] - TB[1], fill=False, lw=0.6, ec=INK))
+    ax.plot([PANEL[0], PANEL[0]], [PANEL[1], PANEL[3]], color=INK, lw=0.4)
     # place views
     origin = {}
     x_left = VIEWS[0] + 8
@@ -273,27 +301,36 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
     m = P.MAT.get(pd.material, {})
     kg = part_mass(pd)
     rows = [
-        ("PART", pd.pid, 0), ("NAME", pd.name, 1),
-        ("MATERIAL", m.get("label", pd.material), 2), ("FINISH", pd.finish or "-", 3),
-        ("GENERAL TOL.", pd.tol or "-", 4), ("MASS", f"{kg * 1000:.0f} g (calc.)", 5),
+        ("Part", pd.pid, 0), ("Name", pd.name, 1),
+        ("Material", m.get("label", pd.material), 2), ("Finish", pd.finish or "-", 3),
+        ("General tol.", pd.tol or "-", 4), ("Mass", f"{kg * 1000:.0f} g (calc.)", 5),
     ]
     x0, y0 = TB[0] + 2, TB[3] - 4.2
     for lab, val, i in rows:
         yy = y0 - i * 4.85
-        ax.text(x0, yy, lab, fontsize=5, color="0.35")
-        ax.text(x0 + 22, yy, val, fontsize=6.4 if lab != "NAME" else 6.8, fontweight="bold" if lab in ("PART", "NAME") else None)
+        ax.text(x0, yy, lab, fontsize=5, color=MUTED)
+        ax.text(x0 + 22, yy, val, fontsize=6.4 if lab != "Name" else 6.8, color=INK,
+                fontweight=600 if lab in ("Part", "Name") else None)
     rx = TB[0] + 128
-    for i, (lab, val) in enumerate([("SCALE", SCALE_TXT.get(s, f"{s}")), ("REV", P.PART_REV.get(pd.pid, (P.REV, P.DATE))[0]),
-                                    ("DATE", P.PART_REV.get(pd.pid, (P.REV, P.DATE))[1]),
-                                   ("SHEET", f"{sheet_no} / {sheet_total}"), ("UNITS", "mm")]):
+    rev, rdate = P.PART_REV.get(pd.pid, (P.REV, P.DATE))
+    revised = pd.pid in P.PART_REV            # revised after the set revision: the one violet mark on the sheet
+    for i, (lab, val) in enumerate([("Scale", SCALE_TXT.get(s, f"{s}")), ("Rev", rev), ("Date", rdate),
+                                    ("Sheet", f"{sheet_no} / {sheet_total}"), ("Units", "mm")]):
         yy = y0 - i * 4.85
-        ax.text(rx, yy, lab, fontsize=5, color="0.35")
-        ax.text(rx + 12, yy, val, fontsize=6.4)
-    ax.text(TB[0] + 2, TB[1] + 1.4, "Canopus  -  github.com/bmonte777/start-tracker-project  -  drawn by Claude for Bruno",
-            fontsize=4.6, color="0.3")
+        ax.text(rx, yy, lab, fontsize=5, color=MUTED)
+        hot = revised and lab == "Rev"
+        ax.text(rx + 12, yy, val, fontsize=6.4, color=VIOLET if hot else INK, fontweight=600 if hot else None)
+        if hot:
+            tx, ty = rx + 17.5, yy + 1.1
+            ax.add_patch(MPoly([(tx - 1.5, ty - 1.2), (tx + 1.5, ty - 1.2), (tx, ty + 1.4)], closed=True, fill=False,
+                               lw=0.45, ec=VIOLET))
+            ax.text(tx + 2.4, yy, f"revised after set rev {P.REV}", fontsize=4.2, color=VIOLET)
+    _wordmark(ax, TB[0] + 2, TB[1] + 1.25)
+    ax.text(TB[0] + 18.5, TB[1] + 1.4, "github.com/bmonte777/start-tracker-project  ·  drawn by Claude for Bruno",
+            fontsize=4.6, color=MUTED)
     for xx in (TB[0] + 126,):
-        ax.plot([xx, xx], [TB[1] + 4, TB[3]], color="k", lw=0.3)
-    ax.plot([TB[0], TB[2]], [TB[1] + 4, TB[1] + 4], color="k", lw=0.3)
+        ax.plot([xx, xx], [TB[1] + 4, TB[3]], color=INK, lw=0.3)
+    ax.plot([TB[0], TB[2]], [TB[1] + 4, TB[1] + 4], color=INK, lw=0.3)
     # panel: notes + feature table
     _panel(ax, pd, d0)
     fn = os.path.join(out_dir, f"{pd.pid}.pdf")
@@ -310,7 +347,7 @@ def _first_angle_symbol(ax, x, y):
     ax.add_patch(MCircle((x + 14, y + 4), 3.5, fill=False, lw=0.35))
     ax.add_patch(MCircle((x + 14, y + 4), 1.6, fill=False, lw=0.35))
     ax.plot([x - 1, x + 19], [y + 4, y + 4], color="k", lw=0.2, ls=(0, (4, 1, 1, 1)))
-    ax.text(x - 1, y - 1.6, "ISO first angle", fontsize=4.4)
+    ax.text(x - 1, y - 1.6, "ISO first angle", fontsize=4.4, color=MUTED)
 
 
 def _wrap(t, n):
@@ -392,32 +429,37 @@ def iso_image(pd, path, az=-50, el=28):
 
 
 def index_sheet(rows, fn):
+    _fonts()
+    plt.rcParams.update(_RC)
     fig = plt.figure(figsize=(A4[0] / 25.4, A4[1] / 25.4))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, A4[0])
     ax.set_ylim(0, A4[1])
     ax.axis("off")
-    ax.add_patch(Rectangle((FRAME[0], FRAME[1]), FRAME[2] - FRAME[0], FRAME[3] - FRAME[1], fill=False, lw=0.7))
-    ax.text(26, 192, "STAR TRACKER - PROTOTYPE P1 - DRAWING SET", fontsize=12, fontweight="bold")
-    ax.text(26, 186, f"Index sheet  -  rev {P.REV}  -  {P.DATE}  -  ISO first-angle projection, dimensions in mm, "
-                     "machined parts ISO 2768-m", fontsize=7)
+    ax.add_patch(Rectangle((FRAME[0], FRAME[1]), FRAME[2] - FRAME[0], FRAME[3] - FRAME[1], fill=False, lw=0.7, ec=INK))
+    ax.text(26, 191.5, "Prototype P1 drawing set", fontsize=14, fontweight=600, color=INK)
+    _wordmark(ax, 255, 192, size=9)
+    ax.text(26, 186, f"Index sheet  ·  rev {P.REV}  ·  {P.DATE}  ·  ISO first-angle projection, dimensions in mm, "
+                     "machined parts ISO 2768-m", fontsize=7, color=MUTED)
     hdr = ["Sheet", "Part", "Name", "Process", "Material", "Qty / head", "Scale"]
     cx = [26, 40, 58, 168, 192, 236, 258]
     y = 178
     for c, h in zip(cx, hdr):
-        ax.text(c, y, h, fontsize=6.5, fontweight="bold")
+        ax.text(c, y, h, fontsize=6.5, fontweight=600, color=MUTED)
     y -= 1.5
-    ax.plot([24, 283], [y, y], color="k", lw=0.4)
+    ax.plot([24, 283], [y, y], color=INK, lw=0.4)
     y -= 4
     per_col = 40
     for i, r in enumerate(rows):
         if i == per_col:
             pass
         vals = [str(r[0]), r[1], r[2][:62], r[3], r[4][:22], str(r[5]), r[6]]
-        for c, v in zip(cx, vals):
-            ax.text(c, y, v, fontsize=5.6)
+        for j, (c, v) in enumerate(zip(cx, vals)):
+            hot = j == 1 and r[1] in P.PART_REV          # revised part: violet ID and its revision
+            ax.text(c, y, v + (f"  rev {P.PART_REV[r[1]][0]}" if hot else ""), fontsize=5.6,
+                    color=VIOLET if hot else INK, fontweight=600 if hot else None)
         y -= 3.85
     ax.text(26, 14, "Process key: machined = 6061-T6 CNC at JLCCNC; turned = stainless 304; printed = Bambu H2S (PAHT-CF / ASA / TPU / PETG) "
-                    "with the settings on each sheet.", fontsize=5.5)
+                    "with the settings on each sheet.", fontsize=5.5, color=MUTED)
     fig.savefig(fn)
     plt.close(fig)

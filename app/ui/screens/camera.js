@@ -141,7 +141,7 @@ export async function render(root) {
   $('#props', root).addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { try { camera.call('step', +b.dataset.k, +b.dataset.d); camShow(); } catch (er) { toast(er.message, 'bad'); } } });
   $('#camconn', root).onclick = () => { try { camera.status().state === 'connected' ? camera.call('disconnect') : camera.call('connect'); camShow(); } catch (er) { toast(er.message, 'bad'); } };
   $('#shoot', root).onclick = () => { try { camera.call('shoot', JSON.stringify({})); toast('Shot'); } catch (er) { toast(er.message, 'bad'); } };
-  $('#lvbtn', root).onclick = () => { try { lvOn = !lvOn; camera.call(lvOn ? 'liveStart' : 'liveStop'); $('#lvbtn', root).classList.toggle('primary', lvOn); } catch (er) { toast(er.message, 'bad'); } };
+  $('#lvbtn', root).onclick = () => { try { lvOn = !lvOn; camera.call(lvOn ? 'liveStart' : 'liveStop'); $('#lvbtn', root).classList.toggle('active', lvOn); } catch (er) { toast(er.message, 'bad'); } };
   lvTimer = setInterval(() => {
     if (!lvOn || document.hidden) return;
     const r = window.CameraNative.liveFrame(seq);

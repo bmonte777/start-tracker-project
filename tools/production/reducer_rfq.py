@@ -13,8 +13,6 @@ Run:  python3 tools/production/reducer_rfq.py          (needs openpyxl; Chrome a
 """
 import html
 import os
-import shutil
-import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -132,42 +130,52 @@ def svg_section(size=17):
     return f'<svg viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="Size {size} envelope, section">' + "".join(parts) + "</svg>"
 
 
-CSS = """
-:root{--bg:#ffffff;--ink:#0B1020;--mute:#4a5068;--line:#d9d4c8;--accent:#E8A23A;--panel:#f6f3ec;--rot:#c9d3e6;--fix:#e8dcc2;--seal:#E8A23A}
-:root[data-theme=night]{--bg:#000;--ink:#FF3B30;--mute:#FF3B30;--line:#5a1410;--accent:#FF3B30;--panel:#000;--rot:#2a0806;--fix:#140403;--seal:#FF3B30}
-*{box-sizing:border-box}
-html{background:var(--bg);color:var(--ink)}
-body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:28px 28px 40px}
-h1,h2{font-family:Georgia,"Iowan Old Style",serif;font-weight:600;line-height:1.2}
-h1{font-size:30px;margin:0 0 6px}
-h2{font-size:20px;margin:30px 0 10px;padding-bottom:4px;border-bottom:2px solid var(--accent)}
-.meta{color:var(--mute);font-size:13px}
-.meta b{color:var(--ink)}
-table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:13px}
-th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
-th{background:var(--panel)}
-.small{font-size:12px;color:var(--mute)}
-.box{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:6px}
-svg{width:100%;max-width:640px;height:auto;display:block;margin:6px 0}
-svg text{font:11px sans-serif;fill:var(--ink)}
-svg .rot{fill:var(--rot);stroke:var(--ink);stroke-width:1}
-svg .fix{fill:var(--fix);stroke:var(--ink);stroke-width:1}
-svg .seal{fill:var(--seal)}
-svg .axis{stroke:var(--ink);stroke-dasharray:6 3 1 3;stroke-width:.8}
-svg .lead{stroke:var(--mute);stroke-width:.7}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-button.theme{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px sans-serif;cursor:pointer}
-ol li,ul li{margin:3px 0}
-@media print{button.theme{display:none}.wrap{padding:0}h2{break-after:avoid}table,svg,.box{break-inside:avoid}@page{size:A4;margin:16mm 15mm}}
-"""
+sys.path.insert(0, os.path.join(ROOT, "tools", "style"))
+import turned_doc as TD  # noqa: E402  (Canopus "Turned" look, D118: fonts embedded, Day/Night, print light)
 
-JS = """
-(function(){var r=document.documentElement,b=document.getElementById('theme'),t=null;
-try{t=localStorage.getItem('canopus-theme')}catch(e){}
-function a(){r.dataset.theme=t==='night'?'night':'day';b.textContent=t==='night'?'Day':'Night'}
-b.addEventListener('click',function(){t=(t==='night')?'day':'night';try{localStorage.setItem('canopus-theme',t)}catch(e){}a()});a();})();
+RFQ_CSS = """
+.wrap{max-width:880px;margin:0 auto;padding:16px 28px 48px}
+.tn-top{display:flex;justify-content:flex-end;margin:0 0 12px}
+.plate{margin:0 0 22px}
+h2{font-size:21px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:.5em 0 .8em}
+.meta{font-size:13.5px;margin:12px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 8px;font-size:13px;background:var(--raised);
+  border:1px solid var(--line);border-radius:8px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tr:last-child>td,tr:last-child>th{border-bottom:0}
+th{background:var(--panel);color:var(--muted);font-weight:600;font-size:12.5px}
+tr:first-child>th:first-child{border-top-left-radius:8px}
+tr:first-child>th:last-child{border-top-right-radius:8px}
+.small{font-size:12.5px;color:var(--muted)}
+.box{border:1px solid var(--line);background:var(--raised);padding:14px 18px;border-radius:12px}
+.box>b:first-child{color:var(--accent)}
+code{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 4px}
+svg{width:100%;max-width:640px;height:auto;display:block;margin:8px 0;background:var(--raised);border:1px solid var(--line);border-radius:8px}
+svg.plate-rings{max-width:none;margin:0;background:none;border:0;border-radius:0}
+svg text{font:500 11px var(--font);fill:var(--ink)}
+svg .rot{fill:var(--accent-soft);stroke:var(--ink);stroke-width:1}
+svg .fix{fill:var(--titanium);fill-opacity:.3;stroke:var(--ink);stroke-width:1}
+svg .seal{fill:var(--accent)}
+svg .axis{stroke:var(--ink);stroke-dasharray:6 3 1 3;stroke-width:.8}
+svg .lead{stroke:var(--muted);stroke-width:.7}
+ol,ul{padding-left:1.4em}
+ol li,ul li{margin:4px 0}
+ol li::marker{color:var(--muted)}
+@media (max-width:640px){.wrap{padding:12px 14px 40px}table{display:block;overflow-x:auto;font-size:12.5px}th,td{min-width:88px}th:first-child,td:first-child{min-width:44px}h2{font-size:19px}}
+@media print{.wrap{padding:0;max-width:none}.plate{margin-top:0}h2{break-after:avoid}table,svg,.box,.plate{break-inside:avoid}
+  @page{size:A4;margin:16mm 15mm}}
 """
+CSS = TD.font_faces(mono=True) + TD.VARS_CSS + TD.BASE_CSS + RFQ_CSS
+JS = TD.theme_js("canopus-theme")
+
+
+def rfq_top(title, meta_html, kicker):
+    """Day/Night switch (top right, not printed) and the gunmetal title plate with the lathe rings (D118)."""
+    return (f'<div class="tn-top">{TD.theme_button()}</div>' + TD.NIGHT_DEFS
+            + TD.plate(html.escape(title), html.escape(kicker), meta_html))
 
 
 def build_html():
@@ -184,10 +192,9 @@ def build_html():
 <html lang="en" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canopus — Request for quotation {RFQ_NO}: hollow strain-wave reducers</title><style>{CSS}</style></head>
 <body><div class="wrap">
-<div class="top"><div>
-<h1>Request for quotation — hollow strain-wave reducers</h1>
-<p class="meta"><b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal</p>
-</div><button class="theme" id="theme" type="button" aria-label="Switch between day and night display">Night</button></div>
+{rfq_top("Request for quotation — hollow strain-wave reducers",
+         f"<b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal",
+         f"Request for quotation {RFQ_NO}")}
 
 <div class="box"><b>In short.</b> We need quotes for hollow-shaft strain-wave reducers, ratio 100, in sizes 17 and 14, for a 3-axis motorised
 camera and telescope head (azimuth, altitude, roll; 7 kg payload). Each head uses <b>two size-17 units and one size-14 unit</b>. Please quote
@@ -217,7 +224,7 @@ Please send your own drawing and list any dimension that differs. For the compon
 <p class="small">Dimensions in mm. Output flange and input stub turn; the housing is fixed. Housing holes clamp the unit into our cartridge;
 output taps carry the arm or shelf.</p>
 {svg_section(17)}
-<p class="small">Size 17, half section, as modelled (not your detail). Orange: zone where our V-ring seal (VA-65, fitted width 7.0 mm) runs
+<p class="small">Size 17, half section, as modelled (not your detail). Violet: zone where our V-ring seal (VA-65, fitted width 7.0 mm) runs
 on the fixed front face of the housing, about Ø65 to Ø80. Please confirm this face is flat and finished (Ra ≤ 1.6 µm, flatness ≤ 0.05 mm
 wanted) or tell us what it is.</p>
 
@@ -324,10 +331,8 @@ def main():
     build_xlsx(os.path.join(OUT, "canopus-reducer-quote-form.xlsx"))
     with open(os.path.join(OUT, "message.txt"), "w", encoding="utf-8") as f:
         f.write(MESSAGE)
-    chrome = shutil.which("google-chrome") or "/opt/pw-browsers/chromium"
     pdf = os.path.join(OUT, "canopus-reducer-rfq.pdf")
-    subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", "file://" + hp], check=True, capture_output=True)
+    TD.print_pdf(hp, pdf)
     print("wrote", hp, pdf)
 
 

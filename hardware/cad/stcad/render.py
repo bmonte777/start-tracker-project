@@ -1,30 +1,29 @@
 """Software renderer (numba z-buffer) for CAD-style shaded images with outlines. No GPU or CAD program needed."""
 from __future__ import annotations
 import math
+import os
 import numpy as np
 from numba import njit
 from PIL import Image, ImageDraw, ImageFont
 
 
 def tess(shape, tol=0.15, ang=0.3):
-    # OCCT can leave a tiny face untriangulated at a coarse tolerance: retry finer, then face by face
-    for k in range(3):
-        try:
-            verts, tris = shape.tessellate(tol / (2 ** k), ang)
-            break
-        except AttributeError:
-            continue
-    else:
-        verts, tris = [], []
-        for f in shape.faces():
+    """Triangles of a shape, face by face. Newer OCCT builds can leave a large planar face with many holes
+    unmeshed at a coarse tolerance (it then renders as see-through): such a face is retried finer."""
+    verts, tris = [], []
+    for f in shape.faces():
+        ft = []
+        for k in range(4):
             try:
-                fv, ft = f.tessellate(tol / 4, ang)
-            except AttributeError:
-                continue
-            n0 = len(verts)
-            verts += fv
-            tris += [(a + n0, b + n0, c + n0) for (a, b, c) in ft]
-    v = np.array([(p.X, p.Y, p.Z) for p in verts], dtype=np.float64)
+                fv, ft = f.tessellate(tol / (4 ** k), ang)
+            except (AttributeError, RuntimeError):
+                fv, ft = [], []
+            if ft:
+                break
+        n0 = len(verts)
+        verts += fv
+        tris += [(a + n0, b + n0, c + n0) for (a, b, c) in ft]
+    v = np.array([(p.X, p.Y, p.Z) for p in verts], dtype=np.float64).reshape(-1, 3)
     t = np.array(tris, dtype=np.int64).reshape(-1, 3)
     return v, t
 
@@ -141,8 +140,28 @@ def project_point(p, proj):
     return ((q[0] - proj["cx"]) * proj["s"] + proj["W"] / 2, proj["H"] / 2 - (q[1] - proj["cy"]) * proj["s"])
 
 
-def font(size=22, bold=False):
-    for f in (["DejaVuSans-Bold.ttf", "DejaVuSans.ttf"] if bold else ["DejaVuSans.ttf"]):
+# Figure frame in the Canopus "Turned" style (D118, tools/style/turned.py): Instrument Sans, ink text,
+# muted subtitle, violet for "new part / attention", titanium for secondary marks. Part colours stay real materials.
+INK = (0x23, 0x26, 0x2A)
+MUTED = (0x53, 0x58, 0x5E)
+VIOLET = (0x5B, 0x3F, 0x9E)
+TITANIUM = (0x8D, 0x93, 0x9A)
+VIOLET_F = tuple(c / 255 for c in VIOLET)          # 0..1
+VIOLET_MESH = (0.47, 0.34, 0.80)                   # mesh colour that shades to about #5B3F9E on screen
+VIOLET_LIGHT_F = (0.70, 0.62, 0.86)                # lighter violet for a second body of the same highlight
+TITANIUM_F = tuple(c / 255 for c in TITANIUM)
+TITANIUM_LIGHT_F = (0.80, 0.82, 0.84)
+MARGIN = 32                                        # left and top margin of the caption, px at 1600 wide
+_FONT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "docs", "style", "turned", "fonts")
+
+
+def font(size=22, bold=False, weight=None):
+    """Instrument Sans (600 for titles, 400 for text); DejaVu only if the bundled fonts are missing."""
+    w = weight or (600 if bold else 400)
+    names = [os.path.join(_FONT_DIR, f"instrument-sans-latin-{w}-normal.ttf"),
+             os.path.join(_FONT_DIR, f"inter-latin-{w}-normal.ttf"),
+             "DejaVuSans-Bold.ttf" if w >= 600 else "DejaVuSans.ttf"]
+    for f in names:
         try:
             return ImageFont.truetype(f, size)
         except OSError:
@@ -151,8 +170,28 @@ def font(size=22, bold=False):
 
 
 def caption(im, text, sub=None):
+    """Title (Instrument Sans 600, ink) and subtitle (400, muted), left-aligned at a margin that scales with the image."""
+    k = max(0.9, im.width / 1600)
     d = ImageDraw.Draw(im)
-    d.text((24, 18), text, fill=(30, 30, 30), font=font(30, True))
+    m = round(MARGIN * k)
+    d.text((m, round(26 * k)), text, fill=INK, font=font(round(32 * k), weight=600))
     if sub:
-        d.text((24, 58), sub, fill=(90, 90, 90), font=font(20))
+        d.text((m, round(68 * k)), sub, fill=MUTED, font=font(round(20 * k)))
+    return im
+
+
+def badge(im, n, text, sub=None):
+    """Assembly-step caption: violet round badge with the white step number, then the title and subtitle."""
+    k = max(0.9, im.width / 1600)
+    d = ImageDraw.Draw(im)
+    m = round(MARGIN * k)
+    r = round(26 * k)
+    cy = round(26 * k) + r
+    d.ellipse((m, cy - r, m + 2 * r, cy + r), fill=VIOLET)
+    f = font(round(28 * k), weight=600)
+    d.text((m + r, cy), str(n), fill=(255, 255, 255), font=f, anchor="mm")
+    x = m + 2 * r + round(18 * k)
+    d.text((x, round(22 * k)), text, fill=INK, font=font(round(32 * k), weight=600))
+    if sub:
+        d.text((x, round(64 * k)), sub, fill=MUTED, font=font(round(20 * k)))
     return im

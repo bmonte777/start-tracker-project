@@ -9,7 +9,7 @@ import {
   overallProgress, planSteps, reportBase, reportPdf, validSerial,
 } from '../../shared/factory.js';
 import { qrSvg } from '../../shared/qr.js';
-import { toBase64 } from '../../shared/pdfmini.js';
+import { loadPdfFonts, toBase64 } from '../../shared/pdfmini.js';
 
 let timer = null, alive = false;
 export function leave() { alive = false; if (timer) clearTimeout(timer); timer = null; window.onkeydown = null; }
@@ -30,14 +30,16 @@ function printLabel(rep) {
   const f = document.createElement('iframe');
   f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   document.body.appendChild(f);
-  const d = f.contentDocument;
+  const d = f.contentDocument, F = new URL('fonts/', location.href).href;
   d.open();
   d.write(`<!doctype html><html><head><title>${esc(rep.serial)}</title><style>
-    @page{size:62mm 36mm;margin:0} html,body{margin:0;background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+    @font-face{font-family:'Instrument Sans';font-weight:400;src:url(${F}instrument-sans-latin-400-normal.woff2) format('woff2')}
+    @font-face{font-family:'Instrument Sans';font-weight:600;src:url(${F}instrument-sans-latin-600-normal.woff2) format('woff2')}
+    @page{size:62mm 36mm;margin:0} html,body{margin:0;background:#fff;color:#000;font-family:"Instrument Sans",Inter,Arial,sans-serif}
     .l{width:62mm;height:36mm;display:flex;align-items:center;gap:2mm;padding:0 2mm;box-sizing:border-box;overflow:hidden}
-    .l svg{width:25mm;height:25mm;flex:none} .t b{display:block;font-size:8pt;letter-spacing:.08em} .t .s{font-size:12pt;font-weight:700;margin:1mm 0}
+    .l svg{width:25mm;height:25mm;flex:none} .t b{display:block;font-size:9pt;font-weight:600;letter-spacing:-.03em} .t .s{font-size:12pt;font-weight:600;margin:1mm 0}
     .t i{display:block;font-style:normal;font-size:6.5pt}</style></head><body><div class="l">${qrSvg(rep.serial, 3)}
-    <div class="t"><b>CANOPUS</b><div class="s">${esc(rep.serial)}</div>
+    <div class="t"><b>Canopus</b><div class="s">${esc(rep.serial)}</div>
     <i>${rep.loaded ? 'Loaded check' : 'End-of-line'} ${esc(rep.verdict)} ${esc(rep.finished.slice(0, 10))}</i>
     <i>fw ${esc(rep.head.fw || '—')} · ${esc(rep.operator || '')}</i></div></div></body></html>`);
   d.close();
@@ -45,6 +47,7 @@ function printLabel(rep) {
 }
 
 export async function render(root) {
+  loadPdfFonts('fonts/');   // report and label PDFs in the Turned fonts (D118)
   const last = prefs.get('factory-last-serial', '');
   root.innerHTML = pageHead('Test station S5', 'Factory test',
     'The end-of-line test the head runs on itself: power, operator checks, encoders, map, travel, lost motion, tracking, park and the 30 min PEC run-in.') + `

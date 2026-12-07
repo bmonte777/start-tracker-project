@@ -76,19 +76,27 @@ def panel(rev_d):
             f'aria-label="{title}">' + "".join(out) + "</svg></figure>")
 
 
+# Canopus "Turned" (D118): bead-blast page, white figure plate, parts in greys, the seal (the change) in violet.
+# Night (D7): red #FF3B30 on black only; part outlines in red, fills black.
 CSS = """
-:root{--bg:#fff;--ink:#0B1020;--mute:#4a5068;--fix:#e8dcc2;--rot:#c9d3e6;--arm:#9fb0cc;--tower:#d8cfbf;--seal:#E8A23A;--bad:#d9534f;--ok:#1d7a3a}
-:root[data-theme=night]{--bg:#000;--ink:#FF3B30;--mute:#FF3B30;--fix:#1a0504;--rot:#2a0806;--arm:#400c09;--tower:#140403;--seal:#FF3B30;--bad:#FF3B30;--ok:#FF3B30}
-html{background:var(--bg);color:var(--ink)}body{margin:0;font:14px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:20px}h1{font:600 22px Georgia,serif;margin:0 0 4px}
-.row{display:flex;gap:18px;flex-wrap:wrap}figure{margin:0;flex:1 1 400px}figcaption{font-weight:600;margin:8px 0 4px}
-svg{width:100%;height:auto;border:1px solid var(--mute)}svg text{font:11px sans-serif;fill:var(--ink)}
-svg .small{font-size:10px}svg .warn{fill:var(--bad);font-weight:600}svg .ok{fill:var(--ok);font-weight:600}
-.fix{fill:var(--fix);stroke:var(--ink);stroke-width:.6}.rot{fill:var(--rot);stroke:var(--ink);stroke-width:.6}
-.arm{fill:var(--arm);stroke:var(--ink);stroke-width:.6}.tower{fill:var(--tower);stroke:var(--ink);stroke-width:.6}
-.seal{fill:var(--seal);stroke:var(--ink);stroke-width:.5}.bad{fill:var(--bad);opacity:.55}.bg{fill:var(--bg);stroke:var(--ink);stroke-width:.4}
-p{margin:6px 0}.note{color:var(--mute);font-size:12px}
-button{height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--mute);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;float:right}
+:root{--page:#E3E4E2;--plate:#FFFFFF;--ink:#23262A;--mute:#53585E;--line:#BEC2C6;--fix:#E3E4E2;--rot:#BEC2C6;--arm:#8D939A;
+--tower:#F3F3F1;--stroke:#23262A;--seal:#5B3F9E;--bad:#B42318;--ok:#266B42;--btn:#F3F3F1}
+:root[data-theme=night]{--page:#000;--plate:#000;--ink:#FF3B30;--mute:#FF3B30;--line:#5A120D;--fix:#000;--rot:#000;--arm:#000;
+--tower:#000;--stroke:#FF3B30;--seal:#FF3B30;--bad:#FF3B30;--ok:#FF3B30;--btn:#000}
+html{background:var(--page);color:var(--ink)}
+body{margin:0;font:15px/1.5 "Instrument Sans","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px}h1{font-weight:600;font-size:26px;letter-spacing:-0.02em;line-height:1.1;margin:0 0 6px}
+.row{display:flex;gap:16px;flex-wrap:wrap}figure{margin:0;flex:1 1 400px}figcaption{font-weight:600;margin:10px 0 6px}
+svg{width:100%;height:auto;background:var(--plate);border:1px solid var(--line);border-radius:8px;box-sizing:border-box}
+svg text{font:500 11px "Instrument Sans","Inter",sans-serif;fill:var(--ink)}
+svg .small{font-size:10.5px}svg .warn,svg .ok{font-weight:600;paint-order:stroke;stroke:var(--plate);stroke-width:4px;stroke-linejoin:round}
+svg .warn{fill:var(--bad)}svg .ok{fill:var(--ok)}
+.fix{fill:var(--fix);stroke:var(--stroke);stroke-width:.7}.rot{fill:var(--rot);stroke:var(--stroke);stroke-width:.7}
+.arm{fill:var(--arm);stroke:var(--stroke);stroke-width:.7}.tower{fill:var(--tower);stroke:var(--stroke);stroke-width:.7}
+.seal{fill:var(--seal);stroke:var(--stroke);stroke-width:.5}.bad{fill:var(--bad);opacity:.35}.bg{fill:var(--plate);stroke:var(--stroke);stroke-width:.4}
+p{margin:6px 0}.note{color:var(--mute);font-size:13px}
+button{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--mute);background:var(--btn);color:var(--ink);
+font:600 14px "Instrument Sans","Inter",sans-serif;cursor:pointer;float:right}
 """
 
 JS = """(function(){var r=document.documentElement,b=document.getElementById('theme'),t=null;try{t=localStorage.getItem('canopus-theme')}catch(e){}
@@ -98,7 +106,8 @@ b.addEventListener('click',function(){t=(t==='night')?'day':'night';try{localSto
 
 def main():
     page = f"""<!DOCTYPE html><html lang="en" data-theme="day"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Canopus — altitude seal (D95)</title><style>{CSS}</style></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Canopus — altitude seal (D95)</title>
+<link rel="stylesheet" href="../style/turned/fonts.css"><style>{CSS}</style></head>
 <body><div class="wrap"><button id="theme" type="button" aria-label="Switch between day and night display">Night</button>
 <h1>Altitude seal, D95: before and after</h1>
 <p>Half section through the altitude axis (axis below the picture), the payload side to the right. Scale {K:.0f} px per mm.</p>

@@ -104,6 +104,30 @@
   "file": "docs/img/06-screens/settings-day.png"
  },
  {
+  "screen": "boards",
+  "theme": "day",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boards-day.png"
+ },
+ {
+  "screen": "factory",
+  "theme": "day",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/factory-day.png"
+ },
+ {
+  "screen": "boxlabel",
+  "theme": "day",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boxlabel-day.png"
+ },
+ {
   "screen": "connect",
   "theme": "night",
   "size": "desktop",
@@ -206,6 +230,30 @@
   "ok": true,
   "errors": [],
   "file": "docs/img/06-screens/settings-night.png"
+ },
+ {
+  "screen": "boards",
+  "theme": "night",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boards-night.png"
+ },
+ {
+  "screen": "factory",
+  "theme": "night",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/factory-night.png"
+ },
+ {
+  "screen": "boxlabel",
+  "theme": "night",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boxlabel-night.png"
  },
  {
   "screen": "connect",
@@ -312,6 +360,30 @@
   "file": "docs/img/06-screens/settings-red.png"
  },
  {
+  "screen": "boards",
+  "theme": "red",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boards-red.png"
+ },
+ {
+  "screen": "factory",
+  "theme": "red",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/factory-red.png"
+ },
+ {
+  "screen": "boxlabel",
+  "theme": "red",
+  "size": "desktop",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boxlabel-red.png"
+ },
+ {
   "screen": "connect",
   "theme": "day",
   "size": "phone",
@@ -414,6 +486,30 @@
   "ok": true,
   "errors": [],
   "file": "docs/img/06-screens/settings-day-phone.png"
+ },
+ {
+  "screen": "boards",
+  "theme": "day",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boards-day-phone.png"
+ },
+ {
+  "screen": "factory",
+  "theme": "day",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/factory-day-phone.png"
+ },
+ {
+  "screen": "boxlabel",
+  "theme": "day",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boxlabel-day-phone.png"
  },
  {
   "screen": "connect",
@@ -520,6 +616,30 @@
   "file": "docs/img/06-screens/settings-night-phone.png"
  },
  {
+  "screen": "boards",
+  "theme": "night",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boards-night-phone.png"
+ },
+ {
+  "screen": "factory",
+  "theme": "night",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/factory-night-phone.png"
+ },
+ {
+  "screen": "boxlabel",
+  "theme": "night",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boxlabel-night-phone.png"
+ },
+ {
   "screen": "connect",
   "theme": "red",
   "size": "phone",
@@ -622,5 +742,29 @@
   "ok": true,
   "errors": [],
   "file": "docs/img/06-screens/settings-red-phone.png"
+ },
+ {
+  "screen": "boards",
+  "theme": "red",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boards-red-phone.png"
+ },
+ {
+  "screen": "factory",
+  "theme": "red",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/factory-red-phone.png"
+ },
+ {
+  "screen": "boxlabel",
+  "theme": "red",
+  "size": "phone",
+  "ok": true,
+  "errors": [],
+  "file": "docs/img/06-screens/boxlabel-red-phone.png"
  }
 ]

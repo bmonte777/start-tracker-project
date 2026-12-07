@@ -142,10 +142,26 @@ public class MainActivity extends Activity {
         webView.saveState(out);
     }
 
-    /** Status and navigation bars follow the display mode (Day light, Night dark, Red black). */
+    /** Status and navigation bars follow the display mode and match the app bar ("Turned", D118):
+     *  Day panel #F3F3F1 with dark icons, Night panel #26292E, Red black (D7). */
+    @SuppressWarnings("deprecation")
     void applyTheme(String t) {
-        int c = "day".equals(t) ? 0xFF5F8FC4 : "red".equals(t) ? 0xFF000000 : 0xFF0F1A2E;
+        boolean day = "day".equals(t);
+        int c = day ? getColor(R.color.day_panel) : "red".equals(t) ? getColor(R.color.red_black) : getColor(R.color.dark_panel);
         getWindow().setStatusBarColor(c);
         getWindow().setNavigationBarColor(c);
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController w = getWindow().getInsetsController();
+            if (w != null) {
+                int light = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                        | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                w.setSystemBarsAppearance(day ? light : 0, light);
+            }
+        } else {
+            android.view.View v = getWindow().getDecorView();
+            int f = v.getSystemUiVisibility() & ~(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+            if (day) f |= android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            v.setSystemUiVisibility(f);
+        }
     }
 }

@@ -63,16 +63,18 @@ def scene(pose, explode=0.0, filt=None, highlight=None, grey=None, rig=False, to
         if grey and grey(it):
             col = tuple(0.55 + 0.35 * c for c in (0.6, 0.6, 0.62))
         if highlight and highlight(it):
-            col = (0.95, 0.55, 0.15)
+            col = R.VIOLET_MESH                      # new part / attention: anodised violet (D118)
         ms.append((v, t, col, oid0 + k))
     if rig:
         ms += rig_meshes(pose, key=key)
     return ms
 
 
-def save(ms, path, az, el, title=None, sub=None, W=1600, H=1200, fit=None):
+def save(ms, path, az, el, title=None, sub=None, W=1600, H=1200, fit=None, step=None):
     im, proj = R.render(ms, az, el, W, H, fit=fit)
-    if title:
+    if title and step is not None:
+        R.badge(im, step, title, sub)
+    elif title:
         R.caption(im, title, sub)
     im.save(path)
     return proj
@@ -123,11 +125,11 @@ def renders(img_dir):
     a_lim = r0.get("away", {}).get("limit_deg", -145.0)
     out = {}
     out["three_quarter"] = save(scene(H, rig=True), f"{img_dir}/03-three-quarter.png", -50, 24,
-                                "Star tracker P1 - three-quarter view", f"With payload {ref} ({rname}) balanced")
-    out["front"] = save(scene(H, rig=True), f"{img_dir}/03-front.png", -90, 0, "Front view (from -Y)", "Lens points into the page")
-    out["side"] = save(scene(H, rig=True), f"{img_dir}/03-side.png", 0, 0, "Side view (from the payload side, +X)")
-    out["top"] = save(scene(H, rig=True), f"{img_dir}/03-top.png", -90, 89.9, "Top view")
-    save(scene(H), f"{img_dir}/03-head-three-quarter.png", -50, 24, "Head without payload")
+                                "Canopus P1 – three-quarter view", f"With payload {ref} ({rname}) balanced")
+    out["front"] = save(scene(H, rig=True), f"{img_dir}/03-front.png", -90, 0, "Canopus P1 – front view (from −Y)", "Lens points into the page")
+    out["side"] = save(scene(H, rig=True), f"{img_dir}/03-side.png", 0, 0, "Canopus P1 – side view (from the payload side, +X)")
+    out["top"] = save(scene(H, rig=True), f"{img_dir}/03-top.png", -90, 89.9, "Canopus P1 – top view")
+    save(scene(H), f"{img_dir}/03-head-three-quarter.png", -50, 24, "Canopus P1 – head without payload")
     save(scene(H, filt=lambda it: not it.wedge, rig=True, key="P1"), f"{img_dir}/03-no-wedge.png", -50, 24,
          "Wedge left at home (D39): head straight on the tripod", "Alt-az use with payload P1; the head's own 3/8in-16 socket takes the tripod screw")
     save(scene(dict(H, alt=20.0), rig=True, key="P5"), f"{img_dir}/03-payload-p5.png", -50, 20,
@@ -136,16 +138,16 @@ def renders(img_dir):
          "Every part we make or buy except screws; the viewer page lets you slide this")
     save(scene(H, explode=1.0), f"{img_dir}/03-exploded-rear.png", 135, 22, "Exploded view from the battery side")
     pose = dict(H, alt=85.0)
-    save(scene(pose, rig=True), f"{img_dir}/03-swing-85.png", -90, 0, "Camera swing at +85 deg altitude",
+    save(scene(pose, rig=True), f"{img_dir}/03-swing-85.png", -90, 0, "Camera swing at +85° altitude",
          f"Payload {ref}; nearest point {gap85} mm" if gap85 is not None else f"Payload {ref}")
     # roll limits: both extremes drawn together
     ms = scene(H)
-    ms += rig_meshes(dict(H, roll=t_lim), color_cam=(0.20, 0.35, 0.75), color_lens=(0.55, 0.68, 0.95), oid0=2000)
-    ms += rig_meshes(dict(H, roll=a_lim), color_cam=(0.80, 0.40, 0.10), color_lens=(0.98, 0.75, 0.50), oid0=3000)
+    ms += rig_meshes(dict(H, roll=t_lim), color_cam=R.VIOLET_MESH, color_lens=R.VIOLET_LIGHT_F, oid0=2000)
+    ms += rig_meshes(dict(H, roll=a_lim), color_cam=R.TITANIUM_F, color_lens=R.TITANIUM_LIGHT_F, oid0=3000)
     save(ms, f"{img_dir}/03-roll-limits.png", -90, 0, f"Roll travel with payload {ref} ({rname})",
-         f"Blue: {t_lim:+.0f} deg toward the tower. Orange: {a_lim:+.0f} deg away. Limits differ per payload (see checks)")
+         f"Violet: {t_lim:+.0f}° toward the tower. Grey: {a_lim:+.0f}° away. Limits differ per payload (see checks)".replace("-", "−"))
     save(scene(dict(H, wedge=52.0, alt=30.0), rig=True), f"{img_dir}/03-eq-mode.png", -60, 18,
-         "EQ mode: wedge tilted 52 deg (latitude 38 deg N, Lisbon)", "Azimuth becomes right ascension")
+         "EQ mode: wedge tilted 52° (latitude 38° N, Lisbon)", "Azimuth becomes right ascension")
     cart = lambda it: "(azimuth)" in it.name  # noqa: E731
     save(scene(H, explode=1.0, filt=cart), f"{img_dir}/03-cartridge-exploded.png", -40, 25,
          "Azimuth cartridge, exploded", "Reducer, housing, pulleys, belt, motor plate, 48 mm motor, encoder tube, board, carrier")
@@ -175,7 +177,7 @@ def step_images(img_dir):
         if k == 4:   # the head base plate sits under the body: show the head without the wedge, from below
             el = -28
             ms = scene(H, filt=lambda it: step_of(it) in (2, 3, 4), highlight=lambda it: step_of(it) == 4)
-        save(ms, p, az, el, f"Step {k}: {titles[k]}", "New parts in orange", W=1200, H=900)
+        save(ms, p, az, el, titles[k], "New parts in violet", W=1200, H=900, step=k)
         paths[k] = p
     return paths
 

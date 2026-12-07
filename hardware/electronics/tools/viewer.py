@@ -1,5 +1,6 @@
 """Board viewer: one self-contained HTML page with an interactive BOM for every board that has a fab package,
 the 3D renders, and a Day / Night switch.     usage: python3 tools/viewer.py     -> doc/board-viewer.html
+python3 tools/viewer.py --chrome-only rebuilds only the page chrome (style) around the data already in the page.
 
 Click a BOM line to light up its parts on the board; click a part on the board to find its line.
 Needs KiCad 9 (pcbnew, kicad-cli) and rsvg-convert, like the other tools here.
@@ -10,9 +11,13 @@ import io
 import json
 import os
 import subprocess
+import sys
 import tempfile
 
-import pcbnew
+try:
+    import pcbnew
+except ImportError:  # only the page chrome can be rebuilt without KiCad (--chrome-only)
+    pcbnew = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -91,37 +96,10 @@ def board(name):
 
 
 PAGE = r"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Star Tracker — board viewer</title>
-<style>
-:root{--bg:#f6f5f1;--panel:#ffffff;--ink:#1c1d21;--mute:#666a73;--line:#d9d7d0;--acc:#b5471b;--hit:rgba(255,196,0,.55);--hitb:#b06a00;--row:#fff3d6}
-html[data-theme=night]{--bg:#111316;--panel:#1a1d22;--ink:#e9e6df;--mute:#9aa0aa;--line:#2c3038;--acc:#ff9a62;--hit:rgba(255,120,60,.55);--hitb:#ffb38a;--row:#3a2a1c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
-h1{font-size:19px;margin:0 auto 0 0;font-weight:650;letter-spacing:.01em}h1 small{color:var(--mute);font-weight:400;margin-left:8px}
-button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer}
-button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px 20px}
-@media(max-width:900px){main{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.bar .sp{margin-left:auto;color:var(--mute);font-size:13px}
-#stage{position:relative;line-height:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
-#stage img{width:100%;height:auto;display:block}html[data-theme=night] #stage img{filter:invert(1) hue-rotate(180deg) brightness(.92)}
-html[data-theme=night] #stage{background:#000}
-.c{position:absolute;border:1px solid transparent;border-radius:2px;cursor:pointer}.c:hover{border-color:var(--hitb)}
-.c.on{background:var(--hit);border-color:var(--hitb);box-shadow:0 0 0 2px var(--hitb)}
-#tip{min-height:22px;color:var(--mute);font-size:13px;margin-top:8px}
-input[type=search]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);flex:1;min-width:140px}
-.tbl{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:6px}
-table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{position:sticky;top:0;background:var(--panel);font-weight:600;z-index:1}tbody tr{cursor:pointer}tbody tr:hover{background:var(--bg)}
-tbody tr.on{background:var(--row)}td.q{text-align:right;font-variant-numeric:tabular-nums}td.refs{color:var(--mute);word-break:break-word}
-td.no{color:var(--acc)}.renders{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
-.renders figure{margin:0}.renders img{width:100%;border-radius:6px;border:1px solid var(--line)}figcaption{color:var(--mute);font-size:13px;margin-top:4px}
-footer{padding:0 20px 24px;color:var(--mute);font-size:13px}
-</style></head><body>
-<header><h1>Board viewer<small>Star Tracker Project · Phase 4</small></h1><span id="tabs"></span>
-<button id="theme" aria-label="Switch between day and night display">Night</button></header>
+<html lang="en" data-theme="day"><head>__HEAD__
+</head><body>__DEFS__
+<header><h1><span class="wm">Canopus</span>Board viewer<small>Star Tracker Project · Phase 4</small></h1><span id="tabs"></span>
+<button id="theme" class="theme" type="button" aria-label="Switch between day and night display">Night</button></header>
 <main>
 <section class="card"><div class="bar"><button id="sF" aria-pressed="true">Front</button><button id="sB" aria-pressed="false">Back</button>
 <span class="sp" id="dims"></span></div><div id="stage"></div><div id="tip">Click a part or a parts-list line.</div>
@@ -135,9 +113,7 @@ footer{padding:0 20px 24px;color:var(--mute);font-size:13px}
 const DATA = __DATA__;
 let cur = DATA[0], side = "F", sel = -1;
 const $ = id => document.getElementById(id);
-function theme(t){document.documentElement.dataset.theme=t;$("theme").textContent=t==="night"?"Day":"Night";try{localStorage.setItem("st-theme",t)}catch(e){}}
-let t0="day";try{t0=localStorage.getItem("st-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"night":"day")}catch(e){}
-theme(t0);$("theme").onclick=()=>theme(document.documentElement.dataset.theme==="night"?"day":"night");
+__THEME__
 function tabs(){$("tabs").innerHTML="";DATA.forEach(b=>{const x=document.createElement("button");x.textContent=b.title;x.setAttribute("aria-pressed",b===cur);
  x.onclick=()=>{cur=b;sel=-1;side="F";draw()};$("tabs").appendChild(x);$("tabs").appendChild(document.createTextNode(" "))})}
 function stage(){const s=$("stage");s.innerHTML="";const im=document.createElement("img");im.src=cur.img[side];im.alt=cur.title+(side==="F"?" front":" back");s.appendChild(im);
@@ -167,13 +143,66 @@ $("sF").onclick=()=>{side="F";stage()};$("sB").onclick=()=>{side="B";stage()};$(
 """
 
 
+# Page chrome in the Canopus "Turned" look (D118): fonts embedded, Day = bead-blast, Night = red on black only.
+sys.path.insert(0, os.path.join(ROOT, "..", "..", "tools", "style"))
+import turned_doc as TD  # noqa: E402
+
+VIEWER_CSS = """
+:root,html[data-theme=day]{--hit:rgba(91,63,158,.32);--hitb:#5B3F9E;--row:#E9E4F4}
+html[data-theme=night]{--hit:rgba(255,59,48,.35);--hitb:#FF3B30;--row:#2A0806}
+body{font-size:15px;line-height:1.45}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{font-size:20px;margin:0 auto 0 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1 .wm{font-size:15px;color:var(--muted);letter-spacing:-.03em}
+h1 small{color:var(--muted);font-weight:400;font-size:14px;letter-spacing:0}
+button{font:500 14px/1.2 var(--font);color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#tabs{display:flex;flex-wrap:wrap;gap:6px}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px 20px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){main{padding:12px}header{padding:12px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.bar .sp{margin-left:auto;color:var(--muted);font-size:13px}
+#stage{position:relative;line-height:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--fig-bg)}
+#stage img{width:100%;height:auto;display:block}
+.c{position:absolute;border:1px solid transparent;border-radius:2px;cursor:pointer}.c:hover{border-color:var(--hitb)}
+.c.on{background:var(--hit);border:2px solid var(--hitb)}
+#tip{min-height:22px;color:var(--muted);font-size:13px;margin-top:8px}
+input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--ink);flex:1;min-width:140px}
+.tbl{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--raised)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--panel);color:var(--muted);font-weight:600;z-index:1}tbody tr{cursor:pointer}tbody tr:hover{background:var(--panel)}
+tbody tr.on{background:var(--row)}td.q{text-align:right}td.refs{color:var(--muted);word-break:break-word}
+td.no{color:var(--accent)}.renders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.renders figure{margin:0}.renders img{width:100%;border-radius:8px;border:1px solid var(--line)}figcaption{color:var(--muted);font-size:13px;margin-top:4px}
+footer{padding:0 20px 24px;color:var(--muted);font-size:13px}
+"""
+
+
+def page(data_json):
+    return (PAGE.replace("__HEAD__", TD.head("Star Tracker — board viewer", VIEWER_CSS, mono=True))
+            .replace("__DEFS__", TD.NIGHT_DEFS).replace("__THEME__", TD.theme_js("st-theme"))
+            .replace("__DATA__", data_json))
+
+
 def main():
     data = [d for d in (board(n) for n in ("st-501", "st-520", "st-602")) if d]
     out = os.path.join(ROOT, "doc", "board-viewer.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    open(out, "w").write(PAGE.replace("__DATA__", json.dumps(data, separators=(",", ":"))))
+    open(out, "w").write(page(json.dumps(data, separators=(",", ":"))))
     print("wrote", out, round(os.path.getsize(out) / 1e6, 2), "MB;", ", ".join(f"{d['id']}: {len(d['comps'])} parts, {len(d['bom'])} lines" for d in data))
 
 
+def chrome_only():
+    """Rebuild the page around the board data already in doc/board-viewer.html (no KiCad needed)."""
+    out = os.path.join(ROOT, "doc", "board-viewer.html")
+    old = open(out, encoding="utf-8").read()
+    i = old.index("const DATA = ") + len("const DATA = ")
+    j = old.index(";\nlet cur = DATA[0]", i)
+    open(out, "w").write(page(old[i:j]))
+    print("rebuilt page chrome of", out, round(os.path.getsize(out) / 1e6, 2), "MB")
+
+
 if __name__ == "__main__":
-    main()
+    chrome_only() if "--chrome-only" in sys.argv else main()

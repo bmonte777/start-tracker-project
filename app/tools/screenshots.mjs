@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Screenshots of every screen in Day, Night and Red against the running simulator, plus an end-to-end check that each
-// screen renders without errors. Needs Chrome/Chromium and puppeteer-core (npm i puppeteer-core; CI installs it).
+// screen renders without errors. Needs Chrome/Chromium and puppeteer-core (npm i puppeteer-core; CI installs it), or
+// Playwright if puppeteer-core is not there.
 //   node app/tools/screenshots.mjs [--out docs/img/06-screens] [--chrome /path/to/chrome] [--sizes desktop,phone]
+// Station screens (Board test, Factory test, Box label) are opened with ?station=1.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -18,9 +20,28 @@ const CHROME = arg('--chrome', process.env.CHROME || ['/usr/bin/google-chrome', 
 const SIZES = { desktop: { width: 1440, height: 1000 }, phone: { width: 412, height: 915, isMobile: true, deviceScaleFactor: 2 } };
 const sizes = arg('--sizes', 'desktop').split(',');
 const require = createRequire(process.env.PUPPETEER_DIR ? path.join(process.env.PUPPETEER_DIR, 'x.js') : import.meta.url);
-const puppeteer = require('puppeteer-core');
+let puppeteer = null, playwright = null;
+try { puppeteer = require('puppeteer-core'); } catch (e) {
+  const gReq = createRequire(path.join(process.env.NODE_PATH || '/opt/node-tools/node_modules', 'x.js'));
+  try { playwright = require('playwright'); } catch (e2) { playwright = gReq('playwright'); }
+}
+/** One browser and page at a given size, with the same few calls for puppeteer-core and Playwright. */
+async function openPage(size) {
+  const v = SIZES[size];
+  if (puppeteer) {
+    const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+    const page = await browser.newPage();
+    await page.setViewport(v);
+    return { browser, page, kill: () => browser.process().kill('SIGKILL'), waitFn: (f, o, a) => page.waitForFunction(f, o, a) };
+  }
+  const browser = await playwright.chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+  const ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.deviceScaleFactor || 1, isMobile: !!v.isMobile, hasTouch: !!v.isMobile });
+  const page = await ctx.newPage();
+  return { browser, page, kill: () => browser.close(), waitFn: (f, o, a) => page.waitForFunction(f, a, o) };
+}
 
-const SCREENS = arg('--screens', 'connect,dashboard,sky,align,rig,roll,camera,night,gallery,pec,health,update,settings').split(',');
+const SCREENS = arg('--screens', 'connect,dashboard,sky,align,rig,roll,camera,night,gallery,pec,health,update,settings,boards,factory,boxlabel').split(',');
+const STATION = new Set(['boards', 'factory', 'boxlabel']);
 const THEMES = arg('--themes', 'day,night,red').split(',');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
@@ -48,19 +69,24 @@ try {
     for (const theme of THEMES) {
       for (const scr of SCREENS) {
         // one browser per screen: nothing (sockets, timers, caches) carries over from the previous page
-        const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
-        const guard = setTimeout(() => { try { browser.process().kill('SIGKILL'); } catch (e) { /* gone */ } }, 60000);
+        const { browser, page, kill, waitFn } = await openPage(size);
+        const guard = setTimeout(() => { try { kill(); } catch (e) { /* gone */ } }, 60000);
         try {
-        const page = await browser.newPage();
-        await page.setViewport(SIZES[size]);
         const errors = [];
         page.on('pageerror', (e) => errors.push(e.message));
         page.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_CONNECTION_REFUSED|Failed to load resource|blocked by CORS policy/.test(m.text())) errors.push(m.text()); });
-        await page.goto(`http://127.0.0.1:5599/ui/index.html?head=127.0.0.1:8080&theme=${theme}#/${scr}`, { waitUntil: 'load' });
-        await page.waitForFunction((s) => window.__screenReady === s && window.__st && window.__st.state, { timeout: 20000 }, scr).catch(async () => { const d = await page.evaluate(() => ({ conn: window.__st && window.__st.conn, why: window.__st && window.__st.connWhy, ready: window.__screenReady })).catch((er) => er.message); errors.push('not ready: ' + JSON.stringify(d)); });
+        await page.goto(`http://127.0.0.1:5599/ui/index.html?head=127.0.0.1:8080&theme=${theme}${STATION.has(scr) ? '&station=1' : ''}#/${scr}`, { waitUntil: 'load' });
+        await waitFn((s) => window.__screenReady === s && window.__st && window.__st.state, { timeout: 20000 }, scr).catch(async () => { const d = await page.evaluate(() => ({ conn: window.__st && window.__st.conn, why: window.__st && window.__st.connWhy, ready: window.__screenReady })).catch((er) => er.message); errors.push('not ready: ' + JSON.stringify(d)); });
         await sleep(scr === 'pec' || scr === 'health' || scr === 'rig' ? 2500 : 1500);
         // the red veil is fixed to the window; stretch it over the whole page for a full-page picture
         await page.evaluate(() => { const v = document.getElementById('theme-red'); if (v) { v.style.bottom = 'auto'; v.style.height = document.documentElement.scrollHeight + 'px'; } });
+        // phone: grow the window to the whole page first, so the fixed bottom bar sits at the foot of the picture, not over content
+        if (size === 'phone') {
+          const h = await page.evaluate(() => document.documentElement.scrollHeight);
+          if (puppeteer) await page.setViewport({ ...SIZES[size], height: h }); else await page.setViewportSize({ width: SIZES[size].width, height: h });
+          await sleep(300);
+          await page.evaluate(() => { const v = document.getElementById('theme-red'); if (v) v.style.height = document.documentElement.scrollHeight + 'px'; });
+        }
         const file = path.join(OUT, `${scr}-${theme}${size === 'desktop' ? '' : '-' + size}.png`);
         await page.screenshot({ path: file, fullPage: true });
         const empty = await page.evaluate(() => document.querySelector('#view').innerText.trim().length < 20);

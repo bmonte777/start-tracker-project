@@ -1,33 +1,45 @@
 """Block diagram and power tree of the head's electronics, drawn from the schematic's own names.
 
-Run:  python3 tools/diagrams.py        -> docs/img/04-block-diagram.{svg,png}, docs/img/04-power-tree.{svg,png}
-Needs matplotlib only. The boxes and arrows are listed below as data; change them there when the schematic changes.
+Run from the repo root:  python3 hardware/electronics/tools/diagrams.py
+    -> docs/img/04-block-diagram.{svg,png}, docs/img/04-power-tree.{svg,png}
+Needs matplotlib only. Canopus "Turned" style (D118): colours and fonts from tools/style/turned.py.
+The boxes and arrows are listed below as data; change them there when the schematic changes.
 """
 import os
-
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IMG = os.path.abspath(os.path.join(HERE, "..", "..", "..", "docs", "img"))
-INK, MUTED = "#1f2933", "#52606d"
-FILL = {"power": "#fde8d0", "logic": "#dbeafe", "motion": "#dcfce7", "io": "#f3e8ff", "ext": "#f1f5f9"}
-EDGE = {"power": "#c2410c", "logic": "#1d4ed8", "motion": "#15803d", "io": "#7e22ce", "ext": "#64748b"}
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools", "style"))
+import turned as T  # noqa: E402
+
+plt = T.mpl()
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
+
+IMG = os.path.join(ROOT, "docs", "img")
+INK, MUTED = T.FIG["text"], T.DAY["muted"]
+# box fill and outline by meaning; arrows: power bronze, data violet
+FILL = {"power": T.GV_GROUP["power"], "logic": T.GV_GROUP["host"], "motion": T.GV_GROUP["active"],
+        "io": T.FIG["node"], "ext": T.FIG["bg"]}
+EDGE = {"power": T.FIG["power"], "logic": T.FIG["node_line"], "motion": T.FIG["data"],
+        "io": T.FIG["node_line"], "ext": T.DAY["titanium"]}
+ARROW = {"power": T.FIG["power"], "logic": T.FIG["data"], "motion": T.FIG["data"], "io": T.FIG["edge"],
+         "ext": T.FIG["edge"]}
+LS = {"ext": (0, (4, 2))}
 
 
 def draw(name, size, boxes, arrows, title, legend):
-    fig, ax = plt.subplots(figsize=size, dpi=150)
+    fig, ax = plt.subplots(figsize=(size[0], size[1] + 0.5), dpi=170)
     ax.set_xlim(0, size[0] * 10)
-    ax.set_ylim(0, size[1] * 10)
+    ax.set_ylim(0, size[1] * 10 + 5)   # 5 units above the boxes for the title
     ax.axis("off")
     pos = {}
     for key, x, y, w, h, kind, head, sub in boxes:
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1.2", fc=FILL[kind], ec=EDGE[kind], lw=1.2))
-        ax.text(x + w / 2, y + h - 2.3, head, ha="center", va="top", fontsize=8.2, color=INK, weight="bold")
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.2,rounding_size=1.2", fc=FILL[kind], ec=EDGE[kind],
+                                    lw=1.0, ls=LS.get(kind, "-")))
+        ax.text(x + w / 2, y + h - 2.3, head, ha="center", va="top", fontsize=8.2, color=INK, weight=600)
         if sub:
-            ax.text(x + w / 2, y + h - 5.6, sub, ha="center", va="top", fontsize=6.6, color=MUTED, linespacing=1.25)
+            ax.text(x + w / 2, y + h - 5.6, sub, ha="center", va="top", fontsize=6.6, color=MUTED, linespacing=1.3)
         pos[key] = (x, y, w, h)
 
     def anchor(key, side, t=0.5):
@@ -36,21 +48,29 @@ def draw(name, size, boxes, arrows, title, legend):
 
     for a, sa, ta, b, sb, tb, label, kind, both in arrows:
         p, q = anchor(a, sa, ta), anchor(b, sb, tb)
-        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="<|-|>" if both else "-|>", mutation_scale=9, lw=1.3 if kind == "power" else 0.9,
-                                     color=EDGE[kind], shrinkA=0, shrinkB=0))
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="<|-|>" if both else "-|>", mutation_scale=9, lw=1.4 if kind == "power" else 1.0,
+                                     color=ARROW[kind], shrinkA=0, shrinkB=0))
         if label:
             mx, my = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
-            ax.text(mx, my + 0.9, label, ha="center", va="bottom", fontsize=6.2, color=INK,
-                    bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.9))
-    ax.text(1, size[1] * 10 - 1.5, title, fontsize=10.5, color=INK, weight="bold", va="top")
+            ax.text(mx, my + 0.9, label, ha="center", va="bottom", fontsize=6.2, color=ARROW[kind] if kind != "io" else MUTED,
+                    bbox=dict(fc=T.FIG["bg"], ec="none", pad=0.6, alpha=0.92))
+    ax.text(1, size[1] * 10 + 4, title, fontsize=11, color=INK, weight=600, va="top")
     x = 1
     for kind, text in legend:
-        ax.add_patch(FancyBboxPatch((x, 1.2), 3, 2, boxstyle="round,pad=0.1,rounding_size=0.5", fc=FILL[kind], ec=EDGE[kind], lw=1))
-        ax.text(x + 4, 2.2, text, fontsize=6.6, color=MUTED, va="center")
+        ax.add_patch(FancyBboxPatch((x, 1.2), 3, 2, boxstyle="round,pad=0.1,rounding_size=0.5", fc=FILL[kind], ec=EDGE[kind], lw=0.9,
+                                    ls=LS.get(kind, "-")))
+        ax.text(x + 4, 2.2, text, fontsize=6.8, color=MUTED, va="center")
         x += 6 + len(text) * 1.02
+    kinds = {a[7] for a in arrows}
+    for kind, text in (("power", "power path"), ("logic", "data path")):
+        if not ({kind, "motion"} if kind == "logic" else {kind}) & kinds:
+            continue
+        ax.add_patch(FancyArrowPatch((x, 2.2), (x + 4, 2.2), arrowstyle="-|>", mutation_scale=8, lw=1.2, color=ARROW[kind]))
+        ax.text(x + 5, 2.2, text, fontsize=6.8, color=MUTED, va="center")
+        x += 7 + len(text) * 1.02
     os.makedirs(IMG, exist_ok=True)
     for ext in ("svg", "png"):
-        fig.savefig(os.path.join(IMG, f"{name}.{ext}"), bbox_inches="tight", facecolor="white")
+        fig.savefig(os.path.join(IMG, f"{name}.{ext}"), bbox_inches="tight", pad_inches=0.15)
     plt.close(fig)
     print("wrote", name)
 
@@ -87,7 +107,7 @@ def block():
         ("esp", "b", 0.5, "ui", "t", 0.5, "", "io", True),
         ("esp", "b", 0.9, "sens", "t", 0.2, "I2C, UART", "io", True),
     ]
-    draw("04-block-diagram", (16.4, 8.0), B, A, "Star tracker head: electronics block diagram (mainboard ST-501, cartridge boards ST-520, battery board ST-602)",
+    draw("04-block-diagram", (16.4, 8.0), B, A, "Canopus head: electronics block diagram (mainboard ST-501, cartridge boards ST-520, battery board ST-602)",
          [("power", "power"), ("logic", "processor and data"), ("motion", "motion"), ("io", "sensors and user interface"), ("ext", "outside the mainboard")])
 
 
@@ -123,7 +143,7 @@ def power_tree():
         ("pb", "r", 0.5, "lpb", "l", 0.5, "VPB_RAW, VPB, VBUS_B", "power", False),
         ("mot", "r", 0.5, "lmot", "l", 0.5, "VMOT", "power", False),
     ]
-    draw("04-power-tree", (16.6, 7.6), B, A, "Star tracker head: power tree (net names as in the schematic)",
+    draw("04-power-tree", (16.6, 7.6), B, A, "Canopus head: power tree (net names as in the schematic)",
          [("power", "converters and switches"), ("ext", "sources and loads outside the board"), ("logic", "logic"), ("motion", "motion")])
 
 

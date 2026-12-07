@@ -6,7 +6,7 @@
 // psu (the Korad KA3305P supply), flash (esptool and OpenOCD) and uart (the ESP32 bring-up menu over J5).
 // The simulated jig (app/shared/jigsim.js) answers the same lines, so the page and the tests (tests/boardtest.test.mjs)
 // run the real script. Used by the "Board test" page (app/ui/screens/boards.js).
-import { Pdf } from './pdfmini.js';
+import { Pdf, TURNED } from './pdfmini.js';
 import { qrEncode } from './qr.js';
 
 /** The three boards, their jig and the line times of the board-jig README (section 4). */
@@ -367,19 +367,23 @@ export function boardBand(r) {
 }
 const fmtVal = (r) => (Math.abs(r.value) >= 100 ? r.value.toFixed(1) : Math.abs(r.value) >= 1 ? r.value.toFixed(2) : r.value.toFixed(3));
 
-/** A4 report (prints light); it travels with a failed board in the "fail" tray. */
+/** A4 report (prints light); it travels with a failed board in the "fail" tray. Graphic system "Turned" (D118), as the
+ *  end-of-line report in factory.js: Instrument Sans, ink and muted text, steel rules, violet only for the overall PASS. */
 export function boardReportPdf(rep) {
+  const T = TURNED;
   const pdf = new Pdf({ title: `Canopus board test ${rep.serial}` });
-  const ok = rep.verdict === 'PASS', accent = ok ? '#1E7A3C' : '#B3261E';
+  const ok = rep.verdict === 'PASS';
   const L = 15, R = 195;
   const pg = pdf.page(210, 297);
-  pg.text(L, 18, 9, 'CANOPUS · BOARD TEST REPORT (S1)', { bold: true, color: '#555555' });
-  pg.text(R, 18, 9, `${rep.jig} · ${rep.board}`, { align: 'right', color: '#555555' });
-  pg.line(L, 20.5, R, 20.5, { color: '#999999', lw: 0.3 });
-  pg.text(L, 38, 22, rep.serial, { bold: true, maxW: 125 });
-  pg.rect(150, 26, 45, 15, { fill: accent });
-  pg.text(172.5, 37, 18, rep.verdict, { bold: true, color: '#FFFFFF', align: 'center' });
-  let y = 47;
+  pg.rings(L + 2.6, 16.4, 2.6);
+  pg.text(L + 7, 18, 11, 'Canopus', { bold: true, color: T.ink, track: -0.33 });
+  pg.text(L + 25, 18, 9, 'Board test report (S1)', { color: T.muted });
+  pg.text(R, 18, 9, `${rep.jig} · ${rep.board}`, { align: 'right', color: T.muted });
+  pg.line(L, 21.5, R, 21.5, { color: T.line, lw: 0.4 });
+  pg.text(L, 39, 22, rep.serial, { bold: true, maxW: 125, color: T.ink, track: -0.4 });
+  pg.rect(150, 28, 45, 14, { fill: ok ? T.accent : T.bad, r: 7 });
+  pg.text(172.5, 38, 17, rep.verdict, { bold: true, color: '#FFFFFF', align: 'center' });
+  let y = 49;
   const kv = [['Board', `${BOARDS[rep.board]?.title || rep.board} on jig ${rep.jig}`], ['Finished', rep.finished.replace('T', ' ')],
     ['Machine time', `${rep.machine_s} s`], ['Station / operator', `${rep.station || '—'} / ${rep.operator || '—'}`],
     ['Items', `${rep.counts.pass} pass, ${rep.counts.fail} fail, ${rep.counts.record} recorded; ${rep.counts.pending_p1} pending P1 (*)`]];
@@ -388,35 +392,37 @@ export function boardReportPdf(rep) {
   if (rep.simulated) kv.push(['Jig', 'SIMULATED (station-app simulator, not a real board)']);
   if (rep.reason) kv.push(['First failure', rep.reason]);
   for (const [k, v] of kv) {
-    pg.text(L, y, 9.5, k, { color: '#555555' });
-    pg.text(L + 38, y, 9.5, v, { bold: k === 'First failure' || k === 'Jig', color: k === 'First failure' ? accent : '#000000', maxW: R - L - 38 });
-    y += 5.2;
+    const first = k === 'First failure';
+    pg.text(L, y, 9.5, k, { color: T.muted });
+    pg.text(L + 38, y, 9.5, v, { bold: first || k === 'Jig', color: first ? T.bad : k === 'Jig' ? T.warn : T.ink, maxW: R - L - 38 });
+    y += 5.4;
   }
-  y += 4;
-  const cols = [L, L + 34, L + 64, L + 92, L + 124, L + 142];
-  pg.text(L, y, 11, 'Results', { bold: true }); y += 5;
-  pg.rect(L, y - 3.6, R - L, 5, { fill: '#ECECEC' });
-  ['Step', 'Item', 'Value', 'Pass band', 'Verdict', 'Note'].forEach((h, i) => pg.text(cols[i] + 1, y, 8.5, h, { bold: true }));
   y += 5;
+  const cols = [L, L + 34, L + 64, L + 92, L + 124, L + 142];
+  pg.text(L, y, 12, 'Results', { bold: true, color: T.ink, track: -0.24 }); y += 5.5;
+  pg.rect(L, y - 3.7, R - L, 5.2, { fill: T.panel, r: 1 });
+  ['Step', 'Item', 'Value', 'Pass band', 'Verdict', 'Note'].forEach((h, i) => pg.text(cols[i] + 1.5, y, 8.5, h, { color: T.muted }));
+  y += 5.2;
   for (const r of rep.results) {
     if (y > 282) break;
     const fail = r.verdict === 'fail', u = boardUnit(r.unit || '');
-    if (fail) pg.rect(L, y - 3.4, R - L, 4.6, { fill: '#FBE9E7' });
-    pg.text(cols[0] + 1, y, 8.5, BOARD_STEP_LABEL[r.step] || r.step, { maxW: 32 });
-    pg.text(cols[1] + 1, y, 8.5, r.item + (r.pending_p1 ? ' *' : ''), { maxW: 28 });
-    pg.text(cols[2] + 1, y, 8.5, `${fmtVal(r)}${u}`, { maxW: 26 });
-    pg.text(cols[3] + 1, y, 8.5, boardBand(r) === 'record' ? '—' : `${boardBand(r)}${u}`, { maxW: 30 });
-    pg.text(cols[4] + 1, y, 8.5, r.verdict.toUpperCase(), { bold: fail, color: fail ? accent : r.verdict === 'record' ? '#555555' : '#1E7A3C' });
-    if (r.note) pg.text(cols[5] + 1, y, 7.5, r.note, { color: '#555555', maxW: R - cols[5] - 2 });
-    pg.line(L, y + 1.2, R, y + 1.2, { color: '#DDDDDD', lw: 0.15 });
+    if (fail) pg.rect(L, y - 3.4, R - L, 4.6, { fill: T.badSoft });
+    pg.text(cols[0] + 1.5, y, 8.5, BOARD_STEP_LABEL[r.step] || r.step, { maxW: 32, color: T.ink });
+    pg.text(cols[1] + 1.5, y, 8.5, r.item + (r.pending_p1 ? ' *' : ''), { maxW: 28, color: T.ink });
+    pg.text(cols[2] + 1.5, y, 8.5, `${fmtVal(r)}${u}`, { maxW: 26, color: T.ink });
+    pg.text(cols[3] + 1.5, y, 8.5, boardBand(r) === 'record' ? '—' : `${boardBand(r)}${u}`, { maxW: 30, color: T.ink });
+    pg.text(cols[4] + 1.5, y, 8.5, r.verdict.toUpperCase(), { bold: true, color: fail ? T.bad : r.verdict === 'record' ? T.muted : T.ok });
+    if (r.note) pg.text(cols[5] + 1.5, y, 7.5, r.note, { color: T.muted, maxW: R - cols[5] - 2 });
+    pg.line(L, y + 1.2, R, y + 1.2, { color: T.line, lw: 0.2 });
     y += 4.6;
   }
   y += 4;
-  pg.text(L, Math.min(y, 288), 7.5, '* Working limit until the P1 bring-up sets it. Limits and steps: hardware/production/board-jigs/README.md, section 4.', { color: '#555555', maxW: R - L });
+  pg.text(L, Math.min(y, 288), 7.5, '* Working limit until the P1 bring-up sets it. Limits and steps: hardware/production/board-jigs/README.md, section 4.', { color: T.muted, maxW: R - L });
   return pdf.bytes();
 }
 
-/** Station label for a board without a JLCPCB 2D code: 24 × 12 mm on TZe-231 (12 mm tape), QR + serial. */
+/** Station label for a board without a JLCPCB 2D code: 24 × 12 mm on TZe-231 (12 mm tape), QR + serial, black on white.
+ *  Turned type (D118): board part in Instrument Sans SemiBold, the rest of the serial in JetBrains Mono. */
 export const BOARD_LABEL_MM = { w: 24, h: 12 };
 export function boardLabelPdf(serial) {
   const pdf = new Pdf({ title: `Canopus board label ${serial}` });
@@ -424,7 +430,7 @@ export function boardLabelPdf(serial) {
   const q = qrEncode(serial);
   const cell = 8 / q.size;
   pg.qr(1, 2, q, cell);
-  pg.text(10, 5.2, 3.6, serial.split('-')[0], { bold: true, maxW: 13 });
-  pg.text(10, 9.0, 3.6, serial.split('-').slice(1).join('-'), { maxW: 13 });
+  pg.text(10, 5.2, 3.8, serial.split('-')[0], { bold: true, maxW: 13 });
+  pg.text(10, 9.0, 3.6, serial.split('-').slice(1).join('-'), { mono: true, maxW: 13 });
   return pdf.bytes();
 }
