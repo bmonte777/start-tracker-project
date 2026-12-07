@@ -54,7 +54,7 @@ export async function render(root) {
     const W = cv.width, H = cv.height, x = (d) => (d - from) / (18 * 3600000) * W, y = (a) => H / 2 - a / 90 * (H / 2 - 20);
     const css = getComputedStyle(document.documentElement), v = (k, d) => css.getPropertyValue(k).trim() || d;
     g.clearRect(0, 0, W, H);
-    for (let m = 0; m <= 18 * 60; m += 10) { const d = new Date(from.getTime() + m * 60000), a = sunAlt(d); g.fillStyle = a > 0 ? 'rgba(141,147,154,.16)' : a > -18 ? 'rgba(141,147,154,.07)' : 'rgba(0,0,0,0)'; g.fillRect(x(d), 0, W / 108 + 1, H); }
+    for (let m = 0; m <= 18 * 60; m += 10) { const d = new Date(from.getTime() + m * 60000), a = sunAlt(d); g.fillStyle = a > 0 ? 'rgba(141,147,154,.16)' : a > -18 ? 'rgba(141,147,154,.07)' : 'rgba(0,0,0,0)'; const x0 = Math.round(x(d)); g.fillRect(x0, 0, Math.round(x(new Date(d.getTime() + 600000))) - x0, H); }
     g.strokeStyle = v('--titanium', '#8D939A'); g.lineWidth = 1; g.beginPath(); g.moveTo(0, y(0)); g.lineTo(W, y(0)); g.stroke();
     g.fillStyle = v('--well-mut', '#989DA3'); g.font = '500 22px "Instrument Sans", Inter, sans-serif';
     for (let h = 0; h <= 18; h += 2) { const d = new Date(from.getTime() + h * 3600000); g.fillText(d.getHours() + 'h', x(d) + 4, H - 8); }
