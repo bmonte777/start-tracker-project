@@ -32,6 +32,11 @@ SPARE_CARTRIDGE = 1  # one spare of every cartridge line (one spare cartridge of
 SPARE_BOARD = 1      # one spare of every board line
 FASTENER_MARGIN = 1.2
 EXTRA = {"ST-315": 2}  # two extra bezels for the USB-C seal-land squeeze test (D105)
+# Bought parts soldered on a board: the spare board needs its own set (7 Dec fix, ninth session: 7 mainboards and 19 cartridge
+# boards were ordered with only 6 and 18 sets of their chips). The battery board ST-602 has no spare (one per pack).
+ON_MAINBOARD = ("ST-502", "ST-503", "ST-504", "ST-505", "ST-506", "ST-507", "ST-508", "ST-509", "ST-510", "ST-511",
+                "ST-513", "ST-514", "ST-515", "ST-517", "ST-518", "ST-519")
+ON_CARTRIDGE_BOARD = ("ST-521",)
 
 # Small-lot factor over the 100-head price, per process. All estimates (est).
 FACTOR = {
@@ -184,6 +189,10 @@ def p2_qty(row):
         n = q * HEADS + SPARE_CARTRIDGE
     elif grp.startswith("Electronics") and "FR-4" in row["Production process / material"]:
         n = q * HEADS + SPARE_BOARD
+    elif pid in ON_MAINBOARD:
+        n = q * (HEADS + SPARE_BOARD)                  # one spare mainboard
+    elif pid in ON_CARTRIDGE_BOARD:
+        n = q / 3 * (3 * HEADS + SPARE_BOARD)          # 3 encoders per head, one per cartridge board
     elif grp.startswith("Fasteners") or classify(row) == "fastener":
         n = math.ceil(q * HEADS * FASTENER_MARGIN)
     else:
@@ -241,6 +250,13 @@ def selftest(ls, b):
         errs.append(f"ST-315 qty {q.get('ST-315')}")
     if q.get("ST-804") != BOXES:
         errs.append(f"ST-804 qty {q.get('ST-804')}")
+    boards = {"ST-501": q.get("ST-501"), "ST-520": q.get("ST-520")}
+    for pid in ON_MAINBOARD:
+        per = next(float(r["Qty per head"]) for r in csv.DictReader(open(PARTS, encoding="utf-8")) if r["ID"] == pid)
+        if q.get(pid) != per * boards["ST-501"]:
+            errs.append(f"{pid}: {q.get(pid)} for {boards['ST-501']} mainboards")
+    if q.get("ST-521") != boards["ST-520"]:
+        errs.append(f"ST-521: {q.get('ST-521')} encoders for {boards['ST-520']} cartridge boards")
     if not b["parts_floor"] < b["parts_est"]:
         errs.append("estimate must be above the floor")
     if abs(b["per_head_floor"] * HEADS - b["parts_floor"]) > 0.05:

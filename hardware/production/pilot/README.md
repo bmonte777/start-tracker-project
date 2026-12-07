@@ -1,6 +1,6 @@
-# Canopus — P2 pilot build plan (draft, rev B)
+# Canopus — P2 pilot build plan (draft, rev C)
 
-Deliverable 12 of Phase 8, draft rev B, 7 Dec 2026 (rev A the same day; rev B: Q90–Q94 approved as D113–D117, the P2 test kit priced, field shipping added). **Nothing in this plan can be ordered before the P1 report.** Every item that waits on it is marked **◆ P1**. The plan sets the batch, the build and test order on the line, the gates, and what P2 must measure. The full order plan (Sheets + CSV per supplier) and the order guides follow once the P1 report and the quotes are in.
+Deliverable 12 of Phase 8, draft rev C, 7 Dec 2026 (rev A the same day; rev B: Q90–Q94 approved as D113–D117, the P2 test kit priced, field shipping added; rev C, ninth Claude Code session: the order plan and the order guides per supplier, and the chips for the spare boards added). **Nothing in this plan can be ordered before the P1 report.** Every item that waits on it is marked **◆ P1**. The plan sets the batch, the build and test order on the line, the gates, and what P2 must measure. The order plan (`p2-order-plan.csv` / `.xlsx`) and the order guides per supplier (`p2-order-guides.pdf`) are written; the quoted prices go into them once the P1 report and the quotes are in.
 
 Files in this folder:
 
@@ -11,6 +11,8 @@ Files in this folder:
 | `p2-test-kit.csv` | The test equipment P2 needs beyond the P0/P1 kit and the line equipment, with prices and sources |
 | `p2-tests.csv` | Every test of the pilot: on which heads, how, the pass mark, and whether it waits on P1 |
 | `p2-pilot.json` | Batch, budget and schedule (written by `tools/production/p2_pilot.py`, self-tested) |
+| `p2-order-plan.csv`, `.xlsx`, `.json` | **Order plan:** every thing to buy for P2 (198 lines) in 22 supplier orders A–V, with quantity, price, price basis, lead time and the **◆ P1** reason where the price rests on a P1 result (written by `tools/production/p2_order_plan.py`, self-tested against this budget) |
+| `p2-order-guides.pdf` (+ `.md`, `.html`) | **Order guides:** point-and-click steps for each supplier order, the files to download, what to check before paying |
 
 ## 1. Summary
 
@@ -21,7 +23,7 @@ Files in this folder:
 | Built on | The production line itself: stations S1–S6, board jigs ST-930–934, fixtures ST-901–922, the equipment of D108, the station app |
 | Gates | G0 start (needs the P1 report) → G1 first article (after head 0001) → G2 pilot sign-off (after the type tests and field use) |
 | Time | L + about 42 working days, where L is the longest lead time in the quotes ◆ P1 |
-| Cost | Parts EUR 7,875 (floor, 100-head prices) to **EUR 10,701 (estimate)**, EUR 1,312–1,783 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,963; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,700 before VAT in all** (EUR 17,696; 7 Dec, eighth session: ST-934 priced from its BOM, TZe-231 tape added) |
+| Cost | Parts EUR 7,915 (floor, 100-head prices) to **EUR 10,750 (estimate)**, EUR 1,319–1,792 per head; one-off line equipment, jigs, fixtures and label printer EUR 5,963; P2 test kit EUR 813 (plus EUR 483 of T10/T11 gear bought with P1, D120); transit and field shipping EUR 219; **about EUR 17,700 before VAT in all** (EUR 17,745; rev C adds EUR 49: the spare mainboard and cartridge board now get their chips) |
 | What it decides | Production end-of-line limits; D87 confirmed (component sets or housed units); the line times and the labour cost; the order of the first 100 heads |
 
 ## 2. Batch size and what each head is for (D115)
@@ -202,19 +204,19 @@ From `p2-order-quantities.csv` (parts list prices of 6–7 Dec 2026). The floor 
 | --- | ---: | ---: |
 | Axis cartridges (18 + 3 spare of each line) | 4,687 | 6,803 |
 | Structure, wedge, clamp, covers | 1,692 | 2,106 |
-| Electronics (7 mainboards, 19 cartridge boards) | 496 | 669 |
+| Electronics (7 mainboards, 19 cartridge boards, with their chips) | 536 | 717 |
 | Battery packs (7) | 317 | 362 |
 | Fasteners, seals (+20 %) | 190 | 269 |
 | Accessories and packaging (8 boxes) | 492 | 492 |
-| **Parts** | **7,875** | **10,701** |
-| Per head | 1,312 | 1,783 |
+| **Parts** | **7,915** | **10,750** |
+| Per head | 1,319 | 1,792 |
 | Line equipment, one set (D108, CAN-RFQ-002; E26 tape D119) | 4,010 | 4,010 |
 | Board jigs ST-930–934 (ST-934 from its BOM) | 1,235 | 1,235 |
 | Fixtures ST-901–922 | 648 | 648 |
 | Box label printer | 70 | 70 |
 | P2 test kit (below; T10/T11 gear bought with P1) | 813 | 813 |
 | Transit test and field shipping (Eurosender) | 219 | 219 |
-| **Total before VAT** | **14,870** | **17,696** |
+| **Total before VAT** | **14,910** | **17,745** |
 
 **P2 test kit** (`p2-test-kit.csv`, written by `p2_pilot.py`): what the test matrix needs that neither the P0/P1 order plan nor the line equipment (D108) has. Prices read 7 Dec 2026, EUR excl. VAT; "page" = shop page read, "snippet" = search result only, "est" = estimate.
 
@@ -247,7 +249,7 @@ Approved 7 Dec 2026 ("Approve all"): **D113** board tests at S1 in-house on our 
 
 ## 10. What Bruno does
 
-Nothing now: P2 waits for the P1 report. At G0, the order guides (point and click, per supplier) come with the full order plan.
+Nothing now: P2 waits for the P1 report. At G0, order from `p2-order-guides.pdf` in wave order (section 12), after I have put the quoted prices into the plan.
 
 ## 11. Waiting on P1 (◆), in one list
 
@@ -257,3 +259,19 @@ Nothing now: P2 waits for the P1 report. At G0, the order guides (point and clic
 - The baseline for every type test on 0001 and 0003 (rows 1–15, 19).
 - The time plan: L, and the line times for head 0001 (row 16).
 - The `balance.shift` limit for the loaded check (row 20).
+
+## 12. Order plan and order guides (rev C)
+
+`tools/production/p2_order_plan.py` turns the quantities above, the line equipment (CAN-RFQ-002), the board jigs, the fixtures, the test kit and the shipping into one order plan: **198 lines in 22 supplier orders, EUR 17,745 before VAT**, the same total as section 8 (the script checks it). Each line has its supplier part number or repo file, the price and where the price comes from, the lead time, and, where the price rests on a P1 result, **◆ P1** and the reason.
+
+| Wave | Orders | When |
+| --- | --- | --- |
+| 1 | A reducer sets and bearings, B chips into the JLCPCB parts account, C line equipment, D foam and boxes, E IPX4 nozzle | G0, day 0 (long lead, scarce or quoted) |
+| 2 | F JLCPCB boards (after B's parts arrive), G JLCCNC, H JLC3DP | G0, once the deliverable 2 drawings are released |
+| 3 | I–U: motors, drive parts, seals, cord, fasteners, inserts, camera hardware, loose electronics, cells, accessories, jig parts, test kit, label printer | G0, to arrive by pilot day 1 |
+| 4 | V Eurosender | during the pilot |
+
+**◆ P1 lines: EUR 8,597 (48 %).** The reducer sets and bearings (rows 1 and 18: sets or the housed fall-back, and the sample price), the 60T pulley (row 18), every machined product part (drawings from deliverable 2, price from the P1 invoice: row 17), every MJF and TPU product part (row 17 and the D98 grooves), the three production boards (row 17), and fixtures ST-901/902 (pockets from the deliverable 2 housing).
+
+**Found while writing it:** the quantities gave the spare mainboard and the spare cartridge board no chips (7 boards with 6 sets, 19 with 18). `p2_pilot.py` now orders them (+EUR 49) and its self-test checks it. The D98 cord gaskets are one 3.0 mm NBR 70 cord: two 8.5 m reels of RS PRO 159-1490 cover all of them. The ST-930 press-frame plates are priced but not drawn yet; they are drawn with the next jig revision, before G0.
+
