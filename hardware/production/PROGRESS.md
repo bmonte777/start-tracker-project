@@ -4,6 +4,19 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — tenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 7–8 Dec: the P2 order guides and working book Edition 3 read right; nothing ordered, arrived or measured; no supplier reply; no quote; 0.6.0 builds not installed. **Q99 approved → D122** (deliverable 2 now on the parts that do not touch the reducers). The "nothing arrived" path of `docs/prompts/phase-8-continue-11-prompt.md` ran.
+- **Repo:** branch `claude/clever-brown-p3ddml` from `main` (after PR 24).
+- **ST-930 press frame drawn** (rev B of the jigs): `tools/production/board_jigs_frame.py`, run by `board_jigs.py`; ST-930-1 to -8 (base, platen, bridge, pillars ×4, stop sleeves ×2, coupling, clamp upright), STEP, A4 drawings, picture `iso/ST-930-assembly.png`. Pressure plates now all top out at Z 21.5 (ST-932-3, ST-933-3 thicker) so one fixed stop serves every jig. Checks (closed height, probe stroke 53/53, probe reach from the plate solids, loading gap ≥ 15 mm: ST-931 16.6, tails, pattern, clamp, bushings): all ok.
+- **Q100 (pending, carried on as recommended):** Destaco **603-M** straight-line clamp (31.8 mm, 2,670 N, EUR 74.37 Partao) instead of the DE201 (201-U: 440 N, 15.9 mm reach; cannot drive the platen). Next question **Q101**, next decision **D123**.
+- **Cost:** frame EUR 336 (was 237 est); jigs EUR 1,334; P2 EUR 17,843 (floor 15,009); order plan 201 lines, ◆ P1 EUR 8,597; landed EUR 1,473 / 1,229 / 1,105. Workbooks recalculated (0 errors). JLCCNC gives prices only after upload and sign-in: plates stay estimates.
+- **ST-934 silkscreen cleared:** U5 and J4 references moved, TP4 uses `ST:TestPoint_Pad_D1.0mm_NoSilk`; DRC 0 errors / 0 unconnected; 2 warnings left (0.09 mm ground-pour sliver, pre-existing; DRC marks the zone corner, not the sliver). Fab files regenerated with KiCad 9.0.8 (a resolute chroot at `/opt/kc`; the earlier files were 9.0.9). Picture not re-sent (no visible change).
+- **Deliverable 2 started (D122):** GD&T in `hardware/cad/stcad/drawings.py` (PartDef `datums`, `gdt`, `dfm`, `make`; datum symbols on the views; sheet 2 with ISO 1101 frames, set-ups and the DFM record). `tools/production/dfm_parts.py` → `hardware/production/drawings/ST-331-rev-D.*` (wedge top plate; pocket R3.2, dowel holes through, tap depths, set-ups; datums A–D, 8 frames). Sent to Bruno for review. P1 files unchanged.
+- **Working book:** Edition 4 (frame drawings, ST-331 rev D, D122).
+- **Checks:** board jigs (all), p2_pilot and p2_order_plan self-tests, cost model recalculated. Firmware and apps not touched (not rerun).
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-12-prompt.md`.
+
 ## State (7 Dec 2026 — ninth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7 Dec: ST-934 picture looks right (no change); nothing ordered, arrived or measured; no supplier reply; no quote; the 0.6.0 Turned builds not installed yet; nothing wrong in the working book Edition 2. The "nothing arrived" path of `docs/prompts/phase-8-continue-10-prompt.md` ran in full.
@@ -124,7 +137,7 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | Deliverable (brief) | State |
 |---|---|
 | 1 Process per part | done (doc section 3, D88) |
-| 2 DFM revisions, STEP, drawings, GD&T | not started; build123d 0.13 installs here (`pip install --break-system-packages build123d`) and `build_all.py --only parts,assembly,checks` reproduces Phase 3 (6 min); waits on reducer drawings (D87) and the Laifual drawing (D85) |
+| 2 DFM revisions, STEP, drawings, GD&T | started 8 Dec (D122): GD&T drawings, ST-331 rev D; before that: build123d 0.13 installs here (`pip install --break-system-packages build123d`) and `build_all.py --only parts,assembly,checks` reproduces Phase 3 (6 min); waits on reducer drawings (D87) and the Laifual drawing (D85) |
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
 | 4 Production board revisions | sourcing plan done (D90); sealed USB-C done (D105); ST-501 rev B fab files 7 Dec; board jigs ST-930–934 (7 Dec, D113) and the station Board test page; ST-934 rev A routed with fab files, firmware and station driver (7 Dec, eighth session) |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |

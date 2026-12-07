@@ -121,3 +121,11 @@ Tests: firmware unit 37/37, protocol 18/18, check_all 40/40, node 64/64, check-a
 - **Working book Edition 3** (518 pages).
 
 Tests: firmware unit 43/43, protocol 18/18, check_all 40/40, node 64/64, check-api 47/47, backend 64 + 3 skipped; workflow run 47931520392 green. Open for P1: LM4040B30 stock; KA3305P 1 mA steps; ST-930 frame plates not drawn. Next question **Q99**, next decision **D122**. Next prompt: `docs/prompts/phase-8-continue-11-prompt.md`.
+
+**Update 8 Dec 2026 (tenth Claude Code session):** still nothing ordered, measured or quoted; 0.6.0 builds not installed yet; P2 order guides and working book Ed. 3 approved as read. Q99 approved → **D122** (deliverable 2 starts on the non-reducer parts). Done:
+- **ST-930 press frame rev B** drawn (`tools/production/board_jigs_frame.py`, run by `board_jigs.py`): base, platen, bridge, pillars, stop sleeves, plunger coupling, clamp upright; LMF12UU on 12 h6 × 165 posts; all pressure plates top out at Z 21.5; every frame check passes. Frame EUR 336, jigs EUR 1,334, P2 EUR 17,843 (201 lines). Uses a **Destaco 603-M** straight-line clamp instead of DE201 — **Q100, pending approval**.
+- **ST-934 silkscreen warnings cleared**, DRC 0/0 (KiCad 9.0.8 in a chroot; recipe in `hardware/electronics/PROGRESS.md`).
+- **Deliverable 2, first part:** GD&T in `stcad/drawings.py` (datum symbols, sheet 2 with ISO 1101 frames, set-ups, DFM record); **ST-331 wedge top plate rev D** (`tools/production/dfm_parts.py` → `hardware/production/drawings/`), sent for Bruno's review before the other parts.
+- **Working book Edition 4** (532 pages).
+
+Landed EUR 1,473 / 1,229 / 1,105 (100 / 500 / 1,000 heads with component sets). Firmware and apps not touched. Open: Q100; ST-331 form review. Next question **Q101**, next decision **D123**. Next prompt: `docs/prompts/phase-8-continue-12-prompt.md`.

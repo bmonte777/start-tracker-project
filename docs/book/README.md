@@ -1,24 +1,24 @@
 # Canopus working book
 
-`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 3 is dated 7 Dec 2026 (Editions 1 and 2 the same day; Edition 3 adds the P2 order plan and order guides, the tenth instalment of Phase 8 and the firmware changes for the board-test station). It is 518 pages in the "Turned" style (D118); D121 keeps its scope and format.
+`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 4 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 adds the ST-930 press frame drawings, the first production drawing of deliverable 2, ST-331 rev D, with its GD&T sheet, and the eleventh instalment of Phase 8). It is 532 pages in the "Turned" style (D118); D121 keeps its scope and format.
 
 ## What is in it
 
 | Part | Contents |
 |---|---|
 | Front | Cover; about this book (status, how to read part numbers, D/Q numbers and the payloads); contents with every section and its page |
-| 1 Project | Research report, decisions log (D1–D121), name shortlist |
+| 1 Project | Research report, decisions log (D1–D122), name shortlist |
 | 2 Engineering specification | Phase 2 specification |
 | 3 Mechanical design | Phase 3 document; P1 drawing set (index and 34 A4 sheets) |
 | 4 Electronics | Phase 4 document, wiring harness, ST-501 open connections; schematics ST-501 rev A and rev B, ST-520, ST-602, ST-934 (an A2 sheet, printed as two overlapping halves) |
 | 5 Firmware | Phase 5 document; ST-934 jig interface firmware |
 | 6 Apps | Phase 6 document |
 | 7 Prototype and bench | Phase 7 document, measurement procedures M1–M9, P0 build guide, P0 bring-up companion |
-| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings; ST-315 rev D; packaging, foam layers, packaging prints; P2 pilot plan with its order plan and order guides; RFQs CAN-RFQ-001 to 004 |
+| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings (ST-930 press frame rev B); ST-315 rev D; ST-331 rev D (deliverable 2, two sheets with GD&T); packaging, foam layers, packaging prints; P2 pilot plan with its order plan and order guides; RFQs CAN-RFQ-001 to 004 |
 | 9 User guide | The operating chapters |
 | Appendices | Master parts list, production parts list, P0/P1 order plan, style guide Edition 2, index of part numbers |
 
-Each part opens on a right-hand page with a divider listing what is in it, and ends with dot-grid notes pages. Drawings, schematics and RFQs come from their own PDFs, reduced to 63–89 % so the running head and page number fit. Landscape sheets are turned a quarter turn: turn the book clockwise to read them. The PDF has bookmarks for every part, document and section.
+Each part opens on a right-hand page with a divider listing what is in it, and ends with dot-grid notes pages. Drawings, schematics and RFQs come from their own PDFs, reduced to 61–89 % so the running head and page number fit. Landscape sheets are turned a quarter turn: turn the book clockwise to read them. The PDF has bookmarks for every part, document and section.
 
 **Left out on purpose:**
 - the session hand-off prompts and the progress notes (working files);
@@ -30,7 +30,7 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 
 - A4, both sides, flip on the long edge, at actual size (100 %).
 - Colour is best (violet marks and the coloured schematics); black and white still reads.
-- 490 pages = 245 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
+- 532 pages = 266 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
 
 ## Rebuilding
 
@@ -42,3 +42,5 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 |---|---|---|
 | 1 | 7 Dec 2026 | First edition, 484 pages |
 | 2 | 7 Dec 2026 | 490 pages. ST-934 jig interface board schematic and firmware; decisions D119–D121; jig, pilot and cost figures with ST-934 priced from its BOM; Phase 8 document at its ninth instalment |
+| 3 | 7 Dec 2026 | 518 pages. P2 order plan and order guides; Phase 8 document at its tenth instalment; firmware changes for the board-test station |
+| 4 | 8 Dec 2026 | 532 pages. Decision D122; ST-930 press frame rev B (base, platen, bridge, pillars, sleeves, coupling, upright) in the jig drawings; ST-331 wedge top plate rev D, the first deliverable 2 drawing, with its GD&T sheet; jig, pilot and cost figures with the frame priced; Phase 8 document at its eleventh instalment |

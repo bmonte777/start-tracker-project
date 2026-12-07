@@ -2,6 +2,11 @@
 
 Branch `phase-3-mechanical-design`. Rev C, 22 Nov 2026. Read this first if you pick the work up in a new chat.
 
+
+## 8 Dec 2026 (Phase 8, deliverable 2, D122)
+- `stcad/drawings.py` draws GD&T: a PartDef can carry `datums` (letter, view, point, normal, text), `gdt` (ISO 1101 frames: flatness, parallelism, perpendicularity, position, profile, circularity, runout), `dfm` and `make`. Datum symbols go on the views; a part with `gdt` gets sheet 2 (frames, how it is made, what changed). The title block is now `_title()`. Parts without GD&T draw as before.
+- `parts_struct.build_wedge_upper(prod=True)`: ST-331 production rev D (pocket corners R3.2, dowel holes 4 H7 through, tap depths). Drawn by `tools/production/dfm_parts.py` into `hardware/production/drawings/`; the P1 set keeps rev C.
+
 ## 6 Dec 2026, night (Phase 8, D105)
 
 ST-315 production revision D: `build_bezel(prod=True)` in `stcad/parts_misc.py` (constants `USB_PROD_*`): openings 9.14 × 3.36 R1.43 for the sealed GCT USB4725, 0.15 mm seal lands 11.00 × 5.50 on the inner face (gasket squeeze 0.55 mm), 1.0 mm recess 27.0 × 7.5 around both ports for plug overmoulds. Drawing, STEP and pictures from `tools/production/bezel_prod.py` into `hardware/production/drawings/` (moulded PC/ABS or ASA, ISO 20457 TG5). `build_bezel()` with no argument still builds rev C, so the P1 set is unchanged.
