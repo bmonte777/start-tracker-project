@@ -47,11 +47,13 @@ FACTOR = {
 sys.path.insert(0, os.path.dirname(__file__))
 from equipment_rfq import LINES as _EQ_LINES, total as _eq_total  # noqa: E402
 _EQ_SET = _eq_total(_EQ_LINES)
+with open(os.path.join(os.path.dirname(__file__), "..", "..", "hardware", "production", "board-jigs", "board-jigs.json"), encoding="utf-8") as _f:
+    _JIGS_TOTAL = json.load(_f)["total_eur"]          # board_jigs.py writes it
 
 # One-off buys at gate G0 (all already priced in the repo).
 ONE_OFF = [
     ("Line and test-station equipment, one set (D108, CAN-RFQ-002)", round(_EQ_SET, 2), "hardware/production/rfq/equipment/"),
-    ("Board test and programming jigs ST-930 to ST-934 (D113)", 1168.91, "hardware/production/board-jigs/"),
+    ("Board test and programming jigs ST-930 to ST-934 (D113)", _JIGS_TOTAL, "hardware/production/board-jigs/"),
     ("Assembly and test fixtures ST-901 to ST-922 incl. payload dummy ST-904/905", 648.00, "hardware/production/fixtures/"),
     ("Box label printer Munbyn RW403B", 69.96, "hardware/production/packaging/"),
 ]

@@ -45,12 +45,12 @@
  "one_off": [
   {
    "item": "Line and test-station equipment, one set (D108, CAN-RFQ-002)",
-   "eur": 3985.8,
+   "eur": 4009.78,
    "where": "hardware/production/rfq/equipment/"
   },
   {
    "item": "Board test and programming jigs ST-930 to ST-934 (D113)",
-   "eur": 1168.91,
+   "eur": 1221.32,
    "where": "hardware/production/board-jigs/"
   },
   {
@@ -190,7 +190,7 @@
    "source": "https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm"
   }
  ],
- "test_kit_reused": "the T10/T11 gear bought with P1 (fan, anemometer, heated box, thermocouple logger; Q96); dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)",
+ "test_kit_reused": "the T10/T11 gear bought with P1 (fan, anemometer, heated box, thermocouple logger; D120); dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)",
  "budget": {
   "groups": {
    "Axis cartridges (ST-2xx)": [
@@ -222,12 +222,12 @@
   "parts_est": 10700.92,
   "per_head_floor": 1312.45,
   "per_head_est": 1783.49,
-  "one_off": 5872.67,
+  "one_off": 5949.06,
   "tests": 218.64,
   "test_kit": 813.32,
   "test_kit_bought_at_p1": 482.66,
-  "total_floor": 14779.33,
-  "total_est": 17605.55
+  "total_floor": 14855.72,
+  "total_est": 17681.94
  },
  "schedule": [
   {

@@ -543,6 +543,9 @@ def wiring(p, n_mux):
     return col, ch
 
 
+from st934_cost import estimate as _st934_estimate  # noqa: E402
+_ST934 = _st934_estimate()
+
 FRAME = [
     # item, qty, EUR each, basis, source
     ("Destaco DE201 vertical toggle clamp (closes the press)", 1, 30.40, "page", "https://partao.com/destaco-de201-vertical-tensioner-destaco.html"),
@@ -551,9 +554,9 @@ FRAME = [
     ("M4 standoffs 30 mm and shims for the probe plates", 1, 8.0, "est", ""),
 ]
 STATION = [
-    ("ST-934 jig interface board: Raspberry Pi Pico 2 + two 16-channel analogue muxes + dividers + relays (JLCPCB, assembled)", 1, 45.0, "est",
-     "spec in the README; board designed with the next electronics task"),
-    ("Raspberry Pi Pico 2 SC1631 (on ST-934)", 1, None, "page", "Raspberry Pi Pico 2 SC1631"),
+    ("ST-934 rev A jig interface board, JLCPCB assembled: two boards (one spare), parts, fees and shipping (st934_cost.py)", 1,
+     _ST934["order_eur"], "BOM", "LCSC prices + JLCPCB assembly fees, read 7 Dec 2026"),
+    ("Raspberry Pi Pico 2 H SC1632 (plugs into ST-934's sockets)", 1, None, "page", "Raspberry Pi Pico 2 H SC1632"),
     ("Raspberry Pi Debug Probe SC0889 (SWD to the RP2354A)", 1, None, "page", "Raspberry Pi Debug Probe SC0889"),
     ("Pololu 1317 CP2102N USB-UART with DTR + RTS (ESP32 auto-boot)", 1, None, "page", "Pololu 1317 CP2102N USB-UART (DTR + RTS)"),
     ("Korad KA3305P two-channel programmable supply, USB (board power; in series = the ST-602 cell simulator)", 1, None, "page",
