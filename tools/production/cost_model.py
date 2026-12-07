@@ -61,6 +61,8 @@ import equipment_rfq as _eq  # noqa: E402
 _EQ_SET, _EQ_LATER = _eq.total(_eq.LINES), _eq.total(_eq.LATER)
 _FIX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
                                    "fixtures", "fixtures.json")))
+_PACK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
+                                    "packaging", "packaging.json")))
 _JIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
                                    "board-jigs", "board-jigs.json")))
 # Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
@@ -80,7 +82,12 @@ TOOLING = [
      "tools/production/equipment_rfq.py: list prices read 7 Dec 2026, EUR excl. VAT; replaces the spec's USD 1,000 test station"),
     ("Electric torque screwdriver and supply (1,000-head pace)", round(_EQ_LATER, 2), "EUR", 1000, "list price",
      "equipment_rfq.py lines E24-E25 (DPV Elektronik)"),
-    ("Packaging foam cutting die and box print plate", 800.0, "EUR", 500, "est", "deliverable 10; at 100 the foam is CNC-cut without a die"),
+    ("Packaging: thermal label printer Munbyn RW403B (box labels, 4 x 6 in)", 69.96, "EUR", 100, "list price",
+     "https://de.munbyn.com/products/munbyn-403b-thermodrucker-black (7 Dec 2026)"),
+    ("Packaging: six steel-rule dies for foam layers L1-L6 (USD 300 each, the low end of Foam Molders' USD 300-3,000)",
+     1800.0, "USD", 500, "est", "deliverable 10 (tools/production/box_and_foam.py): at 100 the foam is CNC-cut, no die; "
+     "https://foammolders.com/products/foam-packing-materials/"),
+    ("Packaging: one-colour flexo plate for a printed box (corrugator quote to come)", 300.0, "EUR", 500, "est", "deliverable 10"),
 ]
 
 # ----------------------------------------------------------------------------------------------- production lines
@@ -298,6 +305,22 @@ def apply_production():
     put("ST-516", cur="USD", p=[3.20, 3.15, 3.10], label=f"list price {DATE} (FOB, tiers 2-499 / 500-999 / 1,000+)",
         source="https://tcclcd.en.made-in-china.com/product/RSjxoIAhXsrD/China-4-Pin-128X64-White-OLED-Module-Sh1106-Driver-1-3-Inch-Graphic-LCD-Display.html",
         date=DATE, note="4-pin I2C SH1106 module; pin order VCC-GND-SCL-SDA to confirm with the supplier")
+    # Packaging (deliverable 10, tools/production/box_and_foam.py and box_print.py, prices read 7 Dec 2026)
+    pk = _PACK
+    foam_l = pk["foam"]["volume_m3"] * 1000.0
+    scat = [2.43, 1.45, 1.43]                     # Scatole: 300 x 200 x 30 mm insert, cutting and set-up included
+    foam = [x / 1.8 * foam_l for x in scat]       # per litre of foam, x the insert's litres
+    label = [0.040 * 2, 0.038 * 2, 0.036 * 2]     # Munbyn 4 x 6 thermal labels (500 / 1,000 / 5,000 rolls): panel + box label
+    put("ST-804", name="Shipping box RAJA CAD4535AES (double wall, 450 x 350 x 350) + PE foam insert (8 layers) + 2 labels",
+        cur="EUR", p=[round(b + f + l, 2) for b, f, l in zip(pk["box"]["price_eur"], foam, label)], supplier="RAJA PT; foam converter (RFQ)",
+        process="bought; insert CNC-cut at 100, die-cut from 500", label=f"list price 7 Dec 2026 (box, labels); foam est from the only EU instant price",
+        source=pk["box"]["url"] + " ; https://www.scatole.com/internal-shaped-foam-studio ; "
+               "https://de.munbyn.com/products/munbyn-4-x-6-versandetiketten-kit-auf-rolle-fur-paketversand",
+        date="7 Dec 2026", note=f"foam {foam_l:.1f} L at Scatole's rate per litre (EUR {foam[0]:.2f} / {foam[1]:.2f} / {foam[2]:.2f}); an upper "
+                        "estimate until the converter quotes (Foam Molders: USD 2-8 per die-cut insert at 5,000 a year)")
+    put("ST-805", name="Quick-start card A6, 4/4 colour, 300 gsm", cur="EUR", p=[0.349, 0.0732, 0.0419], supplier="Onlineprinters",
+        process="printed", label=f"list price 7 Dec 2026 (order of 100 / 500 / 1,000, net)",
+        source="https://www.onlineprinters.ie/p/postcards-a6", date="7 Dec 2026", note="EUR 34.90 / 36.61 / 41.90 per order, 3 working days")
 
 
 def load_master():

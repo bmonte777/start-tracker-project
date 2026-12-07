@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-07",
+ "rev": "A",
+ "box": {
+  "name": "RAJA CAD4535AES",
+  "inner": [
+   450.0,
+   350.0,
+   350.0
+  ],
+  "wall": "double wall (BC), AFCO",
+  "rated_kg": null,
+  "price_eur": [
+   4.59,
+   4.08,
+   3.55
+  ],
+  "url": "https://www.rajapack.pt/caixas-cartao-contentores-caixas-postais/caixas-cartao-caixas-americanas/caixas-cartao-canelado-duplo/caixa-cartao-canelado-duplo-raja-45x35x35cm_skuCAD4535AES.html",
+  "read": "2026-12-07",
+  "basis": "page, excl. VAT, tiers 100+ / 400+ / 800+",
+  "outer_add": 15.0,
+  "mass_kg": 1.0,
+  "outer_mm": [
+   465.0,
+   365.0,
+   365.0
+  ]
+ },
+ "layers": [
+  {
+   "name": "L0",
+   "t": 50.0,
+   "z0": 0.0,
+   "z1": 50.0,
+   "kind": "solid",
+   "foam_cm2": 1567.0
+  },
+  {
+   "name": "L1",
+   "t": 5.0,
+   "z0": 50.0,
+   "z1": 55.0,
+   "kind": "bottom",
+   "foam_cm2": 1490.0
+  },
+  {
+   "name": "L2",
+   "t": 50.0,
+   "z0": 55.0,
+   "z1": 105.0,
+   "kind": "bottom",
+   "foam_cm2": 880.0
+  },
+  {
+   "name": "L3",
+   "t": 50.0,
+   "z0": 105.0,
+   "z1": 155.0,
+   "kind": "bottom",
+   "foam_cm2": 861.0
+  },
+  {
+   "name": "L4",
+   "t": 50.0,
+   "z0": 155.0,
+   "z1": 205.0,
+   "kind": "bottom",
+   "foam_cm2": 848.0
+  },
+  {
+   "name": "L5",
+   "t": 50.0,
+   "z0": 205.0,
+   "z1": 255.0,
+   "kind": "lid",
+   "foam_cm2": 1049.0
+  },
+  {
+   "name": "L6",
+   "t": 45.0,
+   "z0": 255.0,
+   "z1": 300.0,
+   "kind": "lid",
+   "foam_cm2": 1183.0
+  },
+  {
+   "name": "L7",
+   "t": 50.0,
+   "z0": 300.0,
+   "z1": 350.0,
+   "kind": "solid",
+   "foam_cm2": 1567.0
+  }
+ ],
+ "foam": {
+  "name": "PE foam, Ethafoam 220 class",
+  "rho": 37.0,
+  "sigma25_kpa": 65.0,
+  "dyn": 1.3,
+  "eps_max": 0.6,
+  "source": "Sealed Air Ethafoam 220 typical data via Polyformes (search result, 7 Dec 2026): 37 kg/m3, 65 kPa at 25 %",
+  "volume_m3": 0.0399,
+  "block_m3": 0.0551,
+  "mass_kg": 1.48
+ },
+ "head_kg": 5.924,
+ "wedge_kg": 0.548,
+ "gross_kg": 9.2,
+ "dim_weight_kg_5000": 12.4,
+ "head_shift_mm": [
+  206.5,
+  196.0,
+  20.0
+ ],
+ "head_top_mm": 298.0,
+ "drop_m": 1.0,
+ "fragility_g": 50.0,
+ "cushion": {
+  "bottom": {
+   "area_m2": 0.0332,
+   "t_mm": 50.0,
+   "static_kpa": 1.75,
+   "strain": 0.415,
+   "peak_g": 48.2,
+   "ok": true,
+   "note": "base plate 64 cm2 on L0 + body underside 268 cm2 on L1 (it sits 1.0 mm above L1: the base plate sinks that far first)"
+  },
+  "top": {
+   "area_m2": 0.0342,
+   "t_mm": 52.0,
+   "static_kpa": 1.7,
+   "strain": 0.387,
+   "peak_g": 49.7,
+   "ok": true,
+   "note": "tower top and the parts within 12 mm of it, on the lid L7"
+  },
+  "+x": {
+   "area_m2": 0.0283,
+   "t_mm": 46.0,
+   "static_kpa": 2.05,
+   "strain": 0.528,
+   "peak_g": 41.2,
+   "ok": true
+  },
+  "-x": {
+   "area_m2": 0.0261,
+   "t_mm": 46.0,
+   "static_kpa": 2.23,
+   "strain": 0.573,
+   "peak_g": 37.9,
+   "ok": true
+  },
+  "+y": {
+   "area_m2": 0.0257,
+   "t_mm": 56.0,
+   "static_kpa": 2.26,
+   "strain": 0.478,
+   "peak_g": 37.4,
+   "ok": true
+  },
+  "-y": {
+   "area_m2": 0.0265,
+   "t_mm": 56.0,
+   "static_kpa": 2.2,
+   "strain": 0.464,
+   "peak_g": 38.5,
+   "ok": true
+  }
+ },
+ "bearing": {
+  "+x": {
+   "bearing": [
+    "L1",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "area_m2": 0.0296,
+   "a_min": 0.0274,
+   "a_max": 0.0316,
+   "contrib": {
+    "L1": 0.0004,
+    "L2": 0.0118,
+    "L3": 0.012,
+    "L4": 0.0092,
+    "L5": 0.008,
+    "L6": 0.0056
+   }
+  },
+  "-x": {
+   "bearing": [
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "area_m2": 0.0297,
+   "a_min": 0.0274,
+   "a_max": 0.0316,
+   "contrib": {
+    "L1": 0.0004,
+    "L2": 0.0086,
+    "L3": 0.0085,
+    "L4": 0.0046,
+    "L5": 0.008,
+    "L6": 0.0066
+   }
+  },
+  "+y": {
+   "bearing": [
+    "L1",
+    "L3",
+    "L6"
+   ],
+   "area_m2": 0.026,
+   "a_min": 0.0225,
+   "a_max": 0.0316,
+   "contrib": {
+    "L1": 0.0004,
+    "L2": 0.0139,
+    "L3": 0.0147,
+    "L4": 0.0066,
+    "L5": 0.0144,
+    "L6": 0.0109
+   }
+  },
+  "-y": {
+   "bearing": [
+    "L1",
+    "L3",
+    "L6"
+   ],
+   "area_m2": 0.0267,
+   "a_min": 0.0225,
+   "a_max": 0.0316,
+   "contrib": {
+    "L1": 0.0004,
+    "L2": 0.0152,
+    "L3": 0.0154,
+    "L4": 0.014,
+    "L5": 0.0085,
+    "L6": 0.0109
+   }
+  }
+ },
+ "relief_mm": 8.0,
+ "pockets": {
+  "wedge": {
+   "bounds": [
+    25.0,
+    25.0,
+    165.0,
+    74.0
+   ],
+   "z0": 55.0,
+   "z1": 176.0,
+   "layers": [
+    "L2",
+    "L3",
+    "L4"
+   ]
+  },
+  "accessories": {
+   "bounds": [
+    334.0,
+    304.0,
+    444.0,
+    344.0
+   ],
+   "z0": 55.0,
+   "z1": 150.0,
+   "layers": [
+    "L2",
+    "L3"
+   ]
+  },
+  "card": {
+   "bounds": [
+    172.5,
+    101.0,
+    277.5,
+    249.0
+   ],
+   "z0": 350.0,
+   "z1": 350.0,
+   "layers": []
+  }
+ }
+}
