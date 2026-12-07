@@ -226,7 +226,7 @@ One test image per processor, built from the same source as the real firmware so
 
 | Image | File in the workflow's artifacts | What it does |
 |---|---|---|
-| ESP32-S3 bring-up | `st-esp32s3-bringup-full.bin` (load with the web flasher, section 8) | A menu on the USB serial console (port A) and on the OLED with the four buttons (2/3 move, 4 runs, 1 aborts). Runs the ESP32-side tests and relays the RP2354A tests. Carries the RP2354A bring-up image and writes it over SWD (menu item L), so a Debug Probe is not needed |
+| ESP32-S3 bring-up | `st-esp32s3-bringup-full.bin` (load with the web flasher, section 8) | A menu on the serial console (USB port A, and UART0 on the J5 pads for the board-test station) and on the OLED with the four buttons (2/3 move, 4 runs, 1 aborts). Runs the ESP32-side tests and relays the RP2354A tests. Carries the RP2354A bring-up image and writes it over SWD (menu item L), so a Debug Probe is not needed |
 | RP2354A bring-up | `st_rp2354a_bringup.uf2` / `.bin` (written by the ESP32 menu, or by a Debug Probe on J6) | The motion firmware plus the test runner. Blinks the heartbeat LED at 2 Hz; answers `TEST` messages from the ESP32 with text lines and a PASS / FAIL |
 
 **Using it.** Connect port A to a computer, open any serial terminal at any speed (it is the chip's own USB, so the speed does not matter; the Arduino IDE's Serial Monitor or PuTTY both work, point and click), press Enter. Or use only the OLED and the buttons. Every test prints its numbers, the limit it was judged against, and PASS or FAIL; `s` prints a summary.
@@ -240,9 +240,10 @@ One test image per processor, built from the same source as the real firmware so
 | 5 | B | IMU WHO_AM_I, acceleration; magnetometer ID, field | 0x70 and \|a\| 0.9–1.1 g; 0x30 and \|B\| 0.15–0.8 G |
 | 6 | B | OLED test pattern | answers at 0x3C and you confirm the pattern |
 | L | B6 | Write the RP2354A bring-up image over SWD | written, CRC-verified, the RP2354A answers on the link |
-| 7 | B6 | Link HELLO | RP2354A answers with the same protocol version |
+| 7 | B6 | Link HELLO; prints `RP2354A firmware x.y.z (MOTB), link protocol n` | RP2354A answers with the same protocol version |
 | 8 | B | PIO step generators | 10 pulses queued on GPIO16/18/20, no FIFO overflow (scope the pins) |
 | 9 | C1 | Motor rail 10 V and 16 V | 9.5–10.5 V and 15.5–16.5 V on VMOT_MON; ripple by oscilloscope |
+| H | C1 | Hold the motor rail at 0, 10 or 16 V (asks the level; for the board-test station, ST-931 step 5) | same limits as item 9 on VMOT_MON; the RP2354A switches it off after 120 s, on 0, on x, or when another RP2354A test starts |
 | a | C2 | 16 V under the 10 Ω load, 60 s | 16.04 V ± 0.2 V min and max |
 | b | C3 | Port A: controller mode, contract, charger through `I2Cr` | 15 or 20 V contract and the charger answers |
 | c | C3 | Gauge: voltage, current, state of charge, temperature, cells, status | 5.8–8.5 V, −20…60 °C, no safety flags |
@@ -517,4 +518,11 @@ None. Q44–Q51 were approved as D64–D71, Q42–Q43 (Phase 4) as D62–D63, Q5
 - joltwallet/littlefs 1.23 (LittleFS for ESP-IDF, Espressif component registry): <https://components.espressif.com/components/joltwallet/littlefs>
 - Versions checked on 23 November 2026 from the projects' GitHub tags: ESP-IDF v5.5.6 (v6.1.1 also exists), Pico SDK 2.3.1, ConformU v4.5.3, cJSON v1.7.18
 - Meeus, *Astronomical Algorithms*, 2nd ed. (worked examples used as test references); TMC2209 data sheet (Trinamic/ADI); u-blox M10 interface description; ST LSM6DSV and MEMSIC MMC5983MA data sheets; Espressif ESP32-S3-WROOM-1 data sheet; Raspberry Pi RP2350 data sheet
+
+## Phase 8 additions for the board-test station (7 Dec 2026, ninth session)
+
+- **Console on J5 as well.** The console is UART0 (115 200 baud, the J5 pads) with the USB-serial/JTAG of port A as a second output (`sdkconfig.defaults`). The bring-up menu reads keys from both. Before this change the station's CP2102N on J5 would have seen nothing. The USB pins still belong to the USB-serial/JTAG (D69).
+- **Menu item H** holds the motor rail (RP2354A test 16, `RT_RAIL_HOLD`; logic in `rp2354a/motion/rail_hold.c`). The station sends `H`, answers `10`, `16` or `0`, and reads VMOT at TP30 through ST-934.
+- **RP2354A version line.** After its start-up check of the RP2354A, the release image prints one line, `RP2354A firmware 0.1.0 (MOTR), link protocol 1`, or `RP2354A firmware check failed: no answer on the link` (`st_link_version_line()` in `common/src/st_link.c`). The station reads the version from that line only.
+- Unit tests `tests/unit/test_bringup.cpp` (6 tests): the hold levels, limits and timer; the menu and the RP2354A agree on test 16; the version line, matched with the station's own pattern read from `jig_station.py`; the console settings. None of it has run on a board.
 

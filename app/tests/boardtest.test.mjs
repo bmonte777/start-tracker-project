@@ -88,6 +88,16 @@ describe('board test on the simulated station', () => {
     assert.equal(sim.psu.on, false);
     assert.ok(st.results.filter((r) => r.verdict === 'pass').length >= 18);
   });
+  test('ST-931: the menu holds the motor rail (item H) while ST-934 reads VMOT, then drops it', async () => {
+    const { st, sim } = await run('ST-501');
+    const holds = sim.log.filter((l) => l.startsWith('uart H'));
+    assert.deepEqual(holds.slice(0, 3), ['uart H 10', 'uart H 16', 'uart H 0']);
+    assert.ok(!sim.log.some((l) => l.startsWith('uart 9')), 'item 9 is the C1 bench test, not a hold');
+    assert.match(item(st, 'bringup_menu', 'VMOT_10').note, /held at 10 V/);
+    assert.equal(sim.vmot, 0);
+    await sim.cmd('psu on');                                                    // the run ended with the supply off
+    assert.deepEqual(await sim.cmd('uart H 12'), { pass: false, lines: ['FAIL  rail hold: volts must be 0, 10 or 16 (got 12)'] });
+  });
   test('ST-931: RP2354A falls back to SWD, then to BOOTSEL + USB', async () => {
     let { st } = await run('ST-501', { menuL: true });
     assert.equal(st.state, 'passed', st.reason);

@@ -155,7 +155,12 @@ export class SimJig {
             if (this.faults.menuL) return { pass: false, lines: ['L load RP2354A over SWD ... FAIL (no ACK)'] };
             this.flashed.rp = 'bringup'; return { pass: true, lines: ['L load RP2354A over SWD ... PASS'] };
           }
-          if (k === '9') { this.vmot = +a[1] || 0; return { pass: true, lines: [`9 motor rail ${this.vmot} V ... set`] }; }
+          if (k === 'H') {                                                      // bring-up menu item H (st_sys/bringup.cpp)
+            const v = +a[1] || 0;
+            if (![0, 10, 16].includes(v)) return { pass: false, lines: [`FAIL  rail hold: volts must be 0, 10 or 16 (got ${a[1]})`] };
+            this.vmot = v;
+            return { pass: true, lines: [v ? `PASS  motor rail held at ${v} V; off after 120 s or on 0` : 'PASS  motor rail off'] };
+          }
           if (k === 'v') {
             const ver = (img, v) => (img === 'release' ? v : img ? '0.0.0-bringup' : '');
             return { esp: ver(this.flashed.esp, this.release.esp), rp: this.faults.oldRp ? '0.1.9' : ver(this.flashed.rp, this.release.rp) };

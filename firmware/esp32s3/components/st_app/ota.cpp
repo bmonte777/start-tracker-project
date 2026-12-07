@@ -185,6 +185,12 @@ void ota_boot_check()
         }
         wait_hello(3000);
     }
+    // the one line the board-test station reads the RP2354A version from (jig_station.py RE_RP_VER)
+    char vl[96];
+    bool hello = link_stats().have_hello && link_stats().rp_alive;
+    st_link_version_line(hello ? &link_stats().hello : nullptr, vl, sizeof vl);
+    if (hello) ESP_LOGI(TAG, "%s", vl);
+    else ESP_LOGE(TAG, "%s", vl);
     if (pending) {
         if (link_stats().rp_alive) esp_ota_mark_app_valid_cancel_rollback();
         else esp_ota_mark_app_invalid_rollback_and_reboot();

@@ -13,7 +13,7 @@ pico_sdk_init()
 set(COMMON ${CMAKE_CURRENT_LIST_DIR}/../common)
 set(SRC
   src/main.c src/hw_stepgen.c src/hw_encoder.c src/hw_tmc2209.c src/hw_rail.c src/hw_time.c src/hw_link.c
-  motion/motion.c bringup/tests.c ${COMMON}/src/st_link.c)
+  motion/motion.c motion/rail_hold.c bringup/tests.c ${COMMON}/src/st_link.c)
 
 foreach(img motion bringup)
   set(t st_rp2354a_${img})

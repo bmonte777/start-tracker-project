@@ -8,6 +8,7 @@
 #include <cstring>
 #include <string>
 #include <vector>
+#include "driver/uart.h"
 #include "driver/usb_serial_jtag.h"
 #include "esp_app_desc.h"
 #include "esp_partition.h"
@@ -62,11 +63,16 @@ static bool verdict(size_t idx, bool pass, const char *why)
 }
 
 // ---------------------------------------------------------------- console input
+// Keys come from either console: UART0 on the J5 pads (board-test station, D113) or the USB-serial/JTAG of port A.
 static int read_key(uint32_t timeout_ms)
 {
-    uint8_t c;
-    int n = usb_serial_jtag_read_bytes(&c, 1, pdMS_TO_TICKS(timeout_ms));
-    return n == 1 ? c : -1;
+    int64_t end = esp_timer_get_time() + (int64_t)timeout_ms * 1000;
+    do {
+        uint8_t c;
+        if (uart_read_bytes(UART_NUM_0, &c, 1, 0) == 1) return c;
+        if (usb_serial_jtag_read_bytes(&c, 1, pdMS_TO_TICKS(timeout_ms ? 5 : 0)) == 1) return c;
+    } while (esp_timer_get_time() < end);
+    return -1;
 }
 
 static std::string read_line(uint32_t timeout_ms)
@@ -342,7 +348,9 @@ static bool t_link(size_t i)
     vTaskDelay(pdMS_TO_TICKS(300));
     const LinkStats &s = link_stats();
     out("link: %lu good frames, %lu CRC errors, RP2354A %s", (unsigned long)s.frames, (unsigned long)s.crc_errors, s.rp_alive ? "alive" : "silent");
-    if (s.have_hello) out("RP2354A firmware %d.%d.%d (%.4s), protocol %d", s.hello.fw_major, s.hello.fw_minor, s.hello.fw_patch, s.hello.role, s.hello.proto);
+    char vl[96];
+    st_link_version_line(s.have_hello ? &s.hello : nullptr, vl, sizeof vl);
+    out("%s", vl);
     return verdict(i, s.rp_alive && s.have_hello && s.hello.proto == ST_LINK_VERSION, "RP2354A answers HELLO with the same protocol version");
 }
 
@@ -379,6 +387,14 @@ static bool t_pd_eeprom(size_t i)
     return verdict(i, ok, "both configuration EEPROMs written and verified (D70)");
 }
 
+// Board-test station (ST-931 step 5): hold the motor rail at one level so ST-934 can read VMOT at TP30. The
+// RP2354A drops it by itself after 120 s, on 0, on x, or when any other RP2354A test starts.
+static bool t_rail_hold(size_t i)
+{
+    int v = ask_int("volts? 0 = off, 10 or 16 (held 120 s, or until 0)", 0, 0, 16);
+    return rp_test(i, 16 /* RT_RAIL_HOLD */, 0, 0, v, 10);
+}
+
 // ---------------------------------------------------------------- menu
 struct Item { char key; const char *name; std::function<bool(size_t)> fn; };
 
@@ -387,6 +403,7 @@ void bringup_run()
     rp_q = xQueueCreate(128, sizeof(RpLine));   // Phase 7: raw dumps for tools/measure
     usb_serial_jtag_driver_config_t uc = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
     usb_serial_jtag_driver_install(&uc);
+    uart_driver_install(UART_NUM_0, 256, 0, 0, nullptr, 0);   // console UART0 (J5): input for the station
     io_init();
     i2c_main.init(0, ESP_GPIO_I2C_SDA, ESP_GPIO_I2C_SCL, 400000);
     i2c_pack.init(1, ESP_GPIO_PACK_SDA, ESP_GPIO_PACK_SCL, 100000);
@@ -406,6 +423,7 @@ void bringup_run()
         {'7', "B6  link to the RP2354A", t_link},
         {'8', "B   RP2354A step generators", [](size_t i) { return rp_test(i, 13, 0); }},
         {'9', "C1  motor rail 10 V / 16 V", [](size_t i) { return rp_test(i, 4, 0); }},
+        {'H', "C1  hold motor rail 0/10/16 V (station)", t_rail_hold},
         {'a', "C2  motor rail under 10 ohm, 60 s", [](size_t i) { return rp_test(i, 5, 0, 0, 0, 90); }},
         {'b', "C3  port A PD + charger", t_pd_a},
         {'c', "C3  battery gauge", t_gauge},

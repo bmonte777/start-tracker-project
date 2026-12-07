@@ -13,6 +13,18 @@ astro_refraction
   PASS
 astro_horizon_round_trip
   PASS
+rail_hold_levels_and_time
+  PASS
+rail_hold_limits_follow_the_bringup_plan_c1
+  PASS
+rail_hold_runs_out_once
+  PASS
+rail_hold_menu_and_rp_agree
+  PASS
+version_line_format_and_station_regex
+  PASS
+console_on_uart0_and_usb
+  PASS
 factory_full_pass_new_head
     final state passed 
     results: 50 pass, 6 record
@@ -145,4 +157,4 @@ proto_websocket_api
     state event: 1120 bytes
   PASS
 
-37 passed, 0 failed
+43 passed, 0 failed

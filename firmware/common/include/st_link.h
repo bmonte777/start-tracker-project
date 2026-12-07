@@ -221,6 +221,12 @@ typedef struct {
 void st_link_rx_init(st_link_rx_t *rx, st_link_frame_cb cb, void *ctx);
 void st_link_rx_feed(st_link_rx_t *rx, const uint8_t *data, size_t n);
 
+/* The one console line that names the RP2354A image, printed by the release image at start-up (st_app/ota.cpp)
+ * and by bring-up menu item 7. The board-test station reads the version from it (jig_station.py RE_RP_VER):
+ *   "RP2354A firmware 0.1.0 (MOTR), link protocol 1"
+ * h == NULL gives "RP2354A firmware check failed: no answer on the link". Returns the length written. */
+int st_link_version_line(const st_hello_t *h, char *buf, size_t n);
+
 /* compile-time size checks: every payload fits one frame */
 #ifdef __cplusplus
 static_assert(sizeof(st_state_t) <= ST_LINK_MAX_PAYLOAD, "state too big");
