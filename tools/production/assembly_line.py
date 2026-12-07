@@ -210,32 +210,37 @@ def summary(rows):
 
 
 def figure(rows, s, fn):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    names = {k: f"{k} {n}" for k, n, _ in STATIONS}
-    who = {k: w for k, _, w in STATIONS}
+    """Line balance chart in the Canopus "Turned" style (D118): Bruno's stations dark, the helper's light, the test in violet."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "style"))
+    import turned as T
+    plt = T.mpl()
     per = s["per_station_min"]
-    fig, ax = plt.subplots(figsize=(9.0, 4.6))
+    fig, ax = plt.subplots(figsize=(9.0, 4.4))
     left = {"Bruno": 0.0, "helper": 0.0}
-    cols = {"S1": "#4e79a7", "S2": "#59a14f", "S3": "#e15759", "S4": "#f28e2b", "S5": "#b07aa1", "S6": "#76b7b2"}
+    g, m, v, ti, st = T.DAY["gunmetal"], T.DAY["muted"], T.DAY["accent"], T.DAY["titanium"], T.DAY["line"]
+    cols = {"S1": ti, "S2": g, "S3": st, "S4": m, "S5": v, "S6": ti}
+    txt = {"S1": T.DAY["ink"], "S2": "white", "S3": T.DAY["ink"], "S4": "white", "S5": "white", "S6": T.DAY["ink"]}
     for k, _, w in STATIONS:
-        v = per[k] * (1 + ALLOWANCE)
+        val = per[k] * (1 + ALLOWANCE)
         y = 1 if w == "Bruno" else 0
-        ax.barh(y, v, left=left[w], color=cols[k], edgecolor="white")
-        if v > 6:
-            ax.text(left[w] + v / 2, y, f"{k}\n{v:.0f}", ha="center", va="center", fontsize=8, color="white")
-        left[w] += v
-    ax.barh(1, s["eol_machine_min"], left=left["Bruno"] + 2, color="none", edgecolor="#b07aa1", hatch="///")
-    ax.text(left["Bruno"] + 2 + s["eol_machine_min"] / 2, 1.33, f"test runs alone {s['eol_machine_min']:.0f} min", ha="center", fontsize=7.5)
-    ax.set_yticks([0, 1], ["helper", "Bruno"])
-    ax.set_xlabel("minutes per head, with 15 % allowance (at the 500-head pace)")
-    ax.set_title(f"Canopus line balance: {s['with_allowance_min']:.0f} person-minutes per head; "
-                 f"{s['heads_per_day']['500']} heads a day at the 500 pace", fontsize=10)
+        ax.barh(y, val, left=left[w], height=0.62, color=cols[k], edgecolor="white", linewidth=1.5)
+        if val > 6:
+            ax.text(left[w] + val / 2, y, f"{k}\n{val:.0f}", ha="center", va="center", fontsize=8, color=txt[k], weight=600)
+        left[w] += val
+    ax.barh(1, s["eol_machine_min"], left=left["Bruno"] + 2, height=0.62, color="none", edgecolor=v, hatch="///", linewidth=1)
+    ax.text(left["Bruno"] + 2 + s["eol_machine_min"] / 2, 1.42, f"test runs alone, {s['eol_machine_min']:.0f} min", ha="center",
+            fontsize=8, color=v)
+    ax.set_yticks([0, 1], ["Helper", "Bruno"])
+    ax.tick_params(axis="y", length=0, labelsize=9, labelcolor=T.DAY["ink"])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Minutes per head, with 15 % allowance (at the 500-head pace)")
+    ax.set_title(f"Two people build a head in {s['with_allowance_min']:.0f} person-minutes: "
+                 f"{s['heads_per_day']['500']} heads a day at the 500 pace")
     handles = [plt.Rectangle((0, 0), 1, 1, color=cols[k]) for k, _, _ in STATIONS]
-    ax.legend(handles, [names[k] for k, _, _ in STATIONS], fontsize=7, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=False)
-    ax.set_ylim(-0.7, 1.7)
-    ax.grid(True, axis="x", lw=0.3)
+    ax.legend(handles, [f"{k} {n}" for k, n, _ in STATIONS], loc="upper left", bbox_to_anchor=(0.0, -0.2), ncol=3,
+              handlelength=1.2, columnspacing=1.6)
+    ax.set_ylim(-0.6, 1.7)
+    ax.grid(False, axis="y")
     fig.tight_layout()
     fig.savefig(fn, dpi=170)
 

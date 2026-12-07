@@ -63,24 +63,33 @@ def do_steps():
 
 
 def do_sheets():
-    """Picture sheets for the design doc: 3 x 2 renders and 2 x 5 assembly steps."""
-    from PIL import Image
+    """Picture sheets for the design doc: 2 x 3 renders and 2 x 5 assembly steps, framed in the Turned style (D118)."""
+    from PIL import Image, ImageDraw
+    from stcad import render as R
     img = os.path.join(ROOT, "docs", "img")
 
-    def grid(names, cols, w, h, out):
+    def grid(names, cols, w, h, out, title, sub):
         rows = (len(names) + cols - 1) // cols
-        sh = Image.new("RGB", (cols * w, rows * h), "white")
+        m, gap, head = 32, 16, 104
+        sh = Image.new("RGB", (2 * m + cols * w + (cols - 1) * gap, head + rows * h + (rows - 1) * gap + m), "white")
+        d = ImageDraw.Draw(sh)
+        d.text((m, 26), title, fill=R.INK, font=R.font(32, weight=600))
+        d.text((m, 68), sub, fill=R.MUTED, font=R.font(20))
         for k, n in enumerate(names):
+            x, y = m + (k % cols) * (w + gap), head + (k // cols) * (h + gap)
+            d.rounded_rectangle((x, y, x + w - 1, y + h - 1), radius=8, outline=(0xE3, 0xE4, 0xE2), width=2)
             f = os.path.join(img, n)
             if os.path.exists(f):
                 im = Image.open(f).convert("RGB")
-                im.thumbnail((w, h), Image.LANCZOS)
-                sh.paste(im, ((k % cols) * w + (w - im.width) // 2, (k // cols) * h + (h - im.height) // 2))
+                im.thumbnail((w - 8, h - 8), Image.LANCZOS)
+                sh.paste(im, (x + (w - im.width) // 2, y + (h - im.height) // 2))
         sh.save(os.path.join(img, out))
 
     grid(["03-three-quarter.png", "03-exploded.png", "03-no-wedge.png", "03-payload-p5.png",
-          "03-swing-85.png", "03-roll-limits.png"], 2, 778, 588, "03-renders-sheet.png")
-    grid([f"03-step-{k:02d}.png" for k in range(1, 11)], 2, 658, 494, "03-steps-sheet.png")
+          "03-swing-85.png", "03-roll-limits.png"], 2, 778, 588, "03-renders-sheet.png",
+         "Canopus P1 – renders", "CAD renders from hardware/cad; part colours are the real materials")
+    grid([f"03-step-{k:02d}.png" for k in range(1, 11)], 2, 658, 494, "03-steps-sheet.png",
+         "Canopus P1 – assembly steps", "New parts in each step are shown in violet")
 
 
 def do_drawings():

@@ -16,13 +16,11 @@ Run:  python3 tools/production/equipment_rfq.py      (needs openpyxl; Chrome or 
 import csv
 import html
 import os
-import shutil
-import subprocess
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
-from reducer_rfq import CSS, JS  # noqa: E402  (same supplier-facing look as CAN-RFQ-001)
+from reducer_rfq import CSS, JS, TD, rfq_top  # noqa: E402  (same supplier-facing look as CAN-RFQ-001)
 
 OUT = os.path.join(ROOT, "hardware", "production", "rfq", "equipment")
 RFQ_NO = "CAN-RFQ-002"
@@ -156,10 +154,9 @@ def build_html():
 <html lang="en" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canopus — Request for quotation {RFQ_NO}: assembly and test equipment</title><style>{CSS}@media print{{table.long{{break-inside:auto}}table.long tr{{break-inside:avoid}}}}</style></head>
 <body><div class="wrap">
-<div class="top"><div>
-<h1>Request for quotation — assembly and test equipment</h1>
-<p class="meta"><b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal</p>
-</div><button class="theme" id="theme" type="button" aria-label="Switch between day and night display">Night</button></div>
+{rfq_top("Request for quotation — assembly and test equipment",
+         f"<b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal",
+         f"Request for quotation {RFQ_NO}")}
 
 <div class="box"><b>In short.</b> We are setting up a small assembly line in Portugal (two people, six stations) for a battery-powered
 3-axis camera head and ask for a quote on the bench equipment below: one set, delivered to Lisbon, ordered in 2027 for the pilot batch.
@@ -269,10 +266,8 @@ def main():
     build_xlsx(os.path.join(OUT, "canopus-equipment-quote-form.xlsx"))
     with open(os.path.join(OUT, "message.txt"), "w", encoding="utf-8") as f:
         f.write(MESSAGE)
-    chrome = shutil.which("google-chrome") or "/opt/pw-browsers/chromium"
     pdf = os.path.join(OUT, "canopus-equipment-rfq.pdf")
-    subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf}", "file://" + hp], check=True, capture_output=True)
+    TD.print_pdf(hp, pdf)
     t1, t2 = total(LINES), total(LATER)
     print(f"P2 set EUR {t1:,.2f} excl. VAT ({t1 * 1.23:,.2f} incl. 23 %); +{t2:,.2f} at 1,000 heads; "
           f"(a tooling line of its own in cost_model.py)")

@@ -19,7 +19,7 @@ import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
-from reducer_rfq import CSS, JS  # noqa: E402
+from reducer_rfq import CSS, JS, TD, rfq_top  # noqa: E402
 from pack_plan import print_pdf  # noqa: E402
 
 PK = os.path.join(ROOT, "hardware", "production", "packaging")
@@ -71,10 +71,9 @@ def build_rfq_html(pk, rows):
 <title>Canopus — Request for quotation {RFQ_NO}: PE foam packaging insert</title><style>{CSS}
 @media print{{table{{break-inside:auto}}tr{{break-inside:avoid}}}} img.fig{{display:block;max-width:60%;max-height:85mm;margin:8px auto;border-radius:8px}}</style></head>
 <body><div class="wrap">
-<div class="top"><div>
-<h1>Request for quotation — PE foam packaging insert</h1>
-<p class="meta"><b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal</p>
-</div><button class="theme" id="theme" type="button" aria-label="Switch between day and night display">Night</button></div>
+{rfq_top("Request for quotation — PE foam packaging insert",
+         f"<b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal",
+         f"Request for quotation {RFQ_NO}")}
 
 <div class="box"><b>In short.</b> Canopus is a 6 kg camera head made in Portugal. It ships in a double-wall carton
 {inner[0]:.0f} × {inner[1]:.0f} × {inner[2]:.0f} mm (inside) with an insert of eight flat polyethylene foam layers, through-cuts

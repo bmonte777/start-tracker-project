@@ -22,14 +22,12 @@ import html
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
 import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
-from reducer_rfq import CSS, JS  # noqa: E402
+from reducer_rfq import CSS, JS, TD, rfq_top  # noqa: E402
 import equipment_rfq  # noqa: E402
 
 OUT = os.path.join(ROOT, "hardware", "production", "packs")
@@ -269,8 +267,8 @@ def md_to_html(md, title):
             out.append("</ul>")
             ul = False
         if line.startswith("# "):
-            out.append(f'<div class="top"><h1>{inline(line[2:])}</h1><button class="theme" id="theme" type="button" '
-                       'aria-label="Switch between day and night display">Night</button></div>')
+            out.append(f'<div class="tn-top">{TD.theme_button()}</div>{TD.NIGHT_DEFS}'
+                       + TD.plate(inline(line[2:]), "Production plan"))
         elif line.startswith("## "):
             out.append(f"<h2>{inline(line[3:])}</h2>")
         elif line.strip():
@@ -303,10 +301,9 @@ def build_rfq_html(c):
 <html lang="en" data-theme="day"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canopus — Request for quotation {RFQ_NO}: 2S2P 21700 battery pack</title><style>{CSS}@media print{{table{{break-inside:auto}}tr{{break-inside:avoid}}}}</style></head>
 <body><div class="wrap">
-<div class="top"><div>
-<h1>Request for quotation — 2S2P 21700 battery pack</h1>
-<p class="meta"><b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal</p>
-</div><button class="theme" id="theme" type="button" aria-label="Switch between day and night display">Night</button></div>
+{rfq_top("Request for quotation — 2S2P 21700 battery pack",
+         f"<b>Canopus</b> motorised astro head · RFQ <b>{RFQ_NO}</b> · issued <b>{DATE}</b> · please reply by <b>{REPLY_BY}</b> · Lisbon, Portugal",
+         f"Request for quotation {RFQ_NO}")}
 
 <div class="box"><b>In short.</b> Canopus is a battery-powered 3-axis camera head made in Portugal. Its swappable pack is a
 2S2P of Molicel P50B cells with our own gauge board (TI BQ40Z50-R2) in our own sealed shell. We build the first packs
@@ -451,9 +448,7 @@ def write_zip(path):
 
 
 def print_pdf(html_path, pdf_path):
-    chrome = shutil.which("google-chrome") or "/opt/pw-browsers/chromium"
-    subprocess.run([chrome, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
-                    f"--print-to-pdf={pdf_path}", "file://" + html_path], check=True, capture_output=True)
+    TD.print_pdf(html_path, pdf_path)
 
 
 def selftest(c):
