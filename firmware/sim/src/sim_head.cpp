@@ -94,7 +94,12 @@ void SimHead::tick_1ms()
     while ((n = to_mot_.take(buf, sizeof buf)) > 0) st_link_rx_feed(&rx_mot_, buf, n);
     encoder_feed();
     if (ms_ % 200 == 0) {                                  // 5 Hz: temperatures, drivers, rail, slow loop
-        for (int i = 0; i < ST_AXES; i++) { motion_feed_temp(&m_, i, 25.0f); motion_feed_driver(&m_, i, 300, false, 0); }
+        for (int i = 0; i < ST_AXES; i++) {
+            double rate = (axis[i].out_deg - prev_out_[i]) / 0.2;
+            prev_out_[i] = axis[i].out_deg;
+            motion_feed_temp(&m_, i, 25.0f);
+            motion_feed_driver(&m_, i, stallguard(i, rate), false, 0);
+        }
         uint8_t rail = motion_rail_wanted(&m_);
         motion_feed_rail(&m_, rail, rail == 2 ? 16040 : rail == 1 ? 10040 : 0);
         motion_slow_loop(&m_);
@@ -127,6 +132,19 @@ void SimHead::tick_1ms()
         head_.on_power(pin);
     }
     link_errors = rx_app_.crc_errors + rx_mot_.crc_errors;
+}
+
+uint16_t SimHead::stallguard(int i, double rate_dps) const
+{
+    // TMC2209 SG_RESULT taken as linear in motor load: 300 at no load, 0 at the torque available at the run current.
+    // Motor load = drag (0.06 N.m at the size-17 wave generator / 3 / 0.95 = 21 mN.m, spec 3.6) plus, on altitude, the
+    // gravity torque / (300 x 0.70 x 0.95) against the motion (+ when lifting a front-heavy load, - when lowering it).
+    const double sg0 = 300.0, t_avail = 0.20, drag = 0.021;
+    if (std::fabs(rate_dps) < 0.05) return (uint16_t)sg0;
+    double t = drag;
+    if (i == ST_ALT) t += (rate_dps > 0 ? 1.0 : -1.0) * alt_unbalance_nm * std::cos(axis[i].out_deg * M_PI / 180.0) / (300.0 * 0.70 * 0.95);
+    double sg = sg0 * (1.0 - t / t_avail);
+    return (uint16_t)std::lround(std::fmin(510.0, std::fmax(0.0, sg)));
 }
 
 void SimHead::raw_encoders()

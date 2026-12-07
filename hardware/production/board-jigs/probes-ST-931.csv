@@ -1,0 +1,34 @@
+no,ref,pad,net,role,side,x_mm,y_mm,class,probe,receptacle,wire,channel
+1,TP3,1,VSYS,VSYS rail (charger output),bottom,-21.350,-14.450,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 0
+2,TP2,1,VBAT,VBAT after the input switch,bottom,-33.200,-10.600,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 1
+3,TP33,1,+1V1,+1V1 RP2354A core,bottom,27.800,9.550,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 2
+4,TP34,1,+3V3A,+3V3A analogue rail,bottom,22.950,-2.000,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 3
+5,TP30,1,VMOT,VMOT motor rail (boost output),bottom,45.000,3.800,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 4
+6,TP29,1,VM_IN,VM_IN boost input,bottom,32.450,8.700,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 5
+7,TP4,1,VBUS_CHG,VBUS_CHG charger input (0 V with no USB),bottom,-16.150,-8.500,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 6
+8,TP19,1,VPB,VPB port B output (off),bottom,-48.350,5.300,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 7
+9,TP15,1,PDA_LDO3V3,PDA_LDO3V3 port A PD controller LDO,bottom,-29.050,6.250,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 8
+10,TP5,1,CHG_REGN,CHG_REGN charger regulator,bottom,-15.400,-5.300,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 9
+11,TP6,1,CHG_STAT,CHG_STAT charger status,bottom,-16.050,-11.200,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 10
+12,TP47,1,BOOTSEL_PAD,BOOTSEL_PAD: held low to start the RP2354A USB loader if SWD fails,bottom,25.500,-1.350,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,grey,relay K1 (to GND)
+13,TP10,1,GND,GND,bottom,-13.650,-9.950,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,black,ground
+14,TP11,1,GND,GND,bottom,-18.100,-14.450,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,black,ground
+15,TP31,1,GND,GND,bottom,25.450,4.150,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,black,ground
+16,TP32,1,GND,GND,bottom,19.900,-4.500,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,black,ground
+17,J1,1,VBAT_IN,"VBAT_IN: the bench supply (the pack's place), 7.4 V, current limited",top,40.800,25.500,power,INGUN GKS-100 306 300 A 3000,INGUN KS-100 30 G,red,supply
+18,J1,2,GND,GND return,top,35.800,25.500,power,INGUN GKS-100 306 300 A 3000,INGUN KS-100 30 G,black,supply
+19,J5,1,+3V3,+3V3 sense (the adapter does not power the board),top,23.270,22.135,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,orange,mux 11
+20,J5,2,ESP_EN,ESP_EN (reset) from the USB-UART RTS,top,23.270,20.865,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,blue,USB-UART
+21,J5,3,ESP_TXD0,ESP_TXD0 to the USB-UART RX,top,22.000,22.135,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,blue,USB-UART
+22,J5,4,ESP_RXD0,ESP_RXD0 from the USB-UART TX,top,22.000,20.865,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,blue,USB-UART
+23,J5,5,GND,GND,top,20.730,22.135,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,black,ground
+24,J5,6,ESP_IO0,ESP_IO0 (boot mode) from the USB-UART DTR,top,20.730,20.865,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,blue,USB-UART
+25,J6,1,+3V3,+3V3 reference for the Debug Probe,top,23.270,27.635,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,orange,mux 12
+26,J6,2,RP_SWDIO,RP_SWDIO,top,23.270,26.365,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,green,Debug Probe
+27,J6,3,RP_RUN,RP_RUN (reset),top,22.000,27.635,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,green,Debug Probe
+28,J6,4,RP_SWCLK,RP_SWCLK,top,22.000,26.365,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,yellow,Debug Probe
+29,J6,5,GND,GND,top,20.730,27.635,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,black,ground
+30,J6,6,LINK_RX,LINK_RX (UART from the ESP32: watched during the self-test),top,20.730,26.365,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,blue,Debug Probe UART
+31,TP27,1,+3V3,+3V3 system rail,top,26.850,6.800,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 13
+32,TP28,1,+5V,+5V rail,top,-47.550,-6.700,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 14
+33,TP12,1,VBUS_A,VBUS_A (0 V with no USB: checks the port A switch is off),top,-30.000,11.350,std,INGUN GKS-100 214 130 A 2000,INGUN KS-100 30 G,orange,mux 15

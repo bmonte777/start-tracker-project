@@ -2,6 +2,21 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `claude/phase-8-prompt.md`). Document: `docs/08-production.md` (Project copy `claude/09-production.md`; Docs version "Phase 8 — Design for mass production", https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M).
 
+## State (7 Dec 2026 — fifth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 7 Dec: Q88 and Q89 approved ("Approve both") → D111, D112; nothing new ordered, arrived or measured; no quote. The "nothing arrived" path of `docs/prompts/phase-8-continue-6-prompt.md` ran in full.
+- **Repo:** branch `claude/zen-cerf-7k1n1f` from `main`.
+- **D111 loaded sample check:** `factory.start {"loaded":true}` (six steps), station-app preset; firmware unit 37/37, node 49/49. Limits `balance.shift` ≥ 0.030 and loaded tracking pending P1 (row 20). **D112** serials `CAN-<batch>-<nnnn>`, `CANPK-…` in the station app and box label.
+- **Deliverable 4, rest — board jigs:** `tools/production/board_jigs.py` (+ `board_jigs_data.py` sourced prices, `board_jigs_pads.py` KiCad reader) → `hardware/production/board-jigs/` (README with station-script spec and limits, probe maps, A4 drawings, STEP, iso, cost CSV/JSON). ST-930 frame, ST-931 mainboard (33 probes, 17 from above), ST-932 encoder board (9 + magnet spindle), ST-933 battery board (11), ST-934 interface board (Pico 2). All checks pass (`--check`). EUR 1,168.91 (replaces USD 3,000). Line: +130 s at S1 (Q90). `params.py` gained material POM-C.
+- **Deliverable 10 — packaging:** `tools/production/box_and_foam.py` (renamed from packaging.py: name clash with the Python `packaging` module) and `box_print.py` → `hardware/production/packaging/` (README, foam DXF L0–L7, `foam-insert.step`, `foam-layers.pdf`, artwork, `quick-start-card.pdf`, `label/box-label-template.pdf`, images). RAJA CAD4535AES, PE foam 39.9 L, cushion 38–50 g at 1 m (energy method, 50 g fragility assumed), gross 9.2 kg. Box + foam + labels EUR 58.53 / 36.30 / 35.32 (foam: Scatole upper estimate). Pack inside the head (Q91).
+- **Deliverable 12, draft — P2 pilot plan:** `hardware/production/pilot/README.md`; `tools/production/p2_pilot.py` (self-test) → `p2-order-quantities.csv`, `p2-tests.csv`, `p2-pilot.json`. Six heads (Q92), gates G0 (P1 report) / G1 first article / G2 sign-off, test allocation, the 20 pending rows mapped, budget parts EUR 7,875 floor / 10,701 est + EUR 5,873 one-off ≈ EUR 16,600. Loaded check on all P2 heads (Q93), field use (Q94). IPX4 nozzle parameters from vendor summaries (no standard text read).
+- **Cost model:** tooling EUR 5,873 at every volume (equipment, fixtures, board jigs, label printer); dies USD 1,800 and flexo plate EUR 300 from 500. Labour 3.27 / 2.52 / 2.27 h. Landed case 1: **EUR 1,471 / 1,229 / 1,105**; case 2: 1,764 / 1,480 / 1,314. Reducer target at 1,000 now ≤ EUR 136–186 per head.
+- **Docs updated:** `docs/08-production.md` (seventh instalment, new section, cost table, deliverables table), line plan, fixtures README, user guide "What is in the box" (21 pending-P1 items left).
+- **App test fix:** the EQ end-to-end test failed by the clock (Capella at 0.3°, refraction rate 0.67″/s); the rate tolerance within 5° of the horizon is now 2″/s.
+- **Open questions (pending approval, carried on as recommended):** Q90 board tests at S1; Q91 pack inside the head; Q92 P2 batch of six; Q93 loaded check on every P2 head; Q94 field use. Next question **Q95**, next decision **D113**.
+- **Checks:** firmware unit 37/37, protocol 18/18, check_all 40/40, node 49/49, check-api 47/47, measure tests pass, stack-ups self-test, line model self-test, board jigs checks, P2 self-test. Windows backend not rerun (no change; 39 + 3 skipped last run).
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-7-prompt.md`.
+
 ## State (7 Dec 2026 — fourth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7 Dec: nothing new ordered, arrived or measured; no supplier reply; no quote. So the "nothing arrived" path of `docs/prompts/phase-8-continue-5-prompt.md` ran in full.

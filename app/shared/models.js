@@ -89,7 +89,7 @@ export const OPS = Object.freeze({
   'cal.balance': { since: '1.1', args: ['swing_d'] },
   'update.status': { since: '1.1', args: [] },
   // --- 1.2 (Phase 8, deliverable 8): factory-test mode, used by the station app only (docs/08-production.md)
-  'factory.start': { since: '1.2', args: ['serial', 'skip'] },
+  'factory.start': { since: '1.2', args: ['serial', 'skip', 'loaded'] },
   'factory.status': { since: '1.2', args: [] },
   'factory.confirm': { since: '1.2', args: ['step', 'ok', 'note'] },
   'factory.abort': { since: '1.2', args: [] },

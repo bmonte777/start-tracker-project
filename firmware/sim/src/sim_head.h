@@ -43,6 +43,10 @@ public:
     // battery model
     double soc = 85, pack_v = 7.7, portb_w = 0;
     bool charger = false;
+    // load model (Phase 8, D111): gravity unbalance on the altitude axis in N.m at altitude 0 (front-heavy > 0), seen by
+    // the motor through 300:1 at 70 % x 95 % on top of the wave-generator drag; it moves the StallGuard reading the way
+    // cal.balance expects (lower = more load). Estimate until P1 measures it ("Numbers pending P1" row 20).
+    double alt_unbalance_nm = 0;
     std::mutex sim_mu;                  // held while advancing; protocol threads take the Head's own lock
     uint32_t link_frames_app = 0, link_frames_mot = 0, link_errors = 0;
     void seed(uint32_t s) { rng_.seed(s); }
@@ -58,6 +62,8 @@ private:
     st_link_rx_t rx_mot_, rx_app_;
     uint8_t seq_app_ = 0, seq_mot_ = 0;
     uint32_t ms_ = 0;
+    double prev_out_[ST_AXES] = {0, 0, 0};
+    uint16_t stallguard(int axis, double rate_dps) const;
     std::mt19937 rng_{12345};
 };
 

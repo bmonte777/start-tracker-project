@@ -31,7 +31,8 @@ class Factory {
 public:
     Factory(Head &h, Services &s);
     void tick();                                  // 10 Hz
-    std::string start(cJSON *args);               // {"serial":"CAN-...", "skip":["tracking",...]} (skip: for repairs/re-tests, "pec" to leave the run-in out)
+    std::string start(cJSON *args);               // {"serial":"CAN-...", "skip":["tracking",...], "loaded":false} (skip: for repairs/re-tests,
+                                                  // "pec" to leave the run-in out; loaded: add the loaded sample check, D111)
     std::string confirm(const std::string &step, bool ok, const std::string &note);
     std::string abort();
     void status_json(cJSON *o);                   // state, current step, prompt, progress and the report so far
@@ -39,12 +40,18 @@ public:
     bool active();
 
     enum class Step { Power, Charge, Buttons, Display, Led, PortB, Shutter, Radio, Encoders, Calibration, Range, LostMotion,
-                      Tracking, Park, Pec, Count };   // Pec: the 29 min PEC run-in on all three axes (D110)
+                      Tracking, Park, Pec,            // Pec: the 29 min PEC run-in on all three axes (D110)
+                      // loaded sample check (D111), only with "loaded":true; runs after Tracking, before Park:
+                      Load, BalanceCentre, Shift, Balance, LoadedTracking, Unload, Count };
     static constexpr double PEC_RATE_ASPS = 15.0410671;   // run-in rate on every axis, arcsec/s (sidereal, as in tracking)
     static constexpr int PEC_PERIODS = 2;                 // wave-generator turns recorded (3.6 deg each: 2 x 862 s)
     static constexpr double PEC_LEAD_S = 20.0;            // run at the rate this long before recording (loop settles)
+    static constexpr double BAL_ALT_DEG = 15.0;          // balance pose: altitude 15 deg, roll 0 (gravity arm cos 15 = 0.97)
+    static constexpr double BAL_SWING_DEG = 5.0;         // cal.balance swing, as the customer's check (spec 2.5)
+    static constexpr double LOADED_TRACK_S = 600.0;      // 10 min of sidereal tracking with the dummy at +30 mm (D111)
     static double step_nominal_s(Step s);                 // head time of each step in the simulator, for progress bars
     static const char *step_name(Step s);
+    static bool is_prompt(Step s);                        // the step waits for the operator's Pass/Fail (factory.confirm)
 
 private:
     struct Result {
@@ -69,6 +76,8 @@ private:
     State st_ = State::Idle;
     std::string serial_, reason_;
     std::vector<Step> plan_;
+    bool loaded_ = false;                        // this run includes the loaded sample check (D111)
+    double bal_centre_ = 0;                      // cal.balance imbalance with the dummy's mass centred (D111)
     size_t idx_ = 0;
     int phase_ = 0, axis_ = 0;
     double t_start_ = 0, t_step_ = 0, t_phase_ = 0;

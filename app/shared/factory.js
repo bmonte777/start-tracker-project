@@ -1,13 +1,20 @@
 // Canopus — the test-station logic (Phase 8, deliverable 8 part 2): drives the head's factory-test mode
 // (API 1.2 factory.*, firmware/esp32s3/components/st_proto/factory.cpp), builds the report kept per serial (JSON and
-// PDF) and the serial label (62 × 29 mm, QR code). Used by the "Factory test" page (app/ui/screens/factory.js) and by
+// PDF) and the serial label (62 × 36 mm, QR code). Used by the "Factory test" page (app/ui/screens/factory.js) and by
 // the node tests against the simulator (app/tests/factory.test.mjs). Plan: hardware/production/assembly/assembly-line-plan.md.
 import { Pdf, textWidth } from './pdfmini.js';
 import { qrEncode } from './qr.js';
 
-/** Serial numbers: CAN-<batch>-<4 digits>, e.g. CAN-P2-0001 (P2 pilot), CAN-2701-0042 (production batch 27/01). */
+/** Serial numbers (D112): CAN-<batch>-<4 digits>, e.g. CAN-P2-0001 (P2 pilot), CAN-2701-0042 (production batch 2027-01).
+ *  The pack in the same box carries CANPK-<batch>-<4 digits> with the same batch and number. */
 export const SERIAL_RE = /^CAN-[A-Z0-9]{2,6}-\d{4}$/;
 export function validSerial(s) { return SERIAL_RE.test(String(s || '').trim().toUpperCase()); }
+export const PACK_SERIAL_RE = /^CANPK-[A-Z0-9]{2,6}-\d{4}$/;
+/** The pack serial that goes with a head serial (D112): CAN-P2-0007 -> CANPK-P2-0007. */
+export function packSerial(headSerial) {
+  const s = String(headSerial || '').trim().toUpperCase();
+  return validSerial(s) ? s.replace(/^CAN-/, 'CANPK-') : '';
+}
 /** The serial after the last one used at this station (same batch, number + 1). */
 export function nextSerial(last, batch = 'P2') {
   const m = /^CAN-([A-Z0-9]{2,6})-(\d{4})$/.exec(String(last || '').toUpperCase());
@@ -21,23 +28,49 @@ export const STEP_LABEL = {
   power: 'Power and rails', charge: 'USB-C charger', buttons: 'Buttons', display: 'Display', led: 'Status LED', port_b: 'Port B load',
   shutter: 'Shutter port', radio: 'Wi-Fi and BLE', encoders: 'Encoder noise', calibration: 'Encoder map', range: 'Full travel',
   lost_motion: 'Lost motion', tracking: 'Tracking', park: 'Park', pec: 'PEC run-in',
+  load: 'Fit payload dummy', balance_centre: 'Balance, mass centred', shift: 'Mass to +30 mm', balance: 'Balance, +30 mm',
+  loaded_tracking: 'Loaded tracking', unload: 'Remove dummy',
 };
-export const OPERATOR_STEPS = ['buttons', 'display', 'led', 'port_b', 'shutter', 'radio'];
+/** The loaded sample check (D111): payload dummy ST-904/905, run after tracking and before park with factory.start {loaded:true}. */
+export const LOADED_STEPS = ['load', 'balance_centre', 'shift', 'balance', 'loaded_tracking', 'unload'];
+export const OPERATOR_STEPS = ['buttons', 'display', 'led', 'port_b', 'shutter', 'radio', 'load', 'shift', 'unload'];
 /** Re-test presets (assembly line plan, "When a head fails"). */
 export const RETEST = {
   full: [],
   after_mechanical_fix: ['charge', 'buttons', 'display', 'led', 'port_b', 'shutter', 'radio'],
   without_pec: ['pec'],
+  // D111: on a head that has just passed the full test: power, the six loaded steps, park (about 12 min on the stand)
+  loaded_sample: STEPS.filter((k) => k !== 'power' && k !== 'park'),
 };
+/** Presets that add the loaded steps. */
+export const LOADED_PRESETS = new Set(['loaded_sample']);
+/** The steps a run will make, in the head's order (power .. tracking, [loaded check], park, pec). */
+export function planSteps(skip = [], loaded = false) {
+  const order = [...STEPS.slice(0, STEPS.indexOf('park')), ...(loaded ? LOADED_STEPS : []), 'park', 'pec'];
+  return order.filter((k) => !skip.includes(k));
+}
+/**
+ * Is this head due for the loaded sample check (D111)? 1 in 25 during P2 and the first 100 heads of production
+ * (numbers 0001, 0026, 0051, 0076 of each batch), then 1 in 50 (0001, 0051, ...) once those all passed (allPassed).
+ */
+export function loadedCheckDue(serial, { produced = 0, allPassed = true } = {}) {
+  const m = /^CAN-([A-Z0-9]{2,6})-(\d{4})$/.exec(String(serial || '').trim().toUpperCase());
+  if (!m) return false;
+  const n = parseInt(m[2], 10);
+  const every = m[1] === 'P2' || produced < 100 || !allPassed ? 25 : 50;
+  return (n - 1) % every === 0;
+}
 
 /** Thin wrapper over a connected StClient. */
 export class Station {
   constructor(client) { this.client = client; }
   limits() { return this.client.request('factory.limits'); }
   /** Start the test; a head still parked from an earlier test (or from the box) is unparked first. */
-  async start(serial, skip = []) {
+  async start(serial, skip = [], { loaded = false } = {}) {
     await this.client.request('unpark');                // harmless when not parked; the head refuses to test a parked head
-    return this.client.request('factory.start', { serial: String(serial).trim().toUpperCase(), skip });
+    const args = { serial: String(serial).trim().toUpperCase(), skip };
+    if (loaded) args.loaded = true;                     // D111 loaded sample check (API 1.2, firmware with D111)
+    return this.client.request('factory.start', args);
   }
   status() { return this.client.request('factory.status'); }
   confirm(step, ok, note = '') { return this.client.request('factory.confirm', { step, ok: !!ok, note: String(note || '') }); }
@@ -103,6 +136,8 @@ export function buildReport(st, meta = {}) {
     app: meta.app || 'Canopus station app',
     head: { name: meta.info?.name || '', fw: meta.info?.fw || '', api: meta.info?.api || '', platform: meta.info?.platform || '' },
     skipped: meta.skip || [],
+    loaded: !!meta.loaded,
+    pack_serial: packSerial(st.serial),
     step_s: st.step_s || {},
     counts: {
       pass: results.filter((r) => r.verdict === 'pass').length,
@@ -151,7 +186,7 @@ export function reportPdf(rep) {
   const head = () => {
     pg = pdf.page(210, 297);
     pageNo++;
-    pg.text(L, 18, 9, 'CANOPUS · END-OF-LINE TEST REPORT', { bold: true, color: '#555555' });
+    pg.text(L, 18, 9, rep.loaded ? 'CANOPUS · LOADED SAMPLE CHECK REPORT' : 'CANOPUS · END-OF-LINE TEST REPORT', { bold: true, color: '#555555' });
     pg.text(R, 18, 9, `${rep.serial} · page ${pageNo}`, { align: 'right', color: '#555555' });
     pg.line(L, 20.5, R, 20.5, { color: '#999999', lw: 0.3 });
     y = 28;
@@ -167,7 +202,9 @@ export function reportPdf(rep) {
     ['Firmware / API', `${rep.head.fw || '—'} / ${rep.head.api || '—'}${rep.head.platform === 'simulator' ? ' (simulator)' : ''}`],
     ['Items', `${rep.counts.pass} pass, ${rep.counts.fail} fail, ${rep.counts.record} recorded; ${rep.counts.pending_p1} on limits pending P1 (*)`],
   ];
-  if (rep.skipped.length) kv.push(['Steps skipped', rep.skipped.join(', ')]);
+  if (rep.loaded) kv.push(['Run', 'Loaded sample check with the payload dummy ST-904/905 (D111)']);
+  else if (rep.skipped.length) kv.push(['Steps skipped', rep.skipped.join(', ')]);
+  if (rep.pack_serial) kv.push(['Pack in the box', rep.pack_serial]);
   if (rep.reason) kv.push(['First failure', rep.reason]);
   for (const [k, v] of kv) {
     pg.text(L, y, 9.5, k, { color: '#555555' });
@@ -237,7 +274,7 @@ export function labelPdf(rep) {
   const x = 29;
   pg.text(x, top + 6, 8, 'CANOPUS', { bold: true });
   pg.text(x, top + 13.5, 11, rep.serial, { bold: true, maxW: 31 });
-  pg.text(x, top + 19.5, 6.5, `End-of-line ${rep.verdict} ${String(rep.finished).slice(0, 10)}`, { maxW: 31 });
+  pg.text(x, top + 19.5, 6.5, `${rep.loaded ? 'Loaded check' : 'End-of-line'} ${rep.verdict} ${String(rep.finished).slice(0, 10)}`, { maxW: 31 });
   pg.text(x, top + 24.5, 6.5, `fw ${rep.head?.fw || '—'} · ${rep.operator || ''}`.trim(), { maxW: 31, color: '#333333' });
   return pdf.bytes();
 }

@@ -1,0 +1,20 @@
+Test,Heads,What,Method,Pass mark,Depends on the P1 report
+FAI,parts,First-article inspection of every made part,"First piece of each made part from each supplier measured against its drawing: the critical sizes of the stack-ups (S1 encoder gap, S2 offset, S4-S6 pulleys, S7 set concentricity, S9 clamp seat, S10/S11 bezel windows, cord grooves)",Inside drawing tolerance; stack-ups re-run with the measured values still pass,partly: drawings rev from deliverable 2
+BRD,boards,Board test on the pogo-pin jigs (Q90),"ST-931/932/933 on every ST-501, ST-520 and ST-602",All board-test limits; first-pass yield recorded,"partly: 2 limits pending P1 (idle current, gauge accuracy)"
+PACK,packs,Pack build and rack test (D109),"Cell match, weld, gauge programmed, 90 min on the rack","Cells within 30 mV, gauge answers, SoH 100 %",yes: 30 mV limit (row 9)
+EOL,every,End-of-line test with the PEC run-in (D110),"factory.start on the test stand, 42.5 min",All end-of-line limits; P2 logs every value,yes: 18 of 34 limits pending P1
+LOAD,every,Loaded sample check (D111; every P2 head: Q93),"Payload dummy ST-904/905 centred, then +30 mm; 10 min tracking",balance.shift >= 0.030; tracking under the limit,yes: row 20
+TIME,every,Stopwatch on every operation,Operator times per operation into operations.csv format,None: replaces TIMES in assembly_line.py,no
+MASS,every,"Weigh head, wedge and pack",0.01 kg scale,Head <= 5.1 kg production target (D91); record,no
+SEAL,0001-0006,USB-C seal-land squeeze (D105),Feeler and gasket imprint on 8 bezels (6 + 2 extra),Squeeze >= 0.45 mm on every bezel; sets the seal-land height,no
+T1-T5,0001,"Backlash, periodic error, PEC, tracking, go-to (spec T1-T5)","Spec section 11 methods, on production parts",Spec limits; compare with P1,yes: P1 values are the baseline
+T7-T8,0001,"Stiffness and power-off holding (spec T7, T8)",Spec methods,Spec limits; MJF body against P1,yes
+T11,0001,Wind (spec T11),Fan at 3 and 5 m/s,"<= 1"" RMS added at 3 m/s",yes
+T12,0002,"Sealing IPX4 (spec T12, D89)","Hand-held spray nozzle, 10 L/min, from every direction, 10 min; open and look; then again after the transit test",No water inside,no
+DROP,0002,Boxed drop test,"Head boxed as shipped; 10 drops from 1.0 m (bottom, top, 4 sides, 3 edges, 1 corner); full EOL after",No damage; EOL passes; foam not bottomed,no
+SHIP,0002,Transit test,"Boxed, Eurosender Portugal-Germany-Portugal; EOL after; T12 again",EOL passes; no water inside,no
+T6,0003,Speed and torque at 20 and -20 C (spec T6),Spec method in the freezer,Spec limits,yes
+T9-T10,0003,"Power, runtime, 40 C box (spec T9, T10)",Spec methods,>= 12 h tracking; inside <= 55 C,yes
+LIFE,0003,"Endurance, 500 h",Slew cycles and sidereal tracking around the clock; T1 and T2 again after,Backlash and periodic error within 20 % of the start,no
+CYCLE,pack 7,Pack cycle test,100 charge-discharge cycles on the rack,Capacity >= 90 % of new,no
+FIELD,0004-0006,"Field use, 6 weeks (Q94)","Lent to three outside users with different payloads (P1/P2, P3, P4/P5); issue form; EOL on return",No hardware fault; every issue logged,no

@@ -14,9 +14,9 @@
    22.0
   ],
   "labour_hours": [
-   3.22,
-   2.48,
-   2.23
+   3.27,
+   2.52,
+   2.27
   ],
   "markups": [
    2.0,
@@ -28,69 +28,69 @@
   "sets": {
    "by_volume": {
     "100": {
-     "materials": 1144.0,
-     "scrap": 57.2,
-     "freight": 45.76,
-     "duty": 22.88,
-     "labour": 80.5,
-     "cogs": 1350.34,
-     "tooling_total": 7411.2,
-     "tooling_per_head": 74.11,
-     "landed": 1424.45,
+     "materials": 1198.97,
+     "scrap": 59.95,
+     "freight": 47.96,
+     "duty": 23.98,
+     "labour": 81.75,
+     "cogs": 1412.61,
+     "tooling_total": 5872.67,
+     "tooling_per_head": 58.73,
+     "landed": 1471.33,
      "reducers": 486.04,
      "retail": {
-      "2.0x": 2849.0,
-      "2.5x": 3561.0,
-      "3.5x": 4986.0
+      "2.0x": 2943.0,
+      "2.5x": 3678.0,
+      "3.5x": 5150.0
      },
      "retail_vat": {
-      "2.0x": 3504.0,
-      "2.5x": 4380.0,
-      "3.5x": 6132.0
+      "2.0x": 3619.0,
+      "2.5x": 4524.0,
+      "3.5x": 6334.0
      }
     },
     "500": {
-     "materials": 964.9,
-     "scrap": 48.24,
-     "freight": 38.6,
-     "duty": 19.3,
-     "labour": 59.52,
-     "cogs": 1130.56,
-     "tooling_total": 30430.4,
-     "tooling_per_head": 60.86,
-     "landed": 1191.42,
+     "materials": 998.12,
+     "scrap": 49.91,
+     "freight": 39.92,
+     "duty": 19.96,
+     "labour": 60.48,
+     "cogs": 1168.4,
+     "tooling_total": 30058.31,
+     "tooling_per_head": 60.12,
+     "landed": 1228.51,
      "reducers": 448.55,
      "retail": {
-      "2.0x": 2383.0,
-      "2.5x": 2979.0,
-      "3.5x": 4170.0
+      "2.0x": 2457.0,
+      "2.5x": 3071.0,
+      "3.5x": 4300.0
      },
      "retail_vat": {
-      "2.0x": 2931.0,
-      "2.5x": 3664.0,
-      "3.5x": 5129.0
+      "2.0x": 3022.0,
+      "2.5x": 3778.0,
+      "3.5x": 5289.0
      }
     },
     "1000": {
-     "materials": 890.2,
-     "scrap": 44.51,
-     "freight": 35.61,
-     "duty": 17.8,
-     "labour": 49.06,
-     "cogs": 1037.18,
-     "tooling_total": 31091.4,
-     "tooling_per_head": 31.09,
-     "landed": 1068.27,
+     "materials": 922.69,
+     "scrap": 46.13,
+     "freight": 36.91,
+     "duty": 18.45,
+     "labour": 49.94,
+     "cogs": 1074.13,
+     "tooling_total": 30719.31,
+     "tooling_per_head": 30.72,
+     "landed": 1104.85,
      "reducers": 411.06,
      "retail": {
-      "2.0x": 2137.0,
-      "2.5x": 2671.0,
-      "3.5x": 3739.0
+      "2.0x": 2210.0,
+      "2.5x": 2762.0,
+      "3.5x": 3867.0
      },
      "retail_vat": {
-      "2.0x": 2628.0,
-      "2.5x": 3285.0,
-      "3.5x": 4599.0
+      "2.0x": 2718.0,
+      "2.5x": 3397.0,
+      "3.5x": 4756.0
      }
     }
    },
@@ -121,78 +121,78 @@
      15.13
     ],
     "Accessories and packaging (ST-8xx)": [
-     7.45,
-     5.88,
-     5.32
+     62.42,
+     39.11,
+     37.81
     ]
    }
   },
   "housed": {
    "by_volume": {
     "100": {
-     "materials": 1407.85,
-     "scrap": 70.39,
-     "freight": 56.31,
-     "duty": 28.16,
-     "labour": 80.5,
-     "cogs": 1643.22,
-     "tooling_total": 7411.2,
-     "tooling_per_head": 74.11,
-     "landed": 1717.33,
+     "materials": 1462.82,
+     "scrap": 73.14,
+     "freight": 58.51,
+     "duty": 29.26,
+     "labour": 81.75,
+     "cogs": 1705.48,
+     "tooling_total": 5872.67,
+     "tooling_per_head": 58.73,
+     "landed": 1764.21,
      "reducers": 749.9,
      "retail": {
-      "2.0x": 3435.0,
-      "2.5x": 4293.0,
-      "3.5x": 6011.0
+      "2.0x": 3528.0,
+      "2.5x": 4411.0,
+      "3.5x": 6175.0
      },
      "retail_vat": {
-      "2.0x": 4225.0,
-      "2.5x": 5281.0,
-      "3.5x": 7393.0
+      "2.0x": 4340.0,
+      "2.5x": 5425.0,
+      "3.5x": 7595.0
      }
     },
     "500": {
-     "materials": 1191.26,
-     "scrap": 59.56,
-     "freight": 47.65,
-     "duty": 23.83,
-     "labour": 59.52,
-     "cogs": 1381.81,
-     "tooling_total": 30430.4,
-     "tooling_per_head": 60.86,
-     "landed": 1442.68,
+     "materials": 1224.48,
+     "scrap": 61.22,
+     "freight": 48.98,
+     "duty": 24.49,
+     "labour": 60.48,
+     "cogs": 1419.65,
+     "tooling_total": 30058.31,
+     "tooling_per_head": 60.12,
+     "landed": 1479.77,
      "reducers": 674.91,
      "retail": {
-      "2.0x": 2885.0,
-      "2.5x": 3607.0,
-      "3.5x": 5049.0
+      "2.0x": 2960.0,
+      "2.5x": 3699.0,
+      "3.5x": 5179.0
      },
      "retail_vat": {
-      "2.0x": 3549.0,
-      "2.5x": 4436.0,
-      "3.5x": 6211.0
+      "2.0x": 3640.0,
+      "2.5x": 4550.0,
+      "3.5x": 6370.0
      }
     },
     "1000": {
-     "materials": 1079.06,
-     "scrap": 53.95,
-     "freight": 43.16,
-     "duty": 21.58,
-     "labour": 49.06,
-     "cogs": 1246.82,
-     "tooling_total": 31091.4,
-     "tooling_per_head": 31.09,
-     "landed": 1277.91,
+     "materials": 1111.55,
+     "scrap": 55.58,
+     "freight": 44.46,
+     "duty": 22.23,
+     "labour": 49.94,
+     "cogs": 1283.76,
+     "tooling_total": 30719.31,
+     "tooling_per_head": 30.72,
+     "landed": 1314.48,
      "reducers": 599.92,
      "retail": {
-      "2.0x": 2556.0,
-      "2.5x": 3195.0,
-      "3.5x": 4473.0
+      "2.0x": 2629.0,
+      "2.5x": 3286.0,
+      "3.5x": 4601.0
      },
      "retail_vat": {
-      "2.0x": 3144.0,
-      "2.5x": 3930.0,
-      "3.5x": 5501.0
+      "2.0x": 3234.0,
+      "2.5x": 4042.0,
+      "3.5x": 5659.0
      }
     }
    },
@@ -223,9 +223,9 @@
      15.13
     ],
     "Accessories and packaging (ST-8xx)": [
-     7.45,
-     5.88,
-     5.32
+     62.42,
+     39.11,
+     37.81
     ]
    }
   }
@@ -245,9 +245,9 @@
    "from_heads": 100
   },
   {
-   "name": "Board test and programming jigs (pogo-pin, ST-501 / ST-520 / ST-602)",
-   "amount": 3000.0,
-   "currency": "USD",
+   "name": "Board test and programming jigs ST-930 to ST-934 (pogo-pin, ST-501 / ST-520 / ST-602; frame, interface board, station tools)",
+   "amount": 1168.91,
+   "currency": "EUR",
    "from_heads": 100
   },
   {
@@ -263,8 +263,20 @@
    "from_heads": 1000
   },
   {
-   "name": "Packaging foam cutting die and box print plate",
-   "amount": 800.0,
+   "name": "Packaging: thermal label printer Munbyn RW403B (box labels, 4 x 6 in)",
+   "amount": 69.96,
+   "currency": "EUR",
+   "from_heads": 100
+  },
+  {
+   "name": "Packaging: six steel-rule dies for foam layers L1-L6 (USD 300 each, the low end of Foam Molders' USD 300-3,000)",
+   "amount": 1800.0,
+   "currency": "USD",
+   "from_heads": 500
+  },
+  {
+   "name": "Packaging: one-colour flexo plate for a printed box (corrugator quote to come)",
+   "amount": 300.0,
    "currency": "EUR",
    "from_heads": 500
   }

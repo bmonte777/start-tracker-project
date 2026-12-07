@@ -1,0 +1,10 @@
+no,ref,pad,net,role,side,x_mm,y_mm,class,probe,receptacle,wire,channel
+1,TP1,1,+3V3,"+3V3 supply to the MT6835 (from the station, current measured)",bottom,-5.100,-1.050,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,orange,mux 0
+2,TP2,1,GND,GND,bottom,-2.950,-1.050,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,black,ground
+3,TP3,1,ENC_CS,ENC_CS,bottom,-0.800,-1.050,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,violet,Pico SPI
+4,TP4,1,ENC_SCK,ENC_SCK,bottom,-5.100,1.050,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,violet,Pico SPI
+5,TP5,1,ENC_MISO,ENC_MISO,bottom,-2.950,1.050,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,violet,Pico SPI
+6,TP6,1,ENC_MOSI,ENC_MOSI,bottom,-0.800,1.050,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,violet,Pico SPI
+7,TP7,1,CAL_EN,CAL_EN,bottom,-5.100,3.150,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,violet,Pico GPIO (held low)
+8,TP8,1,ENC_PWM,ENC_PWM output,bottom,-2.950,3.150,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,violet,Pico PWM input
+9,TP9,1,NTC,NTC (thermistor divider),bottom,-0.800,3.150,fine,INGUN GKS-050 214 050 A 2000,INGUN KS-050 30 E08,orange,mux 1

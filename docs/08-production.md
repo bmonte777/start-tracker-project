@@ -29,6 +29,8 @@ No prices have been quoted to us yet. Every price below is either a list price w
 
 **7 Dec 2026 (sixth instalment).** Still nothing ordered, measured or quoted. You approved Q85–Q87 (D108–D110). Done, all in the simulator or on paper: the **station app** (a Factory test page in the Windows app: serial, prompts with Pass/Fail, live progress, report as JSON and PDF per serial, 62 × 36 mm serial label with a QR code); the **PEC run-in** in the factory test (D110, 30 min, all three axes at once); the **equipment RFQ** CAN-RFQ-002 (D108, one set EUR 3,986 excl. VAT at list prices); the **pack build plan** and the pack RFQ CAN-RFQ-003 to Jauch and AceOn (D109; our own pack EUR 35.68 at 500 heads); and **deliverable 7**, nine fixtures ST-901 to ST-921 cut from the product CAD, with drawings and STEP/STL (EUR 648). The end-of-line test now takes 42.5 min of head time, labour is 3.22 / 2.48 / 2.23 h per head and landed cost **EUR 1,424 / 1,191 / 1,068** at 100 / 500 / 1,000 heads with component sets. Two new questions, Q88 and Q89, are carried on as "pending approval" (section "Station app, equipment, packs and fixtures").
 
+**7 Dec 2026 (seventh instalment).** Still nothing ordered, measured or quoted. You approved Q88–Q89 (D111, D112). Done: the **loaded sample check** in the factory test and the station app; **deliverable 4, the rest**: pogo-pin board test and programming jigs ST-930 to ST-934 for all three boards, generated from the KiCad files (EUR 1,169, replacing the USD 3,000 estimate); **deliverable 10**: box, foam insert, box artwork, quick-start card and box label (EUR 35–59 per head, foam an upper estimate); **deliverable 12, draft**: the P2 pilot plan (six heads, gates G0–G2, about EUR 16,600). Labour 3.27 / 2.52 / 2.27 h per head; landed cost **EUR 1,471 / 1,229 / 1,105** at 100 / 500 / 1,000 heads with component sets. Five questions, Q90–Q94, are carried on as "pending approval" (section "Loaded sample check, board jigs, packaging and the P2 pilot").
+
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
 Bruno approved all six recommendations on 24 Nov ("Q67-Q72 - Approved recommendations"). They are D87–D92 in `docs/02-decisions-log.md` and the Project's `claude/02-decisions-log.md`.
@@ -128,41 +130,43 @@ No reducer maker has quoted yet. Published volume tiers suggest the spec's 1,000
 2. The production design is applied: D87 component sets with crossed-roller bearings (case 1) or housed units (case 2); D88 CNC cartridge housings, MJF body and tower, covers MJF at 100 and moulded at 1,000; D89 sealed USB-C (priced as the Q82 recommendation); D98 O-ring cord gaskets; heat-set inserts kept, because the body and tower stay MJF.
 3. Prices step with the quantity actually bought: quantity per head × heads (300 TMC2209 drivers at 100 heads, 3,000 at 1,000).
 4. Exchange rates are the ECB's of 4 Dec 2026: EUR 1 = USD 1.0801 = GBP 0.83413, so USD 1 = EUR 0.926 (the spec used 0.91).
-5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour since 6 Dec (night) comes from the deliverable 8 line model: 3.22 h at EUR 25 (100), 2.48 h at EUR 24 (500) and 2.23 h at EUR 22 (1,000) (7 Dec: pack gauge programming added) (it was the spec's 3 / 2 / 1.5 h). Each column is a separate run of that size, so its tooling is paid in full.
+5. Landed cost = materials × (1 + 5 % scrap + 4 % freight + 2 % duty) + labour + tooling ÷ heads. Labour since 6 Dec (night) comes from the deliverable 8 line model: 3.27 h at EUR 25 (100), 2.52 h at EUR 24 (500) and 2.27 h at EUR 22 (1,000) (7 Dec: pack gauge programming and the board tests at S1 added) (it was the spec's 3 / 2 / 1.5 h). Each column is a separate run of that size, so its tooling is paid in full.
 
 **Landed cost per head (EUR, before VAT; list prices and estimates, nothing quoted):**
 
 | | 100 heads | 500 heads | 1,000 heads |
 | --- | --- | --- | --- |
-| Case 1 materials (component sets) | 1,144 | 965 | 890 |
+| Case 1 materials (component sets) | 1,199 | 998 | 923 |
 | of which the three sets + three bearings | 486 | 449 | 411 |
-| + scrap, freight, duty (11 %) and labour | 205 | 165 | 146 |
-| + tooling per head | 74 | 61 | 31 |
-| **Case 1 landed** | **1,424** | **1,191** | **1,068** |
-| **Case 2 landed (housed units)** | **1,717** | **1,443** | **1,278** |
+| + scrap, freight, duty (11 %) and labour | 214 | 170 | 151 |
+| + tooling per head | 59 | 60 | 31 |
+| **Case 1 landed** | **1,471** | **1,229** | **1,105** |
+| **Case 2 landed (housed units)** | **1,764** | **1,480** | **1,314** |
 
-Tooling (7 Dec): the line equipment at list prices (EUR 3,986, CAN-RFQ-002), the fixtures ST-9xx (EUR 648, deliverable 7) and the board jigs (USD 3,000, estimate) at every volume: EUR 7,411, where the spec guessed USD 7,000 (EUR 6,481). From 500 heads add six aluminium moulds (USD 24,000) and a packaging die (EUR 800); at 1,000 the electric torque driver (EUR 661).
+Tooling (7 Dec, seventh instalment): the line equipment at list prices (EUR 3,986, CAN-RFQ-002), the fixtures ST-9xx (EUR 648, deliverable 7), the board jigs ST-930–934 (EUR 1,169, deliverable 4; was a USD 3,000 estimate) and the box label printer (EUR 70) at every volume: **EUR 5,873**, where the spec guessed USD 7,000 (EUR 6,481). From 500 heads add six aluminium moulds (USD 24,000), six steel-rule foam dies (USD 1,800, est) and a flexo print plate (EUR 300, est); at 1,000 the electric torque driver (EUR 661).
 
-Case 1 materials by group at 1,000 heads: axis cartridges EUR 566, structure and covers EUR 209, electronics EUR 66, battery pack EUR 29, fasteners and seals EUR 15, accessories and packaging EUR 5.
+Packaging (7 Dec, deliverable 10): box, foam insert and two labels are now EUR 58.53 / 36.30 / 35.32 per head (the master list had EUR 3.64 / 2.98 / 2.73). The foam is priced at the only EU instant rate (Scatole) and is an **upper estimate** until a foam RFQ; it is most of the EUR 37 rise in landed cost at 1,000.
 
-**Why case 1 is EUR 1,066 and not the EUR 782 of the third instalment.**
+Case 1 materials by group at 100 heads: axis cartridges EUR 705, structure and covers EUR 280, electronics EUR 80, battery pack EUR 45, fasteners and seals EUR 26, accessories and packaging EUR 62 (box and foam).
+
+**Why case 1 was EUR 1,066 on 6 Dec and not the EUR 782 of the third instalment** (it is EUR 1,105 since 7 Dec: the box and foam add about EUR 33 and the board tests EUR 1 per head at 1,000).
 
 1. The EUR 782 rested on the spec's assumption of USD 95 per component set (9.3), with no bearing. On 6 Dec no maker published a price for a hollow component set. The nearest listing is Homwing's non-hollow size-17 set at USD 111.11 (MOQ 1), so the model uses USD 140 for a hollow size 17 and USD 125 for a size 14, less 10 % at 500 and 20 % at 1,000 (Laifual's published LSS tiers). A Chinese P5 crossed-roller bearing of the right size lists at USD 38–43, without tiers. Three sets + three bearings: EUR 411 per head at 1,000.
 2. Smaller bought parts came in above the old estimates at 1,000 heads: Gates belts +EUR 19, the clamp +EUR 17, body and tower +EUR 16 (MJF at JLC3DP's unchanged USD 0.275/g, at every volume), V-rings +EUR 8 (FKM prices: NBR is cheaper but could not be read live).
 3. Freight and duty are now counted separately (6 %) on top of the 5 % scrap.
 4. Labour is the timed figure from deliverable 8: 2.19 h at 1,000 instead of 1.5 h (+EUR 15).
 
-**What it would take to reach the EUR 800 the working figure needs.** At 1,000 heads, landed must fall EUR 266, so materials must fall 266 ÷ 1.11 = EUR 239. From the reducer line alone that means three sets + three bearings for **EUR 172** per head or less (today EUR 411). If the body and tower are moulded as well (D88 re-quote: MJF EUR 94 → about EUR 10 moulded, plus two moulds of USD 40,000 = EUR 37 per head over 1,000), the saving is (94 − 10) × 1.11 − 37 = EUR 56, and the reducer line may be up to **EUR 222**. That is about the spec's original USD 95 per set with the bearings included. CAN-RFQ-001 decides it.
+**What it would take to reach the EUR 800 the working figure needs.** At 1,000 heads, landed must fall EUR 305 (from EUR 1,105), so materials must fall 305 ÷ 1.11 = EUR 275. From the reducer line alone that means three sets + three bearings for **EUR 136** per head or less (today EUR 411). If the body and tower are moulded as well (D88 re-quote: MJF EUR 94 → about EUR 10 moulded, plus two moulds of USD 40,000 = EUR 37 per head over 1,000), the saving is (94 − 10) × 1.11 − 37 = EUR 56, and the reducer line may be up to **EUR 186**. A foam insert from a converter instead of the Scatole upper estimate could give back up to about EUR 30 more (packaging README). CAN-RFQ-001 decides it.
 
 **Retail before VAT, landed × markup (spec 9.3):**
 
 | Case, 1,000 heads | Landed | 2.0× | 2.5× | 3.5× |
 | --- | --- | --- | --- | --- |
-| Case 1, component sets | 1,066 | 2,132 | 2,665 | 3,730 |
-| Case 2, housed units | 1,275 | 2,551 | 3,189 | 4,464 |
+| Case 1, component sets | 1,105 | 2,210 | 2,762 | 3,867 |
+| Case 2, housed units | 1,314 | 2,629 | 3,286 | 4,601 |
 | Working figure (needs landed ≤ 800) | 800 | 1,600 | 2,000 | 2,800 |
 
-With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,622 and at 2.5× EUR 3,277. At 100 heads case 1 is EUR 2,828 at 2.0×.
+With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,718 and at 2.5× EUR 3,397. At 100 heads case 1 is EUR 2,943 at 2.0× (7 Dec, with packaging and board jigs).
 
 **The market this week (read 6 Dec 2026; Market sheet):**
 
@@ -175,9 +179,9 @@ With Portugal's 23 % VAT, case 1 at 2.0× is EUR 2,622 and at 2.5× EUR 3,277. A
 **Recommended retail price: still not set — wait for CAN-RFQ-001.** My recommendation, for you to decide:
 
 1. Keep **EUR 1,700 before VAT** (EUR 2,091 with VAT) as the target. It sits just above an AM3N in the EU (EUR 1,504 ex VAT) and at 1.6× a Polaris in the EU, for a head that carries 7 kg on three harmonic axes with output encoders.
-2. It is only sound at 2.0× or more, so it needs landed ≤ EUR 850, ideally ≤ EUR 800: reducer sets + bearings ≤ EUR 172–222 per head, as worked out above.
-3. If the reducer replies come back near today's estimate (EUR 411), the honest direct price is about EUR 2,130 before VAT (2.0×), EUR 2,622 with VAT: above the AM3N and twice the Polaris. In that case I would look again at the volume (moulded body and tower), generic belts and an own-design clamp before launch rather than sell below 2.0×.
-4. Housed units (case 2) cannot reach the target at any volume: EUR 2,551 at 2.0×. They stay for P0, P1 and P2 only (D87).
+2. It is only sound at 2.0× or more, so it needs landed ≤ EUR 850, ideally ≤ EUR 800: reducer sets + bearings ≤ EUR 136–186 per head, as worked out above (7 Dec; was EUR 172–222 before packaging was priced).
+3. If the reducer replies come back near today's estimate (EUR 411), the honest direct price is about EUR 2,210 before VAT (2.0×), EUR 2,718 with VAT: above the AM3N and twice the Polaris. In that case I would look again at the volume (moulded body and tower), generic belts and an own-design clamp before launch rather than sell below 2.0×.
+4. Housed units (case 2) cannot reach the target at any volume: EUR 2,629 at 2.0×. They stay for P0 and P1, and as the fall-back for P2 (D87; P2 pilot plan).
 
 **Findings from the price research (6 Dec).**
 
@@ -352,8 +356,32 @@ Price: EUR 648. The MJF parts are priced by weight; the CNC parts are estimates 
 
 | # | Question | Recommendation | Why | Customer-handled parts (D13) |
 | --- | --- | --- | --- | --- |
-| Q88 | The end-of-line test runs with no payload. Add a loaded sample check with the payload dummy ST-904/905? | **Yes, pending approval:** 1 head in 25 at P2 and the first 100 (1 in 50 after that if all pass): the dummy at +30 mm, `cal.balance` must read the offset, and 10 min of tracking stays under the tracking limit. The dummy is also used in the P2 type tests | Clamp, torque margin and balance reading are only tested loaded. It costs 1 min of operator time and about 15 min on the stand for each head checked | None |
-| Q89 | Serial numbers and labels | **Pending approval:** heads `CAN-<batch>-<nnnn>` (batch `P2` for the pilot, then year and month, e.g. `CAN-2701-0042`); packs `CANPK-<batch>-<nnnn>`, packed in the box of the head with the same number; labels 62 × 36 mm, black on white laminated 36 mm tape (Brother TZe-261), serial and QR code. As built in the station app | The station app, the reports, the pack record and the label printer all need one format before P2 | None: the labels are under the head and on the pack |
+| Q88 | The end-of-line test runs with no payload. Add a loaded sample check with the payload dummy ST-904/905? | **Approved 7 Dec (D111):** 1 head in 25 at P2 and the first 100 (1 in 50 after that if all pass): the dummy at +30 mm, `cal.balance` must read the offset, and 10 min of tracking stays under the tracking limit. The dummy is also used in the P2 type tests | Clamp, torque margin and balance reading are only tested loaded. It costs 1 min of operator time and about 15 min on the stand for each head checked | None |
+| Q89 | Serial numbers and labels | **Approved 7 Dec (D112):** heads `CAN-<batch>-<nnnn>` (batch `P2` for the pilot, then year and month, e.g. `CAN-2701-0042`); packs `CANPK-<batch>-<nnnn>`, packed in the box of the head with the same number; labels 62 × 36 mm, black on white laminated 36 mm tape (Brother TZe-261), serial and QR code. As built in the station app | The station app, the reports, the pack record and the label printer all need one format before P2 | None: the labels are under the head and on the pack |
+
+## Loaded sample check, board jigs, packaging and the P2 pilot (deliverables 4, 10 and 12; 7 Dec 2026)
+
+**Seventh instalment.** You approved Q88 and Q89 (D111, D112). Still nothing ordered, measured or quoted.
+
+**Loaded sample check (D111).** Built into the factory-test firmware as `factory.start {"loaded":true}` (six steps: dummy centred, `cal.balance`, mass to +30 mm, `cal.balance` again, 10 min sidereal tracking, park) and the "Loaded sample check" preset of the station app. It runs on heads 0001, 0026, 0051 and 0076 of each batch. Limits `balance.shift` ≥ 0.030 and the loaded tracking limits are pending P1 (row 20). Line plan section 3; firmware unit tests 37/37, station-app tests 9/9.
+
+**Board test and programming jigs (deliverable 4, the rest).** `hardware/production/board-jigs/`, generated by `tools/production/board_jigs.py` straight from the KiCad files, so a board change moves the probes with it. One press frame ST-930 takes three sets of POM-C plates: ST-931 for the mainboard (33 INGUN probes, 17 of them from above), ST-932 for the encoder board (9 probes and a magnet spindle at the 1.5 mm gap of D96), ST-933 for the battery board (11 probes, a two-channel supply as the cell simulator). ST-934 is a small interface board (Pico 2, two 16-way muxes, BOOTSEL and load relays). The script checks probe pitch, that every probe lands on bare copper, that a finger or island supports the board within 9 mm of every probe, plate clearances and the 4.3 mm working stroke: all pass. The station script specification and its limits per board are in the README (two limits pending P1). **EUR 1,169 for all of it**, against the USD 3,000 estimate; drawings, STEP and probe maps are in the folder. Each board is tested at S1 (+130 s per head; Q90).
+
+**Packaging (deliverable 10).** `hardware/production/packaging/`, generated by `tools/production/box_and_foam.py` and `box_print.py` from the head CAD. A RAJA double-wall box 450 × 350 × 350 mm with an eight-layer PE foam insert (bottom tray and lid tray, through-cuts only, DXF per layer and a STEP of the insert). The head stands in the park pose with the pack inside it (Q91); the wedge and an accessory bag have pockets of their own. Cushion check by the energy method for a 1 m drop on every face: 38–50 g against a 50 g limit (assumed; P2 drop test checks it). Gross 9.2 kg. Print files: box artwork (one colour, Canopus wordmark, handling symbols), front-panel label, the **quick-start card** (A6, two sides, PDF), and a 100 × 150 mm box label with serial, pack serial and QR code. Box, foam and labels: **EUR 58.53 / 36.30 / 35.32 per head**, the foam priced at the only EU instant rate (upper estimate). A foam RFQ to converters is the next step.
+
+**P2 pilot plan (deliverable 12, draft).** `hardware/production/pilot/README.md`, with the order quantities, the test matrix and the budget written by `tools/production/p2_pilot.py`. Six heads CAN-P2-0001 to -0006 built on the production line from the 100-head processes: 0001 the reference (T1–T5, T7, T8, T11), 0002 water and transit (IPX4, drop, transit), 0003 climate and 500 h endurance, 0004–0006 lent for field use. Three gates: G0 start (needs the P1 report), G1 first article after head 0001, G2 sign-off about 42 working days after the parts arrive. Parts about EUR 10,700 (EUR 7,875 at 100-head prices), plus EUR 5,873 of line equipment, jigs, fixtures and label printer that stay for production: about **EUR 16,600 before VAT**. Every item that waits on the P1 report is marked ◆ P1 there.
+
+**Effect on cost.** Labour 3.27 / 2.52 / 2.27 h per head (board tests at S1). Tooling at every volume EUR 5,873. Landed cost per head with component sets **EUR 1,471 / 1,229 / 1,105** at 100 / 500 / 1,000 heads (was 1,424 / 1,191 / 1,068); housed units EUR 1,764 / 1,480 / 1,314.
+
+**Questions (batched; recommended answer first, carried on as "pending approval").**
+
+| # | Question | Recommendation | Why | Customer-handled parts (D13) |
+| --- | --- | --- | --- | --- |
+| Q90 | Where the boards are tested | **At S1, in-house, on our own pogo-pin jigs**, for P2 and the first 500 heads; ask JLCPCB for a function-test quote with the 1,000-head order | A board fault found inside a closed head costs a strip-down; the jigs cost EUR 1,169 and 130 s per head | None |
+| Q91 | Pack in the box | **Shipped inside the head**, at storage charge | One pocket less, nothing loose, the head switches on out of the box; the alternative needs a 400 mm deep box | The customer finds the pack already fitted; the quick-start card says so |
+| Q92 | P2 batch size | **6 heads**: reference, water and transit, climate and endurance, three in the field; 7 packs, 8 boxes | One head for each destructive or long test; five would drop the endurance run or a field head | None |
+| Q93 | Loaded check in P2 | **On all six P2 heads**, then D111's 1 in 25 from the first production head | D111 as written covers only head 0001 in P2; six readings show the spread before the limit is used | None |
+| Q94 | Field use | **Lend 0004–0006 for 6 weeks to three outside users**, each with a different payload class, with an issue form and the end-of-line test on return | The head is for many kinds of gear (D40); users find what the bench does not | Three users see the head before launch |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -408,7 +436,7 @@ The full report, with every contributor and its source, is `hardware/production/
 
 ## Numbers pending P1
 
-Nineteen numbers in this phase wait on Phase 7. Each row says which measurement or order fills it and what it changes here.
+Twenty numbers in this phase wait on Phase 7. Each row says which measurement or order fills it and what it changes here.
 
 | # | Number waiting | Filled by | What it sets in Phase 8 |
 | --- | --- | --- | --- |
@@ -431,6 +459,7 @@ Nineteen numbers in this phase wait on Phase 7. Each row says which measurement 
 | 17 | Real CNC, MJF and board prices | P0 and P1 orders | Calibrates every estimate in the cost model |
 | 18 | Laifual input-side drawing | Laifual reply (D85) | ST-205 and the cartridge housings in the CAD revision |
 | 19 | Raw periodic error per axis and what PEC gains with the encoder loop on | P0 M6 (T3), P1 (T4) | PEC run-in limits `pec.pp` ≤ 60″ and `pec.noise_rms` ≤ 8″; whether the run-in stays 30 min |
+| 20 | Balance reading per N·m of altitude unbalance (StallGuard and current through 300:1) | P1, payload dummy ST-904/905 at −30, 0 and +30 mm | Loaded sample check limit `balance.shift` ≥ 0.030 (D111); whether the customer's 8 % "balanced" threshold sits near 1.4 N·m as estimated |
 
 IPX4 (T12) is a P2 test by plan, so it is not on this list.
 
@@ -443,16 +472,16 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Not started | Reducer drawings (RFQ, D87), Laifual drawing (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn | Board test jigs (pogo-pin) with deliverable 2 |
+| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,169) | Q90; JLCCNC/JLCPCB quotes for the jigs |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002 and packs CAN-RFQ-003 written and ready to send | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
-| 8 Assembly line, end-of-line test, factory-test firmware | Done on paper and in the simulator (7 Dec): line plan rev B, factory-test mode with the PEC run-in (6 firmware tests), station app (7 node + 6 backend tests), equipment RFQ | P1 build times; 13 limits pending P1; Q88–Q89 |
+| 8 Assembly line, end-of-line test, factory-test firmware | Done on paper and in the simulator (7 Dec): line plan rev B, factory-test mode with the PEC run-in and the loaded check (D111), station app, equipment RFQ, board tests at S1 | P1 build times; 18 limits pending P1 |
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
-| 10 Packaging | Not started | — |
+| 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label | Foam RFQ to converters; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
-| 12 P2 pilot plan | Not started | P1 report |
-| 13 Phase 8 report | This doc, sixth instalment | All of the above |
+| 12 P2 pilot plan | Draft (7 Dec): batch, line order, gates G0–G2, test matrix, what P2 measures, order quantities and budget | P1 report (everything marked ◆ P1); Q92–Q94; then the order plan and order guides per supplier |
+| 13 Phase 8 report | This doc, seventh instalment | All of the above |
 
 **For you, in this order:**
 
@@ -463,11 +492,12 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q82–Q84 (approved 6 Dec: D105–D107).
 - [x] Approve the routed production board (approved 7 Dec; fab files in `hardware/electronics/fab/st-501-prod/`).
 - [x] Answer Q85–Q87 (approved 7 Dec, D108–D110).
-- [ ] Answer Q88–Q89 (loaded sample check with the payload dummy; serial-number and label format).
+- [x] Answer Q88–Q89 (approved 7 Dec, D111–D112).
+- [ ] Answer Q90–Q94 (board tests at S1; pack inside the head; P2 batch of six; loaded check on every P2 head; field use), section "Loaded sample check, board jigs, packaging and the P2 pilot".
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.
 
-**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night); ST-501 rev B fab files made and Q85–Q87 approved (7 Dec, D108–D110); next deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive. Sixth instalment (7 Dec): station app, PEC run-in, equipment RFQ CAN-RFQ-002, pack build plan and CAN-RFQ-003, fixtures ST-9xx (deliverable 7); next: `docs/prompts/phase-8-continue-6-prompt.md`.
+**For me (repo attached 24 Nov):** work on branches from `main`; brief already in `docs/prompts/phase-8-prompt.md`; progress in `hardware/production/PROGRESS.md`; RFQ folders made; tolerance stack-ups done (D93–D99); altitude seal done (D104, 6 Dec); sealed USB-C proposal and production cost model done (6 Dec); D105–D107 applied and deliverable 8 part 1 done (6 Dec, night); ST-501 rev B fab files made and Q85–Q87 approved (7 Dec, D108–D110); next deliverable 8 part 2 and the CAD revisions as the reducer drawings arrive. Sixth instalment (7 Dec): station app, PEC run-in, equipment RFQ CAN-RFQ-002, pack build plan and CAN-RFQ-003, fixtures ST-9xx (deliverable 7); next: `docs/prompts/phase-8-continue-6-prompt.md`. Seventh instalment (7 Dec): loaded sample check (D111), board jigs ST-930–934 (deliverable 4), packaging (deliverable 10), P2 pilot plan draft (deliverable 12); next: `docs/prompts/phase-8-continue-7-prompt.md`.
 
 ## Sources
 

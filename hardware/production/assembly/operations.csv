@@ -41,6 +41,9 @@ S1,Step 10: Pack shell halves ST-605/612 (gasket ST-610),screw,4,14,0.93
 S1,Step 10: Battery tray ST-317 to door ST-318,screw,2,14,0.47
 S1,"Kit check (head kit, board kit, fastener kit)",kit_check,1,300,5.0
 S1,"Heat-set inserts into body and tower (22 M3, 8 M4, 4 M5)",insert,34,10,5.67
+S1,Board test and programming: mainboard on ST-931 (Q90),board_501,1,45,0.75
+S1,Board test: three cartridge boards on ST-932 (Q90),board_520,3,20,1.0
+S1,Board test: battery board on ST-933 (Q90),board_602,1,25,0.42
 S1,Battery pack: check cells,cell_check,4,10,0.67
 S1,Battery pack: spot-weld nickel strips (2S2P),spot_weld,16,5,1.33
 S1,Battery pack: solder the pack board to the strips,solder_joint,5,20,1.67
@@ -58,9 +61,10 @@ S3,"Visual check, steps 3-8",inspect,2,60,2.0
 S4,"Bezel gasket ST-327, top cover gasket ST-324",gasket,2,30,1.0
 S4,"Mainboard connectors (three axes, battery, GNSS, display)",connector,8,6,0.8
 S4,USB-C gaskets USBTJ-04 on J3/J4 (D105),oring,2,20,0.67
-S4,"Firmware: both chips and the serial number, station script",flash,1,60,1.0
+S4,"Firmware: version check and the serial number, station script",flash,1,60,1.0
 S4,Serial and QR labels,label,2,20,0.67
 S5,End-of-line test: set up and start,eol_connect,1,120,2.0
 S5,End-of-line test: operator prompts,eol_prompts,1,150,2.5
 S5,"End-of-line test: report, labels, disconnect",eol_close,1,60,1.0
+S5,"Loaded sample check with the payload dummy, 1 head in 25 (D111)",loaded_check,0.04,120,0.08
 S6,"Box: foam, head, wedge, pack, lead, quick guide, label",box,1,420,7.0

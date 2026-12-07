@@ -27,3 +27,9 @@ pec.pp,0,60.0,arcsec,"raw periodic error p-p over one wave-generator turn (12-ha
 pec.noise_rms,0,8.0,arcsec,what the fit leaves per bin: encoder noise and non-periodic error; a rough reducer or slipping belt fails it; [19],yes,
 pec.faults,0,0,,"no new slip, stall, driver or thermal fault during the 29 min run-in (early failures)",,
 pec.saved,1,1,,three PEC tables saved in flash and playing,,
+balance_centre.imbalance,,,,cal.balance with the dummy's mass on its centre mark (record: the head's own up/down asymmetry),yes,yes
+balance.imbalance,,,,cal.balance with the mass at +30 mm (record),yes,yes
+balance.shift,0.030,,,"+30 mm reading minus centre reading: the head must see 1.1 N.m as front-heavy; estimate 0.054, limit half that; [20]",yes,
+loaded_tracking.rms_az,0,15.0,arcsec,"10 min sidereal with the dummy at +30 mm, encoder-minus-command RMS; as tracking; [12]",yes,
+loaded_tracking.rms_alt,0,15.0,arcsec,"as azimuth, the axis carrying the unbalance; [12]",yes,
+loaded_tracking.faults,0,0,,"no slip, stall, driver or thermal fault while tracking loaded",,

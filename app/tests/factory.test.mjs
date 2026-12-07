@@ -7,8 +7,8 @@ import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { StClient } from '../shared/stclient.js';
 import {
-  CSV_HEADER, RETEST, STEPS, Station, buildReport, csvRow, labelPdf, labelSerialFits, nextSerial, overallProgress, reportBase,
-  reportPdf, validSerial,
+  CSV_HEADER, LOADED_STEPS, RETEST, STEPS, Station, buildReport, csvRow, labelPdf, labelSerialFits, loadedCheckDue, nextSerial,
+  overallProgress, packSerial, planSteps, reportBase, reportPdf, validSerial,
 } from '../shared/factory.js';
 import { qrEncode, qrSvg } from '../shared/qr.js';
 import { startSim } from './sim.mjs';
@@ -31,6 +31,18 @@ describe('serials, labels and reports (no head)', () => {
     assert.equal(nextSerial('CAN-P2-0009'), 'CAN-P2-0010');
     assert.equal(nextSerial('', 'P2'), 'CAN-P2-0001');
     assert.ok(labelSerialFits('CAN-2701-0042') && labelSerialFits('CAN-P2-0001'));
+    assert.equal(packSerial('can-2701-0042'), 'CANPK-2701-0042');   // D112: the pack in the same box
+    assert.equal(packSerial('nonsense'), '');
+  });
+  test('loaded sample check: which heads, and the plan (D111)', () => {
+    const due = (b, n, o) => loadedCheckDue(`CAN-${b}-${String(n).padStart(4, '0')}`, o);
+    assert.deepEqual([1, 2, 25, 26, 51, 76].map((n) => due('P2', n)), [true, false, false, true, true, true]);
+    assert.ok(due('2701', 26, { produced: 50 }));                          // first 100: 1 in 25
+    assert.ok(!due('2701', 26, { produced: 150 }) && due('2701', 51, { produced: 150 }));   // then 1 in 50
+    assert.ok(due('2701', 26, { produced: 150, allPassed: false }));       // back to 1 in 25 after a failure
+    assert.deepEqual(planSteps(RETEST.loaded_sample, true), ['power', ...LOADED_STEPS, 'park']);
+    assert.deepEqual(planSteps([], false), STEPS);
+    assert.equal(planSteps([], true).length, STEPS.length + LOADED_STEPS.length);
   });
   test('QR code of a serial: version 1, finder patterns in three corners', () => {
     const q = qrEncode('CAN-P2-0001');
@@ -115,6 +127,28 @@ describe('end-of-line test on the simulator', () => {
     st = await s.status();
     assert.equal(st.state, 'aborted');
     assert.match(st.reason, /calibration/);
+  });
+
+  test('the loaded sample check preset: dummy fitted, balance reads the +30 mm offset, 10 min loaded tracking (D111)', async () => {
+    const lim = await new Station(c).limits();
+    assert.deepEqual(lim.loaded_steps, LOADED_STEPS);
+    assert.ok(lim.limits.some((l) => l.key === 'balance.shift' && l.pending_p1 && l.lo > 0));
+    const s = new Station(c);
+    await s.start('CAN-P2-0101', RETEST.loaded_sample, { loaded: true });
+    const prompts = [];
+    const st = await s.run({ pollMs: 100, onPrompt: (x) => { prompts.push(x.step); return { ok: true }; }, timeoutMs: 120000 });
+    assert.equal(st.state, 'passed', st.reason);
+    assert.deepEqual(prompts, ['load', 'shift', 'unload']);
+    assert.deepEqual(Object.keys(st.step_s), ['power', ...LOADED_STEPS, 'park']);
+    const v = (step, item) => st.results.find((r) => r.step === step && r.item === item).value;
+    assert.ok(v('balance', 'shift') > 0.03, `shift ${v('balance', 'shift')}`);   // the simulated operator moved the mass
+    assert.ok(Math.abs(v('balance_centre', 'imbalance')) < 0.01);
+    assert.ok(v('loaded_tracking', 'rms_az') < 15);
+    const rep = buildReport(st, { station: 'S5-A', operator: 'BM', info: c.info, skip: RETEST.loaded_sample, loaded: true });
+    assert.equal(rep.pack_serial, 'CANPK-P2-0101');
+    const pdf = pdfText(reportPdf(rep));
+    assert.ok(pdf.includes('LOADED SAMPLE CHECK') && pdf.includes('(PASS) Tj') && pdf.includes('CANPK-P2-0101'));
+    assert.ok(pdfText(labelPdf(rep)).includes('Loaded check PASS'));
   });
 
   test('an operator "no" fails the head and names the step', async () => {

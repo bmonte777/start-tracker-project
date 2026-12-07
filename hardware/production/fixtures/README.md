@@ -15,7 +15,7 @@
 | ST-921 | Pack welding nest | S1 | 1 | MJF PA12, JLC3DP | 76 × 76 × 16 | 0.06 kg | USD 17 |
 | ST-922 | Pack blade adapter (EV2400 and load leads) | S1 | 1 | specification only | — | — | USD 15 est |
 
-**Total: USD 700 = EUR 648** (MJF by weight at JLC3DP's USD 0.275/g, the cost model's rate; the CNC prices are estimates until the JLCCNC instant quote). With the equipment set (EUR 3,986, RFQ CAN-RFQ-002) and the board jigs (USD 3,000, estimate) the line's one-off cost is EUR 7,411 at 100 heads; it is in the cost model.
+**Total: USD 700 = EUR 648** (MJF by weight at JLC3DP's USD 0.275/g, the cost model's rate; the CNC prices are estimates until the JLCCNC instant quote). With the equipment set (EUR 3,986, RFQ CAN-RFQ-002) the board jigs ST-930–934 (EUR 1,169, `hardware/production/board-jigs/`) and the box label printer (EUR 70) the line's one-off cost is EUR 5,873 at 100 heads (7 Dec; EUR 7,411 with the old USD 3,000 jig estimate); it is in the cost model.
 
 ## How they are made
 

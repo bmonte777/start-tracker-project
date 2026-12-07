@@ -1,0 +1,414 @@
+{
+ "date": "2026-12-07",
+ "rev": "A",
+ "total_eur": 1168.91,
+ "by_jig": {
+  "ST-931": 278.39,
+  "ST-932": 188.15,
+  "ST-933": 173.74,
+  "ST-930": 237.27,
+  "station": 291.36
+ },
+ "usd_eur": 0.9258,
+ "parts": [
+  {
+   "id": "ST-931-1",
+   "name": "Nest, ST-501 rev B",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 4.7",
+   "mass_kg": 0.081,
+   "features": 7
+  },
+  {
+   "id": "ST-931-2",
+   "name": "Probe plate, ST-501 rev B",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 10.0",
+   "mass_kg": 0.229,
+   "features": 5
+  },
+  {
+   "id": "ST-931-3",
+   "name": "Pressure plate, ST-501 rev B",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 19.9",
+   "mass_kg": 0.234,
+   "features": 4
+  },
+  {
+   "id": "ST-932-1",
+   "name": "Nest, ST-520",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 4.7",
+   "mass_kg": 0.105,
+   "features": 7
+  },
+  {
+   "id": "ST-932-2",
+   "name": "Probe plate, ST-520",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 10.0",
+   "mass_kg": 0.23,
+   "features": 5
+  },
+  {
+   "id": "ST-932-3",
+   "name": "Pressure plate, ST-520",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 13.2",
+   "mass_kg": 0.231,
+   "features": 4
+  },
+  {
+   "id": "ST-932-4",
+   "name": "Magnet spindle",
+   "material": "Stainless steel 304",
+   "size_mm": "16.0 x 16.0 x 22.5",
+   "mass_kg": 0.023,
+   "features": 2
+  },
+  {
+   "id": "ST-933-1",
+   "name": "Nest, ST-602",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 4.7",
+   "mass_kg": 0.103,
+   "features": 6
+  },
+  {
+   "id": "ST-933-2",
+   "name": "Probe plate, ST-602",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 10.0",
+   "mass_kg": 0.231,
+   "features": 5
+  },
+  {
+   "id": "ST-933-3",
+   "name": "Pressure plate, ST-602",
+   "material": "POM-C acetal copolymer (machined)",
+   "size_mm": "150.0 x 110.0 x 12.0",
+   "mass_kg": 0.231,
+   "features": 3
+  }
+ ],
+ "jigs": {
+  "ST-931": {
+   "name": "ST-501 rev B mainboard test and programming jig",
+   "board": {
+    "path": "hardware/electronics/mainboard-prod/st-501-prod.kicad_pcb",
+    "w": 100.0,
+    "h": 60.0,
+    "round_d": null,
+    "centre_kicad": [
+     100.0,
+     100.0
+    ],
+    "cutouts": [
+     [
+      -41.0,
+      -11.0,
+      9.0
+     ]
+    ]
+   },
+   "probes": 33,
+   "bottom": 16,
+   "top": 17,
+   "islands": 9,
+   "fingers": 15,
+   "fingers_on_parts": [
+    "L1",
+    "L3",
+    "Q3"
+   ],
+   "pockets": [
+    "D3",
+    "SW4",
+    "D6",
+    "SW3",
+    "D2",
+    "J11",
+    "C11",
+    "J3",
+    "J4",
+    "SW2",
+    "C10",
+    "C7",
+    "U26",
+    "SW1"
+   ],
+   "z_pressure_plate": 11.5,
+   "checks": {
+    "pitch": {
+     "ok": true,
+     "tightest": [
+      [
+       -4.440892098500626e-16,
+       "J5.1-J5.3",
+       1.27,
+       1.27
+      ],
+      [
+       -4.440892098500626e-16,
+       "J5.2-J5.4",
+       1.27,
+       1.27
+      ],
+      [
+       -4.440892098500626e-16,
+       "J5.3-J5.5",
+       1.27,
+       1.27
+      ]
+     ]
+    },
+    "support_reach": {
+     "ok": true,
+     "far": [],
+     "reach_mm": 9.0
+    },
+    "probe_on_bare_pad": {
+     "ok": true,
+     "blocked": []
+    },
+    "top_boss_clear": {
+     "ok": true,
+     "hits": []
+    },
+    "fingers_clear": {
+     "ok": true,
+     "hits": []
+    },
+    "plate_above_parts": {
+     "ok": true,
+     "z_press": 11.5
+    },
+    "stroke": {
+     "ok": true,
+     "nest_mm": 3.7,
+     "working": 4.3,
+     "free_height": 8.0
+    }
+   },
+   "unknown_heights": [],
+   "mux_channels": 16
+  },
+  "ST-932": {
+   "name": "ST-520 cartridge board test jig",
+   "board": {
+    "path": "hardware/electronics/cartridge-board/st-520.kicad_pcb",
+    "w": 30.0,
+    "h": 30.0,
+    "round_d": 30.0,
+    "centre_kicad": [
+     100.0,
+     100.0
+    ],
+    "cutouts": []
+   },
+   "probes": 9,
+   "bottom": 9,
+   "top": 0,
+   "islands": 3,
+   "fingers": 7,
+   "fingers_on_parts": [],
+   "pockets": [
+    "J1",
+    "J2"
+   ],
+   "z_pressure_plate": 4.8,
+   "checks": {
+    "pitch": {
+     "ok": true,
+     "tightest": [
+      [
+       0.8299999999999996,
+       "TP4.1-TP7.1",
+       2.1,
+       1.27
+      ],
+      [
+       0.8299999999999996,
+       "TP5.1-TP8.1",
+       2.1,
+       1.27
+      ],
+      [
+       0.8299999999999996,
+       "TP6.1-TP9.1",
+       2.1,
+       1.27
+      ]
+     ]
+    },
+    "support_reach": {
+     "ok": true,
+     "far": [],
+     "reach_mm": 9.0
+    },
+    "probe_on_bare_pad": {
+     "ok": true,
+     "blocked": []
+    },
+    "top_boss_clear": {
+     "ok": true,
+     "hits": []
+    },
+    "fingers_clear": {
+     "ok": true,
+     "hits": []
+    },
+    "plate_above_parts": {
+     "ok": true,
+     "z_press": 4.8
+    },
+    "spindle_clear": {
+     "ok": true,
+     "fingers": []
+    },
+    "magnet_gap": {
+     "ok": true,
+     "gap_mm": 1.5,
+     "z_magnet_face": 4.3
+    },
+    "stroke": {
+     "ok": true,
+     "nest_mm": 3.7,
+     "working": 4.3,
+     "free_height": 8.0
+    }
+   },
+   "unknown_heights": [],
+   "mux_channels": 2
+  },
+  "ST-933": {
+   "name": "ST-602 battery board test jig",
+   "board": {
+    "path": "hardware/electronics/battery-board/st-602.kicad_pcb",
+    "w": 32.0,
+    "h": 40.0,
+    "round_d": null,
+    "centre_kicad": [
+     100.0,
+     100.0
+    ],
+    "cutouts": []
+   },
+   "probes": 11,
+   "bottom": 11,
+   "top": 0,
+   "islands": 4,
+   "fingers": 8,
+   "fingers_on_parts": [],
+   "pockets": [
+    "SW1",
+    "F1"
+   ],
+   "z_pressure_plate": 3.6,
+   "checks": {
+    "pitch": {
+     "ok": true,
+     "tightest": [
+      [
+       0.991102314577124,
+       "J3.1-J5.1",
+       4.491,
+       3.5
+      ],
+      [
+       1.0299999999999998,
+       "J3.1-J8.1",
+       2.3,
+       1.27
+      ],
+      [
+       1.0299999999999998,
+       "J6.1-J7.1",
+       2.3,
+       1.27
+      ]
+     ]
+    },
+    "support_reach": {
+     "ok": true,
+     "far": [],
+     "reach_mm": 9.0
+    },
+    "probe_on_bare_pad": {
+     "ok": true,
+     "blocked": []
+    },
+    "top_boss_clear": {
+     "ok": true,
+     "hits": []
+    },
+    "fingers_clear": {
+     "ok": true,
+     "hits": []
+    },
+    "plate_above_parts": {
+     "ok": true,
+     "z_press": 3.6
+    },
+    "stroke": {
+     "ok": true,
+     "nest_mm": 3.7,
+     "working": 4.3,
+     "free_height": 8.0
+    }
+   },
+   "unknown_heights": [],
+   "mux_channels": 3
+  }
+ },
+ "probe_classes": {
+  "std": {
+   "probe": "INGUN GKS-100 214 130 A 2000",
+   "tip": "4-point crown, 1.3 mm, steel, gold",
+   "grid": 2.54,
+   "pitch_min": 2.54,
+   "hole_d": 1.7,
+   "receptacle": "INGUN KS-100 30 G",
+   "stroke_w": 4.3,
+   "stroke_max": 6.35,
+   "f_w": 2.0,
+   "amps": 5,
+   "use": "1.0 mm round test points"
+  },
+  "power": {
+   "probe": "INGUN GKS-100 306 300 A 3000",
+   "tip": "serrated, 3.0 mm, CuBe, gold",
+   "grid": 2.54,
+   "pitch_min": 3.5,
+   "hole_d": 1.7,
+   "receptacle": "INGUN KS-100 30 G",
+   "stroke_w": 4.3,
+   "stroke_max": 6.35,
+   "f_w": 3.0,
+   "amps": 8,
+   "use": "battery and pack pads (up to 3 A; two probes per pad where room)"
+  },
+  "fine": {
+   "probe": "INGUN GKS-050 214 050 A 2000",
+   "tip": "4-point crown, 0.5 mm, steel, gold",
+   "grid": 1.27,
+   "pitch_min": 1.27,
+   "hole_d": 1.0,
+   "receptacle": "INGUN KS-050 30 E08",
+   "stroke_w": 4.3,
+   "stroke_max": 6.35,
+   "f_w": 2.0,
+   "amps": 2,
+   "use": "Tag-Connect TC2030 pads (1.27 mm) and test points closer than 2.54 mm"
+  }
+ },
+ "stack": {
+  "H_free": 8.0,
+  "working_stroke": 4.3,
+  "nest": 3.7,
+  "recess": 2.0,
+  "lip": 1.0
+ },
+ "replaces": "USD 3,000 estimate (spec 9.2, cost model until 7 Dec 2026)"
+}
