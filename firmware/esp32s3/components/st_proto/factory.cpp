@@ -49,6 +49,11 @@ const FactoryLimit FACTORY_LIMITS[] = {
     {"tracking.rms_az", 0, 15.0, "arcsec", "60 s sidereal, encoder-minus-command RMS (noise + reducer error, no PEC); [12]", true, false},
     {"tracking.rms_alt", 0, 15.0, "arcsec", "as azimuth; [12]", true, false},
     {"park.time_s", 0, 120, "s", "reaches park and reports parked", false, false},
+    // PEC run-in (D110): all three axes at once at 15.04"/s for two wave-generator turns, encoder correction off
+    {"pec.pp", 0, 60.0, "arcsec", "raw periodic error p-p over one wave-generator turn (12-harmonic fit); spec 4.1 +/-20\" = 40\" p-p, + 50 %; [19]", true, false},
+    {"pec.noise_rms", 0, 8.0, "arcsec", "what the fit leaves per bin: encoder noise and non-periodic error; a rough reducer or slipping belt fails it; [19]", true, false},
+    {"pec.faults", 0, 0, "", "no new slip, stall, driver or thermal fault during the 29 min run-in (early failures)", false, false},
+    {"pec.saved", 1, 1, "", "three PEC tables saved in flash and playing", false, false},
 };
 const int FACTORY_LIMITS_N = (int)(sizeof FACTORY_LIMITS / sizeof FACTORY_LIMITS[0]);
 
@@ -65,8 +70,15 @@ static const char *PROMPT[] = {
 const char *Factory::step_name(Step s)
 {
     static const char *n[] = {"power", "charge", "buttons", "display", "led", "port_b", "shutter", "radio", "encoders",
-                              "calibration", "range", "lost_motion", "tracking", "park"};
+                              "calibration", "range", "lost_motion", "tracking", "park", "pec"};
     return (int)s < (int)Step::Count ? n[(int)s] : "?";
+}
+
+double Factory::step_nominal_s(Step s)
+{
+    // simulator head times (test_factory.cpp, operator prompts answered at once); PEC: moves + lead-in + 2 x 862 s + park
+    static const double t[] = {1, 2, 1, 1, 1, 1, 1, 1, 6, 425, 181, 52, 70, 25, 1800};
+    return (int)s < (int)Step::Count ? t[(int)s] : 0;
 }
 
 Factory::Factory(Head &h, Services &s) : head_(h), svc_(s) {}
@@ -243,7 +255,8 @@ void Factory::tick()
     if (st_ != State::Running) return;
     double now = head_.now_s();
     HeadState s = head_.state();
-    if (now - t_step_ > 1800) { end_step(now, "step took longer than 30 min"); return; }
+    double tmax = plan_[idx_] == Step::Pec ? 2700 : 1800;
+    if (now - t_step_ > tmax) { end_step(now, plan_[idx_] == Step::Pec ? "run-in took longer than 45 min" : "step took longer than 30 min"); return; }
     step_tick(now, s);
 }
 
@@ -435,9 +448,110 @@ void Factory::step_tick(double now, const HeadState &s)
         } else if (s.at_park) { check("time_s", dt); end_step(now); }
         else if (dt > 120) { check("time_s", dt, "not parked"); end_step(now); }
         return;
+    case Step::Pec: {
+        // the PEC run-in (D110): out of park to a clear pose, then all three axes at 15.04"/s for two wave-generator turns
+        // with PEC and the encoder correction off; the encoder (mapped in step 10) sees the raw periodic error, binned by the
+        // phase of each axis over 3.6 deg. Then the three tables are fitted, played, saved, and the head parks again.
+        double sp = head_.settings().slew_dps;
+        const double travel = PEC_PERIODS * PEC_PERIOD_DEG + PEC_LEAD_S * PEC_RATE_ASPS / 3600.0;
+        switch (phase_) {
+        case 0: {
+            head_.unpark();
+            // roll start: middle of the roll travel that is clear at altitude 0, 30 and 30 + travel, minus half the travel
+            double lo = -1e9, hi = 1e9;
+            for (double alt : {0.0, 30.0, 30.0 + travel}) { double l, h; head_.roll_limits_at(alt, l, h); lo = std::fmax(lo, l); hi = std::fmin(hi, h); }
+            if (hi - lo < travel + 2) { end_step(now, "no clear roll travel for the run-in"); return; }
+            a_ = std::round((lo + hi) / 2 - travel / 2);
+            next_phase(1);
+            return;
+        }
+        case 1: if (!s.at_park) { move_to(2, a_, sp); next_phase(2); } else if (dt > 10) end_step(now, "could not leave park"); return;
+        case 2: if (arrived(s, 2, a_)) { move_to(1, 30.0, sp); next_phase(3); } else if (dt > 120) end_step(now, "roll did not reach the run-in pose"); return;
+        case 3:
+            if (!arrived(s, 1, 30.0)) { if (dt > 120) end_step(now, "altitude did not reach the run-in pose"); return; }
+            faults0_ = s.motion_faults;
+            for (int i = 0; i < ST_AXES; i++) { pec_p0_[i] = s.ax[i].cmd_deg; pec_sum_[i].assign(PEC_BINS, 0); pec_n_[i].assign(PEC_BINS, 0); }
+            pec_t0_ = now;
+            { st_power_t p = {2, 0, s.power.motion_budget_mw}; head_.send_motion(ST_MSG_POWER, &p, sizeof p); }
+            pec_setpoint(now);
+            next_phase(4);
+            return;
+        case 4:                                      // lead-in: the loop settles at the rate
+            pec_setpoint(now);
+            if (dt >= PEC_LEAD_S) next_phase(5);
+            return;
+        case 5: {                                    // record two wave-generator turns on all three axes
+            pec_setpoint(now);
+            for (int i = 0; i < ST_AXES; i++) {
+                double ph = s.ax[i].cmd_deg / PEC_PERIOD_DEG;
+                ph -= std::floor(ph);
+                int b = std::min(PEC_BINS - 1, (int)(ph * PEC_BINS));
+                pec_sum_[i][b] += wrap180(s.ax[i].enc_deg - s.ax[i].cmd_deg) * 3600.0;
+                pec_n_[i][b] += 1;
+            }
+            if (dt * PEC_RATE_ASPS / 3600.0 < PEC_PERIODS * PEC_PERIOD_DEG) return;
+            st_stop_t stp = {7, 0};
+            head_.send_motion(ST_MSG_STOP, &stp, sizeof stp);
+            uint32_t nf = s.motion_faults & ~faults0_;
+            check("faults", nf ? 1 : 0, nf ? "fault bits 0x" + hexs(nf) : "");
+            bool saved = true;
+            std::string why;
+            for (int i = 0; i < ST_AXES; i++) {
+                double pp = 0, rms = 0, res = 0;
+                std::string e = svc_.pec_install(i, pec_sum_[i], pec_n_[i], pp, rms, res);
+                if (!e.empty()) { saved = false; why = std::string(AX[i]) + ": " + e; }
+                check(std::string(AX[i]) + ".pp", pp);
+                check(std::string(AX[i]) + ".noise_rms", res);
+            }
+            check("saved", saved ? 1 : 0, why);
+            next_phase(6);
+            return;
+        }
+        case 6:
+            if (dt < 1.0) return;                    // let the stop finish
+            { std::string e = head_.park(); if (!e.empty()) { end_step(now, "park refused: " + e); return; } }
+            next_phase(7);
+            return;
+        case 7:
+            if (s.at_park) end_step(now);
+            else if (dt > 120) end_step(now, "did not park after the run-in");
+            return;
+        }
+        return;
+    }
     default:
         end_step(now, "unknown step");
     }
+}
+
+void Factory::pec_setpoint(double now)
+{
+    double t = now + 0.2, k = PEC_RATE_ASPS / 3600.0;         // stamped 200 ms ahead, as the Head does
+    st_setpoint_t sp;
+    memset(&sp, 0, sizeof sp);
+    sp.t_us = (uint64_t)(t * 1e6);
+    sp.valid_ms = 500;
+    sp.axis_mask = 7;
+    sp.flags = 0;                                              // raw: no PEC, no encoder correction
+    for (int i = 0; i < ST_AXES; i++) {
+        sp.ax[i].pos = ang(pec_p0_[i] + k * (t - pec_t0_));
+        sp.ax[i].rate = (int64_t)(k / 360.0 * (double)ST_RATE_ONE_REV_S);
+        sp.ax[i].accel = 0;
+    }
+    head_.send_motion(ST_MSG_SETPOINT, &sp, sizeof sp);
+}
+
+double Factory::step_progress(double now) const
+{
+    if (st_ != State::Running) return st_ == State::Passed || st_ == State::Failed ? 1.0 : 0.0;
+    Step s = plan_[idx_];
+    if (s == Step::Pec && phase_ >= 4) {
+        double lead = PEC_LEAD_S, rec = PEC_PERIODS * PEC_PERIOD_DEG / (PEC_RATE_ASPS / 3600.0);
+        double el = now - pec_t0_;
+        return std::fmin(0.99, (60.0 + std::fmin(el, lead + rec)) / (60.0 + lead + rec + 30.0));
+    }
+    if (s >= Step::Buttons && s <= Step::Radio) return 0;      // waits on the operator
+    return std::fmin(0.99, (now - t_step_) / step_nominal_s(s));
 }
 
 // ------------------------------------------------------------------------------------------------- reports
@@ -457,6 +571,12 @@ void Factory::status_json(cJSON *o)
         else cJSON_AddNullToObject(o, "prompt");
         cJSON_AddBoolToObject(o, "needs_answer", s >= Step::Buttons && s <= Step::Radio);
         cJSON_AddNumberToObject(o, "elapsed_s", r2(now - t_start_));
+        cJSON_AddNumberToObject(o, "step_elapsed_s", r2(now - t_step_));
+        cJSON_AddNumberToObject(o, "step_progress", r2(step_progress(now)));
+        double rest = 0;                                       // nominal head time still to run (operator answers not counted)
+        for (size_t k = idx_; k < plan_.size(); k++) rest += step_nominal_s(plan_[k]);
+        rest -= std::fmin(now - t_step_, step_nominal_s(s));
+        cJSON_AddNumberToObject(o, "remaining_s", r2(std::fmax(0, rest)));
     } else {
         cJSON_AddNullToObject(o, "step");
         cJSON_AddNullToObject(o, "prompt");
@@ -501,6 +621,10 @@ void Factory::limits_json(cJSON *o)
     }
     cJSON *st = cJSON_AddArrayToObject(o, "steps");
     for (int i = 0; i < (int)Step::Count; i++) cJSON_AddItemToArray(st, cJSON_CreateString(step_name((Step)i)));
+    cJSON *nm = cJSON_AddObjectToObject(o, "step_nominal_s");
+    for (int i = 0; i < (int)Step::Count; i++) cJSON_AddNumberToObject(nm, step_name((Step)i), step_nominal_s((Step)i));
+    cJSON *pr = cJSON_AddObjectToObject(o, "prompts");
+    for (int i = (int)Step::Charge; i <= (int)Step::Radio; i++) cJSON_AddStringToObject(pr, step_name((Step)i), PROMPT[i]);
 }
 
 }  // namespace st

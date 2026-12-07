@@ -31,7 +31,7 @@ class Factory {
 public:
     Factory(Head &h, Services &s);
     void tick();                                  // 10 Hz
-    std::string start(cJSON *args);               // {"serial":"CAN-...", "skip":["tracking",...]} (skip: for repairs/re-tests)
+    std::string start(cJSON *args);               // {"serial":"CAN-...", "skip":["tracking",...]} (skip: for repairs/re-tests, "pec" to leave the run-in out)
     std::string confirm(const std::string &step, bool ok, const std::string &note);
     std::string abort();
     void status_json(cJSON *o);                   // state, current step, prompt, progress and the report so far
@@ -39,7 +39,11 @@ public:
     bool active();
 
     enum class Step { Power, Charge, Buttons, Display, Led, PortB, Shutter, Radio, Encoders, Calibration, Range, LostMotion,
-                      Tracking, Park, Count };
+                      Tracking, Park, Pec, Count };   // Pec: the 29 min PEC run-in on all three axes (D110)
+    static constexpr double PEC_RATE_ASPS = 15.0410671;   // run-in rate on every axis, arcsec/s (sidereal, as in tracking)
+    static constexpr int PEC_PERIODS = 2;                 // wave-generator turns recorded (3.6 deg each: 2 x 862 s)
+    static constexpr double PEC_LEAD_S = 20.0;            // run at the rate this long before recording (loop settles)
+    static double step_nominal_s(Step s);                 // head time of each step in the simulator, for progress bars
     static const char *step_name(Step s);
 
 private:
@@ -77,6 +81,11 @@ private:
     bool answered_ = false, answer_ok_ = false;
     std::string answer_note_;
     Settings saved_;                             // the customer settings, put back when the test ends
+    // PEC run-in (D110)
+    std::vector<double> pec_sum_[ST_AXES], pec_n_[ST_AXES];
+    double pec_p0_[ST_AXES] = {0, 0, 0}, pec_t0_ = 0;
+    void pec_setpoint(double now);               // constant rate on all three axes, PEC and encoder correction off
+    double step_progress(double now) const;      // 0..1 for the step running now (from its nominal time, PEC from travel)
 };
 
 }  // namespace st

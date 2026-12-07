@@ -43,6 +43,10 @@ public:
     std::string pec_clear(int axis);
     void pec_json(cJSON *o);
     std::string pec_curve(int axis, cJSON *o);
+    // factory run-in (D110): install a table from residuals binned elsewhere (all three axes recorded at once at a constant
+    // rate, encoder correction off); fits, sends, plays and saves it. pp/rms/resid_rms in arcsec. "" or an error text.
+    std::string pec_install(int axis, const std::vector<double> &sum, const std::vector<double> &n, double &pp, double &rms,
+                            double &resid_rms);
 
     // calibration ---------------------------------------------------------------------------------------
     std::string cal_encoder_start(int axis, double speed_dps);

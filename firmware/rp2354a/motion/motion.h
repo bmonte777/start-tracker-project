@@ -69,6 +69,7 @@ typedef struct {
     uint32_t sp_valid_ms;
     double   sp_pos, sp_rate, sp_acc;  /* usteps, usteps/s, usteps/s^2 */
     bool     sp_pec, sp_corr;
+    double   pec_us;               /* PEC offset now inside p (usteps); the encoder error and the reported command leave it out */
     /* sensors */
     bool     enc_ok;
     uint32_t enc_raw;              /* 21-bit raw */
