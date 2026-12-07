@@ -6,3 +6,4 @@ bleak==3.0.2
 zeroconf==0.148.0
 pytest==9.0.1
 pyinstaller==6.17.0
+pyserial==3.5          # board-test station: ST-934 and the KA3305P (Phase 8)

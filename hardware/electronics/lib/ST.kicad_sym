@@ -1808,4 +1808,160 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "HK4100F"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "K"
+			(at -7.62 7.85 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "HK4100F"
+			(at 7.62 7.85 0)
+			(effects (font (size 1.27 1.27)) (justify right bottom))
+		)
+		(property "Footprint" "ST:Relay_SPDT_Huike_HK4100F"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12072.html"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "Signal relay 1 form C, 3 A 30 V DC; coil 3-4 (no polarity), common 5 and 6 (one contact), 1 normally open, 2 normally closed"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(symbol "HK4100F_0_1"
+			(rectangle
+				(start -7.62 6.35)
+				(end 7.62 -6.35)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+		)
+		(symbol "HK4100F_1_1"
+			(pin passive line
+				(at -10.16 3.81 0)
+				(length 2.54)
+				(name "COIL+" (effects (font (size 1 1))))
+				(number "3" (effects (font (size 1 1))))
+			)
+			(pin passive line
+				(at -10.16 1.27 0)
+				(length 2.54)
+				(name "COIL-" (effects (font (size 1 1))))
+				(number "4" (effects (font (size 1 1))))
+			)
+			(pin passive line
+				(at 10.16 3.81 180)
+				(length 2.54)
+				(name "COM" (effects (font (size 1 1))))
+				(number "5" (effects (font (size 1 1))))
+			)
+			(pin passive line
+				(at 10.16 1.27 180)
+				(length 2.54)
+				(name "COM" (effects (font (size 1 1))))
+				(number "6" (effects (font (size 1 1))))
+			)
+			(pin passive line
+				(at 10.16 -1.27 180)
+				(length 2.54)
+				(name "NO" (effects (font (size 1 1))))
+				(number "1" (effects (font (size 1 1))))
+			)
+			(pin passive line
+				(at 10.16 -3.81 180)
+				(length 2.54)
+				(name "NC" (effects (font (size 1 1))))
+				(number "2" (effects (font (size 1 1))))
+			)
+		)
+		(embedded_fonts no)
+	)
+	(symbol "TLV9062_dual"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -6.35 10.39 0)
+			(effects (font (size 1.27 1.27)) (justify left bottom))
+		)
+		(property "Value" "TLV9062_dual"
+			(at 6.35 10.39 0)
+			(effects (font (size 1.27 1.27)) (justify right bottom))
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" "https://www.ti.com/lit/gpn/tlv9062"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Description" "Dual rail-to-rail input/output op-amp, 10 MHz, 1.8-5.5 V, SOIC-8 (both halves in one symbol)"
+			(at 0 0 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(symbol "TLV9062_dual_0_1"
+			(rectangle
+				(start -6.35 8.89)
+				(end 6.35 -8.89)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
+			)
+		)
+		(symbol "TLV9062_dual_1_1"
+			(pin input line
+				(at -8.89 6.35 0)
+				(length 2.54)
+				(name "+A" (effects (font (size 1 1))))
+				(number "3" (effects (font (size 1 1))))
+			)
+			(pin input line
+				(at -8.89 3.81 0)
+				(length 2.54)
+				(name "-A" (effects (font (size 1 1))))
+				(number "2" (effects (font (size 1 1))))
+			)
+			(pin input line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "+B" (effects (font (size 1 1))))
+				(number "5" (effects (font (size 1 1))))
+			)
+			(pin input line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "-B" (effects (font (size 1 1))))
+				(number "6" (effects (font (size 1 1))))
+			)
+			(pin power_in line
+				(at -8.89 -3.81 0)
+				(length 2.54)
+				(name "V+" (effects (font (size 1 1))))
+				(number "8" (effects (font (size 1 1))))
+			)
+			(pin power_in line
+				(at -8.89 -6.35 0)
+				(length 2.54)
+				(name "V-" (effects (font (size 1 1))))
+				(number "4" (effects (font (size 1 1))))
+			)
+			(pin output line
+				(at 8.89 6.35 180)
+				(length 2.54)
+				(name "OUTA" (effects (font (size 1 1))))
+				(number "1" (effects (font (size 1 1))))
+			)
+			(pin output line
+				(at 8.89 3.81 180)
+				(length 2.54)
+				(name "OUTB" (effects (font (size 1 1))))
+				(number "7" (effects (font (size 1 1))))
+			)
+		)
+		(embedded_fonts no)
+	)
 )

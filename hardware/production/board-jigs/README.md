@@ -10,9 +10,9 @@ One press frame takes three insert sets. Each set is three POM-C plates (four fo
 | ST-931 | Mainboard jig: nest -1, probe plate -2, pressure plate -3 | ST-501 rev B | 33 (16 from below, 17 from above) | POM-C, JLCCNC | EUR 278 |
 | ST-932 | Cartridge (encoder) board jig, -1 to -3, magnet spindle -4 | ST-520 | 9 from below | POM-C + 304 spindle, JLCCNC | EUR 188 |
 | ST-933 | Battery board jig, -1 to -3 | ST-602 | 11 from below | POM-C, JLCCNC | EUR 174 |
-| ST-934 | Jig interface board (Pico 2, two 16-way analogue muxes, dividers, two relays) and the station's bought tools | all | — | JLCPCB + bought | EUR 291 |
+| ST-934 | Jig interface board rev A (Pico 2 H, two 16-way analogue muxes, dividers, three relays; designed, `hardware/electronics/jig-interface/`) and the station's bought tools | all | — | JLCPCB assembled (4-layer) + bought | EUR 358 |
 
-**Total EUR 1,169 excl. VAT** for the three jigs, the frame and the station tools (`board-jigs-cost.csv`, `board-jigs.json`). It replaces the cost model's **USD 3,000 estimate** (EUR 2,778). Probes, receptacles, the clamp and the programming tools are page prices read on 7 Dec 2026; the machined plates, the frame and ST-934 are estimates until the JLCCNC and JLCPCB instant quotes. For comparison, a ready-made fixture from a Chinese maker costs USD 450–600 each, and a US turnkey one about USD 1,800 (section 7).
+**Total EUR 1,235 excl. VAT** for the three jigs, the frame and the station tools (`board-jigs-cost.csv`, `board-jigs.json`). It replaces the cost model's **USD 3,000 estimate** (EUR 2,778). Probes, receptacles, the clamp and the programming tools are page prices read on 7 Dec 2026; ST-934 is priced from its own parts list (LCSC prices and JLCPCB assembly fees read 7 Dec 2026, `tools/production/st934_cost.py`: EUR 110.26 for two assembled four-layer boards, one a spare; the bare board is an estimate until the JLCPCB quote); the machined plates and the frame are estimates until the JLCCNC instant quotes. For comparison, a ready-made fixture from a Chinese maker costs USD 450–600 each, and a US turnkey one about USD 1,800 (section 7).
 
 ![ST-931 exploded](iso/ST-931-stack.png)
 
@@ -79,15 +79,17 @@ The probe maps are drawn from above with the board face-down, in the jig's frame
 | Stroke | Nest + working stroke = free height; working < full stroke | ok | ok | ok |
 | Spindle | Fingers clear of the magnet spindle; gap 1.5 mm | — | ok | — |
 
-## 3. Frame ST-930 and interface board ST-934 (specification; drawn with the next electronics task)
+## 3. Frame ST-930 and interface board ST-934
 
 **Frame.** No ready-made lever frame for a 100 × 60 mm board with an EU price was found (section 7). The frame is a 6061 base plate, two 12 mm guide posts with flanged linear bushings, a top platen on return springs and a bridge carrying a **Destaco DE201** vertical toggle clamp (EUR 30.40 excl. VAT, [Partao](https://partao.com/destaco-de201-vertical-tensioner-destaco.html), read 7 Dec 2026). Adjustable hard stops set the closed height. Every insert set fits the same pattern: plates 150 × 110 mm, two 6 mm dowels at x = ±66 mm, four M4 screws at (±66, ±45). The probe plate stands on four 30 mm standoffs (room for the receptacle tails and wiring); the pressure plate screws under the platen. Changing jigs: four screws each, two minutes.
 
-**Interface board ST-934** (one per station, plugs into every insert set through one 40-way IDC connector):
-- Raspberry Pi Pico 2 (EUR 4.33, [TME](https://www.tme.eu/pt/details/sc1631/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2/)) on USB to the station laptop.
-- Two 16-way analogue multiplexers into one ADC input through a 1:10 divider (to 30 V); a second ADC input reads a 0.1 Ω shunt in the supply line through a current-sense amplifier.
+**Interface board ST-934 rev A** (one per station, plugs into every insert set through one 40-way IDC connector; designed 7 Dec 2026: schematic, board and fab files in `hardware/electronics/jig-interface/` and `hardware/electronics/fab/st-934/`, firmware in `firmware/jig/`, Windows driver `app/windows/backend/startracker_desktop/jig_station.py`):
+- Raspberry Pi Pico 2 H (SC1632, with headers, plugs into two 20-way sockets; EUR 5.36, [TME](https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/)) on USB to the station laptop. An LM4040 3.000 V reference on its ADC_VREF.
+- Two 16-way analogue multiplexers (CD74HC4067) into one ADC input through a buffer (TLV9062). Channels 0–15 are the IDC's A0–A15 through **100 k / 10 k (1:11, 33 V full scale)**; channels 16–22 are the board's own nodes (VIN, VDUT, PACKP, MID, PACKN, +5V, +3V3, also 1:11); 23–30 are ground (offset check); 31 is the plate ID. A second ADC input reads the 0.1 Ω shunt in the supply line through an INA181A1 (× 20, 1.5 A full scale).
+- **IDC pin-out (J1, 2 × 20):** 1–2 VDUT (supply to the board under test), 3–4 GND, 5–6 PACKP, 7–8 PACKN, 9 MID (cell midpoint), 10 ID, 11–26 A0–A15, 27–28 GND, 29 SCK, 30 CS, 31 MOSI, 32 MISO, 33 PWM, 34 CAL_EN, 35 SCL, 36 SDA, 37 BOOTSEL, 38 AUX1, 39 AUX2, 40 GND. Logic lines have 100 Ω (SPI, I²C) or 1 kΩ series resistors.
+- **Supply terminal J2:** VIN, MID, GND. The KA3305P's two channels are wired in series there: CH1 from GND to MID, CH2 from MID to VIN. `psu set V A` splits V over the two; `psu cells V1 V2 A` sets the cells.
 - Relay K1 pulls BOOTSEL to ground; relay K2 puts a 7.4 V wake pulse on the ST-602 pack terminals; relay K3 connects the 10 Ω load, whose voltage a third ADC input reads (`vload`). (K3 and `vload` were added on 7 Dec 2026 with the station app: one changeover relay could not both wake the gauge and load the pack in the order the script needs.)
-- A plate-ID resistor on each insert set's IDC connector, read by `id`, so the station refuses to test a mainboard on the battery-board plates.
+- A plate-ID resistor from ID to ground on each insert set's IDC connector (10 k pull-up to the 3.000 V reference on ST-934), read by `id`, so the station refuses to test a mainboard on the battery-board plates: **ST-931 1.0 kΩ** (ratio 0.091), **ST-932 3.3 kΩ** (0.248), **ST-933 10 kΩ** (0.500), none = open (1.0). K2 and K3 drop by themselves after 5 s.
 - SPI for the MT6835 (ST-932) and I²C at 100 kHz for the gauge's SMBus (ST-933); a timer input for the encoder's PWM.
 - Bought tools on the station: **Raspberry Pi Debug Probe** (SWD to the RP2354A, EUR 11.11, [TME](https://www.tme.eu/pt/details/sc0889/)); **Pololu 1317 CP2102N** USB-UART (it brings out DTR and RTS for the ESP32's automatic boot; the FTDI TTL-232R-3V3 has no DTR; EUR 13.27, [DigiKey PT](https://www.digikey.pt/en/products/detail/pololu/1317/18069949)); a **Korad KA3305P** two-channel programmable supply (EUR 217.65, the alternative named in CAN-RFQ-002 line E07; two channels in series are the ST-602 cell simulator). The station laptop is E19.
 
@@ -99,7 +101,7 @@ The board test is a page of the station app (the Windows app's Factory test page
 
 **Station devices the app drives itself** (same one-line form, so one script runs on the real station and on the simulated one): `psu set <V> <A>`, `psu cells <V1> <V2> <A>` (two channels in series), `psu on|off`, `psu meas`; `flash esp <image>`, `flash rp swd|usb|esp <image>`; `uart <key> [arg]` (the ESP32 bring-up menu over J5; `uart v` reads both firmware versions).
 
-**As built (7 Dec 2026):** the station app's **Board test** page (`app/ui/screens/boards.js`, logic `app/shared/boardtest.js`) runs this script. Until ST-934 and its driver exist it runs on a **simulated station** (`app/shared/jigsim.js`) with faults that can be put on the board to see each failure path; 14 node tests (`app/tests/boardtest.test.mjs`). Reports go to `Documents\Canopus\Factory\Boards\<serial>\` (JSON + PDF) and `board-log.csv`. Board serials: the JLCPCB 2D code as printed, or a 24 × 12 mm station label `ST501-P2-0001` (Q95, pending approval). One change from the table below came out of writing it: the gauge's VCC is fed through the charge FET's body diode, so it reads about 6.8 V even with the gauge asleep; the wake step now also needs the gauge to answer on SMBus.
+**As built (7 Dec 2026):** the station app's **Board test** page (`app/ui/screens/boards.js`, logic `app/shared/boardtest.js`) runs this script. Until ST-934 and its driver exist it runs on a **simulated station** (`app/shared/jigsim.js`) with faults that can be put on the board to see each failure path; 14 node tests (`app/tests/boardtest.test.mjs`). Reports go to `Documents\Canopus\Factory\Boards\<serial>\` (JSON + PDF) and `board-log.csv`. Board serials: the JLCPCB 2D code as printed, or a 24 × 12 mm station label `ST501-P2-0001` on Brother TZe-231 tape (D119). One change from the table below came out of writing it: the gauge's VCC is fed through the charge FET's body diode, so it reads about 6.8 V even with the gauge asleep; the wake step now also needs the gauge to answer on SMBus.
 
 **Operator:** scan the board's code, lay the board in the nest, close the clamp, press Start. Green: take it out, put it in the "pass" tray. Red: the report names the step; the board goes in the "fail" tray with its printed report.
 
@@ -164,7 +166,7 @@ Download the files first: on GitHub, open each file, then click **Download raw f
 
 **Clamp:** partao.com, search **Destaco DE201**, add to cart. **USB-UART:** digikey.pt, search **Pololu 1317**. **Supply:** with the equipment order (CAN-RFQ-002).
 
-The frame ST-930 and the interface board ST-934 are drawn in the next electronics task; they are ordered with the plates.
+The frame ST-930 is drawn in a later task. ST-934 is ready to order from JLCPCB with the plates (the fab files and the steps are in `hardware/electronics/fab/st-934/README.md`); the Pico 2 H comes from TME.
 
 ## 7. Bought-in fixtures, for comparison (7 Dec 2026)
 

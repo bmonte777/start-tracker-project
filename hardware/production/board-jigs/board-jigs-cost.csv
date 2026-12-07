@@ -28,8 +28,8 @@ ST-930,Destaco DE201 vertical toggle clamp (closes the press),1,30.4,30.4,page,h
 ST-930,"ST-930 frame: base, top platen and bridge, 6061, JLCCNC",1,138.87,138.87,est,
 ST-930,"Guide posts 12 h6 x 120 and two flanged linear bushings, platen return springs, hard stops",1,60.0,60.0,est,
 ST-930,M4 standoffs 30 mm and shims for the probe plates,1,8.0,8.0,est,
-station,"ST-934 jig interface board: Raspberry Pi Pico 2 + two 16-channel analogue muxes + dividers + relays (JLCPCB, assembled)",1,45.0,45.0,est,
-station,Raspberry Pi Pico 2 SC1631 (on ST-934),1,4.33,4.33,"page, TME PT",https://www.tme.eu/pt/details/sc1631/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2/
+station,"ST-934 rev A jig interface board, JLCPCB assembled: two boards (one spare), parts, fees and shipping (st934_cost.py)",1,110.26,110.26,BOM,
+station,Raspberry Pi Pico 2 H SC1632 (plugs into ST-934's sockets),1,5.36,5.36,"page, TME (LU page)",https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/
 station,Raspberry Pi Debug Probe SC0889 (SWD to the RP2354A),1,11.11,11.11,"page, TME PT",https://www.tme.eu/pt/details/sc0889/
 station,Pololu 1317 CP2102N USB-UART with DTR + RTS (ESP32 auto-boot),1,13.27,13.27,"page, DigiKey PT",https://www.digikey.pt/en/products/detail/pololu/1317/18069949
 station,"Korad KA3305P two-channel programmable supply, USB (board power; in series = the ST-602 cell simulator)",1,217.65,217.65,"page, welectron (DE)",

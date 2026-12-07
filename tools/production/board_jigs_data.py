@@ -40,7 +40,8 @@ PART_PRICES = {
     # two channels: the ST-602 jig needs two cells in series (equipment list E07 alternative, read 7 Dec 2026)
     "Korad KA3305P two-channel programmable supply": (217.65, 1, "welectron (DE)", "", "listed in CAN-RFQ-002 as the E07 alternative; VAT basis and page to recheck at order"),
     "OWON XDM1041 bench DMM, USB SCPI": (109.21, 1, "TME PT", TME + "xdm1041/", "page"),
-    "Raspberry Pi Pico 2 SC1631": (4.33, 10, "TME PT", TME + "sc1631/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2/", "page"),
+    "Raspberry Pi Pico 2 H SC1632": (5.36, 1, "TME (LU page)", "https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/",
+                                     "search result"),
 }
 # Comparison: custom fixtures bought ready-made (7 Dec 2026)
 SERVICES = [

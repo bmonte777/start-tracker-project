@@ -44,10 +44,16 @@ FACTOR = {
     "bought": (1.2, "other bought parts at small-quantity list prices (est)"),
 }
 
+sys.path.insert(0, os.path.dirname(__file__))
+from equipment_rfq import LINES as _EQ_LINES, total as _eq_total  # noqa: E402
+_EQ_SET = _eq_total(_EQ_LINES)
+with open(os.path.join(os.path.dirname(__file__), "..", "..", "hardware", "production", "board-jigs", "board-jigs.json"), encoding="utf-8") as _f:
+    _JIGS_TOTAL = json.load(_f)["total_eur"]          # board_jigs.py writes it
+
 # One-off buys at gate G0 (all already priced in the repo).
 ONE_OFF = [
-    ("Line and test-station equipment, one set (D108, CAN-RFQ-002)", 3985.80, "hardware/production/rfq/equipment/"),
-    ("Board test and programming jigs ST-930 to ST-934 (D113)", 1168.91, "hardware/production/board-jigs/"),
+    ("Line and test-station equipment, one set (D108, CAN-RFQ-002)", round(_EQ_SET, 2), "hardware/production/rfq/equipment/"),
+    ("Board test and programming jigs ST-930 to ST-934 (D113)", _JIGS_TOTAL, "hardware/production/board-jigs/"),
     ("Assembly and test fixtures ST-901 to ST-922 incl. payload dummy ST-904/905", 648.00, "hardware/production/fixtures/"),
     ("Box label printer Munbyn RW403B", 69.96, "hardware/production/packaging/"),
 ]
@@ -92,9 +98,9 @@ TEST_KIT = [
     ("Feeler gauge set, 20 blades 0.05-1.00 mm (USB-C seal-land squeeze, D105)", 1, round(2.90 / VAT_DE, 2), "page", "SEAL",
      "https://www.paulimot.de/en-gb/set-of-20-feeler-gauges-measuring-range-0.05-1.00-mm"),
 ]
-# Q96 (pending approval): T10/T11 gear bought with P1 (tools/order_plan.py, wave 3) and reused here, so not in the P2 total
+# D120 (Q96 approved 7 Dec 2026): T10/T11 gear bought with P1 (tools/order_plan.py, wave 3) and reused here, so not in the P2 total
 KIT_AT_P1 = ("Axial fan", "Vane anemometer", "Heated box", "Thermocouple logger")
-KIT_REUSED = "the T10/T11 gear bought with P1 (fan, anemometer, heated box, thermocouple logger; Q96); dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter " \
+KIT_REUSED = "the T10/T11 gear bought with P1 (fan, anemometer, heated box, thermocouple logger; D120); dial indicator and magnetic base (T1), laser module (T5), IR thermometer, bench supply, oscilloscope and multimeter " \
              "from the P0/P1 order plan; a household freezer at -20 C (T6, as P0 M7); the charger rack of D108 (pack cycles)"
 
 # Head allocation (D115) and the tests on each. "every" rows run on all six heads.
@@ -278,7 +284,7 @@ def main():
         w = csv.writer(f)
         w.writerow(["Item", "Qty", "EUR each excl. VAT", "Line EUR", "Basis", "Tests", "Bought", "Source", "Read"])
         for a, q, e, bs, t, src in TEST_KIT:
-            w.writerow([a, q, f"{e:.2f}", f"{q * e:.2f}", bs, t, "with P1 (Q96)" if a.startswith(KIT_AT_P1) else "at G0", src, "7 Dec 2026"])
+            w.writerow([a, q, f"{e:.2f}", f"{q * e:.2f}", bs, t, "with P1 (D120)" if a.startswith(KIT_AT_P1) else "at G0", src, "7 Dec 2026"])
     with open(os.path.join(OUT, "p2-tests.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Test", "Heads", "What", "Method", "Pass mark", "Depends on the P1 report"])

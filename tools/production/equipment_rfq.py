@@ -104,6 +104,10 @@ LINES = [
     ("E23", "Barcode / QR scanner", 1, "S1", "2D USB scanner with hands-free stand (kit check, serial labels)",
      "Zebra DS2208-SR USB + stand kit", "Bechtle Portugal", 93.99,
      "https://www.bechtle.com/pt-en/shop/zebra-ds2208-sr-scanner-usb-plus-stand-kit--4148403--p", "page read", "Delock 90557"),
+    ("E26", "Board label tape", 2, "S1", "Laminated 12 mm × 8 m, black on white, for the E20 printer (24 × 12 mm board serial labels, D119; numbered after the 1,000-head lines E24-E25)",
+     "Brother TZe-231", "Bechtle (Germany)", 11.99,
+     "https://www.bechtle.com/de-en/shop/brother-tze-231-12mmx8m-label-tape-white--683116--p", "search result",
+     "Bürklin 07L6864"),
 ]
 
 # what is added at the 1,000-head pace (assembly line plan: electric torque driver)

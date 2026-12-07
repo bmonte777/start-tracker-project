@@ -28,6 +28,14 @@ jobs:
           arm-none-eabi-size build-rp/*.elf
       - uses: actions/upload-artifact@v4
         with: { name: rp2354a-images, path: out/ }
+      - name: ST-934 jig interface firmware (host test, then the Pico 2 image)
+        run: |
+          python3 firmware/jig/tests/run_tests.py
+          cmake -G Ninja -S firmware/jig -B build-jig -DPICO_SDK_PATH=$HOME/pico-sdk
+          ninja -C build-jig
+          mkdir -p out-jig && cp build-jig/st934_jig.uf2 build-jig/st934_jig.elf out-jig/
+      - uses: actions/upload-artifact@v4
+        with: { name: st934-jig-firmware, path: out-jig/ }
 
   esp32s3:
     needs: rp2354a
@@ -216,7 +224,7 @@ jobs:
           $deep = @(); if (Test-Path stars11.bin) { $deep = @("--add-data", "stars11.bin;.") }
           pyinstaller --noconfirm --windowed --name startracker-backend `
             --add-binary "ptpwpd/build/ptpwpd.dll;." --add-data "web;web" --add-data "stars8.bin;." @deep `
-            --collect-submodules zeroconf --collect-all bleak --collect-all winrt backend.py
+            --collect-submodules zeroconf --collect-submodules serial --collect-all bleak --collect-all winrt backend.py
       - name: Smoke test (the backend serves the UI and answers the bridge)
         working-directory: app/windows/backend
         shell: pwsh

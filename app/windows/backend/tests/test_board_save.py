@@ -51,7 +51,10 @@ def test_board_save_refuses_bad_input(bridge, bad):
     assert not any(root.rglob("*.exe"))
 
 
-def test_jig_command_says_the_driver_is_not_there(bridge):
-    b, _ = bridge
-    with pytest.raises(RuntimeError, match="simulated station"):
-        b.jigCommand({"line": "id"})
+def test_jig_command_with_no_station_answers_an_error(bridge, monkeypatch):
+    b, root = bridge
+    from startracker_desktop import jig_station
+    monkeypatch.setattr(jig_station.Station, "_pyserial_list", staticmethod(lambda: []))
+    r = b.jigCommand({"line": "id"})
+    assert "ST-934 not found" in r["err"]
+    assert (root / "station.json").exists()

@@ -26,7 +26,7 @@ export const MUX = {
 };
 
 /**
- * Board serials (Q95, pending approval): the 2D code JLCPCB prints on the board is used as it is; a board without one gets a
+ * Board serials (D119, Q95 approved 7 Dec 2026): the 2D code JLCPCB prints on the board is used as it is; a board without one gets a
  * station label <prefix>-<batch>-<nnnn>, e.g. ST501-P2-0001, the batch as the head's (D112).
  */
 export const BOARD_SERIAL_RE = /^[A-Z0-9][A-Z0-9_.\-]{3,39}$/;

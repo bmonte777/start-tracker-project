@@ -4,6 +4,20 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (7 Dec 2026 — eighth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 7 Dec: Q95–Q96 and Q98 approved → D119–D121; nothing ordered, arrived or measured; no supplier reply; no quote; Turned builds 0.6.0 not installed yet. The "nothing arrived" path of `docs/prompts/phase-8-continue-9-prompt.md` ran in full.
+- **Repo:** branch `claude/tender-heisenberg-qazkx9` from `main`.
+- **D119:** TZe-231 board-label tape as line E26 of the equipment list (CAN-RFQ-002 now EUR 4,010). **D120:** T10/T11 gear with the P1 order (already in the order plan). **D121:** working book as built.
+- **ST-934 jig interface board rev A:** `hardware/electronics/jig-interface/`, fab files `hardware/electronics/fab/st-934/`. Four layers; ERC clean, DRC 0/0, power paths ≥ 0.8 mm. Picture in Turned `docs/img/08-st934-board.png`, sent to Bruno before the fab files. Details in `hardware/electronics/PROGRESS.md`.
+- **ST-934 firmware:** `firmware/jig/` (Pico SDK, 1.0.0): host test 90 + 44 checks; UF2 built by the "Firmware and apps" workflow (artifact `st934-jig-firmware`).
+- **Station driver:** `app/windows/backend/startracker_desktop/jig_station.py` behind `jigCommand`: ST-934, KA3305P, esptool, OpenOCD, picotool; 14 pytest tests on fake serial ports; `pyserial` added.
+- **Cost:** ST-934 EUR 110.26 for two assembled four-layer boards (`tools/production/st934_cost.py`, LCSC snapshot `st934_lcsc.json`). Jigs EUR 1,235; one-off line cost EUR 5,963; P2 EUR 14,870 floor / 17,696 est. Landed: case 1 EUR 1,472 / 1,229 / 1,105 (EUR 1 more at 100 heads); case 2 1,765 / 1,480 / 1,315.
+- **Working book:** Edition 2 (adds the ST-934 schematic and the jig firmware README).
+- **Open (for P1):** LM4040B30 stock (10 at LCSC; alternative LM4040QEEM3-3.0 C2870540); bring-up menu item 9 cannot hold 10/16 V; the release image prints no RP2354A version line; KA3305P current is read in 1 mA steps, so the cell-simulator current is recorded only. No new question: next question **Q99**, next decision **D122**.
+- **Checks:** firmware unit 37/37, protocol 18/18, check_all 40/40, node 64/64, check-api 47/47, Windows backend 66 passed, jig host test 90 + 44, measure tests pass, stack-ups self-test ok. ESP-IDF build and the CI workflows not run.
+- **Hand-off prompt:** `docs/prompts/phase-8-continue-10-prompt.md`.
+
 ## State (7 Dec 2026 — sixth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7 Dec: Q90–Q94 approved ("Approve all") → D113–D117; nothing ordered, arrived or measured; no supplier reply; no quote. The "nothing arrived" path of `docs/prompts/phase-8-continue-7-prompt.md` ran, except task 5 (ST-934 in KiCad), left for the next session.
@@ -98,7 +112,7 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 1 Process per part | done (doc section 3, D88) |
 | 2 DFM revisions, STEP, drawings, GD&T | not started; build123d 0.13 installs here (`pip install --break-system-packages build123d`) and `build_all.py --only parts,assembly,checks` reproduces Phase 3 (6 min); waits on reducer drawings (D87) and the Laifual drawing (D85) |
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
-| 4 Production board revisions | sourcing plan done (D90); sealed USB-C done (D105); ST-501 rev B fab files 7 Dec; board jigs ST-930–934 (7 Dec, D113) and the station Board test page; ST-934 board not drawn |
+| 4 Production board revisions | sourcing plan done (D90); sealed USB-C done (D105); ST-501 rev B fab files 7 Dec; board jigs ST-930–934 (7 Dec, D113) and the station Board test page; ST-934 rev A routed with fab files, firmware and station driver (7 Dec, eighth session) |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |
 | 6 RFQ folders | reducers (CAN-RFQ-001), equipment (CAN-RFQ-002), packs (CAN-RFQ-003) and foam (CAN-RFQ-004) complete (PDF, Excel form, message, steps) |
 | 7 Tooling and fixtures ST-9xx | assembly and test fixtures done 7 Dec (`hardware/production/fixtures/`); moulds priced, drawn with deliverable 2 |
@@ -107,7 +121,7 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 10 Packaging | done 7 Dec; box label in the station app; foam RFQ CAN-RFQ-004 |
 | 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; labour from the line plan (6 Dec night); price recommendation waits for CAN-RFQ-001 |
 | 12 P2 pilot plan | draft rev B 7 Dec (D115–D117, test kit priced); order plan and guides wait on P1 and quotes |
-| 13 Phase 8 report | the doc is at its eighth instalment (7 Dec) |
+| 13 Phase 8 report | the doc is at its ninth instalment (7 Dec) |
 
 ## Key numbers so far (all estimates or list prices, read 24 Nov)
 
