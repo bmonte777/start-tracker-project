@@ -56,16 +56,25 @@ INPUTS = {
     "markups": ((2.0, 2.5, 3.5), "x landed", "spec 9.3: 2.0 lean direct, 2.5 direct with support and warranty, 3.5 through dealers"),
 }
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import equipment_rfq as _eq  # noqa: E402
+_EQ_SET, _EQ_LATER = _eq.total(_eq.LINES), _eq.total(_eq.LATER)
+_FIX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
+                                   "fixtures", "fixtures.json")))
 # Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
 TOOLING = [
     # name, amount, currency, from volume, label, basis
     ("Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
      24000.0, "USD", 500, "est", "D88: moulded from aluminium tools; 6 x USD 4,000 (doc section 3). At 500 heads moulding is "
      "already cheaper than MJF (break-even 407 heads) - D107"),
-    ("Assembly fixtures ST-9xx (cartridge press and alignment, belt tension gauge, encoder gap gauge)", 3000.0, "USD", 100, "est",
-     "spec 9.2 put fixtures + board jig at USD 7,000; split here pending deliverable 7"),
+    ("Assembly and test fixtures ST-9xx (deliverable 7: cartridge nests, insert-press nests, pack welding nest, test-stand "
+     "plates, payload dummy, blade adapter)", _FIX["total_usd"], "USD", 100, "est",
+     "tools/production/fixtures.py (7 Dec 2026): MJF parts by weight at the JLC3DP rate, CNC parts estimated; quotes to confirm"),
     ("Board test and programming jigs (pogo-pin, ST-501 / ST-520 / ST-602)", 3000.0, "USD", 100, "est", "spec 9.2 (deliverable 4)"),
-    ("End-of-line test station (head on a tilt plate, PC, power, camera mount)", 1000.0, "USD", 100, "est", "spec 9.2 (deliverable 8)"),
+    ("Line and test-station equipment, one set (RFQ CAN-RFQ-002, D108)", round(_EQ_SET, 2), "EUR", 100, "list price",
+     "tools/production/equipment_rfq.py: list prices read 7 Dec 2026, EUR excl. VAT; replaces the spec's USD 1,000 test station"),
+    ("Electric torque screwdriver and supply (1,000-head pace)", round(_EQ_LATER, 2), "EUR", 1000, "list price",
+     "equipment_rfq.py lines E24-E25 (DPV Elektronik)"),
     ("Packaging foam cutting die and box print plate", 800.0, "EUR", 500, "est", "deliverable 10; at 100 the foam is CNC-cut without a die"),
 ]
 

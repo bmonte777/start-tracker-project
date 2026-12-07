@@ -16,7 +16,7 @@ Sources in the repo: `tools/production/assembly_line.py` (the line model, self-t
 | Labour hours per head in the cost model | **3.22 h at 100, 2.48 h at 500, 2.23 h at 1,000** (was 3.0 / 2.0 / 1.5, the spec's guess) |
 | Output of the two people | 4.3 heads a day while learning (first 100), 5.6 at the 500 pace, 6.3 with fixtures at 1,000 |
 | Working days a year needed | 23 days for 100 heads, 89 for 500, 159 for 1,000 (of about 220) |
-| Effect on landed cost | +EUR 5 at 100, +EUR 12 at 500, +EUR 16 at 1,000 per head (component-set case: EUR 1,415 / 1,190 / 1,067) |
+| Effect on landed cost | +EUR 5 at 100, +EUR 12 at 500, +EUR 16 at 1,000 per head (component-set case: EUR 1,424 / 1,191 / 1,068 with equipment and fixtures priced) |
 
 At 1,000 heads a year the two people are busy about three days in four, leaving little room for support, repairs and orders. A third person (or a bought-in battery pack: RFQ for 500 and up, D109) is the lever there.
 
@@ -41,7 +41,7 @@ Why this split: Bruno takes the precision work (reducer component sets and belts
 
 ### Equipment (approved 7 Dec 2026, D108)
 
-Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rfq/equipment/equipment-list.csv`, sent out as RFQ CAN-RFQ-002. One set is **EUR 3,986 excl. VAT** (EUR 4,903 with VAT), +EUR 661 for the electric torque driver at 1,000 heads. That leaves about EUR 2,495 of the cost model's EUR 6,481 fixtures-and-test-station line for the ST-9xx fixtures and board jigs. Bought at the P2 gate.
+Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rfq/equipment/equipment-list.csv`, sent out as RFQ CAN-RFQ-002. One set is **EUR 3,986 excl. VAT** (EUR 4,903 with VAT), +EUR 661 for the electric torque driver at 1,000 heads. It is now a tooling line of its own in the cost model, next to the ST-9xx fixtures (EUR 648, `hardware/production/fixtures/`) and the board jigs (USD 3,000 est). Bought at the P2 gate.
 
 | Item | For | Station |
 | --- | --- | --- |
@@ -132,7 +132,7 @@ Every pack is charged to storage voltage on the rack and its gauge read before i
 
 ## 5. What the timings feed
 
-- **Cost model** (`tools/production/cost_model.py`): `labour_hours` is now read from `line.json`: 3.22 / 2.48 / 2.23 h at 100 / 500 / 1,000 heads. Landed cost per head, component-set case: EUR 1,415 / 1,190 / 1,067 (was 1,410 / 1,178 / 1,051 before the line model). Housed-unit case: EUR 1,708 / 1,441 / 1,276 (the housed units would save about 0.4 h of cartridge work; the model keeps one labour figure).
+- **Cost model** (`tools/production/cost_model.py`): `labour_hours` is now read from `line.json`: 3.22 / 2.48 / 2.23 h at 100 / 500 / 1,000 heads. Landed cost per head, component-set case: EUR 1,424 / 1,191 / 1,068 with the equipment and fixtures priced (was 1,410 / 1,178 / 1,051 before the line model). Housed-unit case: EUR 1,717 / 1,443 / 1,278 (the housed units would save about 0.4 h of cartridge work; the model keeps one labour figure).
 - **Capacity**: 23 / 89 / 159 working days a year for 100 / 500 / 1,000 heads.
 - **The P1 build** times each step with a stopwatch; those times replace `TIMES` in `assembly_line.py`, and the cost model follows on the next run.
 

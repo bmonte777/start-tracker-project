@@ -1,0 +1,32 @@
+{
+ "ST-901": {
+  "interference_mm3": 0,
+  "rests": true,
+  "contact_mm3_lowered_0p1": 437.66
+ },
+ "ST-902": {
+  "interference_mm3": 0,
+  "rests": true,
+  "contact_mm3_lowered_0p1": 405.1
+ },
+ "ST-911": {
+  "interference_mm3": 0,
+  "rests": true,
+  "contact_mm3_lowered_0p1": 2487.09
+ },
+ "ST-912": {
+  "interference_mm3": 0,
+  "rests": true,
+  "contact_mm3_lowered_0p1": 139.55
+ },
+ "ST-913": {
+  "interference_mm3": 0,
+  "rests": true,
+  "contact_mm3_lowered_0p1": 1907.38
+ },
+ "ST-921": {
+  "interference_mm3": 0,
+  "rests": true,
+  "contact_mm3_lowered_0p1": 39.5
+ }
+}

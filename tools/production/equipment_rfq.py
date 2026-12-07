@@ -119,9 +119,6 @@ LATER = [
      "page read", ""),
 ]
 
-COST_MODEL_LINE = 6481.0      # EUR, "fixtures, board jigs and test station" in tools/production/cost_model.py
-
-
 def total(lines):
     return sum(q * p for _, _, q, _, _, _, _, p, _, _, _ in lines)
 
@@ -278,7 +275,7 @@ def main():
                     f"--print-to-pdf={pdf}", "file://" + hp], check=True, capture_output=True)
     t1, t2 = total(LINES), total(LATER)
     print(f"P2 set EUR {t1:,.2f} excl. VAT ({t1 * 1.23:,.2f} incl. 23 %); +{t2:,.2f} at 1,000 heads; "
-          f"cost model line EUR {COST_MODEL_LINE:,.0f} leaves {COST_MODEL_LINE - t1:,.0f} for fixtures and jigs")
+          f"(a tooling line of its own in cost_model.py)")
 
 
 if __name__ == "__main__":

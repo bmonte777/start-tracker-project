@@ -13,7 +13,7 @@
 
 **List prices found (7 Dec 2026, EUR excl. VAT):** one set **EUR 3,985.80** (EUR 4,902.53 with 23 % VAT); **+EUR 661.00** for the electric torque driver at 1,000 heads. EUR 1,477.73 of the set is on lines we could not read on the shop page ("search result" or "estimate" in the CSV) — mostly the torque checker (E11, EUR 1,057.59).
 
-**Against the cost model:** the line "fixtures, board jigs and test station" is EUR 6,481 one-off (`tools/production/cost_model.py`). The equipment takes EUR 3,986 of it and leaves about **EUR 2,495** for the ST-9xx fixtures and board jigs.
+**In the cost model:** this set is now its own tooling line (EUR 3,985.80 at every volume, +EUR 661 at 1,000 heads), next to the ST-9xx fixtures (EUR 648, `hardware/production/fixtures/`) and the board jigs (USD 3,000, still an estimate). Together EUR 7,411 one-off at 100 heads, against the spec's USD 7,000 (EUR 6,481) guess: +EUR 9 per head at 100, +EUR 2 at 1,000.
 
 **Biggest items:** torque checker E11 (EUR 1,058 — one cheaper route is a calibration service visit instead), lab supplies and EV2400 for the pack charger rack E07–E08 (EUR 669), station laptop E19 (EUR 604), spot welder E04 (EUR 419).
 
