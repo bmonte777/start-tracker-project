@@ -37,7 +37,10 @@ describe('go-to and tracking', () => {
         if (mode === 'eq') {
           // pure sidereal on the polar axis only well above the horizon: low down the head adds the refraction rate on both axes
           // (7 Dec 2026: Capella at about 10 deg in the north around 11 h UTC gave 14.94"/s and 0.15"/s; the test failed by the clock)
-          const alt = s.altaz?.alt_d ?? 90, tol = alt > 30 ? 2e-5 : 0.25 / 3600, dtol = alt > 30 ? 1e-4 : 0.25 / 3600;
+          // (7 Dec 2026, 10:29 UTC: Capella at 0.3 deg gave 0.67"/s on declination: within 5 deg of the horizon refraction
+          // changes by about 10' per degree, so the refraction rate reaches about 1"/s; the pointing check above still holds 5")
+          const alt = s.altaz?.alt_d ?? 90, low = alt > 5 ? 0.25 / 3600 : 2 / 3600;
+          const tol = alt > 30 ? 2e-5 : low, dtol = alt > 30 ? 1e-4 : low;
           assert.ok(Math.abs(s.axes.alt.rate_dps) < dtol, `EQ: declination axis still (${s.axes.alt.rate_dps * 3600}"/s at altitude ${alt.toFixed(1)} deg)`);
           assert.ok(Math.abs(s.axes.az.rate_dps - 15.041 / 3600) < tol, `EQ: polar axis at sidereal (${s.axes.az.rate_dps * 3600}"/s at altitude ${alt.toFixed(1)} deg)`);
         } else {

@@ -28,17 +28,19 @@ This guide covers everyday operation. It was written from the firmware and app s
 
 ## What is in the box
 
-The final contents are decided with the packaging in Phase 8. This list follows the design and is a placeholder (*pending P1*).
+The contents follow the Phase 8 packaging (7 Dec 2026). The battery pack comes fitted inside the head, part-charged (pending approval, Q91).
 
 | Item | Notes |
 | --- | --- |
-| Canopus head with Arca-Swiss clamp (60 mm) | 3/8"-16 socket underneath |
-| Removable wedge | Fixed to the head with one coin-slot screw |
-| Battery pack, 2S2P 21700 (7.2 V, about 72 Wh) | Tool-free, slides into the head |
+| Canopus head with Arca-Swiss clamp (60 mm) | 3/8"-16 socket underneath. Packed in the park pose: arm level, clamp level |
+| Battery pack, 2S2P 21700 (7.2 V, about 72 Wh) | **Already fitted in the head**, at storage charge. Charge it fully before the first night |
+| Removable wedge | In its own pocket beside the head. Fixed to the head with one coin-slot screw |
 | Hex keys 2, 2.5 and 3 mm | The only tools the head needs |
-| USB-C cable(s) | For charging and the camera (*pending P1*: number and length) |
+| USB-C cable, 1 m | For charging and the camera (*pending P1*: whether a second cable is needed) |
 | Shutter cable, 2.5 mm jack | Camera end to suit your camera (*pending P1*) |
-| Quick-start card with QR code to this guide | *Pending P1* |
+| Quick-start card | Six steps from box to first track, with a QR code to this guide |
+
+Keep the box and the foam: the head travels best in them, and a head sent back for service should go in them.
 
 You also need a sturdy tripod with a 3/8"-16 screw and, for camera control, the Canopus app on an Android phone or tablet (Android 10 or later) or a Windows 10/11 PC.
 
@@ -565,13 +567,13 @@ The head is built for cold, damp nights: it runs from −20 to +40 °C, and the 
 
 ## Pending P1: every placeholder in one table
 
-22 items in this guide wait for the first built prototype (P1) or for Phase 8 packaging.
+21 items in this guide wait for the first built prototype (P1). Item 3 was done with the Phase 8 packaging (7 Dec 2026): the box contents and the quick-start card (`hardware/production/packaging/quick-start-card.pdf`).
 
 | # | Chapter | What is missing | Comes from |
 | --- | --- | --- | --- |
-| 1 | What is in the box | Final contents, number and length of USB-C cables | Phase 8 packaging |
+| 1 | What is in the box | Whether a second USB-C cable is needed (contents otherwise set by the packaging, 7 Dec) | P1, camera tests |
 | 2 | What is in the box | Camera end of the shutter cable | P1, camera tests |
-| 3 | What is in the box | Quick-start card with the QR code | Phase 8 packaging |
+| 3 | What is in the box | Quick-start card with the QR code | **Done 7 Dec** (Phase 8 packaging) |
 | 4 | Controls | Order of buttons 1–4 on the front panel; photo of the panel | P1 build |
 | 5 | Charging | Time to full charge | P1 measurement |
 | 6 | Charging | Photo of the pack's button and gauge lights | P1 build |

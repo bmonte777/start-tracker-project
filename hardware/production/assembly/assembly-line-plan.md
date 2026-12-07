@@ -10,13 +10,13 @@ Sources in the repo: `tools/production/assembly_line.py` (the line model, self-t
 
 | | Value |
 | --- | --- |
-| Operator time per head | 129 min; **149 min with a 15 % allowance** (2.48 h at the 500-head pace) |
-| Split | Bruno 74 min, helper 72 min (with allowance) |
+| Operator time per head | 131 min; **151 min with a 15 % allowance** (2.52 h at the 500-head pace) |
+| Split | Bruno 74.5 min, helper 76.6 min (with allowance; the board tests at S1 moved the bottleneck to the helper) |
 | End-of-line test | 42.5 min of head time (13 min of checks + the 30 min PEC run-in, D110), running alone on the test stand; 6 min of operator time |
-| Labour hours per head in the cost model | **3.22 h at 100, 2.48 h at 500, 2.23 h at 1,000** (was 3.0 / 2.0 / 1.5, the spec's guess) |
-| Output of the two people | 4.3 heads a day while learning (first 100), 5.6 at the 500 pace, 6.3 with fixtures at 1,000 |
-| Working days a year needed | 23 days for 100 heads, 89 for 500, 159 for 1,000 (of about 220) |
-| Effect on landed cost | +EUR 5 at 100, +EUR 12 at 500, +EUR 16 at 1,000 per head (component-set case: EUR 1,424 / 1,191 / 1,068 with equipment and fixtures priced) |
+| Labour hours per head in the cost model | **3.27 h at 100, 2.52 h at 500, 2.27 h at 1,000** (was 3.0 / 2.0 / 1.5, the spec's guess; 3.22 / 2.48 / 2.23 before the board tests) |
+| Output of the two people | 4.2 heads a day while learning (first 100), 5.5 at the 500 pace, 6.1 with fixtures at 1,000 |
+| Working days a year needed | 24 days for 100 heads, 91 for 500, 164 for 1,000 (of about 220) |
+| Effect on landed cost | +EUR 5 at 100, +EUR 12 at 500, +EUR 16 at 1,000 per head (component-set case: EUR 1,471 / 1,229 / 1,105 with equipment, fixtures, board jigs and packaging priced, 7 Dec) |
 
 At 1,000 heads a year the two people are busy about three days in four, leaving little room for support, repairs and orders. A third person (or a bought-in battery pack: RFQ for 500 and up, D109) is the lever there.
 
@@ -28,14 +28,14 @@ The head moves in one direction along a U-shaped bench: kit in at one end, box o
 
 | Station | Who | Work | Operator min | With 15 % | Runs alone |
 | --- | --- | --- | --- | --- | --- |
-| **S1** Kit check, inserts, battery packs | helper | Scan the kits against the list; 34 heat-set inserts into the MJF body and tower (22 M3, 8 M4, 4 M5; the moulded parts arrive with theirs); build the pack: check four cells, spot-weld 16 strips, solder the pack board, program the gauge, gasket, close; pack on the charger rack (`hardware/production/packs/pack-build-plan.md`) | 20.2 | 23.2 | 90 min (pack charge and gauge check) |
+| **S1** Kit check, inserts, battery packs | helper | Scan the kits against the list; 34 heat-set inserts into the MJF body and tower (22 M3, 8 M4, 4 M5; the moulded parts arrive with theirs); build the pack: check four cells, spot-weld 16 strips, solder the pack board, program the gauge, gasket, close; pack on the charger rack (`hardware/production/packs/pack-build-plan.md`); test and program the five boards on the pogo-pin jigs ST-931/932/933 (`hardware/production/board-jigs/`, Q90) | 22.4 | 25.8 | 90 min (pack charge and gauge check) |
 | **S2** Cartridges, three axes | Bruno | Strain-wave component set and crossed-roller bearing into each CNC housing (D87), reducer screws criss-cross at 0.6 N·m, 60T pulley, motor plate, belt at 290 Hz, encoder carrier and board; turn each by hand and look at the encoder gap | 50.1 | 57.6 | — |
 | **S3** Head mechanics | helper | Base and wedge (steps 1, 5), azimuth cartridge into the body, head base plate, tower with gasket, altitude cartridge, arm, roll cartridge and enclosure, roll shelf and Arca clamp (steps 3–8); route the three axis harnesses | 37.2 | 42.8 | — |
 | **S4** Electronics, covers, firmware | Bruno | Mainboard to the bezel (with the two USB-C gaskets USBTJ-04 on the production board, D105), connectors, bezel and top cover with their gaskets (step 9), tray and door (step 10); write both chips and the serial number with the station script; labels | 9.1 | 10.5 | — |
 | **S5** End-of-line test | Bruno | Head on the test stand, charger and test plugs in, start `factory.start` with the serial, answer six prompts, then leave it; the station app saves the report and prints the label | 5.5 | 6.3 | 42.5 min |
 | **S6** Box and ship | helper | Foam, head, wedge, pack, lead, quick guide, box, label (deliverable 10) | 7.0 | 8.0 | — |
 
-Why this split: Bruno takes the precision work (reducer component sets and belts), the electronics and the test; the helper takes the inserts, the packs, the head mechanics and the boxing. The two are then within a minute of each other per head (74.4 and 74.2 min). The test stand runs alone for 42.5 min, less than the 74 min pace of the bench, so one stand keeps up; the second stand covers re-tests and a stand being repaired.
+Why this split: Bruno takes the precision work (reducer component sets and belts), the electronics and the test; the helper takes the inserts, the packs, the head mechanics and the boxing. The two are then within about two minutes of each other per head (Bruno 74.5, helper 76.6 min with the board tests at S1). The test stand runs alone for 42.5 min, less than the 77 min pace of the bench, so one stand keeps up; the second stand covers re-tests and a stand being repaired.
 
 **Where the 201 screws are:** the joint table counts 201 screws per head and wedge, 127 of them in the cartridges and on the reducer outputs. Driving them is 42 % of all operator time, which is why the 1,000-head pace assumes an electric torque screwdriver with preset clutches.
 
@@ -140,7 +140,7 @@ The end-of-line test runs with no payload, so the clamp, the torque margin and t
 
 **The balance limit is an estimate (pending P1, new row 20).** Through 300:1 at 70 % × 95 % efficiency, 1.12 N·m at the output is only 5.4 mN·m at the motor (× cos 15°), against about 21 mN·m of wave-generator drag. With StallGuard taken as linear up to the 0.20 N·m the altitude motor has at its run current, that moves `cal.balance`'s `imbalance` by about **0.054** (the simulator's load model gives 0.060). The limit is half of that, 0.030. Two things follow: the customer's "balanced" threshold (8 %) sits at about 1.4 N·m, between the spec's 0.58 N·m (balanced within 10 mm) and 1.95 N·m (off balance), so it is consistent with spec 2.5; but the dummy at +30 mm alone reads "balanced", which is why the check compares two readings instead of trusting the verdict. P1 measures the real reading per N·m with the dummy at −30, 0 and +30 mm.
 
-Cost: 2 min of operator time and 11.5 min on the stand per head checked, i.e. 0.08 operator min and 0.46 stand min per head at 1 in 25. Labour per head does not change at two decimals (3.22 / 2.48 / 2.23 h). Simulator tests: `factory_loaded_sample_check_passes` (centred 0.000, +30 mm 0.060, loaded tracking 5.4″ RMS) and `factory_loaded_check_fails_a_head_that_cannot_feel_the_load` (a head whose reading moves by 0.010 fails at `balance.shift`; an operator "no" at `load` fails at `load.operator`); node test "the loaded sample check preset".
+Cost: 2 min of operator time and 11.5 min on the stand per head checked, i.e. 0.08 operator min and 0.46 stand min per head at 1 in 25. Labour per head does not change at two decimals (3.22 / 2.48 / 2.23 h before the board tests; 3.27 / 2.52 / 2.27 h with them). Simulator tests: `factory_loaded_sample_check_passes` (centred 0.000, +30 mm 0.060, loaded tracking 5.4″ RMS) and `factory_loaded_check_fails_a_head_that_cannot_feel_the_load` (a head whose reading moves by 0.010 fails at `balance.shift`; an operator "no" at `load` fails at `load.operator`); node test "the loaded sample check preset".
 
 **Not in the test yet:** the go-to pointing check ("pending P1" row 13), IPX4 (a P2 type test, not per head), runtime (a type test).
 
@@ -154,8 +154,8 @@ Every pack is charged to storage voltage on the rack and its gauge read before i
 
 ## 5. What the timings feed
 
-- **Cost model** (`tools/production/cost_model.py`): `labour_hours` is now read from `line.json`: 3.22 / 2.48 / 2.23 h at 100 / 500 / 1,000 heads. Landed cost per head, component-set case: EUR 1,424 / 1,191 / 1,068 with the equipment and fixtures priced (was 1,410 / 1,178 / 1,051 before the line model). Housed-unit case: EUR 1,717 / 1,443 / 1,278 (the housed units would save about 0.4 h of cartridge work; the model keeps one labour figure).
-- **Capacity**: 23 / 89 / 159 working days a year for 100 / 500 / 1,000 heads.
+- **Cost model** (`tools/production/cost_model.py`): `labour_hours` is now read from `line.json`: 3.27 / 2.52 / 2.27 h at 100 / 500 / 1,000 heads. Landed cost per head, component-set case: EUR 1,471 / 1,229 / 1,105 with the equipment, fixtures, board jigs and packaging priced (7 Dec; was 1,410 / 1,178 / 1,051 before the line model). Housed-unit case: EUR 1,764 / 1,480 / 1,314 (the housed units would save about 0.4 h of cartridge work; the model keeps one labour figure).
+- **Capacity**: 24 / 91 / 164 working days a year for 100 / 500 / 1,000 heads.
 - **The P1 build** times each step with a stopwatch; those times replace `TIMES` in `assembly_line.py`, and the cost model follows on the next run.
 
 ## 6. Pending P1
@@ -167,4 +167,4 @@ Every pack is charged to storage voltage on the rack and its gauge read before i
 | Loaded check: `balance.shift` ≥ 0.030 and the loaded tracking limits | P1 with the payload dummy at −30, 0 and +30 mm (row 20) |
 | Whether 2°/s calibration gives the same map as 0.5°/s | P0 M5 (run both) |
 | Roll map edge: P4's travel reaches +12°, 6° past the factory map (the map holds its edge value there; with the simulator's ±250″ first-harmonic encoder error that leaves about 26″, inside the 180″ slip limit) | P1, with a P4-class payload |
-| Equipment prices | equipment RFQ (next session) |
+| Equipment prices | replies to CAN-RFQ-002 |
