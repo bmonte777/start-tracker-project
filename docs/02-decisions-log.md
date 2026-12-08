@@ -327,5 +327,12 @@ Open: Q109 and Q110 (answered 8 Dec 2026, fourteenth session: D132, D133 below).
 
 Found while writing CAN-RFQ-009 (8 Dec 2026): TPS25751DREFR, MT6835GT-STD-R and RV-3028-C7 show **no stock** at LCSC or DigiKey. TPS25751: DigiKey expects 3,000 on 7 Oct 2027, TI.com out of stock. MT6835: 850 at LCSC on 24 Nov, now 0; DigiKey refuses backorders. RV-3028: DigiKey expects stock 7 May 2027.
 
-Open: **Q111** (P1 needs 2 TPS25751DREFR, 5 MT6835GT-STD-R and 2 RV-3028-C7. If no franchised source has them when you order P1, may these small quantities come from a broker, as an exception to D90 for P1 only, tested on arrival? Recommended: first search every franchised source and the makers' own stores in the next session; a broker only for P1 and only if that search finds nothing), pending. Next question **Q112**, next decision **D134**.
+Open: Q111 (answered 8 Dec 2026, fifteenth session: D134 below).
 
+## 8 Dec 2026 (fifteenth Claude Code session) — scarce chips for P1 (Bruno: Q111 "Yes, as written"; nothing sent, ordered, measured or quoted; CAN-RFQ-008, -009 and the working book Edition 8 "all fine as read"; 0.6.0 builds not installed yet)
+
+| # | Topic | Decision |
+|---|---|---|
+| D134 | Broker exception for P1's scarce chips (Q111; exception to D90) | For **P1 only**, the 2 TPS25751DREFR, 5 MT6835GT-STD-R and 2 RV-3028-C7 may come from a broker (independent distributor), **only if** a search of every franchised distributor and the makers' own stores finds none in stock when P1 is ordered. Broker parts are checked on arrival (marking, date code, package under a loupe against the datasheet drawing) and proven on the board at bring-up before the board counts as good (bring-up companion). P2 and production keep D90: franchised sources only, no brokers. Approved: "Yes, as written (Recommended)" |
+
+Next question **Q112**, next decision **D135**.
