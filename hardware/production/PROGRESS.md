@@ -4,6 +4,18 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — seventeenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: nothing yet on any front: mouser.pt not looked at, no sample requests sent, no LCSC stock alert, Destaco STEP not downloaded, no RFQ sent, nothing ordered/arrived/measured, no supplier reply, 0.6.0 not installed, nothing wrong reported in the sixteenth session's work. He approved the recommended path (re-check, weight study as Q112).
+- **Repo:** branch `claude/quirky-curie-i5z6l3` from `main` (after PR 31).
+- **Scarce chips, second same-day re-check** (LCSC feed, 10:55 UTC): C30169739, C2932578, C2984637, C3019759, C3304278 all 0, prices unchanged; LM4040B30 C2156877 and LM4040C30 C701882 10 each. Recorded in `hardware/bom/p1-scarce-chips.md` and the notes of `tools/order_plan.py` (rerun: 69 lines, totals unchanged). Win Source step still **22 Dec 2026**.
+- **Weight study** (`tools/production/weight_study.py --check` ok → `hardware/production/weight/`, figure `docs/img/08-weight-study.png`): wedge set built part by part; booked 0.633 kg (reproduces the documented figure). **Three bookkeeping errors:** coin screw ST-332 counted twice (−14.0 g), hinge pin booked 41 g vs 31.3 g drawn (−9.7 g), stainless DIN 464 thumb screws booked 8–9 g vs catalogue 16.7–18.7 g (+38.4 g) → **0.647 kg, 5.787 kg together**. **Q112 (pending):** GN 421-M5-25-NI / -M5-15-NI for ST-306 / ST-308 → 0.599 kg, **5.739 kg**, ≤ +EUR 3.9 per head; option B (ribs 4 mm, Ti pin) still 17 g over; option C restate D91. `parts_struct.build_wedge_lower/upper(rib=)` and `build_base(rib_w=)` take the rib width as an argument (defaults unchanged; drawings not rebuilt).
+- **Found:** Accu marks its stainless DIN 464 range discontinued and out of stock (P1 source of ST-306/308/309). P1 shopping list (`stcad/fab.py` → `hardware/fab/shopping-list.csv`) names the GN 421 screws, marked pending Q112; ST-309 stays stainless DIN 464 M3 × 25 (new source still to find).
+- **Not changed until Q112 is approved:** parts list, cost model, P2 order plan, `stcad/joints.py` / `assembly.py` masses and the P1 mass check (`out/checks.json`).
+- **Not done:** Destaco STEP check (no file); KA3305P 1 mA steps (recorded only).
+- Landed EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900 (unchanged). Firmware and apps not touched.
+- **Working book Edition 11.** Next question **Q113**, next decision **D135**. Hand-off prompt: `docs/prompts/phase-8-continue-19-prompt.md`.
+
 ## State (8 Dec 2026 — sixteenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; no samples asked yet; Destaco STEP not downloaded; 0.6.0 not installed; nothing wrong reported in the fifteenth session's work. No new question or decision.

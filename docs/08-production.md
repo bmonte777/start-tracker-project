@@ -793,6 +793,22 @@ Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted yet; no supplie
 
 **P2 order plan** rerun: it also takes in last instalment's ST-930 rev C stud and nuts (text only, EUR 15 as before). Landed cost and P2 budget unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Nothing has run on hardware; firmware and apps not touched.
 
+## Weight study for the wedge set, and a second re-check (8 Dec 2026, eighteenth instalment)
+
+Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests, no RFQ sent, nothing ordered, no reply, 0.6.0 not installed). LCSC's product data read again the same day: all five scarce-chip codes still **0**, prices unchanged; ST-934's LM4040B30 and its alternative LM4040C30 still 10 each. The Win Source step for the MT6835 stays dated 22 Dec 2026.
+
+**Weight study** (Q112, pending approval; full record `hardware/production/weight/README.md`, script `tools/production/weight_study.py`). The wedge set is built up part by part from the rev D drawings and the joint table:
+
+![Head plus wedge for each option](img/08-weight-study.png)
+
+1. **As booked:** 0.633 kg, so head + wedge 5.773 kg (D91: 5.75).
+2. **Three bookkeeping errors, no part changes:** the wedge's coin screw ST-332 was counted twice (−14.0 g); the hinge pin was booked at 41 g, its drawing gives 31.3 g (−9.7 g); the stainless DIN 464 thumb screws were booked from a formula at 8–9 g, but Accu's catalogue gives 18.7 g (M5 × 25) and 16.7 g (M5 × 16) (+38.4 g with the M3). Corrected: **0.647 kg, head + wedge 5.787 kg**, 37 g over.
+3. **Option A (recommended):** the two push screws ST-306 and two clamp knobs ST-308 become Ganter GN 421 knurled screws: black polyamide knob 19 mm across (DIN 464 M5: 20), stainless stud: GN 421-M5-25-NI and GN 421-M5-15-NI. ST-309 stays stainless. −48.8 g: wedge set **0.599 kg**, head + wedge **5.739 kg**, 11 g under. Same knob diameter, so the same hand torque and clamp force; the knob is 2.5 mm taller. At most +EUR 3.9 per head at JW Winco's list price (USD 1.96 / 1.47 at 500+). No drawing changes.
+4. **Option B:** thinner ribs on ST-302, ST-331 and ST-301 (CAD: −2.4, −1.8, −2.1 g) and a titanium hinge pin (−14.0 g) leave it 17 g over, with less stiff plates. Not recommended.
+5. **Option C:** restate D91 at 5.79 kg.
+
+**Found on the way:** Accu, the P1 source of ST-306/308/309, marks its stainless DIN 464 range discontinued and out of stock. The P1 shopping list now names the GN 421 screws (marked pending Q112). The head alone (5.14 kg against 5.1) is untouched by this study: it waits for the CNC cartridge housings.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.

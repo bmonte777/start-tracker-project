@@ -42,7 +42,7 @@ BASE_RIBS = 6                         # production rev D: radial ribs in the rin
 BASE_RIB_W = 4.0
 
 
-def build_base(prod=False):
+def build_base(prod=False, rib_w=None):
     f = _hull([Circle(42.0), Pos(48, 0) * RectangleRounded(36, 52, 8)])
     s = extrude(f, P.Z_BASE_TOP)
     s += cyl(10.0, 4.0, z=P.Z_BASE_TOP)                                  # pivot spigot
@@ -64,7 +64,7 @@ def build_base(prod=False):
     ring = Circle(35.0) - Circle(13.0)
     for k in range(BASE_RIBS):                                          # ribs between the pockets, at 30 deg + k x 60
         a = 30.0 + 60.0 * k
-        ring -= Rot(0, 0, a) * Pos(24.0, 0) * Rectangle(26.0, BASE_RIB_W)
+        ring -= Rot(0, 0, a) * Pos(24.0, 0) * Rectangle(26.0, BASE_RIB_W if rib_w is None else rib_w)
     ring = offset(offset(ring, -3.2), 3.2)                              # R3.2 corners: one 6 mm end mill (L/D 1)
     s -= extrude(ring, 6.0)
     feat("pocket", "6x R13-R35", (24.0, 0, 0), "Z", 6.0,
@@ -94,7 +94,7 @@ def arc_slot(r, a0, half, w):
     return f
 
 
-def build_wedge_lower(prod=False):
+def build_wedge_lower(prod=False, rib=5.0):
     """Wedge lower plate: pivots on the base ST-301, carries the hinge and the latitude clamp towers.
 
     prod=True: production revision D (Phase 8 deliverable 2, D122; CNC 6061 at every volume, D88). Changes for machining:
@@ -158,7 +158,7 @@ def build_wedge_lower(prod=False):
     # W3 (D35): ribbed pockets from below, 2 mm top skin, 5 mm cross ribs, 4 mm rim; material kept round
     # the pivot, the rest pads and the azimuth lock slots
     reg = RectangleRounded(96, 84, 4)
-    reg -= Rectangle(200, 5) + Rectangle(5, 200)
+    reg -= Rectangle(200, rib) + Rectangle(rib, 200)                       # cross ribs (W3: 5; weight study Q112)
     reg -= Circle(13.0)
     for (x, y) in [(-30, 34), (-30, -34), (40, 0)]:
         reg -= Pos(x, y) * Circle(8.0)
@@ -218,7 +218,7 @@ def build_head_base():
 
 
 # ============================================================================== ST-331 wedge top plate (D39)
-def build_wedge_upper(prod=False):
+def build_wedge_upper(prod=False, rib=5.0):
     """Wedge accessory: hinged top plate. The head stands on it, located by 2 dowels and held by one
     3/8"-16 coin-slot screw ST-332 from below. Latitude arcs bolt to its sides.
 
@@ -254,7 +254,7 @@ def build_wedge_upper(prod=False):
     feat("tap", "M5", (-46, P.WEDGE_W / 2, 26.0), "-Y", 8 if prod else 10,
          "4x side faces at X -46 / -34, Z 26; latitude arcs" + ("; 8 full thread, drill 4.2 x 11" if prod else ""), 4)
     reg = Pos(-4, 0) * RectangleRounded(88, 84, 4)
-    reg -= Rectangle(200, 5) + Rectangle(5, 200)
+    reg -= Rectangle(200, rib) + Rectangle(rib, 200)                       # cross ribs (W3: 5; weight study Q112)
     reg -= Circle(13.0)
     for a in P.WEDGE_PIN_ANG:
         reg -= Pos(P.WEDGE_PIN_R * math.cos(math.radians(a)), P.WEDGE_PIN_R * math.sin(math.radians(a))) * Circle(5.0)

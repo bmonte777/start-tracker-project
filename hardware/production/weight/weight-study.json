@@ -1,0 +1,276 @@
+{
+ "date": "2026-12-08",
+ "d91": {
+  "head": 5.1,
+  "wedge": 0.62,
+  "total": 5.75
+ },
+ "head_kg": 5.14,
+ "p1_check_wedge_g": 619.0,
+ "rows": [
+  {
+   "id": "ST-301",
+   "name": "Base plate rev D",
+   "qty": 1,
+   "g_each": 105.64,
+   "source": "drawing"
+  },
+  {
+   "id": "ST-302",
+   "name": "Wedge lower plate rev D",
+   "qty": 1,
+   "g_each": 248.1,
+   "source": "drawing"
+  },
+  {
+   "id": "ST-331",
+   "name": "Wedge top plate rev D",
+   "qty": 1,
+   "g_each": 126.7,
+   "source": "drawing"
+  },
+  {
+   "id": "ST-305",
+   "name": "Latitude arc rev D",
+   "qty": 2,
+   "g_each": 10.0,
+   "source": "drawing"
+  },
+  {
+   "id": "ST-304",
+   "name": "Hinge pin",
+   "qty": 1,
+   "g_each": 41.0,
+   "source": "assembly.py (hard-coded 0.041 kg)"
+  },
+  {
+   "id": "ST-307",
+   "name": "3/8in-16 bushing (base)",
+   "qty": 1,
+   "g_each": 6.0,
+   "source": "assembly.py"
+  },
+  {
+   "id": "ST-333",
+   "name": "Dowel 4 m6 x 10",
+   "qty": 2,
+   "g_each": 1.0,
+   "source": "assembly.py"
+  },
+  {
+   "id": "ST-332",
+   "name": "Wedge coin screw 3/8in-16 x 10 (modelled part)",
+   "qty": 1,
+   "g_each": 12.0,
+   "source": "assembly.py"
+  },
+  {
+   "id": "joint",
+   "name": "Base ST-301 to wedge lower plate ST-302 (azimuth lock): ISO 7380 M5 x 12",
+   "qty": 2,
+   "g_each": 2.91,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "joint",
+   "name": "Azimuth fine-adjust push screws ST-306: thumb M5 x 25",
+   "qty": 2,
+   "g_each": 9.14,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "joint",
+   "name": "Latitude arcs ST-305 to wedge top plate ST-331: ISO 7380 M5 x 12",
+   "qty": 4,
+   "g_each": 2.91,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "joint",
+   "name": "Hinge pin ST-304 retaining screws: ISO 7380 M3 x 6",
+   "qty": 2,
+   "g_each": 0.62,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "joint",
+   "name": "Latitude clamp knobs ST-308: thumb M5 x 16",
+   "qty": 2,
+   "g_each": 8.01,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "joint",
+   "name": "Latitude tangent screw ST-309 (D38): thumb M3 x 25",
+   "qty": 1,
+   "g_each": 3.13,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "joint",
+   "name": "Head onto the wedge top plate ST-331 (D39): coin 3/8 x 10",
+   "qty": 1,
+   "g_each": 14.0,
+   "source": "joints.py formula"
+  },
+  {
+   "id": "washers",
+   "name": "Washers (hinge pin ends, azimuth lock)",
+   "qty": 1,
+   "g_each": 1.1,
+   "source": "joints.py"
+  }
+ ],
+ "booked": {
+  "wedge_g": 632.7,
+  "head_plus_wedge_kg": 5.773,
+  "margin_g": -22.7,
+  "wedge_ok": false,
+  "total_ok": false
+ },
+ "corrections": [
+  {
+   "what": "Coin screw ST-332 counted twice (part 12 g and joint table 14 g)",
+   "g": -14.0
+  },
+  {
+   "what": "Hinge pin ST-304: 41 g booked, 31.3 g on its drawing",
+   "g": -9.7
+  },
+  {
+   "what": "Thumb screws ST-306 x 2: catalogue 18.7 g each (booked 9.1)",
+   "g": 19.1
+  },
+  {
+   "what": "Clamp knobs ST-308 x 2: catalogue 16.7 g each (booked 8.0)",
+   "g": 17.4
+  },
+  {
+   "what": "Tangent screw ST-309: about 5.0 g (booked 3.1)",
+   "g": 1.9
+  }
+ ],
+ "corrected": {
+  "wedge_g": 647.4,
+  "head_plus_wedge_kg": 5.787,
+  "margin_g": -37.4,
+  "wedge_ok": false,
+  "total_ok": false
+ },
+ "option_a": {
+  "changes": [
+   {
+    "what": "ST-306 x 2: GN 421-M5-25-NI instead of DIN 464 M5 x 25",
+    "g": -25.4
+   },
+   {
+    "what": "ST-308 x 2: GN 421-M5-15-NI instead of DIN 464 M5 x 16",
+    "g": -23.4
+   }
+  ],
+  "wedge_g": 598.6,
+  "head_plus_wedge_kg": 5.739,
+  "margin_g": 11.4,
+  "wedge_ok": true,
+  "total_ok": true
+ },
+ "option_b": {
+  "changes": [
+   {
+    "what": "ST-302 cross ribs 5 -> 4 mm (CAD)",
+    "g": -2.4
+   },
+   {
+    "what": "ST-331 cross ribs 5 -> 4 mm (CAD)",
+    "g": -1.8
+   },
+   {
+    "what": "ST-301 radial ribs 4 -> 3 mm (CAD)",
+    "g": -2.1
+   },
+   {
+    "what": "ST-304 in Ti-6Al-4V instead of 303",
+    "g": -14.0
+   }
+  ],
+  "wedge_g": 627.1,
+  "head_plus_wedge_kg": 5.767,
+  "margin_g": -17.1,
+  "wedge_ok": false,
+  "total_ok": false
+ },
+ "option_c": {
+  "changes": [
+   {
+    "what": "Restate D91 as head + wedge <= 5.79 kg",
+    "g": 0.0
+   }
+  ],
+  "wedge_g": 647.4,
+  "head_plus_wedge_kg": 5.787,
+  "margin_g": -37.4,
+  "wedge_ok": false,
+  "total_ok": false
+ },
+ "ribs_cad_g": {
+  "ST-302": [
+   248.1,
+   245.7
+  ],
+  "ST-331": [
+   126.7,
+   124.9
+  ],
+  "ST-301": [
+   105.6,
+   103.5
+  ]
+ },
+ "catalogue": {
+  "DIN464-M5x25": {
+   "g": 18.7,
+   "source": "Accu SKT-M5-25-A1: weight per 100 units 1.87 kg (marked discontinued, out of stock)",
+   "url": "https://accu-components.com/us/knurled-thumb-screws-din-464/21252-SKT-M5-25-A1"
+  },
+  "DIN464-M5x16": {
+   "g": 16.7,
+   "source": "Accu SKT-M5-16-A1: weight per 100 units 1.67 kg (marked discontinued, out of stock)",
+   "url": "https://accu-components.com/us/knurled-thumb-screws-din-464/21250-SKT-M5-16-A1"
+  },
+  "DIN464-M3x25": {
+   "g": 5.0,
+   "source": "estimate: scaled from Accu SKT-M4-10-A1 (8.66 g) to the M3 head 12 x 7.5 and a 25 mm stud",
+   "url": "https://accu-components.com/us/knurled-thumb-screws-din-464/21240-SKT-M4-10-A1"
+  },
+  "GN421-M5-25-NI": {
+   "g": 6.0,
+   "source": "upper estimate; JW Winco lists 3.6 g (size not named), Ganter GN 421.10 M5 4 g",
+   "url": "https://www.jwwinco.com/en-us/products/2.2-Tensioning-clamping-with-handles/Knurled-screws-nuts/GN-421-Nylon-Plastic-Hollow-Knurled-Knobs-with-Stainless-Steel-Threaded-Stud"
+  },
+  "GN421-M5-15-NI": {
+   "g": 5.0,
+   "source": "upper estimate; as above",
+   "url": ""
+  }
+ },
+ "cost": {
+  "gn421_eur_each": [
+   1.78,
+   1.34
+  ],
+  "booked_eur_each_at_100_500_1000": {
+   "ST-306": [
+    0.7,
+    0.47,
+    0.4
+   ],
+   "ST-308": [
+    0.6,
+    0.41,
+    0.35
+   ]
+  },
+  "delta_eur_per_head_at_catalogue_price": 3.86,
+  "note": "GN 421-NI at JW Winco's 500+ price against the parts-list estimates at 1,000; the booked stainless estimates are themselves unquoted. A production 'GN 421-NI or equal' quote should be lower."
+ }
+}
