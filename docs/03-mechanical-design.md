@@ -391,7 +391,7 @@ Press the two dowels into the wedge top plate and bolt the latitude arcs to it, 
 | Latitude arcs ST-305 to wedge top plate ST-331 | 4 × M5 × 12 ISO 7380 | 3 mm key | 4.5 | Loctite 243 |
 | Hinge pin ST-304 retaining screws | 2 × M3 × 6 ISO 7380 | 2 mm key | 1 | Loctite 243; with large washer ST-751 each end |
 | Latitude clamp knobs ST-308 | 2 × M5 × 15 knurled screw, Ganter GN 421-M5-15-NI (D135) | by hand | - | finger tight |
-| Latitude tangent screw ST-309 (D38) | 1 × M3 × 20 thumb screw, DIN 464 stainless (Q113, pending) | by hand | - | - |
+| Latitude tangent screw ST-309 (D38) | 1 × M3 × 20 thumb screw, DIN 464 stainless (D136) | by hand | - | - |
 | Head onto the wedge top plate ST-331 (D39) | 1 × 3/8"-16 × 10 coin-slot | coin | - | screw ST-332 from below, firm by hand; the dowels locate and take the torque |
 
 To use the head without the wedge, undo the coin screw, lift the head off the dowels and screw it onto the tripod by its own socket.

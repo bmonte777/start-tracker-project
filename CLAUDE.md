@@ -196,6 +196,6 @@ Landed and P2 unchanged. Firmware and apps not touched. Open: **Q112**. Next que
 - **P1 mass check:** wedge 0.585 kg, head + wedge 6.812 kg (head alone 6.227 kg unchanged), all checks pass. Production: wedge 0.599 kg, head + wedge **5.739 kg** (D91: 5.75).
 - **New P1 check P1-W1** (latitude clamp with P5, an hour, no creep) in the Phase 7 doc.
 - **Scarce chips re-checked** (LCSC): all five codes 0; MT6835 broker step still 22 Dec 2026.
-- **Working book Edition 12.**
+- **Working book Edition 13** (with D136).
 
-Landed EUR 1,488 / 1,246 / 1,117 (100 / 500 / 1,000 heads, component sets); P2 EUR 17,934. Firmware and apps not touched. Open: **Q113** (ST-309 as stainless DIN 464 M3 × 20, since M3 × 25 is not stocked in stainless; carried on as recommended). Next question **Q114**, next decision **D136**. Next prompt: `docs/prompts/phase-8-continue-20-prompt.md`.
+Landed EUR 1,488 / 1,246 / 1,117 (100 / 500 / 1,000 heads, component sets); P2 EUR 17,934. Firmware and apps not touched. Q113 approved → **D136** (ST-309 is a stainless DIN 464 M3 × 20; M3 × 25 is not stocked in stainless). Nothing open. Next question **Q114**, next decision **D137**. Next prompt: `docs/prompts/phase-8-continue-20-prompt.md`.

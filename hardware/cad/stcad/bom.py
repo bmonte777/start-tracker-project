@@ -167,7 +167,7 @@ def build_parts():
     new("ST-309", "Latitude tangent screw, knurled thumb screw DIN 464 M3 x 20, stainless A1", 1, "stainless", "stainless", "buy",
         "SAM Screws and more (P1) / Elesa+Ganter DIN464-M3-20-NI", E(3.94, 0.5, 0.3),
         "catalogue at 1 (SAM 4641320, EUR 4.69 incl. VAT, 8 Dec 2026); est at volume",
-        "fine adjust, D38; M3 x 25 is not stocked in stainless (Q113, pending)")
+        "fine adjust, D38; M3 x 25 is not stocked in stainless (D136)")
     printed("ST-310")
     printed("ST-311")
     machined("ST-312")
