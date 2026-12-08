@@ -24,6 +24,7 @@ from build123d import export_step  # noqa: E402
 from stcad import params as P  # noqa: E402
 from stcad import parts_struct as S  # noqa: E402
 from stcad import parts_mould as M  # noqa: E402
+from stcad import parts_pack as K  # noqa: E402
 from stcad.core import PartDef  # noqa: E402
 
 OUT = os.path.join(ROOT, "hardware", "production", "drawings")
@@ -339,7 +340,7 @@ ST317 = dict(
 
 # ------------------------------------------------------------------------------------------------ ST-318 battery door
 ST318 = dict(
-    id="ST-318", rev="D", p1_rev="C", name="Battery door, production (Q105 pending)", material="PA66-GF30", kind="moulded",
+    id="ST-318", rev="D", p1_rev="C", name="Battery door, production", material="PA66-GF30", kind="moulded",
     build=M.build_door_prod, p1_build=lambda: __import__("stcad.parts_misc", fromlist=["x"]).build_door(),
     process=MOULD_PROCESS + "; family tool with the tray ST-317", finish="Black; outer face and edges textured MT-11010 or similar",
     tol="ISO 20457 general tolerances (group agreed at the RFQ); GD&T as shown (ISO 8015)", fit_skip=["ST-325"],
@@ -347,7 +348,7 @@ ST318 = dict(
     dfm=[
         "D127's radial seal does not fit: under the opening the body has 3.5 mm including its 2 mm floor, so no sealing "
         "collar and groove can go round it, and the tray, fixed to the door, is wider than the bore of a plug ring could "
-        "be. Carried on with Q105 (pending): the bezel's foam seal.",
+        "be. D128 (Q105, approved 8 Dec 2026) replaces D127: the bezel's foam seal.",
         "Seal: die-cut HT-800 foam 1.6 (ST-325 rev D) inside a 1.0 x 1.0 hard-stop rim on the door edge, squeezed to 1.0 "
         "(37.5 %); about 0.1 kN closing force, which snap hooks can hold. Door 66 wide (rev C: 62) so the foam band is 3.5 "
         "wide at the sides.",
@@ -359,7 +360,7 @@ ST318 = dict(
         "Draft 2 deg on the textured outer face, edges and finger grip; hooks and tongues formed by four lifters (stated "
         "side actions); everything else opens in the draw.",
     ],
-    notes=["PRODUCTION REVISION D (P2 onward; D107, Q105 pending). P1 is built to rev C (printed ASA, TPU gasket).",
+    notes=["PRODUCTION REVISION D (P2 onward; D107, D128). P1 is built to rev C (printed ASA, TPU gasket).",
            "Foam gasket ST-325 rev D: HT-800 1.6, PSA on the door side; outline 64 x 64 R3, opening 57 x 57 R2."],
     make=["Mould (family tool with ST-317); degate (edge gate at the bottom edge, hidden under the head).",
           "Fit the foam gasket inside the rim (PSA side to the door).",
@@ -385,7 +386,299 @@ ST318 = dict(
     color=(0.12, 0.12, 0.13),
 )
 
-PARTS = [ST331, ST302, ST305, ST319, ST315, ST317, ST318]
+
+# ================================================================================================ battery pack (D107, D109)
+_misc = lambda: __import__("stcad.parts_misc", fromlist=["x"])          # noqa: E731
+PACK_P1 = ["ST-605", "ST-612", "ST-610", "ST-606", "ST-611"]
+PACK_PROCESS = ("Injection-moulded, aluminium tool, from 500 heads (D107); family tool for the two halves; MJF PA12 from the "
+                "same STEP at 100 heads (D88)")
+_foam_area = K.foam_610_face().area
+_seal_610 = (f"Seal (Q106, pending): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to "
+             f"1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals "
+             f"round the four screws itself, as the bezel's (D126). Area {_foam_area:.0f} mm2: about 40-90 N to close, which "
+             "the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, "
+             "and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).")
+
+ST605 = dict(
+    id="ST-605", rev="D", p1_rev="C", name="Pack shell, lower half, production", material="PC/ABS-FR", kind="moulded",
+    build=K.build_pack_lower_prod, p1_build=lambda: _misc().build_pack_lower(),
+    process=PACK_PROCESS, finish="Black; side faces SPI C-1 (0.5 deg is too little draft for a texture), bottom VDI 3400 Ref 24; land SPI B-2",
+    tol="ISO 20457 general tolerances (group agreed at the RFQ); GD&T as shown (ISO 8015)",
+    opts=dict(views=("top", "left"), datum="bbox", gap=14.0), fit_skip=PACK_P1,
+    dfm=[
+        _seal_610,
+        "Split raised 2.5 (Z 77.5 -> 80.0), so the blade connector ST-608 sits in a closed window 20.2 x 8.2 with 2.4 of "
+        "wall above it (rev C: a notch open to the split, unsealed). The connector is bonded and sealed in it with "
+        "neutral-cure RTV silicone from inside; two posts behind it take the mating force. Its position does not change.",
+        "Outline kept: 50 x 103 with R2 vertical edges, side walls drafted 0.5 deg toward the floor, so the shell is never "
+        "wider than rev C (0.24 less at the floor). Inside walls drafted 0.5 deg: 0.54 left to the cells where they are "
+        "widest, 0.09 to the cell holders at the floor.",
+        "Walls and floor 2.4 (rev C); bosses 7 OD round 3.4, cored from below by the 6 x 3 counterbore; inside corners R1.",
+        "Board rib (D58) unchanged; label recess 38 x 63 x 0.6 for the pack serial label (D112).",
+        "Material PC/ABS FR, UL 94 V-0 (a Li-ion pack; rev C printed ASA). D13: the customer never opens it; the factory "
+        "opens it with the 2.5 mm key (four M3x30).",
+    ],
+    notes=["PRODUCTION REVISION D (P2 onward; D107, D109, Q106 pending). P1 is built to rev C (printed ASA, TPU gasket).",
+           "Exception to the draft note: side walls 0.5 deg inside and out, so the pack is never wider than rev C.",
+           "Foam ST-610 rev D on the land, PSA side down. Connector ST-608 bonded in its window with neutral-cure RTV silicone."],
+    make=["Mould (family tool with ST-612); degate flush (edge gate on the +X side at the parting line, hidden in the bay).",
+          "Press nothing in: the inserts are in the upper shell.",
+          "Pack build (packs/pack-build-plan.md): connector into its window from inside, bead of RTV silicone round it, "
+          "24 h; foam gasket on the land; cell block, board into its rib; upper shell on; 4x M3x30 ISO 4762, 0.6 N.m."],
+    mould=dict(K.LOWER_TOOL, slides=1, tool=[
+        "Family tool with ST-612 (two cavities), PC/ABS FR, cold runner; edge gate on the +X side at the parting line (G).",
+        "Parting line at the land, Z 80 (PL): the cavity forms the outside (0.5 deg, textured), the core forms the inside, "
+        "bosses, posts and board rib. Draw direction +Z.",
+        "One side action: a slide from -Y forms the connector window, which goes through the -Y wall square to the draw "
+        "(the price of closing it above; rev C's open notch needed none).",
+        "Ejection: six pins on the floor inside and one on the board rib (E); none on the land.",
+        "Land insert polished SPI B-2 (foam face)."]),
+    datums=[("A", "left", (K.PX1, K.Y1 - 20.0, K.ZS), "Z", "land at the split (foam and rim stop)"),
+            ("B", "top", (K.PK_BOSS[0][0] - 1.7, K.PK_BOSS[0][1], K.ZS), "-X", "screw hole at the -X, -Y corner (axis)"),
+            ("C", "top", (K.PK_BOSS[1][0] + 1.7, K.PK_BOSS[1][1], K.ZS), "X", "screw hole at the +X, -Y corner (axis)")],
+    gdt=[dict(sym="flatness", tol="0.15", datums=[], feature="Land A (foam squeeze 1.6 -> 1.0)."),
+         dict(sym="position", tol="0.3", dia=True, datums=["A", "B", "C"], feature="4x screw holes 3.4 (B, C and two at +Y)."),
+         dict(sym="position", tol="0.2", datums=["A", "B", "C"], feature="Connector window 20.2 x 8.2 (mates the head-side ST-609)."),
+         dict(sym="profile", tol="0.2", datums=["A", "B", "C"], feature="Side faces (the pack slides in the tray rails, 0.2 clear)."),
+         dict(sym="profile", tol="0.15", datums=["A", "B", "C"], feature="Board rib groove 1.7 (D58)."),
+         dict(sym="profile", tol="0.3", datums=["A", "B", "C"], feature="Everything else."),
+         ],
+    interfaces=[], color=(0.12, 0.12, 0.13),
+)
+
+ST612 = dict(
+    id="ST-612", rev="D", p1_rev="C", name="Pack shell, upper half, production", material="PC/ABS-FR", kind="moulded",
+    build=K.build_pack_upper_prod, p1_build=lambda: _misc().build_pack_upper(),
+    process=PACK_PROCESS, finish="Black; side faces SPI C-1 (0.5 deg is too little draft for a texture), top VDI 3400 Ref 24; rim SPI B-2",
+    tol="ISO 20457 general tolerances (group agreed at the RFQ); GD&T as shown (ISO 8015)",
+    opts=dict(views=("top", "left"), datum="bbox", gap=14.0), fit_skip=PACK_P1,
+    dfm=[
+        "Hard-stop rim 0.8 wide x 1.0 tall on the outer edge of the split face (the rev C gasket's thickness): it stops "
+        "on the lower shell's land and hides the foam; the foam ST-610 rev D is squeezed 1.6 -> 1.0 inside it (Q106, pending).",
+        "Split face at Z 81 (rev C 78.5): the shell is 2.5 shorter, the lower one 2.5 taller; the outline does not change. "
+        "Side walls drafted 0.5 deg toward the top (never wider than rev C), inside walls 0.5 deg.",
+        "Light pipe (Q107, pending): the window 30 x 8 stays; inside it a flat pad 35 x 13.2 is the flange seat (the "
+        "drafted wall is not flat); outside it a recess 38 x 16 x 0.3 takes the window overlay ST-613, which seals it. "
+        "Rev C relied on a TPU lip printed on the pipe flange, which a clear PC moulding cannot carry without a two-shot tool.",
+        "Insert bosses 7 OD round 4.0 x 6 holes: brass M3 inserts, ultrasonic in the moulding, heat-set in MJF.",
+        "Board rib (D58) and the 30 x 40 x 0.4 recess on the top unchanged.",
+    ],
+    notes=["PRODUCTION REVISION D (P2 onward; D107, D109, Q106 and Q107 pending). P1 is built to rev C (printed ASA).",
+           "Exception to the draft note: side walls 0.5 deg inside and out, so the pack is never wider than rev C.",
+           "4x M3 inserts. Light pipe ST-611 rev D from inside, overlay ST-613 rev A outside in its recess."],
+    make=["Mould (family tool with ST-605); degate (edge gate on the +X side at the parting line).",
+          "Press 4 M3 inserts, ultrasonic (moulded) or 230 C heat-set (MJF), flush to 0.1 under the face.",
+          "Fit the light pipe ST-611 from inside, flange on the pad; stick the overlay ST-613 in its recess (clean with IPA, "
+          "press 10 s with a roller), clear window over the pipe."],
+    mould=dict(K.UPPER_TOOL, tool=[
+        "Family tool with ST-605; edge gate on the +X side at the parting line (G).",
+        "Parting line at the rim face, Z 80 (PL): the cavity forms the outside (0.5 deg, textured) and the rim, the core "
+        "the inside, bosses, pad and board rib. Draw direction -Z.",
+        "One side action: a slide from +Y forms the light window and the overlay recess.",
+        "Ejection: six pins on the roof inside and one on the board rib (E); none on the rim face."]),
+    datums=[("A", "left", (K.PX1, K.Y1 - 20.0, K.ZS), "-Z", "rim face at the split (stops on the lower land)"),
+            ("B", "top", (K.PK_BOSS[0][0] - 1.7, K.PK_BOSS[0][1], K.ZTOP), "-X", "insert hole at the -X, -Y corner (axis)"),
+            ("C", "top", (K.PK_BOSS[1][0] + 1.7, K.PK_BOSS[1][1], K.ZTOP), "X", "insert hole at the +X, -Y corner (axis)")],
+    gdt=[dict(sym="flatness", tol="0.15", datums=[], feature="Rim face A."),
+         dict(sym="position", tol="0.3", dia=True, datums=["A", "B", "C"], feature="4x insert holes 4.0 (B, C and two at +Y)."),
+         dict(sym="position", tol="0.2", datums=["A", "B", "C"], feature="Light window 30 x 8 (pipe 29.2 x 7.2 slides in it)."),
+         dict(sym="flatness", tol="0.1", datums=[], feature="Pipe-flange pad inside the window."),
+         dict(sym="profile", tol="0.2", datums=["A", "B", "C"], feature="Side faces (tray rails) and the overlay recess."),
+         dict(sym="profile", tol="0.15", datums=["A", "B", "C"], feature="Board rib groove 1.7 (D58)."),
+         dict(sym="profile", tol="0.3", datums=["A", "B", "C"], feature="Everything else."),
+         ],
+    interfaces=[], color=(0.12, 0.12, 0.13),
+)
+
+ST610 = dict(
+    id="ST-610", rev="D", p1_rev="C", name="Pack seal, die-cut foam, production", material="SI-FOAM", kind="die-cut",
+    build=K.build_pack_foam, p1_build=lambda: _misc().build_pack_gasket(),
+    process="Die-cut closed-cell silicone foam 1.6 mm (Q106, pending; as D126, D128)", finish="Kiss-cut on a liner; PSA on the land side",
+    tol="Outline and holes +-0.3; thickness 1.6 +-0.25 (selected; see notes)", opts=dict(views=("top",), datum="bbox"), fit=False, dxf=True,
+    dfm=[_seal_610,
+         "Replaces the printed TPU gasket 1.0 (rev C), which sat between two flat faces with nothing to stop the squeeze."],
+    notes=["PRODUCTION REVISION D (P2 onward; Q106 pending). P1 keeps the TPU gasket rev C.",
+           "Outline: the pack outline inset 0.8 (inside the upper shell's rim); opening 45.2 x 98.2 R1; pads 7 round the "
+           "4 screws, holes 3.6."],
+    make=["Peel from the liner; lay on the lower shell's land, PSA down, pads over the four bosses; press round with a roller."],
+    datums=[], gdt=[], interfaces=[], color=(0.30, 0.30, 0.32),
+)
+
+ST606 = dict(
+    id="ST-606", rev="D", p1_rev="C", name="Cell holder (end), production", material="PA66-GF30-FR", kind="moulded", qty=2,
+    build=K.build_cell_holder_prod, p1_build=lambda: _misc().build_cell_holder(),
+    process="Injection-moulded, aluminium tool, from 500 heads (D88, D107); MJF PA12 at 100", finish="Black, as from the tool",
+    tol="ISO 20457 general tolerances (group agreed at the RFQ); GD&T as shown (ISO 8015)",
+    opts=dict(views=("front", "top"), datum="origin"), fit=False,
+    dfm=[
+        "Outline 44.6 square with C1.5 corners (rev C: 45.0, sharp): it clears the shells' 0.5 deg inside draft (0.09 at the "
+        "floor) and their R1 inside corners.",
+        "Pocket side 43.0 square: rev C left 0.45 of wall outside each pocket, too thin to fill. Each pocket now opens to "
+        "the edge over a 6.9 mm arc; it still holds the cell over far more than half its round.",
+        "Pocket walls 1 deg draft (21.9 at the mouth); back plate 1.0 with the 16 windows for the nickel strip (D60 notches "
+        "kept, 6 x 3.5).",
+        "PA66-GF30 FR, UL 94 V-0, halogen-free (D88; rev C printed ASA): next to the cells.",
+        "Both holders are the same part. The +Y holder is fitted turned over, pockets toward the cells (the P1 assembly model "
+        "shows it unturned; the drawing is not affected).",
+    ],
+    notes=["PRODUCTION REVISION D (P2 onward; D88, D107). P1 is built to rev C (printed ASA). 2 per pack."],
+    make=["Mould (family tool with the carriers ST-212/216, D88); degate.",
+          "Pack build: cells into the pockets of both holders, strip welded through the windows (pack build plan)."],
+    mould=dict(K.HOLDER_TOOL, tool=[
+        "Family tool with ST-212/216 (D88); PA66-GF30 FR dried to < 0.2 %. Edge gate on the parting line (G).",
+        "Parting line at the back face, Y 0 (PL): the cavity forms the back plate, the core the pockets and windows. "
+        "Draw +Y; the wire notches are shut-offs. No side action.",
+        "Ejection: five pins on the webs of the pocket face (E)."]),
+    datums=[("A", "front", (-15.0, 0.0, -22.3), "-Y", "back face"),
+            ("B", "front", (-11.1 - 8.0, 0.0, -11.1), "-X", "pocket at -X, -Z (axis)"),
+            ("C", "front", (11.1 + 8.0, 0.0, -11.1), "X", "pocket at +X, -Z (axis)")],
+    gdt=[dict(sym="flatness", tol="0.15", datums=[], feature="Back face A."),
+         dict(sym="position", tol="0.15", dia=True, datums=["A", "B", "C"], feature="4x pockets 21.9 (pitch 22.2: nickel strip and cells)."),
+         dict(sym="profile", tol="0.2", datums=["A", "B", "C"], feature="Outline 44.6 and the step 43.0."),
+         dict(sym="profile", tol="0.3", datums=["A", "B", "C"], feature="Windows and notches."),
+         ],
+    interfaces=[], color=(0.30, 0.30, 0.32),
+)
+
+ST611 = dict(
+    id="ST-611", rev="D", p1_rev="C", name="Pack light pipe and button, production", material="PC", kind="moulded",
+    build=K.build_light_pipe_prod,
+    p1_build=lambda: __import__("build123d").Pos(K.PK_CX, K.Y1, K.LP_Z) * _misc().build_light_pipe(),
+    process="Injection-moulded clear PC, aluminium tool with polished light faces, from 500 heads (D88); clear resin print at 100",
+    finish="Clear; front face, end face and the long faces polished SPI A-2",
+    tol="ISO 20457 general tolerances; GD&T as shown (ISO 8015)", opts=dict(views=("front", "top", "left"), datum="bbox", max_scale=2),
+    fit_skip=PACK_P1,
+    dfm=[
+        "No TPU lip (rev C: 0.5 TPU printed on the flange, which a clear PC moulding cannot carry without a two-shot "
+        "tool). The window is sealed from outside by the overlay ST-613 (Q107, pending).",
+        "No finger nub: the front face touches the back of the overlay, which the finger presses; the pipe slides 0.3 to the "
+        "gauge button as before (D59). The flange seats on a flat pad inside the wall (the wall itself is drafted).",
+        "Pipe 29.2 x 7.2 (rev C), end and boss at the same place (2.0 before the board, boss 0.3 over the button).",
+        "Clear PC, polished light faces; gate on the flange edge, ejectors on the flange back: no mark on a light face.",
+    ],
+    notes=["PRODUCTION REVISION D (P2 onward; D88, Q107 pending). P1 is built to rev C (PETG with TPU lip)."],
+    make=["Mould; degate on the flange edge.", "Fit from inside the upper shell before it closes; overlay ST-613 outside."],
+    mould=dict(K.PIPE_TOOL, tool=[
+        "Single cavity (or a family with other clear parts), clear PC dried to < 0.02 %; edge gate on the flange (G).",
+        "Parting line at the flange front face (PL); the pipe body in the cavity, polished SPI A-2; draw -Y. No side action.",
+        "Ejection: two pins on the back of the flange ends (E)."]),
+    datums=[("A", "left", (K.PK_CX, K.PAD_Y, K.LP_Z - 5.6), "-Z", "flange front face (seats on the pad)"),
+            ("B", "front", (K.PK_CX - 14.6, K.LP_FRONT, K.LP_Z), "-X", "pipe body 29.2 x 7.2 (centre plane)")],
+    gdt=[dict(sym="profile", tol="0.1", datums=["A"], feature="Pipe body 29.2 x 7.2 (0.4 clear in the 30 x 8 window)."),
+         dict(sym="perpendicularity", tol="0.1", datums=["A"], feature="Pipe body to the flange face."),
+         dict(sym="profile", tol="0.05", datums=["A", "B"], feature="Front face to A: 2.5 (flush under the overlay)."),
+         dict(sym="profile", tol="0.05", datums=["A", "B"], feature="Boss face to A: 4.4 (0.3 over the button, D59)."),
+         ],
+    interfaces=[], color=(0.85, 0.90, 0.95),
+)
+
+ST613 = dict(
+    id="ST-613", rev="A", p1_rev="-", name="Pack window overlay (new)", material="PET-OVL", kind="die-cut",
+    build=K.build_overlay, p1_build=None,
+    process="Printed and die-cut graphic overlay: hardcoated polyester 0.15 (Autotex V150) + acrylic PSA 0.06 (3M 467MP) (Q107, pending)",
+    finish="Printed second-surface: black, clear window 30 x 8 over the pipe, white ring mark; matt hardcoat outside",
+    tol="Outline +-0.2, window +-0.2 to the outline", opts=dict(views=("front",), datum="bbox"), fit_skip=PACK_P1, dxf=True,
+    dfm=["New part (Q107, pending): seals the light-pipe window and is what the finger presses; replaces rev C's TPU lip.",
+         "37.6 x 15.6 R1, 0.21 thick in a 0.3 recess, so it sits 0.09 under the face and cannot be peeled by the tray."],
+    notes=["NEW PART, rev A (P2 onward; Q107 pending). Not on P1.",
+           "Print: second surface, black flood with a clear window 30 x 8 (the light shows through) and a white ring 6 mm "
+           "round the press point. Material: Autotex V150 hardcoated PET 0.15 (MacDermid Autotype; +-10 %) + 3M 467MP adhesive 0.06."],
+    make=["Clean the recess with IPA; peel, place against the recess edges, roller-press 10 s."],
+    datums=[], gdt=[], interfaces=[], color=(0.15, 0.15, 0.16),
+)
+
+ST325 = dict(
+    id="ST-325", rev="D", p1_rev="C", name="Battery door seal, die-cut foam, production", material="SI-FOAM", kind="die-cut",
+    build=K.build_door_foam, p1_build=None,
+    process="Die-cut closed-cell silicone foam 1.6 mm (D128)", finish="Kiss-cut on a liner; PSA on the door side",
+    tol="Outline and holes +-0.3; thickness 1.6 +-0.25 (selected; see notes)", opts=dict(views=("top",), datum="bbox"), fit=False, dxf=True,
+    dfm=["D128: HT-800 foam 1.6 inside the door's 1.0 x 1.0 rim, squeezed to 1.0 (37.5 %). Replaces the printed TPU "
+         "gasket (rev C) and D127's cord."],
+    notes=["PRODUCTION REVISION D (P2 onward; D128). P1 keeps the TPU gasket rev C.",
+           "Outline 64 x 64 R3, opening 57 x 57 R2, centred on the door (ST-318 rev D)."],
+    make=["Peel; lay inside the door rim, PSA to the door; press round."],
+    datums=[], gdt=[], interfaces=[], color=(0.30, 0.30, 0.32),
+)
+
+ST327 = dict(
+    id="ST-327", rev="D", p1_rev="C", name="Bezel seal, die-cut foam, production", material="SI-FOAM", kind="die-cut",
+    build=K.build_bezel_foam, p1_build=None,
+    process="Die-cut closed-cell silicone foam 1.6 mm (D126)", finish="Kiss-cut on a liner; PSA on the bezel side",
+    tol="Outline and holes +-0.3; thickness 1.6 +-0.25 (selected; see notes)", opts=dict(views=("top",), datum="bbox"), fit=False, dxf=True,
+    dfm=["D126: HT-800 foam 1.6 inside the bezel's 1.0 x 1.0 rim, squeezed to 1.0 (37.5 %); seals round the six screws "
+         "itself. Replaces the printed TPU gasket (rev C)."],
+    notes=["PRODUCTION REVISION D (P2 onward; D126). P1 keeps the TPU gasket rev C.",
+           "Outline 116 x 70 R5, opening 102 x 65 R1, six holes 3.4 at +-55.5 / -28, 0, +28 (bezel ST-315 rev E)."],
+    make=["Peel; lay inside the bezel rim, PSA to the bezel, holes on the screw holes; press round."],
+    datums=[], gdt=[], interfaces=[], color=(0.30, 0.30, 0.32),
+)
+
+# ------------------------------------------------------------------------------------------------ ST-301 base plate
+ST301 = dict(
+    id="ST-301", rev="D", p1_rev="C", name="Base plate, production", material="6061",
+    build=lambda: S.build_base(prod=True), p1_build=lambda: S.build_base(),
+    process="CNC 6061-T6 at every volume (D88): 3-axis mill, two set-ups (or lathe + mill)",
+    finish="Bead-blasted, hard anodised 25 um (the azimuth turns on the top face); 12 H7 bore masked",
+    tol="ISO 2768-mK; GD&T as shown (ISO 8015)", opts=dict(views=("top", "front"), datum="origin"),
+    dfm=[
+        "Six radial ribs 4 wide in the lightening pocket from below (rev C: one open ring R13-R35 with a 2.0 skin). A "
+        "tripod's top plate (often 50-65 across) now bears on the ribs, not on a 2 mm skin, and the skin no longer chatters "
+        "when it is cut. Corners R3.2: one 6 mm end mill, 6 deep (L/D 1).",
+        "Spigot 20 h7 and bore 12 H7 finished in the same set-up (coaxial 0.05): ST-302 pivots on the spigot, the tripod "
+        "screw in the bushing ST-307.",
+        "0.6 x 45 deg lead-in at the underside of the 12 H7 bore: ST-307 is pressed from below with Loctite 641.",
+        "Hard anodise (rev C: clear 10 um): the wedge lower plate turns on the top face and the push screws ST-306 bear "
+        "on the 6 h9 boss.",
+        "Unchanged: outline, thickness 8, spigot, boss, the two M5 lock taps. No other part changes; no stack-up row changes.",
+    ],
+    notes=["PRODUCTION REVISION D (P2 onward; D122). P1 is built to rev C (hardware/drawings/).",
+           "Break all edges 0.3. ST-307 pressed from below after anodising, Loctite 641."],
+    make=["Set-up 1: underside up in soft jaws on the round: underside (parallel to A), six pockets and ribs, tab pocket, "
+          "12 drill through, lead-in chamfer.",
+          "Set-up 2: top up, held on the underside on a sub-plate with a pin in the 12 hole: top face (A), spigot 20 h7 (B) "
+          "and bore 12 H7 finished together, boss 6 h9 (C), 2x M5 through.",
+          "After anodising: press ST-307 from below, Loctite 641, flush 0/-0.2."],
+    datums=[("A", "front", (-30.0, 0.0, P.Z_BASE_TOP), "Z", "top face (ST-302 turns on it)"),
+            ("B", "front", (-10.0, 0.0, P.Z_BASE_TOP + 2.0), "-X", "pivot spigot 20 h7 (axis)"),
+            ("C", "front", (61.0, 0.0, P.Z_BASE_TOP + 3.0), "X", "fine-adjust boss 6 h9 (axis)")],
+    gdt=[dict(sym="flatness", tol="0.03", datums=[], feature="Top face A."),
+         dict(sym="perpendicularity", tol="0.02", dia=True, datums=["A"], feature="Spigot B, 20 h7, to A."),
+         dict(sym="position", tol="0.05", dia=True, datums=["A", "B"], feature="Bore 12 H7 to the spigot (coaxial)."),
+         dict(sym="position", tol="0.1", dia=True, datums=["A", "B"], feature="Boss C, 6 h9 (R58 from B)."),
+         dict(sym="position", tol="0.2", dia=True, datums=["A", "B", "C"], feature="2x M5 lock taps at R50, +-25 deg."),
+         dict(sym="parallelism", tol="0.05", datums=["A"], feature="Underside (stands on the tripod)."),
+         dict(sym="profile", tol="0.3", datums=["A", "B", "C"], feature="Outline; pockets and ribs: general tolerance."),
+         ],
+    color=(0.70, 0.71, 0.73),
+)
+
+# ------------------------------------------------------------------------------------------------ ST-304 hinge pin
+ST304 = dict(
+    id="ST-304", rev="D", p1_rev="C", name="Wedge hinge pin, production", material="303", kind="turned",
+    build=S.build_hinge_pin_prod,
+    p1_build=lambda: __import__("build123d").Pos(P.WEDGE_HINGE_X, 0, P.WEDGE_HINGE_Z) * __import__("stcad.bought", fromlist=["x"]).hinge_pin(),
+    process="Turned on a bar-fed lathe from 303 stainless, centreless ground (rev C: bought Misumi shaft)",
+    finish="Ground Ra 0.4 on the 8 h6; ends as turned; passivated", tol="ISO 2768-mK; GD&T as shown (ISO 8015)",
+    opts=dict(views=("front", "top"), datum="bbox"),
+    dfm=[
+        "Made, not bought, from 500 heads: a turned and ground pin from the same turner as the encoder tubes ST-208/215 "
+        "(D88), so no catalogue shaft at catalogue price. P2 and the first 100 may keep the configured Misumi shaft as a "
+        "second source (same size, ends tapped).",
+        "M3 taps 8 full thread on a 2.5 x 10 drill, both ends; 0.5 x 45 deg chamfers so it enters the 8 H7 bores of "
+        "ST-302 and ST-331 without a burr.",
+        "Unchanged: 8 h6 x 80, the retaining screws M3x6 ISO 7380 with washers ST-751.",
+    ],
+    notes=["PRODUCTION REVISION D (P2 onward). P1 uses the bought shaft (rev C)."],
+    make=["Turn from 8.5 bar; part off; centreless grind to 8 h6 (-0.009/0); drill and tap both ends; deburr; passivate."],
+    datums=[("A", "front", (P.WEDGE_HINGE_X - 4.0, 0.0, P.WEDGE_HINGE_Z), "-X", "8 h6 (axis)")],
+    gdt=[dict(sym="cylindricity", tol="0.005", datums=[], feature="8 h6 over its length."),
+         dict(sym="runout", tol="0.05", datums=["A"], feature="Both end faces (axial run-out)."),
+         dict(sym="position", tol="0.1", dia=True, datums=["A"], feature="2x M3 taps, coaxial to A."),
+         ],
+    color=(0.85, 0.85, 0.88),
+)
+
+PARTS = [ST331, ST302, ST305, ST319, ST315, ST317, ST318, ST605, ST612, ST610, ST606, ST611, ST613, ST325, ST327, ST301, ST304]
 
 
 def fit_check(e, shape):
@@ -421,9 +714,19 @@ def build_one(e):
         D.OPTS[pid] = e["opts"]
     shape = pd.get()
     pd.mass_kg = shape.volume / 1e6 * P.MAT[e["material"]]["rho"]
-    m_p1 = e["p1_build"]().volume / 1e6 * P.MAT[e["material"]]["rho"]
+    m_p1 = e["p1_build"]().volume / 1e6 * P.MAT[e["material"]]["rho"] if e.get("p1_build") else 0.0
     base = os.path.join(OUT, f"{pid}-rev-{rev}")
     export_step(shape, base + ".step")
+    if e.get("dxf"):                                     # die-cut parts: outline for the converter, flat face at its largest area
+        from build123d import ExportDXF, Unit
+        from build123d import Plane
+        face = max(shape.faces(), key=lambda f: f.area)
+        face = Plane(face.center(), z_dir=face.normal_at()).to_local_coords(face)     # flat in XY at Z 0
+        dxf = ExportDXF(unit=Unit.MM)
+        dxf.add_shape(face.outer_wire())
+        for w in face.inner_wires():
+            dxf.add_shape(w)
+        dxf.write(base + ".dxf")
     iso = D.iso_image(pd, base + "-iso.png")
     fn, _ = D.draw_part(pd, OUT, 1, 1, iso)
     shutil.move(fn, base + ".pdf")
@@ -437,13 +740,42 @@ def build_one(e):
     bad = [h for h in fit if not h["expected"]]
     for h in fit:
         print(f"   fit: {h['part']} {h['name']}: {h['mm3']} mm3" + (f" (interface: {h['why']})" if h["expected"] else "  <-- NOT EXPECTED"))
-    print(f"{pid} rev {rev}: {pd.mass_kg * 1000:.1f} g (rev {e['p1_rev']} {m_p1 * 1000:.1f} g), {len(pd.features)} features, "
+    print(f"{pid} rev {rev}: {pd.mass_kg * 1000:.2f} g (rev {e['p1_rev']} {m_p1 * 1000:.1f} g), {len(pd.features)} features, "
           f"{len(e['gdt'])} tolerance frames -> {base}.pdf")
     return dict(id=pid, rev=rev, p1_rev=e["p1_rev"], name=e["name"], process=e["process"], dfm=e["dfm"],
-                mass_g=round(pd.mass_kg * 1000, 1), mass_p1_g=round(m_p1 * 1000, 1),
+                mass_g=round(pd.mass_kg * 1000, 2), mass_p1_g=round(m_p1 * 1000, 1),
                 size_mm=f"{bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f}", gdt=len(e["gdt"]), datums=[d[0] for d in e["datums"]],
-                files=[os.path.relpath(base + x, ROOT) for x in (".pdf", ".step", ".png", "-2.png")],
+                files=[os.path.relpath(base + x, ROOT) for x in (".pdf", ".step", ".png", "-2.png", ".dxf") if os.path.exists(base + x)],
                 fit=fit, fit_ok=not bad, interfaces=e.get("interfaces", []), extra=e.get("extra", {}))
+
+
+def pack_fit():
+    """The production pack put together: shells, foam at its fitted 1.0, both holders (the +Y one turned over), light pipe,
+    overlay, with the four cells, the battery board and the blade connector. Every pair is checked for overlap."""
+    from build123d import Pos, Rot
+    from stcad import bought as B
+    from stcad.parts_misc import PK_ZM
+    ycell = P.PACK_Y0 + P.PACK["wall"] + 12.0 + 3.0
+    h = K.build_cell_holder_prod()
+    parts = {"ST-605": K.build_pack_lower_prod(), "ST-612": K.build_pack_upper_prod(), "ST-610": K.build_pack_foam(K.FOAM["t_fit"]),
+             "ST-606 -Y": Pos(K.PK_CX, ycell - 3.0, K.PK_CZ) * h,
+             "ST-606 +Y": Pos(K.PK_CX, ycell + P.CELL_L + 3.0, K.PK_CZ) * Rot(0, 0, 180) * h,
+             "ST-611": K.build_light_pipe_prod(), "ST-613": K.build_overlay(),
+             "ST-602": Pos(K.PK_CX, K.PK_YB, K.PK_CZ) * B.battery_board(),
+             "ST-608": Pos(K.PK_CX, P.PACK_Y0, PK_ZM - 4) * Rot(0, 0, 180) * B.blade_connector()}
+    for k, (dx, dz) in enumerate(K.CELL_C):
+        parts[f"ST-601 cell {k + 1}"] = Pos(K.PK_CX + dx, ycell, K.PK_CZ + dz) * B.cell()
+    names, hits = list(parts), []
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            v = (parts[a] & parts[b]).volume
+            if v > 0.05:
+                hits.append(dict(a=a, b=b, mm3=round(v, 2)))
+    bb = (parts["ST-605"] + parts["ST-612"]).bounding_box()
+    out = dict(pairs=len(names) * (len(names) - 1) // 2, overlaps=hits,
+               outline_mm=f"{bb.size.X:.2f} x {bb.size.Y:.2f} x {bb.size.Z:.2f}", outline_p1="50.00 x 103.00 x 50.00")
+    print(f"pack fit: {out['pairs']} pairs, {len(hits)} overlaps, outline {out['outline_mm']}")
+    return out
 
 
 def main():
@@ -455,6 +787,8 @@ def main():
         if want and e["id"] not in want:
             continue
         done[e["id"]] = build_one(e)
+    if not want or any(w in PACK_P1 + ["ST-613"] for w in want):
+        done["pack-fit"] = pack_fit()
     json.dump(dict(sorted(done.items())), open(js, "w"), indent=1)
 
 

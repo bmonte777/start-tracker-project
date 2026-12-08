@@ -220,6 +220,18 @@ MAT = {
     "PC/ABS": dict(rho=1.15, label="PC/ABS, UV-stabilised, black (or ASA UV; chosen at the RFQ)",
                    finish="Moulded; outer face texture MT-11010 or similar", shrink="0.5-0.7 %"),
     "PA66-GF30": dict(rho=1.36, label="PA66-GF30, black", finish="Moulded, as from the tool", shrink="0.3-0.5 % flow, 0.8-1.0 % cross"),
+    # battery pack (Phase 8 deliverable 2): flame-retardant shells, UL 94 V-0 at 1.5 mm or thinner
+    "PC/ABS-FR": dict(rho=1.18, label="PC/ABS FR, UL 94 V-0 at 1.5 mm (e.g. Covestro Bayblend FR3010 or equal), black",
+                      finish="Moulded; outer faces textured MT-11010 or similar", shrink="0.5-0.7 %"),
+    "PA66-GF30-FR": dict(rho=1.45, label="PA66-GF30 FR, UL 94 V-0, halogen-free, black", finish="Moulded, as from the tool",
+                         shrink="0.3-0.5 % flow, 0.8-1.0 % cross"),
+    "PC": dict(rho=1.20, label="Polycarbonate, clear optical grade (e.g. Makrolon LED2245 or equal)",
+               finish="Moulded; light faces polished SPI A-2", shrink="0.5-0.7 %"),
+    "SI-FOAM": dict(rho=0.32, label="Closed-cell silicone foam 1.6 mm, Rogers BISCO HT-800 (medium) or equal",
+                    finish="Die-cut, kiss-cut on a liner; silicone PSA on one side"),
+    "PET-OVL": dict(rho=1.38, label="Hardcoated polyester 0.18 (Autotex class) + acrylic PSA 0.05 (3M 467MP class)",
+                    finish="Printed second surface, die-cut, on a liner"),
+    "303": dict(rho=8.00, label="Stainless steel 1.4305 (303), free-machining", finish="Centreless ground on the 8 h6, rest as turned Ra 1.6"),
 }
 LINE_W = 0.42          # extrusion width, mm
 
