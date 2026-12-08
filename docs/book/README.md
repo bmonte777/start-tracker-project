@@ -30,7 +30,7 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 
 - A4, both sides, flip on the long edge, at actual size (100 %).
 - Colour is best (violet marks and the coloured schematics); black and white still reads.
-- 532 pages = 266 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
+- 576 pages = 288 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
 
 ## Rebuilding
 
