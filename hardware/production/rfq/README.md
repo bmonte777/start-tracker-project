@@ -9,8 +9,8 @@ One folder per package. Each holds a `README.md` with what to quote, the quantit
 | `equipment/` | Line equipment of D108 | **CAN-RFQ-002 ready to send** (7 Dec 2026) |
 | `foam/` | PE foam packaging insert, 8 layers, 2 trays (deliverable 10) | **CAN-RFQ-004 ready to send** (7 Dec 2026; Epoli, Polyformes, GWP Protective; ZFoam reserve) |
 | `gaskets/` | Die-cut silicone foam gaskets ST-327 bezel, ST-325 door, ST-610 pack (deliverable 2) | **CAN-RFQ-005 ready to send** (8 Dec 2026; Stokvis Celix, Marian Europe, Dr. Dietrich Müller; Silex reserve) |
-| `motors-pulleys-belts-clamp/` | Steppers, 20T/60T pulleys, GT2 belts, Arca clamp | to write |
+| `motors-pulleys-belts-clamp/` | Steppers (OEM leads option), 20T pulley, 60T pulley (drawing to follow, D85), Gates 2MGT belts, 60 mm Arca clamp | **CAN-RFQ-007 ready to send** (8 Dec 2026, D131) |
 | `boards/` | ST-501, ST-520, ST-602 production revisions, JLCPCB + one EU assembler | waits on the board revisions |
 | `cnc-parts/` | Metal parts and CNC cartridge housings (D88) | waits on the CAD revisions |
 | `mjf-parts/` | Body, tower and covers at 100 heads (D88) | waits on the CAD revisions |
-| `moulded-parts/` | Aluminium-tool moulding at 1,000 heads (D88) | drawings ready for the covers, bezel, tray, door and pack (deliverable 2, `hardware/production/drawings/`); the RFQ is written with the body and housings |
+| `moulded-parts/` | Six injection tools and eight parts from 500 heads (D88, D107): top cover, bezel, tray + door, pack shells, cell holder, light pipe | **CAN-RFQ-006 ready to send** (8 Dec 2026, D131; Socem, MBB Mold, Ineo; DRT, Erofio, Vangest reserve). The roll enclosure ST-217 and the carriers ST-212/216 follow with the cartridge parts |

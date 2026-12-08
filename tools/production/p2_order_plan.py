@@ -108,7 +108,7 @@ PN = {
     "ST-604": "C414622 (BQ294700DSGR) + ITV4030L0815NR (DigiKey; Mouser MOQ 5,000)",
     "ST-501": "hardware/electronics/fab/st-501-prod/ (rev B, D105)", "ST-520": "hardware/electronics/fab/st-520/",
     "ST-602": "hardware/electronics/fab/st-602/",
-    "ST-203": "17HE15-1504S", "ST-214": "17HS19-2004S1", "ST-206": "Gates 2MGT-200-9",
+    "ST-203": "17HE15-1504S", "ST-214": "17HS19-2004S1", "ST-206": "Gates 2MGT 9 mm, 200 or 202 mm (Q109)",
     "ST-213": "VA75 (NBR)", "ST-218": "VA65 (NBR) = V-65A", "ST-219": "VA65 (NBR) = V-65A", "ST-329": "O-ring 80 x 2 NBR 70",
     "ST-314": "Sunwayfoto DDC-60i", "ST-601": "Molicel INR-21700-P50B", "ST-804": "RAJA CAD4535AES + foam insert (CAN-RFQ-004)",
     "ST-760": "Ruthex M3 standard", "ST-761": "Ruthex M4 standard", "ST-762": "Ruthex M5 standard",

@@ -1,0 +1,13 @@
+Subject: RFQ CAN-RFQ-007 - the NEMA 17 stepper motors (38 mm and 48 mm), 100-1,000 heads a year (Canopus)
+
+Hello,
+
+We make Canopus, a 3-axis motorised camera head, in Portugal: about 100 heads a year now, planning for 500 and 1,000.
+Could you quote the NEMA 17 stepper motors (38 mm and 48 mm), with an OEM lead option? These are lines R1 (ST-203), R2 (ST-214), R3 (ST-203/214) of the attached request.
+
+The PDF gives the specification and quantities, and the Excel form is for your prices (please fill in only your lines).
+We buy as a business with an EU VAT number.
+
+Reply by 15 January 2027 if possible. Thank you.
+
+Canopus

@@ -67,6 +67,7 @@ _JIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
                                    "board-jigs", "board-jigs.json")))
 _MOULD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
                                      "rfq", "moulded-parts", "rfq.json")))
+_MOULD_PARTS = {p["part"] for t in _MOULD["tools"] for p in t["parts"]}
 # Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
 TOOLING = [
     # name, amount, currency, from volume, label, basis
@@ -199,10 +200,11 @@ def apply_production():
     # --- motors: StepperOnline list prices read 6 Dec 2026 (USD); no published tier above 100 pieces
     put("ST-203", cur="USD", p=[4.02, 4.02, 4.02], label=f"list price {DATE} (100+ tier; OEM quote to come)",
         source="https://www.omc-stepperonline.com/e-series-nema-17-bipolar-42ncm-59-49oz-in-1-5a-42x42x38mm-4-wires-w-1m-cable-connector-17he15-1504s",
-        date=DATE, note="17HE15-1504S: USD 4.72 one, 4.02 at 100+")
+        date=DATE, note="17HE15-1504S: USD 4.72 one, 4.02 at 100+. Above 100 a sales-rep price on a blanket order: asked by "
+                        "CAN-RFQ-007 line R1 with an OEM lead option")
     put("ST-214", cur="USD", p=[8.03, 8.03, 8.03], label=f"list price {DATE} (100+ tier; OEM quote to come)",
         source="https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1",
-        date=DATE, note="17HS19-2004S1: USD 9.62 one, 8.03 at 100+ (D32)")
+        date=DATE, note="17HS19-2004S1: USD 9.62 one, 8.03 at 100+ (D32). Asked by CAN-RFQ-007 line R2")
     # --- housings and printed parts (D88)
     for pid in ("ST-310", "ST-311"):
         put(pid, cur="USD", p=[mjf(184)] * 3, process="MJF PA12, dyed black (D88); moulding re-quoted with the 1,000 order",
@@ -213,7 +215,8 @@ def apply_production():
         put(pid, cur="USD", p=[mjf(g), mould[0], mould[1]],
             process="MJF PA12 at 100; injection-moulded, aluminium tool, at 500 and 1,000 (D88, D107)",
             label="est: MJF g x rate at 100; moulded piece price at 500/1,000", source="doc section 3 (MJF vs moulding)",
-            date=DATE, note=f"{g:g} g as printed; moulded piece USD {mould[0]:.2f} / {mould[1]:.2f} (band USD 0.60-4.00)")
+            date=DATE, note=f"{g:g} g as printed; moulded piece USD {mould[0]:.2f} / {mould[1]:.2f} (band USD 0.60-4.00)"
+            + ("; quoted by CAN-RFQ-006" if pid in _MOULD_PARTS else ""))
     for pid, g in TPU_PARTS.items():
         put(pid, cur="USD", p=[max(0.50, g * 0.30)] * 3, process="TPU 95A printed (D88)",
             label="est: JLC3DP TPU, USD 0.30 / g, USD 0.50 minimum per piece", source="JLC3DP", date=DATE, note=f"{g:g} g")
@@ -313,14 +316,15 @@ def apply_production():
     put("ST-314", cur="EUR", p=[28.0, 26.0, 24.0], label=f"est from Sunwayfoto's own 60 mm screw clamps {DATE} (USD 28.95-29.95)",
         source="https://sunwayfoto.com/collections/qr-clamps", date=DATE,
         note="DDC-60i (D35) is no longer in Sunwayfoto's own store; still at dealers (tanotis INR 6,350, photogear NZD 64). "
-             "OEM quote in the motors/clamp RFQ")
+             "OEM quote asked by CAN-RFQ-007 line C1 (8 Dec 2026): DDC-60i again or an equal <= 13 mm, <= 75 g")
     put("ST-206", cur="USD", p=[10.19, 10.19, 10.19], label=f"list price {DATE} (Gates 200-2MGT-09, no tiers)",
         source="https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/", date=DATE,
-        note="GoVets USD 13.99 special / 19.59 regular. Generic belts not verified")
+        note="GoVets USD 13.99 special / 19.59 regular. 200 mm is on Gates' North American list only; Europe stocks 194 and "
+             "202 mm (KeilriemenExpress 202-2MGT3-9 EUR 15.94 incl. VAT); 202 fits the ST-207 slots (Q109). Asked by CAN-RFQ-007 B1")
     put("ST-204", cur="USD", p=[1.80, 0.98, 0.98], label=f"list price {DATE} (generic GT2 20T 5 mm bore, FOB)",
         source="https://ycgear.en.made-in-china.com/product/LslEtmQjOgkv/China-20-Teeth-5mm-Bore-Gt2-Timing-Belt-Pulley-Aluminum-Synchronous-Pulley.html",
         date=DATE, note="USD 1.80 at 100+ (YC Gear); USD 0.98 at 400+ (Alibaba listing, search result). TIR <= 0.03 and 2 x M4 set "
-                        "screws to be specified in the pulley RFQ")
+                        "screws specified in CAN-RFQ-007 line P1 (8 Dec 2026)")
     put("ST-218", cur="GBP", p=by_ladder({1: 3.11, 5: 3.08, 10: 2.95, 20: 2.89, 50: 2.80, 100: 2.74, 500: 2.58, 1000: 2.18}, 1),
         label=f"list price {DATE} (Simply Bearings VA65 FKM ladder; NBR cheaper)",
         source="https://simplybearings.co.uk/shop/p515245/VA65-FKM-Rubber-V-Ring-For-Shafts-63-68mm/product_info.html", date=DATE,

@@ -1,6 +1,6 @@
 # Canopus working book
 
-`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 6 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 on 8 Dec added the ST-930 frame and ST-331 rev D; Edition 5 added ST-302, ST-305, ST-319, ST-315 rev E, ST-317 and ST-318 with the drawings index, D123–D127 and the twelfth instalment of Phase 8; Edition 6 adds the battery pack rev D drawings ST-605, ST-612, ST-610, ST-606, ST-611 and ST-613, the gaskets ST-325 and ST-327, ST-301 and ST-304, the gasket RFQ CAN-RFQ-005, D128 and the thirteenth instalment). It is 576 pages in the "Turned" style (D118); D121 keeps its scope and format.
+`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 7 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 on 8 Dec added the ST-930 frame and ST-331 rev D; Edition 5 added ST-302, ST-305, ST-319, ST-315 rev E, ST-317 and ST-318 with the drawings index, D123–D127 and the twelfth instalment of Phase 8; Edition 6 adds the battery pack rev D drawings ST-605, ST-612, ST-610, ST-606, ST-611 and ST-613, the gaskets ST-325 and ST-327, ST-301 and ST-304, the gasket RFQ CAN-RFQ-005, D128 and the thirteenth instalment; Edition 7 adds the moulding RFQ CAN-RFQ-006, the drive-parts RFQ CAN-RFQ-007, D129–D131 and the fourteenth instalment). It is 586 pages in the "Turned" style (D118); D121 keeps its scope and format.
 
 ## What is in it
 
@@ -14,7 +14,7 @@
 | 5 Firmware | Phase 5 document; ST-934 jig interface firmware |
 | 6 Apps | Phase 6 document |
 | 7 Prototype and bench | Phase 7 document, measurement procedures M1–M9, P0 build guide, P0 bring-up companion |
-| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings (ST-930 press frame rev B); ST-315 rev D; ST-331 rev D (deliverable 2, two sheets with GD&T); packaging, foam layers, packaging prints; P2 pilot plan with its order plan and order guides; RFQs CAN-RFQ-001 to 004 |
+| 8 Production | Phase 8 document; tolerance stack-ups, assembly line plan, sample end-of-line report, pack build plan; fixtures ST-901–921 and jigs ST-930–934 with drawings (ST-930 press frame rev B); ST-315 rev D; ST-331 rev D (deliverable 2, two sheets with GD&T); packaging, foam layers, packaging prints; P2 pilot plan with its order plan and order guides; RFQs CAN-RFQ-001 to 007 |
 | 9 User guide | The operating chapters |
 | Appendices | Master parts list, production parts list, P0/P1 order plan, style guide Edition 2, index of part numbers |
 
@@ -30,7 +30,7 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 
 - A4, both sides, flip on the long edge, at actual size (100 %).
 - Colour is best (violet marks and the coloured schematics); black and white still reads.
-- 576 pages = 288 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
+- 586 pages = 293 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
 
 ## Rebuilding
 
@@ -45,3 +45,5 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 | 3 | 7 Dec 2026 | 518 pages. P2 order plan and order guides; Phase 8 document at its tenth instalment; firmware changes for the board-test station |
 | 4 | 8 Dec 2026 | 532 pages. Decision D122; ST-930 press frame rev B (base, platen, bridge, pillars, sleeves, coupling, upright) in the jig drawings; ST-331 wedge top plate rev D, the first deliverable 2 drawing, with its GD&T sheet; jig, pilot and cost figures with the frame priced; Phase 8 document at its eleventh instalment |
 | 5 | 8 Dec 2026 | 552 pages. Decisions D123–D127 and the D98 depth note; the rest of deliverable 2: drawings index, ST-302 and ST-305 rev D, ST-319 rev D, ST-315 rev E (replaces rev D), ST-317 and ST-318 rev D, each with its GD&T and tool sheet; cost model with the 12 cover screws and foam seals; Phase 8 document at its twelfth instalment |
+| 6 | 8 Dec 2026 | 576 pages. Decision D128; battery pack rev D drawings ST-605, ST-612, ST-610, ST-606, ST-611, ST-613; gaskets ST-325 and ST-327; ST-301 and ST-304 rev D; gasket RFQ CAN-RFQ-005; Phase 8 document at its thirteenth instalment |
+| 7 | 8 Dec 2026 | 586 pages. Decisions D129–D131 (pack drawings rebuilt with them); moulding RFQ CAN-RFQ-006 and drive-parts RFQ CAN-RFQ-007; line model with the pack RTV bead; cost model with seven moulds; Phase 8 document at its fourteenth instalment |

@@ -12,7 +12,7 @@ Read this first in every session. It replaces the claude.ai Project "Star Tracke
 
 1. `docs/02-decisions-log.md` — **the authority.** Decisions D1–D112 are fixed unless Bruno changes them. New questions are numbered from **Q95**, new decisions from **D113**.
 2. The progress notes for the area you touch: `PROGRESS.md` (Phase 7), `hardware/production/PROGRESS.md` (Phase 8), `docs/PROGRESS-phase-9a.md`, `hardware/cad/PROGRESS.md`, `hardware/electronics/PROGRESS.md`, `firmware/PROGRESS.md`, `app/PROGRESS.md`.
-3. The newest hand-off prompt: `docs/prompts/phase-8-continue-7-prompt.md` (7 Dec 2026, after the fifth Claude Code session).
+3. The newest hand-off prompt in `docs/prompts/` (the highest `phase-8-continue-N-prompt.md`; the last update below names it).
 
 ## 2. Bruno's working rules (follow in every session)
 
@@ -147,3 +147,13 @@ Tests: stack-up self-test ok, measure 30 results, cost workbook 0 errors; firmwa
 - **Working book Edition 6** (576 pages).
 
 Tests: stack-up self-test ok (no input changed), measure 30 results, cost workbook 0 errors, RFQ and P2 plan self-tests ok; firmware and apps not touched. Open: **Q106** (pack foam seal instead of the D98 cord) and **Q107** (light-pipe overlay instead of a TPU lip), both carried on as recommended; **Q108** (moulding RFQ and motors/pulleys/belts/clamp RFQ next). Next question **Q109**, next decision **D129**. Next prompt: `docs/prompts/phase-8-continue-14-prompt.md`.
+
+**Update 8 Dec 2026 (thirteenth Claude Code session):** still nothing ordered, measured or quoted; 0.6.0 builds not installed yet; the twelfth session's ten drawings and working book Ed. 6 approved as read. Q106–Q108 approved → D129 (pack sealed by foam ST-610, connector window with RTV ST-614), D130 (light-pipe overlay ST-613), D131 (the next two RFQs). Done:
+- **CAN-RFQ-006 moulded parts** (`hardware/production/rfq/moulded-parts/`, `tools/production/moulding_rfq.py`): six tools, eight parts, from the drawings' mould records; the light pipe needs its own tool and the PA66-GF30 tools ask for steel; Socem, MBB Mold, Ineo.
+- **CAN-RFQ-007 drive parts** (`hardware/production/rfq/motors-pulleys-belts-clamp/`, `tools/production/drive_rfq.py`): motors with OEM leads, 20T pulley, 60T "drawing to follow", belt, Arca clamp.
+- **Line model:** pack RTV bead, overlay and the door gasket; labour 3.31 / 2.54 / 2.29 h.
+- **Cost:** seven moulds USD 30,000 (was 24,000). Landed EUR 1,483 / 1,242 / 1,112 (100 / 500 / 1,000 heads, component sets).
+- **Working book Edition 7.**
+
+A fresh container needs `pip install --break-system-packages build123d matplotlib ezdxf numba brotli markdown mdx_truly_sane_lists` for the CAD, drawing and book scripts. Firmware and apps not touched. Open: **Q109** (allow a 202 mm belt: Gates' European list has no 200 mm; the motor-plate slots take it) and **Q110** (CNC-parts RFQ CAN-RFQ-008 and boards RFQ CAN-RFQ-009 next). Next question **Q111**, next decision **D132**. Next prompt: `docs/prompts/phase-8-continue-15-prompt.md`.
+

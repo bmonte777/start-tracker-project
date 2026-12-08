@@ -50,12 +50,13 @@ LINES = [
      "Aluminium 6061, anodised; 10 mm tooth width, flange 42 mm, hub 32 mm x 4 mm; four M3 holes bolt it to the reducer input; "
      "bore and bolt pattern from the reducer maker's drawing, which we are waiting for: quote a budget price now, firm price "
      "on the drawing", 3),
-    ("B1", "ST-206", "belt", "Timing belt 2 mm GT, 200 mm closed loop (100 teeth), 9 mm wide",
-     "Gates PowerGrip GT2/GT3 200-2MGT-09 or a proven equal with glass or aramid cord (state which); one batch per lot", 3),
+    ("B1", "ST-206", "belt", "Timing belt 2 mm GT, 9 mm wide, closed loop: 200 mm (100 teeth) or 202 mm (101 teeth)",
+     "Gates PowerGrip GT3 2MGT, 9 mm: 200-2MGT-09 (North American list, Gates 9400-2100) or 202-2MGT3-9 (European list); "
+     "quote the one you stock, we can use either. Or a proven equal with glass or aramid cord (state which); one batch per lot", 3),
     ("C1", "ST-314", "clamp", "Arca-Swiss clamp, 60 mm, screw knob",
      "60 mm jaw, screw knob, safety stop; at most 13 mm high from base to jaw top and at most 75 g (it sets our clamp height); "
      "3/8\"-16 centre thread in the base for one screw from below, two anti-twist holes or pins welcome; black anodised. "
-     "Reference: Sunwayfoto DDC-60i. OEM option: our logo laser-marked on the side", 1),
+     "Reference: Sunwayfoto DDC-60i (71 g, 13 mm high). OEM option: our logo laser-marked on the side", 1),
 ]
 KINDS = {
     "motor": "stepper-motor maker",
@@ -171,7 +172,7 @@ def message(kind):
     lines = ", ".join(f"{ln} ({pid})" for ln, pid, k, *_ in LINES if k == kind)
     what = {"motor": "the NEMA 17 stepper motors (38 mm and 48 mm), with an OEM lead option",
             "pulley": "the GT2 20-tooth pulley now, and the 60-tooth pulley when its drawing follows",
-            "belt": "the Gates 200-2MGT-09 timing belt",
+            "belt": "the Gates 2MGT 9 mm timing belt, 200 or 202 mm",
             "clamp": "a 60 mm Arca-Swiss screw clamp, as OEM or volume supply"}[kind]
     return f"""Subject: RFQ {RFQ_NO} - {what.split(',')[0]}, 100-1,000 heads a year (Canopus)
 
@@ -201,6 +202,8 @@ def selftest():
                 assert int(float(pl[p]["Qty per head"])) == q, (p, q, pl[p]["Qty per head"])
     assert P.Z_SMALL == 20 and P.Z_LARGE == 60 and P.BELT_L == 200.0 and P.BELT_W == 9.0
     assert P.PULLEY20["flange_d"] == 18.0 and P.PULLEY60["flange_d"] == 42.0 and P.PULLEY60["bolt_n"] == 4
+    # D23 / Q109: a 202 mm belt (European Gates list) moves the motor 1.0 mm; the ST-207 slots (9.4 long, M3 clear 3.4) give +-3.0
+    assert P.belt_centre(202.0) - P.belt_centre(200.0) < (9.4 - 3.4) / 2 - 1.0
     assert P.CLAMP["L"] == 60.0 and P.CLAMP["H"] <= 13.0 and P.CLAMP["mass"] <= 0.075
     assert {x[2] for x in LINES} == set(KINDS)
 
