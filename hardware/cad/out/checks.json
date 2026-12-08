@@ -1042,13 +1042,13 @@
   }
  },
  "mass": {
-  "total_kg": 6.846,
+  "total_kg": 6.812,
   "cog_mm": [
-   22.6,
+   22.7,
    -7.0,
-   127.9
+   128.0
   ],
-  "wedge_kg": 0.619,
+  "wedge_kg": 0.585,
   "head_only_kg": 6.227,
   "groups": {
    "Reducers": 2.71,
@@ -1057,9 +1057,9 @@
    "Battery pack": 0.381,
    "Electronics and harness": 0.127,
    "Housings and covers (printed)": 0.921,
-   "Aluminium parts and clamp": 1.239,
+   "Aluminium parts and clamp": 1.23,
    "Encoder tubes, magnets": 0.044,
-   "Fasteners, inserts, seals": 0.351
+   "Fasteners, inserts, seals": 0.327
   },
   "spec_groups": {
    "Reducers": 2.7,
@@ -1185,7 +1185,7 @@
    },
    "ST-304": {
     "name": "Hinge pin 8 h6",
-    "kg": 0.041,
+    "kg": 0.0313,
     "qty": 1
    },
    "ST-305": {
@@ -1397,6 +1397,6 @@
    ]
   }
  },
- "seconds": 425.8,
+ "seconds": 304.0,
  "x_roll": 135.5
 }

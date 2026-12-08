@@ -2,7 +2,7 @@
 
 Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing here is ordered before gate G0** (the P1 report, `hardware/production/pilot/README.md` section 4). Lines whose price rests on a P1 result are marked **◆ P1**, with the reason in the plan (`p2-order-plan.csv`, column *Pending P1*).
 
-**Total before VAT: EUR 17,900** in 203 lines and 23 orders: parts for six heads EUR 10,807; line equipment, jigs, fixtures and label printer EUR 6,061; test kit EUR 813; shipping EUR 219. EUR 8,649 of it (48 %) is ◆ P1. Not in it: what P1 already bought and P2 reuses (bench tools, the T10/T11 gear of D120), and freight and duty on the reducer sets and the nozzle.
+**Total before VAT: EUR 17,934** in 203 lines and 23 orders: parts for six heads EUR 10,840; line equipment, jigs, fixtures and label printer EUR 6,061; test kit EUR 813; shipping EUR 219. EUR 8,649 of it (48 %) is ◆ P1. Not in it: what P1 already bought and P2 reuses (bench tools, the T10/T11 gear of D120), and freight and duty on the reducer sets and the nozzle.
 
 ## 1. The orders
 
@@ -17,7 +17,7 @@ Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing
 | **G** | JLCCNC machined parts | 2 | 29 | 3,058.54 | 14 | from the instant quote |
 | **H** | JLC3DP printed parts (MJF PA12, TPU) | 2 | 20 | 1,472.33 | 16 | about 72 h build + shipping (P1 plan) |
 | **I** | StepperOnline, Germany warehouse | 3 | 2 | 120.44 | — | ships within 24 h from the DE warehouse (P1 plan) |
-| **J** | Pulleys, belts and pins (Misumi Europe; Gates belt distributor) | 3 | 9 | 366.67 | 2 | stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing |
+| **J** | Pulleys, belts and pins (Misumi Europe; Gates belt distributor) | 3 | 9 | 400.07 | 2 | stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing |
 | **K** | Simply Bearings (V-rings, O-ring) | 3 | 4 | 131.90 | — | stock items, about 1 week (est) |
 | **L** | RS Portugal (O-ring cord for the D98 seals, RTV silicone, thread locker and grease) | 3 | 5 | 13.80 | — | stock items, 1-3 days |
 | **M** | Accu (stainless screws and washers) and Fastener Express (7075 screws) | 3 | 21 | 232.97 | — | Accu 1-3 days; Fastener Express from the USA, 1-2 weeks (est) |
@@ -368,11 +368,11 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-206 | [Timing belt 2GT, 200 or 202 mm closed loop (100 or 101 teeth), 9 mm wide (D132)](https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/) | 19 | Gates 2MGT 9 mm, 200 or 202 mm (D132) | 215.00 |  |
 | ST-209 | Encoder magnet, dia 6 x 2.5, diametric, N35SH | 19 | — | 10.49 |  |
 | ST-304 | Wedge hinge pin, dia 8 h6 x 80, ends tapped M3 | 6 | — | 16.38 | ◆ |
-| ST-306 | Azimuth fine-adjust thumb screw M5 x 25, stainless | 12 | — | 10.08 |  |
-| ST-308 | Latitude clamp knob, thumb screw M5 x 16, stainless | 12 | — | 8.64 |  |
-| ST-309 | Latitude tangent screw, knurled thumb screw M3 x 25 | 6 | — | 3.60 |  |
+| ST-306 | Azimuth fine-adjust knurled screw, Ganter GN 421-M5-25-NI | 12 | — | 26.06 |  |
+| ST-308 | Latitude clamp knob, Ganter GN 421-M5-15-NI | 12 | — | 26.06 |  |
+| ST-309 | Latitude tangent screw, knurled thumb screw DIN 464 M3 x 20, stainless A1 | 6 | — | 3.60 |  |
 | ST-333 | Dowel pin 4 m6 x 10, stainless | 12 | — | 2.16 |  |
-| | **Order J** | | | **366.67** | |
+| | **Order J** | | | **400.07** | |
 
 **Check before paying:** 19 of each pulley and belt (6 x 3 + 1 spare cartridge). **Send me:** The order confirmations.
 

@@ -180,6 +180,8 @@ What D35 changed, with the saving measured on the CAD:
 
 The cartridge housings stay PAHT-CF on purpose: the reducer's reaction torque goes through them, and MJF PA12 is about 2.5× less stiff, which would add about 20″ of azimuth wind-up for a 45 g saving. The body and tower in MJF PA12 tilt about 27″ under the full altitude load (PAHT-CF: about 9″); that sag is repeatable and the pointing model removes it.
 
+**Update 8 Dec 2026 (D135):** the mass check now books the wedge at **0.585 kg** and head + wedge at **6.812 kg** (head alone 6.227 kg with ST-312/313 rev D, unchanged): the coin screw ST-332 is no longer counted twice, the hinge pin is 31.3 g from its drawing, and the wedge's knurled screws carry catalogue masses (ST-306/308 are now Ganter GN 421 plastic-knob screws). The rev C table above is kept as it was approved.
+
 Fasteners come from the joint table: 162 stainless screws, 32 aluminium screws, 5 thumb screws, 2 coin screws, 2 dowels, 16 washers and 93 brass inserts make 0.32 kg; seals add 0.03 kg. Of these, 0.07 kg leave with the wedge.
 
 Centre of gravity of the head on its wedge (no payload): X 22.1, Y −7.0, Z 128.0 mm. With payload P3, everything that turns in altitude (5.54 kg) has its centre 10.7 mm above the altitude axis (0.58 N·m), and the roll stage plus payload (3.99 kg) sits 129 mm from the roll axis, as D20 intends. The other payloads are in the table above.
@@ -335,7 +337,7 @@ Press the 3/8"-16 bushing into the base, then fit the base under the wedge lower
 | --- | --- | --- | --- | --- |
 | 3/8in-16 bushing ST-307 into base ST-301 | - | press / arbor | - | Loctite 638 (retaining); press in, wipe off, cure 1 h |
 | Base ST-301 to wedge lower plate ST-302 (azimuth lock) | 2 × M5 × 12 ISO 7380 | 3 mm key | 4.5 | with washer ST-752; leave loose until set |
-| Azimuth fine-adjust push screws ST-306 | 2 × M5 × 25 thumb screw | by hand | - | finger tight, push the base boss |
+| Azimuth fine-adjust push screws ST-306 | 2 × M5 × 25 knurled screw, Ganter GN 421-M5-25-NI (D135) | by hand | - | finger tight, push the base boss |
 
 ### Step 2 — Build the three cartridges on the bench
 
@@ -388,8 +390,8 @@ Press the two dowels into the wedge top plate and bolt the latitude arcs to it, 
 | Dowels ST-333 into wedge top plate ST-331 | 2 × Ø4 m6 × 10 | press / arbor | - | into the 6 mm blind holes from the top, 4 mm proud |
 | Latitude arcs ST-305 to wedge top plate ST-331 | 4 × M5 × 12 ISO 7380 | 3 mm key | 4.5 | Loctite 243 |
 | Hinge pin ST-304 retaining screws | 2 × M3 × 6 ISO 7380 | 2 mm key | 1 | Loctite 243; with large washer ST-751 each end |
-| Latitude clamp knobs ST-308 | 2 × M5 × 16 thumb screw | by hand | - | finger tight |
-| Latitude tangent screw ST-309 (D38) | 1 × M3 × 25 thumb screw | by hand | - | - |
+| Latitude clamp knobs ST-308 | 2 × M5 × 15 knurled screw, Ganter GN 421-M5-15-NI (D135) | by hand | - | finger tight |
+| Latitude tangent screw ST-309 (D38) | 1 × M3 × 20 thumb screw, DIN 464 stainless (Q113, pending) | by hand | - | - |
 | Head onto the wedge top plate ST-331 (D39) | 1 × 3/8"-16 × 10 coin-slot | coin | - | screw ST-332 from below, firm by hand; the dowels locate and take the torque |
 
 To use the head without the wedge, undo the coin screw, lift the head off the dowels and screw it onto the tripod by its own socket.

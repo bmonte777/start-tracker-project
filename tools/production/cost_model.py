@@ -250,6 +250,13 @@ def apply_production():
     put("ST-301", note="rev D: 6 radial ribs under the tripod ring (+9 g), same two set-ups, price unchanged (est)")
     put("ST-304", process="303 stainless turned, 8 h6 ground, ends tapped M3 (rev D)",
         note="Misumi PSSFGW is f8; INA W08 h6 stainless is the bought alternative; turned to drawing from 500 heads")
+    # D135 (8 Dec 2026): Ganter GN 421-NI knurled screws, plastic knob, stainless stud, for ST-306 and ST-308
+    # (2 per head each): JW Winco list USD 1.96 (1-499 pieces at 100 heads), USD 1.47 (500+ pieces at 500 / 1,000 heads)
+    for pid, n in (("ST-306", "Azimuth fine-adjust knurled screw, Ganter GN 421-M5-25-NI"),
+                   ("ST-308", "Latitude clamp knob, Ganter GN 421-M5-15-NI")):
+        put(pid, name=n, cur="USD", p=[1.96, 1.47, 1.47], process="PA knob, stainless 304 stud (catalogue part)",
+            supplier="Ganter (JW Winco or a Ganter dealer)", label="list price 8 Dec 2026 (JW Winco GN 421-NI; volume quote to come)",
+            source="jwwinco.com GN 421 stainless stud", date="8 Dec 2026", note="D135: 49 g lighter per wedge than stainless DIN 464")
     for pid in ("ST-210", "ST-211"):
         put(pid, process="aluminium 6061-T6 CNC, anodised (D88); carries the crossed-roller bearing in case 1 (D87)",
             label="est (JLCCNC class, spec 9.1 production column); 500 interpolated", supplier="JLCCNC (Xometry Europe backup)")

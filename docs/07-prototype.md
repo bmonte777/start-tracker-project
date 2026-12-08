@@ -195,6 +195,12 @@ Self-test (`tools/measure/test_measure.py`): synthetic files in the exact format
 
 P1 brings the tests P0 cannot run (camera port B under load, tracking from frames, pointing-model RMS, balance, stiffness and settling, runtime on the pack); their procedures come with the P1 build guide.
 
+**P1 checks added in Phase 8.** These go into the P1 build guide with the tests above:
+
+| # | Check | How | Pass |
+|---|---|---|---|
+| P1-W1 | Latitude clamp holds with the plastic-knob screws (D135: Ganter GN 421-M5-15-NI on ST-308, GN 421-M5-25-NI on ST-306) | Wedge at 50° latitude, payload P5 balanced on the roll axis, both clamp knobs ST-308 finger tight. Mark the arc against the tower with a fine pen line (or read the camera's position from a plate solve), wait 1 h, read again. Then push the camera end down by hand once and read again | No creep: the pen line has not moved (under 0.1 mm at the arc, about 1′); after the push it returns, or the slip is under 0.1 mm. If it creeps, fit DIN 464 M5 × 16 stainless knobs and record it |
+
 ## Sources
 
 Pages read on 24 November 2026; USD prices turned into EUR at USD 1 = EUR 0.91, the rate the spec uses.

@@ -147,19 +147,27 @@ def build_parts():
              note="D39: stays on the head; the head stands on any tripod without the wedge")
     keep("ST-304", name="Wedge hinge pin, dia 8 h6 x 80, ends tapped M3", note="retained by 2 x M3x6 ISO 7380 + ST-751")
     machined("ST-305", note="fixed to ST-303; clamp knobs on ST-302 press it (D38)")
-    keep("ST-306", name="Azimuth fine-adjust thumb screw M5 x 25, stainless", qty=2, pr=E(1.6, 0.7, 0.4), src="est",
-         note="push the base boss from both sides")
+    # D135 (8 Dec 2026): Ganter GN 421 knurled screws, black polyamide knob d 19, AISI 304 stud (suffix NI), instead of
+    # stainless DIN 464 (49 g lighter per wedge; Accu's DIN 464 range is discontinued). JW Winco list price USD 1.96 (1-99),
+    # USD 1.47 (500+), read 8 Dec 2026.
+    keep("ST-306", name="Azimuth fine-adjust knurled screw M5 x 25, plastic knob, stainless stud (Ganter GN 421-M5-25-NI)",
+         qty=2, mp="PA knob, stainless 304 stud", mq="PA knob, stainless 304 stud", sup="Ganter / JW Winco",
+         pr=U(1.96, 1.96, 1.47), src="catalogue (JW Winco list, 8 Dec 2026)",
+         note="push the base boss from both sides; D135")
     keep("ST-307", qty=2, note="one in the base ST-301, one in the head base ST-303 (D39)")
-    new("ST-308", "Latitude clamp knob, thumb screw M5 x 16, stainless", 2, "stainless", "stainless", "buy",
-        "Misumi / Accu", E(1.4, 0.6, 0.35), "est", "")
+    new("ST-308", "Latitude clamp knob, knurled screw M5 x 15, plastic knob, stainless stud (Ganter GN 421-M5-15-NI)", 2,
+        "PA knob, stainless 304 stud", "PA knob, stainless 304 stud", "buy", "Ganter / JW Winco", U(1.96, 1.96, 1.47),
+        "catalogue (JW Winco list, 8 Dec 2026)", "D135; 15 mm (GN 421 has no 16): passes the 7 mm tower, knob 8 mm off")
     new("ST-331", "Wedge top plate (removable wedge, D39)", 1, "aluminium 6061 CNC", "aluminium 6061 CNC", "make",
         "JLCCNC", (round(CNC_USD["ST-331"] * USD, 2), 16.38, 10.01), "est (JLCCNC class)", "hinge knuckle, arcs, 2 dowels; head held by ST-332")
     new("ST-332", "Wedge screw 3/8in-16 x 10, coin slot, stainless", 1, "stainless", "stainless", "buy",
         "camera hardware supplier", E(1.5, 0.6, 0.3), "est", "holds the head on the wedge top plate (D39)")
     new("ST-333", "Dowel pin 4 m6 x 10, stainless", 2, "stainless", "stainless", "buy", "Misumi / Accu",
         E(0.40, 0.15, 0.08), "est", "anti-rotation, head on the wedge (D39)")
-    new("ST-309", "Latitude tangent screw, knurled thumb screw M3 x 25", 1, "stainless", "stainless", "buy",
-        "Misumi / Accu", E(1.0, 0.5, 0.3), "est", "fine adjust, D38")
+    new("ST-309", "Latitude tangent screw, knurled thumb screw DIN 464 M3 x 20, stainless A1", 1, "stainless", "stainless", "buy",
+        "SAM Screws and more (P1) / Elesa+Ganter DIN464-M3-20-NI", E(3.94, 0.5, 0.3),
+        "catalogue at 1 (SAM 4641320, EUR 4.69 incl. VAT, 8 Dec 2026); est at volume",
+        "fine adjust, D38; M3 x 25 is not stocked in stainless (Q113, pending)")
     printed("ST-310")
     printed("ST-311")
     machined("ST-312")

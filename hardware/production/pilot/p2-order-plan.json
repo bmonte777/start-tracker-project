@@ -1,8 +1,8 @@
 {
  "date": "7 Dec 2026",
  "totals": {
-  "all": 17900.33,
-  "parts": 10806.97,
+  "all": 17933.73,
+  "parts": 10840.37,
   "oneoff": 6061.4,
   "kit": 813.32,
   "ship": 218.64,
@@ -123,7 +123,7 @@
    "supplier": "Pulleys, belts and pins (Misumi Europe; Gates belt distributor)",
    "wave": "3 - at G0: stock items, to arrive by pilot day 1",
    "lines": 9,
-   "eur": 366.67,
+   "eur": 400.07,
    "pending_lines": 2,
    "pending_eur": 78.62,
    "lead": "stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing",
