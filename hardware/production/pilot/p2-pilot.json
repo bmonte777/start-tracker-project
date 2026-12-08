@@ -198,36 +198,36 @@
     6802.91
    ],
    "Structure, wedge, clamp, covers (ST-3xx)": [
-    1692.38,
-    2106.36
+    1718.9,
+    2136.22
    ],
    "Electronics (ST-5xx)": [
     536.31,
     717.45
    ],
    "Battery pack (ST-6xx)": [
-    317.31,
-    362.2
+    340.34,
+    386.63
    ],
    "Fasteners, seals, consumables (ST-7xx)": [
-    190.38,
-    269.28
+    192.7,
+    272.18
    ],
    "Accessories and packaging (ST-8xx)": [
     491.58,
     491.58
    ]
   },
-  "parts_floor": 7915.41,
-  "parts_est": 10749.78,
-  "per_head_floor": 1319.23,
-  "per_head_est": 1791.63,
+  "parts_floor": 7967.28,
+  "parts_est": 10806.97,
+  "per_head_floor": 1327.88,
+  "per_head_est": 1801.16,
   "one_off": 6061.4,
   "tests": 218.64,
   "test_kit": 813.32,
   "test_kit_bought_at_p1": 482.66,
-  "total_floor": 15008.77,
-  "total_est": 17843.14
+  "total_floor": 15060.64,
+  "total_est": 17900.33
  },
  "schedule": [
   {

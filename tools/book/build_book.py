@@ -39,7 +39,7 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 5"
+EDITION = "Edition 6"
 DATE = datetime.date(2026, 12, 8)
 D = T.DAY
 MM = 72 / 25.4
@@ -138,7 +138,17 @@ BOOK = [
         pdf("hardware/production/drawings/ST-319-rev-D.pdf", "ST-319 top cover, rev D (production)"),
         pdf("hardware/production/drawings/ST-315-rev-E.pdf", "ST-315 front bezel, rev E (production)"),
         pdf("hardware/production/drawings/ST-317-rev-D.pdf", "ST-317 battery tray, rev D (production)"),
-        pdf("hardware/production/drawings/ST-318-rev-D.pdf", "ST-318 battery door, rev D (production, Q105 pending)"),
+        pdf("hardware/production/drawings/ST-318-rev-D.pdf", "ST-318 battery door, rev D (production, D128)"),
+        pdf("hardware/production/drawings/ST-327-rev-D.pdf", "ST-327 bezel seal, rev D (production)"),
+        pdf("hardware/production/drawings/ST-325-rev-D.pdf", "ST-325 battery door seal, rev D (production)"),
+        pdf("hardware/production/drawings/ST-301-rev-D.pdf", "ST-301 base plate, rev D (production)"),
+        pdf("hardware/production/drawings/ST-304-rev-D.pdf", "ST-304 wedge hinge pin, rev D (production)"),
+        pdf("hardware/production/drawings/ST-605-rev-D.pdf", "ST-605 pack shell, lower, rev D (production, Q106 pending)"),
+        pdf("hardware/production/drawings/ST-612-rev-D.pdf", "ST-612 pack shell, upper, rev D (production, Q106 and Q107 pending)"),
+        pdf("hardware/production/drawings/ST-610-rev-D.pdf", "ST-610 pack seal, rev D (production, Q106 pending)"),
+        pdf("hardware/production/drawings/ST-606-rev-D.pdf", "ST-606 cell holder, rev D (production)"),
+        pdf("hardware/production/drawings/ST-611-rev-D.pdf", "ST-611 pack light pipe, rev D (production, Q107 pending)"),
+        pdf("hardware/production/drawings/ST-613-rev-A.pdf", "ST-613 pack window overlay, rev A (new, Q107 pending)"),
         md("hardware/production/packaging/README.md", "Packaging"),
         pdf("hardware/production/packaging/foam-layers.pdf", "Foam insert layers"),
         gen("packaging", "Packaging prints: box, labels, quick-start card"),
@@ -149,6 +159,7 @@ BOOK = [
         pdf("hardware/production/rfq/equipment/canopus-equipment-rfq.pdf", "RFQ CAN-RFQ-002 test equipment"),
         pdf("hardware/production/rfq/battery-pack/canopus-pack-rfq.pdf", "RFQ CAN-RFQ-003 battery packs"),
         pdf("hardware/production/rfq/foam/canopus-foam-rfq.pdf", "RFQ CAN-RFQ-004 foam inserts"),
+        pdf("hardware/production/rfq/gaskets/canopus-gasket-rfq.pdf", "RFQ CAN-RFQ-005 die-cut gaskets"),
     ]),
     ("9", "User guide", "How the head is used: the operating chapters of the manual.", [
         md("docs/09-user-guide.md", "User guide"),

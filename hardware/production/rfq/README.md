@@ -5,11 +5,12 @@ One folder per package. Each holds a `README.md` with what to quote, the quantit
 | Folder | Package | State |
 |---|---|---|
 | `reducers/` | Hollow strain-wave reducers, size 17 ×2 and size 14 ×1 per head: housed units and component sets (D87) | **CAN-RFQ-001 ready to send** (PDF, Excel form, message; 6 Dec 2026) |
-| `battery-pack/` | ST-050 pack: 4 × P50B, spot welding, ST-602, pack test | **CAN-RFQ-003 ready to send** (7 Dec 2026) |
+| `battery-pack/` | ST-050 pack: 4 × P50B, spot welding, ST-602, pack test | **CAN-RFQ-003 ready to send** (7 Dec 2026; rev D pack drawings in its zip since 8 Dec) |
 | `equipment/` | Line equipment of D108 | **CAN-RFQ-002 ready to send** (7 Dec 2026) |
 | `foam/` | PE foam packaging insert, 8 layers, 2 trays (deliverable 10) | **CAN-RFQ-004 ready to send** (7 Dec 2026; Epoli, Polyformes, GWP Protective; ZFoam reserve) |
+| `gaskets/` | Die-cut silicone foam gaskets ST-327 bezel, ST-325 door, ST-610 pack (deliverable 2) | **CAN-RFQ-005 ready to send** (8 Dec 2026; Stokvis Celix, Marian Europe, Dr. Dietrich Müller; Silex reserve) |
 | `motors-pulleys-belts-clamp/` | Steppers, 20T/60T pulleys, GT2 belts, Arca clamp | to write |
 | `boards/` | ST-501, ST-520, ST-602 production revisions, JLCPCB + one EU assembler | waits on the board revisions |
 | `cnc-parts/` | Metal parts and CNC cartridge housings (D88) | waits on the CAD revisions |
 | `mjf-parts/` | Body, tower and covers at 100 heads (D88) | waits on the CAD revisions |
-| `moulded-parts/` | Aluminium-tool moulding at 1,000 heads (D88) | waits on the CAD revisions |
+| `moulded-parts/` | Aluminium-tool moulding at 1,000 heads (D88) | drawings ready for the covers, bezel, tray, door and pack (deliverable 2, `hardware/production/drawings/`); the RFQ is written with the body and housings |

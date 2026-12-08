@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-8 Dec 2026 · Bruno · Twelfth instalment (D123–D127; deliverable 2: wedge parts, covers, bezel, tray and door drawn; Q105 open)
+8 Dec 2026 · Bruno · Thirteenth instalment (D128; deliverable 2: battery pack, base plate, hinge pin and gaskets drawn; gasket RFQ CAN-RFQ-005; Q106–Q108 open)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -59,6 +59,14 @@ Three things came up while drawing them:
 - **D98's groove depth of 2.15 mm is wrong.** At worst case it gives 32.8 % squeeze. The stack-up's 2.27 mm is now used.
 
 ST-217 waits for the cartridge parts. Landed cost per head with component sets: **EUR 1,479 / 1,230 / 1,106** at 100 / 500 / 1,000 heads (was EUR 1,473 / 1,229 / 1,105). The rise comes from 4 more screws and 4 more inserts, two foam gaskets, and the drawn masses.
+
+**8 Dec 2026 (thirteenth instalment, twelfth Claude Code session).** Still nothing ordered, measured or quoted; the 0.6.0 builds not installed yet; the six drawings of the twelfth instalment and the working book Edition 5 read right. You approved **Q105** (D128: the door is sealed like the bezel). Done:
+
+- **Deliverable 2 for the rest of the parts that do not touch the reducers:** the battery pack (shells ST-605/612, seal ST-610, cell holder ST-606, light pipe ST-611 and a new window overlay ST-613), the base plate ST-301 (ribbed) and the hinge pin ST-304 (turned), and the bezel and door gaskets ST-327 and ST-325 as drawn parts with DXF files. The pack keeps its outline, connector position and board ribs; its parts fit each other with no overlap.
+- **Two pack questions, carried on as recommended:** **Q106** seal the pack with the same die-cut foam instead of D98's cord (the cord's land would overhang the cells); **Q107** seal the light-pipe window with a printed overlay instead of a TPU lip. And **Q108**: write the moulding RFQ and the motors/pulleys/belts/clamp RFQ next.
+- **Gasket RFQ CAN-RFQ-005** (`hardware/production/rfq/gaskets/`), ready to send to three Rogers BISCO converters.
+- **Cost:** gaskets from a sheet price (about a third of the old retail estimate), overlay and RTV added: landed **EUR 1,482 / 1,231 / 1,106** at 100 / 500 / 1,000 heads. The P2 order plan buys the gaskets in a new order W: pilot **EUR 17,900**. The pack build plan and the pack RFQ CAN-RFQ-003 now carry the rev D pack (foam seal, RTV, overlay; its drawing zip holds the rev D files): own pack EUR 53.48 / 36.37 / 32.62.
+- The P1 door's hook slots need no tape: T12 is a P2-only test.
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -360,7 +368,7 @@ Tests: node 47/47 (7 new) and Windows backend 39 passed with 3 skipped (6 new). 
 
 It takes 9.1 operator minutes per pack. The gauge step is new and adds 2.3 min per head to the line. The plan also has a record sheet per pack.
 
-Own pack cost: EUR 50.18 / 35.68 / 32.12 at 100 / 500 / 1,000 heads. A bought pack has to come in under EUR 22.48 / 20.44 delivered with the assembler's cells, or EUR 5.18 / 4.37 with ours, because our board and shell are supplied to the assembler either way. Our labour is only EUR 3–4 a pack, so our own line will probably stay cheaper.
+Own pack cost: EUR 50.18 / 35.68 / 32.12 at 100 / 500 / 1,000 heads (8 Dec, rev D pack parts: EUR 53.48 / 36.37 / 32.62). A bought pack has to come in under EUR 22.48 / 20.44 delivered with the assembler's cells, or EUR 5.18 / 4.37 with ours, because our board and shell are supplied to the assembler either way. Our labour is only EUR 3–4 a pack, so our own line will probably stay cheaper.
 
 RFQ CAN-RFQ-003 goes to Jauch Quartz (Germany: small series built in Germany, UN 38.3 in its own lab) and AceOn (UK: no strict minimum order). Reserves are EDM Tech (Aveiro) and Cell Pack Solutions. CM Batteries was dropped: it lists no factory.
 
@@ -509,7 +517,7 @@ Index, seal specs and the body changes: `hardware/production/drawings/README.md`
 | ST-319 top cover | D | Moulded (MJF at 100) | 28.8 (27.9) | O-ring 3.0 × ID 117–119 in a 4.2 × 2.27 groove on a 1.0 mm hard-stop rim; 12 screws ≤ 34 mm apart, all outside the cord (D125). Drafts 1°/2°, ribs 1.5 on a 3.0 wall, one gate, no side action |
 | ST-315 front bezel | **E** | Moulded (MJF at 100) | 26.1 (26.3) | Rev D (sealed USB-C) plus: foam gasket 1.6 → 1.0 on a hard-stop rim (D126), D99 chamfer modelled, bosses 6.0 OD (no sink on the textured face), 2° edge draft. Replaces rev D |
 | ST-317 battery tray | D | Moulded, family tool with ST-318 | 20.2 (22.0) | Screw holes become slots open to the edge, so no side action is needed. Rails drafted 1°. Screws M3 × 6 |
-| ST-318 battery door | D | Moulded, four lifters | 20.4 (18.7) | **Q105, pending:** foam seal on a hard-stop rim. Top hooks inside the opening, bottom tongues under the body. Door 66 wide |
+| ST-318 battery door | D | Moulded, four lifters | 20.4 (18.7) | Foam seal on a hard-stop rim (D128, was Q105). Top hooks inside the opening, bottom tongues under the body. Door 66 wide |
 
 **What the moulded parts follow:**
 
@@ -574,7 +582,59 @@ Landed cost per head, component sets: **EUR 1,479 / 1,230 / 1,106** at 100 / 500
 | Q102 | Top cover seal: 12 screws, cord inside them, 1.0 mm rim as the hard stop | Approved: D125 |
 | Q103 | Bezel: foam gasket (the cord needs 13 mm of ledge; there is 4 mm) | Foam gasket: D126 |
 | Q104 | Door: radial cord seal | Approved: D127. It turned out not to fit: see Q105 |
-| **Q105** | **Door: seal it like the bezel instead?** A 1.6 mm foam gasket on a 1.0 mm hard-stop rim; top hooks inside the opening, tongues under the body; tool-free as before. **Recommended: yes.** Other options: four captive thumb screws with a cord seal (needs a flange round the opening about as wide as the cover ledge, which the body's wall and floor do not leave room for), or keep P1's hooks and accept the leak path (fails IPX4, T12) | **Pending** |
+| Q105 | Door: seal it like the bezel instead? A 1.6 mm foam gasket on a 1.0 mm hard-stop rim; top hooks inside the opening, tongues under the body; tool-free as before | Approved 8 Dec (twelfth session): D128 |
+
+## Deliverable 2: battery pack, base plate, hinge pin and the gaskets (8 Dec 2026, thirteenth instalment)
+
+Q105 was approved (D128): the door is sealed like the bezel. This instalment draws the rest of the parts that do not touch the reducers, in the same form as before (DFM, STEP, two-sheet A4 drawing with ISO 1101 frames, fit check), and puts the three foam gaskets out to quote. Index: `hardware/production/drawings/README.md`. The pack geometry is in `hardware/cad/stcad/parts_pack.py`; the base plate and pin in `parts_struct.py` (`build_base(prod=True)`, `build_hinge_pin_prod()`). P1 is unchanged.
+
+| Part | Rev | Process | Mass g (rev C) | What changed |
+| --- | --- | --- | --- | --- |
+| ST-605 pack shell, lower | D | Moulded PC/ABS FR V-0, one slide; MJF at 100 | 35.5 (33.3) | Foam seal ST-610 on its wall top (Q106). Split raised 2.5 mm, so the blade connector sits in a closed window, sealed with RTV; two posts behind it take the mating force. Walls drafted 0.5° inward, so it is never wider than rev C. Label recess for the pack serial (D112) |
+| ST-612 pack shell, upper | D | Moulded PC/ABS FR V-0, one slide; MJF at 100 | 32.6 (34.9) | Hard-stop rim 0.8 × 1.0 round the split face. Flat seat for the light pipe flange; recess for the window overlay (Q107). M3 insert bosses |
+| ST-610 pack seal | D | Die-cut HT-800 foam 1.6 | 0.29 (0.3) | Replaces the printed TPU gasket, which had nothing to stop the squeeze |
+| ST-606 cell holder × 2 | D | Moulded PA66-GF30 FR V-0; MJF at 100 | 2.6 (3.1) | 44.6 square with C1.5 corners, to clear the shell drafts; pockets open to the edge (rev C left 0.45 mm walls that cannot be filled) |
+| ST-611 pack light pipe | D | Moulded clear PC, polished light faces | 1.9 (2.1) | No TPU lip (that needs a two-shot tool). Gate and ejectors off the light faces |
+| ST-613 pack window overlay | A, new | Printed polyester 0.15 + 3M 467MP adhesive, die-cut | 0.17 | Seals the light window; the finger presses the pipe through it (Q107) |
+| ST-325 door seal, ST-327 bezel seal | D | Die-cut HT-800 foam 1.6 | 0.43, 0.72 | Drawn as parts, with a DXF for the cutter (D126, D128) |
+| ST-301 base plate | D | CNC 6061-T6, two set-ups, hard anodised | 105.6 (96.3) | Six radial ribs under the tripod ring (rev C: a 2 mm skin that a tripod plate pressed on and that chatters when cut). Spigot and bore in one set-up. Lead-in under the bushing bore |
+| ST-304 wedge hinge pin | D | Turned 303 stainless, ground 8 h6 | 31.3 (32.2) | Made, not bought, from 500 heads (the Misumi shaft is f8, not h6). End chamfers; M3 threads stated |
+
+The pack parts are checked against each other (the pack is closed, D13): 78 pairs, no overlap, outline 50.00 × 103.00 × 50.00 mm as rev C. The blade connector position, the outline and the ST-602 board ribs (D58) are kept, so the tray, the head and the battery board do not change.
+
+**Not drawn, because they are bought:** ST-306 and ST-309 (thumb screws), ST-308 (clamp knob), ST-330 and ST-332 (coin-slot camera screws). They stay catalogue parts at every volume.
+
+**Why the pack is not sealed with D98's cord.** The cord needs a 7.2 mm land. The pack walls are 2.4 mm, with the cells 0.65 mm inside them, so any wider land overhangs the cells: an undercut for both shells, about 100 mm long, that four lifters would have to form. The same foam as the bezel and door, on a hard-stop rim, fits on the 2.4 mm wall and seals round the four screws itself. This is **Q106**.
+
+**Why the light pipe gets an overlay.** The rev C pipe was printed PETG with a TPU lip printed on it. A moulded clear PC pipe cannot carry a soft lip without a two-shot tool, and a pipe that slides to press the gauge button cannot be sealed by the compressed foam either. A thin printed polyester overlay over the window, on a pressure-sensitive adhesive, seals it and is what the finger presses. This is **Q107**.
+
+**Gasket RFQ CAN-RFQ-005** (`hardware/production/rfq/gaskets/`, `tools/production/gasket_rfq.py`): ST-327, ST-325 and ST-610 together, sent to Rogers BISCO converters (Stokvis Celix Portugal, Marian Europe, Dr. Dietrich Müller; Silex as reserve). The packaging foam RFQ CAN-RFQ-004 stays with the PE foam converters, who do not die-cut silicone. The main question is thickness: Rogers lists 1.6 mm at ± 0.51 mm, and the hard-stop rims need 1.6 ± 0.25.
+
+**Cost.** The gasket estimates now come from a sheet price ([Silex HT800 1.6 mm](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/), GBP 71.36 for 915 mm × 1 m, about EUR 90 per m², read 8 Dec) instead of a retail price about three times higher:
+
+| Line | 100 heads | 500 heads | 1,000 heads |
+| --- | --- | --- | --- |
+| ST-327 bezel seal | EUR 0.95 | 0.60 | 0.45 |
+| ST-325 door seal | EUR 0.60 | 0.40 | 0.30 |
+| ST-610 pack seal (was cord) | EUR 0.75 | 0.45 | 0.35 |
+| ST-613 window overlay (new, estimate) | EUR 0.60 | 0.30 | 0.20 |
+| ST-614 RTV round the connector (new; [Bürklin](https://buerklin.com/en/p/momentive/sealants-potting-compounds/rtv-162-weiss-83ml/12L698), EUR 22 per 83 ml tube) | EUR 0.10 | 0.08 | 0.06 |
+
+Pack part masses for the MJF price at 100 heads are taken from the STEPs. ST-301 keeps its price (same set-ups); ST-304 is priced as before. Landed cost per head, component sets: **EUR 1,482 / 1,231 / 1,106** at 100 / 500 / 1,000 heads (was 1,479 / 1,230 / 1,106). Workbook recalculated, 0 errors. The pack family tool keeps its USD 4,000 estimate until the moulding quote, although each shell now needs one slide.
+
+**Weight.** The pack is 1 g lighter than rev C. The base plate gains 9.3 g for its ribs, so the wedge set is about 0.63 kg and head plus wedge about 5.77 kg against D91's 5.75 kg. The head alone was already 5.14 kg (D91: 5.1) since ST-313 rev D. The CNC reducer housings are where the weight has to come back.
+
+**P1 battery door: no tape fix needed.** The P1 door (rev C) hooks into two slots in the body wall outside its gasket, so it would leak under a spray. But the spray test T12 is a P2 test only (spec table T1–T12, and the P2 plan runs it on head 0002), and the P2 heads get the rev D door with no slots. So P1 is never sprayed, and a tape step in the P1 build guide would not be used. The slots are in a vertical wall, so dew or a light shower does little; keep P1 out of rain, as any prototype.
+
+**Stack-ups.** No input changed (the pack, base and pin are in no stack-up row); the self-test passes.
+
+### Questions, 8 Dec 2026 (thirteenth instalment)
+
+| # | Question | Answer |
+| --- | --- | --- |
+| **Q106** | **Pack shells: seal them with the bezel's die-cut foam (ST-610 rev D, 1.6 → 1.0 inside a 0.8 × 1.0 hard-stop rim) instead of D98's O-ring cord, with the blade connector in a closed window sealed with RTV?** **Recommended: yes.** The other way: a cord groove on a land 7.2 mm wide, which overhangs the cells and needs four 100 mm lifters in each shell tool, or a pack 10 mm wider in both directions, which changes the tray, the body and the door | **Pending** (drawn this way) |
+| **Q107** | **Pack light pipe: seal its window with a printed polyester overlay ST-613 (0.21 mm, adhesive-backed, in a recess) instead of a TPU lip on the pipe?** **Recommended: yes.** The other way: a two-shot PC + TPE pipe (a second tool and higher piece price), or a fixed pipe with a separate sealed button | **Pending** (drawn this way) |
+| **Q108** | **Every part that does not touch the reducers is now drawn. While nothing arrives, write the next two RFQs from those drawings: CAN-RFQ-006 moulded parts (aluminium tools from 500 heads, piece prices at 500 and 1,000 a year) and CAN-RFQ-007 motors, pulleys, belts and the Arca clamp?** **Recommended: yes.** The moulding quote replaces the USD 24,000 tooling estimate and the moulded piece prices, the largest estimates left outside the reducers | **Pending** |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -663,18 +723,18 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | Deliverable (brief) | State | Waiting on |
 | --- | --- | --- |
 | 1 Process per part | Done (section 3, D88) | — |
-| 2 DFM revisions, STEP, A4 drawings with GD&T | Every part that does not touch the reducers done (8 Dec, D122–D127): ST-331, ST-302, ST-305 (CNC); ST-319, ST-315 rev E, ST-317, ST-318 (moulded); index in `hardware/production/drawings/README.md`. No handle (D124) | Q105 (door seal). The cartridge parts, ST-217, and the body and tower revisions wait on the reducer drawings (D87) and Laifual (D85) |
+| 2 DFM revisions, STEP, A4 drawings with GD&T | Every part that does not touch the reducers done (8 Dec, D122–D128): ST-331, ST-302, ST-305, ST-301 (CNC); ST-304 (turned); ST-319, ST-315 rev E, ST-317, ST-318, pack ST-605, ST-612, ST-606, ST-611 (moulded); ST-325, ST-327, ST-610, ST-613 (die-cut); index in `hardware/production/drawings/README.md`. No handle (D124) | Q106, Q107 (pack seals). The cartridge parts, ST-217, and the body and tower revisions wait on the reducer drawings (D87) and Laifual (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
 | 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
-| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003 and foam inserts CAN-RFQ-004 written and ready to send | CAD revisions for the made parts |
+| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003, foam inserts CAN-RFQ-004 and die-cut gaskets CAN-RFQ-005 written and ready to send | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
 | 8 Assembly line, end-of-line test, factory-test firmware | Done on paper and in the simulator (7 Dec): line plan rev B, factory-test mode with the PEC run-in and the loaded check (D111), station app, equipment RFQ, board tests at S1 | P1 build times; 18 limits pending P1 |
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
-| 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,843 (rev D, frame drawn); **order plan** (201 lines, 22 orders A–V) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, twelfth instalment | All of the above |
+| 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,900 (rev E, gaskets as die-cut parts); **order plan** (203 lines, 23 orders A–W) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
+| 13 Phase 8 report | This doc, thirteenth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -694,8 +754,11 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q100 (Destaco 603-M straight-line clamp for the ST-930 frame): approved 8 Dec 2026, D123.
 - [x] Look at the ST-934 board picture: approved as drawn (7 Dec).
 - [x] Answer Q101–Q104 (handle, top cover seal, bezel seal, door seal): approved 8 Dec 2026, D124–D127.
-- [ ] Answer **Q105**: seal the battery door with the bezel's foam gasket (D127's radial seal does not fit). Recommended: yes.
-- [ ] Look at the six new production drawings (`hardware/production/drawings/`, or Part 8 of the working book Edition 5).
+- [x] Answer Q105 (door sealed like the bezel): approved 8 Dec 2026, D128.
+- [x] Look at the six production drawings of the twelfth instalment: fine as read (8 Dec).
+- [ ] Answer **Q106** (pack shells sealed with die-cut foam), **Q107** (light-pipe window overlay) and **Q108** (moulding and motor/pulley/belt/clamp RFQs next). Recommended: yes to all three.
+- [ ] Look at the ten new production drawings (`hardware/production/drawings/`, or Part 8 of the working book Edition 6).
+- [ ] Send the gasket RFQ CAN-RFQ-005 (`hardware/production/rfq/gaskets/`, steps in its README) to Stokvis Celix, Marian Europe and Dr. Dietrich Müller.
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.

@@ -4,6 +4,25 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — twelfth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: the six drawings of the eleventh session and working book Ed. 5 read right; nothing ordered, arrived, measured or quoted; 0.6.0 not installed. **Q105 → D128** (door sealed by foam ST-325 like the bezel). The "nothing arrived" path of `docs/prompts/phase-8-continue-13-prompt.md` ran.
+- **Repo:** branch `claude/dreamy-mccarthy-vran9u` from `main`.
+- **Deliverable 2, rest of the non-reducer parts** (`tools/production/dfm_parts.py`, now 17 entries; index `hardware/production/drawings/README.md`):
+  - **Battery pack**, new module `hardware/cad/stcad/parts_pack.py`: ST-605 lower and ST-612 upper shell rev D (PC/ABS FR V-0, 0.5° drafts inward so the outline never grows, split raised 77.5 → 80 so the blade connector sits in a closed window with RTV, two backstop posts, one slide each, label recess); ST-610 rev D foam seal 1.6 → 1.0 inside a 0.8 × 1.0 rim (**Q106 pending**); ST-606 rev D cell holder (PA66-GF30 FR, 44.6 C1.5, pockets open to the edge); ST-611 rev D clear PC pipe without lip; **ST-613 rev A** window overlay (V150 + 467MP, 0.21; **Q107 pending**). Pack fit: 78 pairs, 0 overlaps, outline 50 × 103 × 50 as rev C.
+  - **ST-301 rev D** base plate (six ribs 4 wide, hard anodise, lead-in) and **ST-304 rev D** turned 303 pin (8 h6; Misumi PSSFGW is f8).
+  - **ST-325 and ST-327 rev D** die-cut gaskets drawn, with DXF. ST-318 rebuilt (D128 text).
+  - Bought, not drawn: ST-306, 308, 309, 330, 332.
+- **Gasket RFQ CAN-RFQ-005** (`tools/production/gasket_rfq.py` → `hardware/production/rfq/gaskets/`): G1 ST-327, G2 ST-325, G3 ST-610, S 10 sample sets, D dies, O own grade; Stokvis Celix (PT), Marian Europe, Dr. Dietrich Müller, reserve Silex. `--check` passes.
+- **Cost model:** FOAM_EUR from the Silex sheet price (GBP 71.36 per 0.915 m²): ST-327 0.95 / 0.60 / 0.45, ST-325 0.60 / 0.40 / 0.30, ST-610 0.75 / 0.45 / 0.35 (was cord); new lines ST-613 overlay (est 0.60 / 0.30 / 0.20) and ST-614 RTV162 (0.10 / 0.08 / 0.06, Bürklin EUR 22 per 83 ml); pack masses from the STEPs; ST-301/304 notes. Landed **EUR 1,482 / 1,231 / 1,106**; workbook recalculated, 0 errors.
+- **P2 order plan rev E:** gaskets and overlay in new order **W**; RTV in order L; 203 lines, 23 orders; pilot **EUR 17,900** (floor 15,061); ◆ P1 EUR 8,649. Also picks up the cover masses of the eleventh session (`p2_pilot.py` had not been rerun).
+- **Pack build plan and CAN-RFQ-003** follow the rev D pack (step 8: foam seal, RTV-bonded connector, overlay; zip of rev D drawings, 16 files); own pack EUR 53.48 / 36.37 / 32.62 (was 50.18 / 35.68 / 32.12). The RTV bead (about 0.5 min) is not yet in the line minutes.
+- **P1 door tape fix:** not needed. T12 is a P2-only test (spec) and P2 has the rev D door without slots.
+- **Weight:** pack −1 g, ST-301 +9.3 g; head + wedge about 5.77 kg (D91 ≤ 5.75); head alone 5.14 kg since ST-313 rev D. The CNC reducer housings must win it back.
+- **Working book:** Edition 6.
+- **Checks:** dfm_parts 17 entries (fit ok, pack fit ok), stack-up self-test (no input changed), measure 30 results, cost model, gasket and foam RFQ self-tests, P2 plan self-test OK. Firmware and apps not touched.
+- **Open: Q106, Q107, Q108** (moulding RFQ CAN-RFQ-006 and motors/pulleys/belts/clamp RFQ CAN-RFQ-007 next). **Next question Q109, next decision D129.** Hand-off prompt: `docs/prompts/phase-8-continue-14-prompt.md`.
+
 ## State (8 Dec 2026 — eleventh Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: ST-331 rev D reads right; nothing ordered, arrived or measured; no supplier reply; no quote; 0.6.0 not installed; working book Ed. 4 fine. **Q100 → D123** (Destaco 603-M); **Q101–Q104 → D124–D127** (no handle; cover 12 screws with the cord inside; bezel foam; door radial seal). The "nothing arrived" path of `docs/prompts/phase-8-continue-12-prompt.md` ran.

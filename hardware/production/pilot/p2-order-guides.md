@@ -2,7 +2,7 @@
 
 Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing here is ordered before gate G0** (the P1 report, `hardware/production/pilot/README.md` section 4). Lines whose price rests on a P1 result are marked **◆ P1**, with the reason in the plan (`p2-order-plan.csv`, column *Pending P1*).
 
-**Total before VAT: EUR 17,843** in 201 lines and 22 orders: parts for six heads EUR 10,750; line equipment, jigs, fixtures and label printer EUR 6,061; test kit EUR 813; shipping EUR 219. EUR 8,597 of it (48 %) is ◆ P1. Not in it: what P1 already bought and P2 reuses (bench tools, the T10/T11 gear of D120), and freight and duty on the reducer sets and the nozzle.
+**Total before VAT: EUR 17,900** in 203 lines and 23 orders: parts for six heads EUR 10,807; line equipment, jigs, fixtures and label printer EUR 6,061; test kit EUR 813; shipping EUR 219. EUR 8,649 of it (48 %) is ◆ P1. Not in it: what P1 already bought and P2 reuses (bench tools, the T10/T11 gear of D120), and freight and duty on the reducer sets and the nozzle.
 
 ## 1. The orders
 
@@ -15,13 +15,13 @@ Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing
 | **E** | IPX4 spray nozzle, Shenzhen Chuangxin (Made-in-China) | 1 | 2 | 708.20 | — | about 2-4 weeks with courier freight (est) |
 | **F** | JLCPCB boards (PCB + assembly) | 2 | 4 | 347.76 | 3 | 5-7 days + assembly, once the parts of order B are in the account |
 | **G** | JLCCNC machined parts | 2 | 29 | 3,058.54 | 14 | from the instant quote |
-| **H** | JLC3DP printed parts (MJF PA12, TPU) | 2 | 20 | 1,437.37 | 16 | about 72 h build + shipping (P1 plan) |
+| **H** | JLC3DP printed parts (MJF PA12, TPU) | 2 | 20 | 1,472.33 | 16 | about 72 h build + shipping (P1 plan) |
 | **I** | StepperOnline, Germany warehouse | 3 | 2 | 120.44 | — | ships within 24 h from the DE warehouse (P1 plan) |
-| **J** | Pulleys, belts and pins (Misumi Europe; Gates belt distributor) | 3 | 9 | 363.39 | 1 | stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing |
+| **J** | Pulleys, belts and pins (Misumi Europe; Gates belt distributor) | 3 | 9 | 366.67 | 2 | stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing |
 | **K** | Simply Bearings (V-rings, O-ring) | 3 | 4 | 131.90 | — | stock items, about 1 week (est) |
-| **L** | RS Portugal (O-ring cord for the D98 seals, thread locker and grease) | 3 | 7 | 20.25 | — | stock items, 1-3 days |
-| **M** | Accu (stainless screws and washers) and Fastener Express (7075 screws) | 3 | 21 | 231.23 | — | Accu 1-3 days; Fastener Express from the USA, 1-2 weeks (est) |
-| **N** | 3DJake Portugal (Ruthex heat-set inserts) | 3 | 3 | 32.53 | — | stock items, 1-3 days |
+| **L** | RS Portugal (O-ring cord for the D98 seals, RTV silicone, thread locker and grease) | 3 | 5 | 13.80 | — | stock items, 1-3 days |
+| **M** | Accu (stainless screws and washers) and Fastener Express (7075 screws) | 3 | 21 | 232.97 | — | Accu 1-3 days; Fastener Express from the USA, 1-2 weeks (est) |
+| **N** | 3DJake Portugal (Ruthex heat-set inserts) | 3 | 3 | 33.69 | — | stock items, 1-3 days |
 | **O** | Camera hardware: Arca clamp, bushings, coin screws, bubble levels | 3 | 5 | 236.37 | — | stock items, 1-2 weeks (est); shop picked at G0 |
 | **P** | Loose electronics: GNSS antenna, OLED, harness parts, shutter jack | 3 | 6 | 108.49 | — | stock items, 1-2 weeks (est) |
 | **Q** | NKON (cells, nickel strip) and the blade connectors | 3 | 4 | 187.57 | — | cells from stock (EU); connectors: part number first |
@@ -30,6 +30,7 @@ Deliverable 12 of Phase 8, next part. 7 Dec 2026. Six P2 heads (D115). **Nothing
 | **T** | P2 test kit, EU shops (Thomann, expondo, paulimot, local hardware store) | 3 | 5 | 105.12 | — | stock items, 1-2 weeks |
 | **U** | Munbyn EU (box label printer) | 3 | 1 | 69.96 | — | stock item |
 | **V** | Eurosender (transit test and field-use shipping) | 4 | 2 | 218.64 | — | booked on the pilot day it is needed |
+| **W** | Gasket converter chosen from CAN-RFQ-005 (Stokvis Celix, Marian Europe or Dr. Dietrich Müller) | 1 | 4 | 22.50 | — | from the quote: samples about 2-3 weeks (est); added 8 Dec 2026 |
 
 Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the drawings are released: made parts; **3** at G0: stock items, to arrive by pilot day 1; **4** during the pilot.
 
@@ -308,22 +309,22 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-217 | Roll cartridge enclosure | 7 | — | 197.82 | ◆ |
 | ST-310 | Azimuth body (main housing) | 6 | — | 281.10 | ◆ |
 | ST-311 | Tower (altitude housing) | 6 | — | 281.10 | ◆ |
-| ST-315 | Front bezel with OLED window | 8 | — | 48.88 | ◆ |
+| ST-315 | Front bezel with OLED window | 8 | — | 52.96 | ◆ |
 | ST-316 | Button cap | 24 | — | 11.04 | ◆ |
-| ST-317 | Battery bay tray | 6 | — | 25.98 | ◆ |
-| ST-318 | Battery door with latch | 6 | — | 22.92 | ◆ |
-| ST-319 | Top cover with GNSS window | 6 | — | 39.72 | ◆ |
+| ST-317 | Battery bay tray | 6 | — | 30.54 | ◆ |
+| ST-318 | Battery door with latch | 6 | — | 30.54 | ◆ |
+| ST-319 | Top cover with GNSS window | 6 | — | 44.28 | ◆ |
 | ST-320 | Cable guide / strain relief | 18 | — | 10.08 | ◆ |
 | ST-322 | End-stop bumper | 12 | — | 5.52 | ◆ |
-| ST-605 | Pack shell, lower half | 7 | — | 53.48 | ◆ |
-| ST-606 | Cell holder (end) | 14 | — | 7.14 | ◆ |
+| ST-605 | Pack shell, lower half | 7 | — | 62.37 | ◆ |
+| ST-606 | Cell holder (end) | 14 | — | 10.64 | ◆ |
 | ST-611 | Pack light pipe + button | 7 | — | 3.57 | ◆ |
-| ST-612 | Pack shell, upper half | 7 | — | 57.05 | ◆ |
+| ST-612 | Pack shell, upper half | 7 | — | 58.80 | ◆ |
 | ST-911 | Insert-press nest, body, top face up (fixture, S1) | 1 | hardware/production/fixtures/step/ST-911.step | 109.26 |  |
 | ST-912 | Insert-press nest, body, bezel face up (fixture, S1) | 1 | hardware/production/fixtures/step/ST-912.step | 89.93 |  |
 | ST-913 | Insert-press nest, tower, wall face up (fixture, S1) | 1 | hardware/production/fixtures/step/ST-913.step | 141.54 |  |
 | ST-921 | Pack welding nest (fixture, S1) | 1 | hardware/production/fixtures/step/ST-921.step | 15.64 |  |
-| | **Order H** | | | **1,437.37** | |
+| | **Order H** | | | **1,472.33** | |
 
 **Check before paying:** Body and tower 6 each. MJF prices are per gram, so the estimate is close; the real figure is in the cart (◆ P1 row 17). **Send me:** The cart total or the order confirmation.
 
@@ -366,12 +367,12 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-205 | GT2 pulley 60T, 9 mm belt, hollow bore, TIR <= 0.03 | 19 | — | 62.24 | ◆ |
 | ST-206 | [Timing belt 2GT, 200 mm closed loop (100 teeth), 9 mm wide](https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/) | 19 | Gates 2MGT-200-9 | 215.00 |  |
 | ST-209 | Encoder magnet, dia 6 x 2.5, diametric, N35SH | 19 | — | 10.49 |  |
-| ST-304 | Wedge hinge pin, dia 8 h6 x 80, ends tapped M3 | 6 | — | 13.10 |  |
+| ST-304 | Wedge hinge pin, dia 8 h6 x 80, ends tapped M3 | 6 | — | 16.38 | ◆ |
 | ST-306 | Azimuth fine-adjust thumb screw M5 x 25, stainless | 12 | — | 10.08 |  |
 | ST-308 | Latitude clamp knob, thumb screw M5 x 16, stainless | 12 | — | 8.64 |  |
 | ST-309 | Latitude tangent screw, knurled thumb screw M3 x 25 | 6 | — | 3.60 |  |
 | ST-333 | Dowel pin 4 m6 x 10, stainless | 12 | — | 2.16 |  |
-| | **Order J** | | | **363.39** | |
+| | **Order J** | | | **366.67** | |
 
 **Check before paying:** 19 of each pulley and belt (6 x 3 + 1 spare cartridge). **Send me:** The order confirmations.
 
@@ -396,9 +397,9 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 
 **Check before paying:** NBR, not FKM (the listing links show FKM; pick NBR on the page). **Send me:** The confirmation.
 
-## Order L — RS Portugal (O-ring cord for the D98 seals, thread locker and grease)
+## Order L — RS Portugal (O-ring cord for the D98 seals, RTV silicone, thread locker and grease)
 
-**Wave 3.** 3.0 mm NBR 70 cord for the D98 cord seals (cut to length and joined at S3), Loctite and grease. **Lead time:** stock items, 1-3 days. **Where:** https://pt.rs-online.com/
+**Wave 3.** 3.0 mm NBR 70 cord for the D98 cord seals (cut to length and joined at S3), RTV silicone for the pack connector, Loctite and grease. **Lead time:** stock items, 1-3 days. **Where:** https://pt.rs-online.com/
 
 **Steps:**
 
@@ -406,20 +407,19 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 - **2.** Set the quantity from the **Qty** column and click **Add to cart** (Adicionar ao carrinho).
 - **3.** Repeat for every line of this order, then open the cart and check the count of lines and the total against this guide.
 - **4.** Pay. Forward me the order confirmation e-mail; I put the real prices into the cost model.
-- **5.** Cord: two 8.5 m reels of RS PRO 159-1490 cover all 8 heads' gaskets (the rows ST-323 to ST-610 are the same cord; buy the reels, not 50 pieces). Add Loctite 406 to join the ends.
+- **5.** Cord: two 8.5 m reels of RS PRO 159-1490 cover all 8 heads' cord seals (the rows ST-323, ST-324 and ST-328 are the same cord; buy the reels, not 24 pieces). Add Loctite 406 to join the ends.
+- **6.** RTV: one 82.8 ml tube of Momentive RTV162 (ST-614) is enough for every pilot pack.
 
 | ID | Item | Qty | Part no. / file | EUR | ◆ P1 |
 |---|---|---|---|---|---|
 | ST-323 | [Gasket, body to tower](https://pt.rs-online.com/web/p/o-ring-cords/1591490) | 8 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 2.64 |  |
-| ST-324 | Gasket, top cover | 8 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 3.00 |  |
-| ST-325 | Gasket, battery door | 8 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 2.40 |  |
-| ST-327 | Gasket, bezel | 8 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 2.76 |  |
+| ST-324 | Gasket, top cover | 8 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 2.76 |  |
 | ST-328 | Gasket, roll enclosure | 8 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 2.04 |  |
-| ST-610 | Pack gasket | 7 | RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel) | 1.89 |  |
+| ST-614 | [Neutral-cure RTV silicone round the pack connector ST-608 (Momentive RTV162 class), per pack](https://buerklin.com/en/p/momentive/sealants-potting-compounds/rtv-162-weiss-83ml/12L698) | 7 | Momentive RTV162, 82.8 ml tube | 0.84 |  |
 | ST-708 | Thread locker and grease (per head) | 8 | — | 5.52 |  |
-| | **Order L** | | | **20.25** | |
+| | **Order L** | | | **13.80** | |
 
-**Check before paying:** 2 reels of cord; the per-gasket rows are for the cost model only. **Send me:** The confirmation.
+**Check before paying:** 2 reels of cord and 1 tube of RTV162; the per-gasket rows are for the cost model only. **Send me:** The confirmation.
 
 ## Order M — Accu (stainless screws and washers) and Fastener Express (7075 screws)
 
@@ -447,9 +447,9 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-716 | Screw ISO 4762 M3 x 45, aluminium 7075-T6 | 58 | — | 39.15 |  |
 | ST-717 | Screw ISO 4762 M3 x 50, aluminium 7075-T6 | 173 | — | 116.78 |  |
 | ST-720 | Screw ISO 7380 M3 x 5, stainless A2 | 15 | — | 0.90 |  |
-| ST-721 | Screw ISO 7380 M3 x 6, stainless A2 | 101 | — | 6.06 |  |
-| ST-722 | Screw ISO 7380 M3 x 8, stainless A2 | 116 | — | 6.96 |  |
-| ST-723 | Screw ISO 7380 M3 x 10, stainless A2 | 101 | — | 6.06 |  |
+| ST-721 | Screw ISO 7380 M3 x 6, stainless A2 | 116 | — | 6.96 |  |
+| ST-722 | Screw ISO 7380 M3 x 8, stainless A2 | 101 | — | 6.06 |  |
+| ST-723 | Screw ISO 7380 M3 x 10, stainless A2 | 130 | — | 7.80 |  |
 | ST-724 | Screw ISO 7380 M3 x 12, stainless A2 | 44 | — | 2.64 |  |
 | ST-730 | Screw ISO 4762 M4 x 16, stainless A2 | 29 | — | 2.61 |  |
 | ST-732 | Screw ISO 7380 M4 x 10, stainless A2 | 29 | — | 2.61 |  |
@@ -459,7 +459,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-750 | Washer ISO 7089 M3, stainless A2 | 87 | — | 1.30 |  |
 | ST-751 | Washer ISO 7093 M3, stainless A2 | 15 | — | 0.22 |  |
 | ST-752 | Washer ISO 7089 M5, stainless A2 | 15 | — | 0.22 |  |
-| | **Order M** | | | **231.23** | |
+| | **Order M** | | | **232.97** | |
 
 **Check before paying:** Round each quantity up to the shop's pack size. **Send me:** Both confirmations.
 
@@ -476,10 +476,10 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 
 | ID | Item | Qty | Part no. / file | EUR | ◆ P1 |
 |---|---|---|---|---|---|
-| ST-760 | Heat-set insert M3 (Ruthex M3 standard), brass | 540 | Ruthex M3 standard | 21.60 |  |
+| ST-760 | Heat-set insert M3 (Ruthex M3 standard), brass | 569 | Ruthex M3 standard | 22.76 |  |
 | ST-761 | Heat-set insert M4 (Ruthex M4 standard), brass | 87 | Ruthex M4 standard | 6.09 |  |
 | ST-762 | Heat-set insert M5 (Ruthex M5 standard), brass | 44 | Ruthex M5 standard | 4.84 |  |
-| | **Order N** | | | **32.53** | |
+| | **Order N** | | | **33.69** | |
 
 **Check before paying:** Packs of 100: M3 6 packs, M4 1, M5 1. **Send me:** The confirmation.
 
@@ -684,9 +684,33 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 
 **Check before paying:** Book the return leg at the same time. **Send me:** The tracking numbers.
 
+## Order W — Gasket converter chosen from CAN-RFQ-005 (Stokvis Celix, Marian Europe or Dr. Dietrich Müller)
+
+**Wave 1.** The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (Q106), and the pack window overlay ST-613 (Q107). **Lead time:** from the quote: samples about 2-3 weeks (est); added 8 Dec 2026. **Where:** hardware/production/rfq/gaskets/
+
+**Files:**
+
+- `hardware/production/rfq/gaskets/ (CAN-RFQ-005 and the DXF/STEP files)`
+- `hardware/production/drawings/ST-613-rev-A.pdf`
+
+**Steps:**
+
+- **1.** Gaskets: reply to the CAN-RFQ-005 supplier I recommended after the quotes, ordering 10 sets (line S of the RFQ) at the quoted price. Ask them to measure the sheet thickness (1.6 +-0.25).
+- **2.** Overlay ST-613: ask the same converter whether it also prints and cuts it; if not, I name a label printer at G0.
+
+| ID | Item | Qty | Part no. / file | EUR | ◆ P1 |
+|---|---|---|---|---|---|
+| ST-325 | [Gasket, battery door](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 6 | ST-325 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-325-rev-D.dxf) | 4.32 |  |
+| ST-327 | [Gasket, bezel](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 6 | ST-327 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-327-rev-D.dxf) | 6.84 |  |
+| ST-610 | [Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 7 | ST-610 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-610-rev-D.dxf) | 6.30 |  |
+| ST-613 | Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A) | 7 | ST-613 rev A overlay (hardware/production/drawings/ST-613-rev-A.dxf) | 5.04 |  |
+| | **Order W** | | | **22.50** | |
+
+**Check before paying:** 10 sets of three gaskets; 10 overlays. Prices in this plan are the cost-model estimates until the quote. **Send me:** The order confirmation and the thickness they measured.
+
 ## Why the ◆ P1 lines are pending
 
-- **G0 item 4: drawing revised after the P1 report (deliverable 2); small-lot price from the P1 JLCCNC invoice (row 17)** — ST-207, ST-208, ST-210, ST-211, ST-215, ST-301, ST-302, ST-303, ST-305, ST-312, ST-313, ST-331
+- **G0 item 4: drawing revised after the P1 report (deliverable 2); small-lot price from the P1 JLCCNC invoice (row 17)** — ST-207, ST-208, ST-210, ST-211, ST-215, ST-301, ST-302, ST-303, ST-304, ST-305, ST-312, ST-313, ST-331
 - **pockets re-cut from the deliverable 2 housing drawing (after P1)** — ST-901, ST-902
 - **row 17: board price from the P1 JLCPCB invoice (small-lot factor 1.8 is an estimate)** — ST-501, ST-520, ST-602
 - **row 17: first real MJF/TPU price with the P1 JLC3DP invoice; files from deliverable 2 where the part changes (D98 grooves)** — ST-212, ST-216, ST-217, ST-310, ST-311, ST-315, ST-316, ST-317, ST-318, ST-319, ST-320, ST-322, ST-605, ST-606, ST-611, ST-612
