@@ -172,3 +172,13 @@ Firmware and apps not touched. Open: **Q111** (broker for P1's few scarce chips,
 - **Working book Edition 9** (610 pages).
 
 Landed and P2 unchanged. Firmware and apps not touched. Next question **Q112**, next decision **D135**. Next prompt: `docs/prompts/phase-8-continue-17-prompt.md`.
+
+**Update 8 Dec 2026 (sixteenth Claude Code session):** still nothing sent, ordered, arrived, measured or quoted; 0.6.0 not installed; no new decision. Done:
+- **Scarce chips re-checked** (LCSC feed, same day): all five codes 0. Mouser unreadable here: Bruno checks mouser.pt. MT6835 broker step (Win Source, D134) dated **22 Dec 2026**.
+- **ST-934 sliver fixed:** SMD ground pads with their own track join the pour solidly. DRC 0 errors, 0 warnings, 0 unconnected; fab files regenerated.
+- **LM4040C30IDCKR (C701882)** named as the same-pad alternative to LM4040B30.
+- **ST-613:** no public overlay price list; estimate kept.
+- **P1 assembly:** +Y cell holder turned to face the cells.
+- **Working book Edition 10.**
+
+Landed and P2 unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Firmware and apps not touched. Next question **Q112**, next decision **D135**. Next prompt: `docs/prompts/phase-8-continue-18-prompt.md`.

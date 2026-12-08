@@ -56,7 +56,7 @@ PART = {
     "MUX": ("CD74HC4067SM96", "C98457"),                          # 1,566
     "INA181": ("INA181A1IDBVR(LX)", "C52097916"),                 # 8,410 (TI's own C2058943 showed 0)
     "OPA": ("TLV9062IDR", "C398355"),                             # 177,820
-    "REF": ("LM4040B30IDCKR", "C2156877"),                        # 10: buy early, or fit LM4040QEEM3-3.0 (C2870540, SOT-23)
+    "REF": ("LM4040B30IDCKR", "C2156877"),                        # 10 at LCSC (8 Dec): buy early; same pads: LM4040C30IDCKR C701882 (0.5 %, the station calibrates)
     "RELAY": ("HK4100F-DC5V-SHG", "C12072"),                      # 20,011
     "SHUNT": ("LR123WF100LT4E", "C2941099"),                      # 6,525; 0.1 ohm 1 % 3 W 2512
     "LOAD": ("HoCR2512-2W-10R-5%", "C5123625"),                   # 47,135; 10 ohm 2 W 2512
@@ -310,7 +310,28 @@ def finish(pcb):
         for pad in fp.Pads():
             if pad.GetNetname() == "GND" and pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
                 pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    solid_tracked_gnd_pads(pcb)
     stitch_gnd(pcb)
+
+
+def solid_tracked_gnd_pads(pcb):
+    """8 Dec 2026 (sixteenth session): an SMD ground pad that already has its own ground track (to a via) joins the pours
+    solidly instead of by thermal spokes. The spoke carried nothing there, and at R16 pin 2 the lower spoke ended on a
+    0.09 mm strip of the front pour: KiCad's connection-width warning (0.088 < 0.127 mm), which DRC placed at the zone's
+    corner. Only pads with a track change; the others keep their spokes."""
+    import pcbnew
+    gnd = pcb.board.GetNetcodeFromNetname("GND")
+    ends = [(t.GetLayer(), q) for t in pcb.board.GetTracks() if t.GetNetCode() == gnd and t.GetClass() == "PCB_TRACK"
+            for q in (t.GetStart(), t.GetEnd())]
+    n = 0
+    for fp in pcb.board.GetFootprints():
+        for pad in fp.Pads():
+            if pad.GetNetCode() != gnd or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            if any(pad.IsOnLayer(L) and pad.HitTest(q) for (L, q) in ends):
+                pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+                n += 1
+    print("ground pads with a track joined solidly:", n)
 
 
 def tidy_silk(pcb):

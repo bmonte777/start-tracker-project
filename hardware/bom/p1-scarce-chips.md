@@ -70,7 +70,7 @@ Micro Crystal order codes (datasheet V1.3 09/2021; distributor listings): **TA Q
 | [DigiKey QA](https://www.digikey.com/en/products/detail/micro-crystal-ag/RV-3028-C7-32-768KHZ-1PPM-TA-QA/10499248) | Franchised | 0 | USD 2.52 @1, 1.5305 @100 | 1,000 due **30 Apr 2027**; lead 17 weeks | page |
 | Mouser QC / QA | Franchised | 0 / 0 | USD 2.41 / 2.59 @1 | — | via OEMsTrade (Mouser refused) |
 | LCSC C3019759 (QC) | Distributor | 0 | from USD 2.6849 | — | snippet |
-| LCSC C3304278 (QA) | Distributor | not readable | — | — | check in a browser |
+| [LCSC C3304278](https://www.lcsc.com/product-detail/C3304278.html) (QA) | Distributor | 0 | USD 2.7915 @1, 2.3786 @10 | no date | feed (re-check, 8 Dec, sixteenth session) |
 | [Dove Electronic](https://doveonline.com/rv-3028-c7-32-768khz-1ppm-ta-qc.html) | Distributor | 0 / 0, nothing incoming | — | lead "unknown" | page |
 | Farnell, RS, Avnet, Rutronik, Arrow (chip) | Franchised | unknown | — | — | refused |
 | Arrow / Verical evaluation board (one chip fitted) | Franchised | 4 + 4 | USD 17.42–17.96 | — | via OEMsTrade |
@@ -83,11 +83,27 @@ Micro Crystal order codes (datasheet V1.3 09/2021; distributor listings): **TA Q
 | Unikey Electronic | QA | 7,130 | USD 2.0207 @10, minimum 13 pcs |
 | IC Components | QA | 4,170 | USD 3.4003 @1 |
 
+## Re-check (8 Dec 2026, sixteenth session)
+
+Bruno reported nothing sent, bought or received yet. The same day's re-check, through LCSC's own product-data feed (read directly) and search-engine text:
+
+| Code | Part | LCSC stock | LCSC price @1 / @10 (USD) | Change since the first search |
+|---|---|---|---|---|
+| C30169739 | TPS25751DREFR | 0 | 2.3406 / 2.2976 | none |
+| C2932578 | MT6835GT-STD-R | 0 | 4.9132 / 4.3150 | none |
+| C2984637 | MT6835GT-A10K | 0 | 6.8663 / 5.8798 | none |
+| C3019759 | RV-3028-C7 TA QC | 0 | 2.7017 / 2.3361 | first direct read (was a snippet) |
+| C3304278 | RV-3028-C7 TA QA | 0 | 2.7915 / 2.3786 | first read (was not readable) |
+
+**Mouser, TPS25751DREFR:** still not readable here. Search-engine text from Mouser's own pages disagrees with itself: mouser.com shows "8,627 Can Ship Immediately", mouser.ca "2,012 in stock, 6,000 on order, expected 7 Sep 2026". Neither has a date, and the 7 Sep 2026 date has already passed, so both are old copies. **The only reliable reading is Bruno's own look at mouser.pt** (step 1 below). If it shows stock, that settles the TPS25751 without a broker.
+
+Nothing changed, so the routes below stay. The two-week mark for the MT6835 (step 4) is **22 Dec 2026**.
+
 ## What to do (point and click)
 
 1. **TPS25751, today.** Open [mouser.pt](https://www.mouser.pt/ProductDetail/Texas-Instruments/TPS25751DREFR) in your browser. If it shows stock, put **3** in the basket (2 + 1 spare) and order. If it shows 0, put **2** in the basket anyway: Mouser takes them as a backorder against the 15 Jan 2027 delivery. Tell me what the page showed. Ordering through JLCPCB Global sourcing works too, but direct is faster to read.
 2. **RV-3028-C7, today.** Open the [Micro Crystal samples form](https://www.microcrystal.com/en/contacts/order-free-samples-demoboard/selectproduct/RV-3028-C7). Tick **Samples** (5 pcs). Fill in company "Canopus (Bruno Monte)", your address and phone, market segment the closest choice (consumer or industrial), application "Real-time clock in a motorised telescope mount (prototype)". In the comments write "RV-3028-C7 TA QC, or TA QA if QC is not available". Tick the export box and send.
 3. **MT6835, today.** Open the [MagnTek contact form](https://www.magntek.com.cn/123/), pick **MT6835** in the model list and ask for **5 samples of MT6835GT-STD-R** for a prototype, shipped to Portugal. Also send the same request through the contact form on [ineltek.com](https://www.ineltek.com/). On [lcsc.com](https://www.lcsc.com/product-detail/C2932578.html), click **Notify me** (stock alert) on C2932578.
-4. **MT6835, if no samples and no LCSC stock after about two weeks.** This is D134's broker route. On Win Source, search MT6835GT-STD-R and ask for a quote for **6 pcs**. Ask for the date code, photos of the reel or tube label and a certificate of conformance. Send me the reply before paying.
+4. **MT6835, if no samples and no LCSC stock by 22 Dec 2026 (two weeks).** This is D134's broker route. On Win Source, search MT6835GT-STD-R and ask for a quote for **6 pcs**. Ask for the date code, photos of the reel or tube label and a certificate of conformance. Send me the reply before paying.
 5. **Board orders.** If the MT6835 is not in your JLCPCB account when you order ST-520, untick U1 at the BOM step: the boards arrive without it, and it is soldered by hand (TSSOP-16). If the clock is missing, leave U23 empty (D83).
 6. **On arrival from a broker:** do the incoming check in the bring-up companion before anything goes on a board.
