@@ -30,7 +30,7 @@ ST-930,"Guide post 12 h6 x 165, hardened and ground, M6 both ends (cncshop.at, c
 ST-930,"ST-930-1 base, -2 platen, -3 bridge, -8 upright: 6061 plates, JLCCNC",1,152.76,152.76,est,
 ST-930,"ST-930-4/-5 pillars (4), -6 stop sleeves (2), -7 coupling: 6061 turned, JLCCNC",1,51.84,51.84,est,
 ST-930,"Hex standoffs M4 female-female 30 mm (4) and 25 mm (4), brass; shims 0.1 mm",1,8.0,8.0,est,
-ST-930,"Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 lock nut, PU 90A washer, 4 rubber feet M6",1,15.0,15.0,est,
+ST-930,"Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 stud DIN 976-1 (length in the frame check) with three M8 nuts ISO 4032, PU 90A washer, 4 rubber feet M6",1,15.0,15.0,est,
 station,"ST-934 rev A jig interface board, JLCPCB assembled: two boards (one spare), parts, fees and shipping (st934_cost.py)",1,110.26,110.26,BOM,
 station,Raspberry Pi Pico 2 H SC1632 (plugs into ST-934's sockets),1,5.36,5.36,"page, TME (LU page)",https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/
 station,Raspberry Pi Debug Probe SC0889 (SWD to the RP2354A),1,11.11,11.11,"page, TME PT",https://www.tme.eu/pt/details/sc0889/

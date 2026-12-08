@@ -1,6 +1,6 @@
 {
  "date": "2026-12-08",
- "rev": "B",
+ "rev": "C",
  "total_eur": 1333.66,
  "by_jig": {
   "ST-931": 278.39,
@@ -64,15 +64,15 @@
    "name": "Plunger coupling",
    "material": "Aluminium 6061-T6",
    "size_mm": "40.0 x 40.0 x 16.0",
-   "mass_kg": 0.024,
-   "features": 2
+   "mass_kg": 0.027,
+   "features": 3
   },
   {
    "id": "ST-930-8",
    "name": "Clamp upright",
    "material": "Aluminium 6061-T6",
-   "size_mm": "80.0 x 12.0 x 100.0",
-   "mass_kg": 0.237,
+   "size_mm": "80.0 x 12.0 x 92.0",
+   "mass_kg": 0.221,
    "features": 3
   },
   {
@@ -463,7 +463,11 @@
     ],
     "hole_d": 6.8,
     "axis_above_flange": 24.6,
-    "length": 121.2
+    "length": 121.2,
+    "tip_to_flange_front": 53.5,
+    "flange_front_to_hole": 8.5,
+    "flange_rear_to_body_rear": 13.0,
+    "plunger_tap_depth": 25.4
    },
    "checks": {
     "closed_height": {
@@ -561,6 +565,15 @@
      "stroke": 31.8,
      "holding_N": 2670.0,
      "probes_N": 68.0
+    },
+    "clamp_reach": {
+     "ok": true,
+     "tip_above_coupling_mm": 32.5,
+     "needs_mm": 17.0,
+     "stud": "M8 x 65 DIN 976-1",
+     "stud_in_plunger_mm": 18.0,
+     "handle_clear_mm": 9.2,
+     "wall_above_slots_mm": 5.4
     },
     "bushing_on_post": {
      "ok": true,
