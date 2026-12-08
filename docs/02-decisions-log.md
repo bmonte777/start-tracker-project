@@ -347,6 +347,13 @@ Open: Q112 (answered 8 Dec 2026, eighteenth session: D135 below). Weight study `
 | D135 | Wedge thumb screws and the wedge mass (Q112, option A) | The two azimuth push screws ST-306 become **Ganter GN 421-M5-25-NI** and the two latitude clamp knobs ST-308 become **GN 421-M5-15-NI** (black polyamide knurled knob d 19, AISI 304 stud; 15 mm because GN 421 has no 16). ST-309 stays a stainless DIN 464 M3 × 25. No drawing changes. The three bookkeeping errors of the weight study are corrected in the P1 mass check (coin screw ST-332 no longer counted twice, hinge pin 31.3 g, catalogue masses for the thumb screws). Production wedge set **0.599 kg**, head + wedge **5.739 kg** (D91: 5.75). P1 check P1-W1 (`docs/07-prototype.md`): latitude clamped with payload P5 for an hour, no creep; if it creeps, stainless DIN 464 knobs go back. Approved: "A" |
 
 
-Open: **Q113** (8 Dec 2026, eighteenth session; pending approval). ST-309, the latitude tangent screw, was a stainless DIN 464 M3 × 25. No maker or shop stocks that size in stainless: Elesa+Ganter (TME) and JW Winco stop at M3 × 20, Kipp K0140 and Blohm start at M4, Halder and McMaster stop at 16. The tower's M3 tap is 12 mm deep and blind, so a 20 mm screw gives the same thread travel. **Recommended:** DIN 464 M3 × 20 stainless A1 (P1: SAM Screws and more art. 4641320, EUR 4.69 incl. VAT, in stock; production: Elesa+Ganter DIN464-M3-20-NI). Alternatives: steel M3 × 25, or a special order. Carried on as recommended in the joint table, parts list and P1 shopping list (marked pending).
+Q113 (8 Dec 2026, eighteenth session; answered the same day: D136 below). ST-309, the latitude tangent screw, was a stainless DIN 464 M3 × 25. No maker or shop stocks that size in stainless: Elesa+Ganter (TME) and JW Winco stop at M3 × 20, Kipp K0140 and Blohm start at M4, Halder and McMaster stop at 16. The tower's M3 tap is 12 mm deep and blind, so a 20 mm screw gives the same thread travel. **Recommended:** DIN 464 M3 × 20 stainless A1 (P1: SAM Screws and more art. 4641320, EUR 4.69 incl. VAT, in stock; production: Elesa+Ganter DIN464-M3-20-NI). Alternatives: steel M3 × 25, or a special order. Carried on as recommended in the joint table, parts list and P1 shopping list (marked pending).
 
-Next question **Q114**, next decision **D136**.
+
+## 8 Dec 2026 (eighteenth Claude Code session, continued) — tangent screw (Bruno: "M3 × 20 stainless, go ahead")
+
+| # | Topic | Decision |
+|---|---|---|
+| D136 | Latitude tangent screw ST-309 (Q113) | ST-309 is a **knurled thumb screw DIN 464 M3 × 20, stainless A1 (1.4305)**, not M3 × 25: no maker or shop stocks M3 × 25 in stainless, and the tower's 12 mm blind M3 tap gives the same travel with 20 mm. P1: SAM Screws and more art. 4641320 (EUR 4.69 incl. VAT); production: Elesa+Ganter DIN464-M3-20-NI or equal. No drawing change. Approved: "M3 × 20 stainless, go ahead" |
+
+Next question **Q114**, next decision **D137**.

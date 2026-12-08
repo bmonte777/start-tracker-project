@@ -19,7 +19,7 @@ JOINTS = [
     (5, "Dowels ST-333 into wedge top plate ST-331", "-", "-", 0, 2, "press", 0, "-", "press into the 6 mm blind holes from the top, 4 mm proud"),
     (5, "Hinge pin ST-304 retaining screws", "ISO 7380", "M3", 6, 2, "alu", 1.0, "243", "with large washer ST-751 each end"),
     (5, "Latitude clamp knobs ST-308", "GN 421", "M5", 15, 2, "alu", 0, "-", "finger tight; Ganter GN 421-M5-15-NI (D135)"),
-    (5, "Latitude tangent screw ST-309 (D38)", "thumb", "M3", 20, 1, "alu", 0, "-", "DIN 464 M3 x 20 stainless (Q113, pending: no stainless M3 x 25 is stocked)"),
+    (5, "Latitude tangent screw ST-309 (D38)", "thumb", "M3", 20, 1, "alu", 0, "-", "DIN 464 M3 x 20 stainless (D136: no stainless M3 x 25 is stocked)"),
     (5, "Head onto the wedge top plate ST-331 (D39)", "coin", "3/8", 10, 1, "head", 0, "-", "coin-slot screw ST-332 from below, wedge tilted to 45 deg; dowels locate"),
     # ---- azimuth cartridge (and the same for altitude and roll)
     (2, "Reducer size 17 to cartridge housing ST-211 (x2 axes)", "ISO 4762", "M3", 50, 24, "insert", 0.6, "-", "12 per reducer, criss-cross; 7075 aluminium screws, 0.6 N\u00b7m max"),
@@ -74,7 +74,7 @@ ALU7075 = {("ISO 4762", "M3", 50), ("ISO 4762", "M3", 45)}
 
 # Catalogue masses in g per piece, used instead of the formula (D135, weight study 8 Dec 2026):
 #   GN 421-NI: upper estimates (JW Winco lists 3.6 g, Ganter 4 g for GN 421.10 M5);
-#   DIN 464 M3 x 20 stainless: TME lists 5 g gross for Elesa+Ganter DIN464-M3-20-NI (Q113: was M3 x 25);
+#   DIN 464 M3 x 20 stainless: TME lists 5 g gross for Elesa+Ganter DIN464-M3-20-NI (D136: was M3 x 25);
 #   3/8in coin screw x 10: ST-332 is a modelled part in assembly.py (12 g), so the joint adds nothing (was counted twice).
 CATALOGUE_G = {("GN 421", "M5", 25): 6.0, ("GN 421", "M5", 15): 5.0, ("thumb", "M3", 20): 5.0, ("coin", "3/8", 10): 0.0}
 

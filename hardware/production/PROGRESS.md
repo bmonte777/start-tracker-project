@@ -13,10 +13,10 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 - **Weight study** frozen as a record (`BOOKED_JOINTS`, `_booked_screw_g` keep the pre-D135 figures); new section 5 "Applied"; `--check` now tests that the P1 check moved by the corrections + option A (ok).
 - **Cost:** landed **EUR 1,488 / 1,246 / 1,117** (sets), 1,781 / 1,498 / 1,326 (housed); workbook recalculated, 0 errors in 1,020 formulas. P2 order plan **EUR 17,934** (ST-306/308 in order J). Line model unchanged.
 - **Phase 7 doc:** new P1 check **P1-W1** (latitude clamp with P5, 1 h, no creep; fallback stainless DIN 464 knobs).
-- **ST-309 (Q113, pending):** no stainless DIN 464 M3 × 25 stocked anywhere (Elesa+Ganter/TME and JW Winco stop at M3 × 20; Kipp K0140 and Blohm start at M4; Halder and McMaster stop at 16). The tower tap is 12 deep blind, so M3 × 20 gives the same travel. Carried on: joint M3 × 20, parts list and shopping list SAM Screws and more 4641320 (EUR 4.69 incl. VAT, in stock), production Elesa+Ganter DIN464-M3-20-NI.
+- **ST-309 (Q113 → D136, approved "M3 × 20 stainless, go ahead"):** no stainless DIN 464 M3 × 25 stocked anywhere (Elesa+Ganter/TME and JW Winco stop at M3 × 20; Kipp K0140 and Blohm start at M4; Halder and McMaster stop at 16). The tower tap is 12 deep blind, so M3 × 20 gives the same travel. Applied: joint M3 × 20, parts list and shopping list SAM Screws and more 4641320 (EUR 4.69 incl. VAT, in stock), production Elesa+Ganter DIN464-M3-20-NI.
 - **Scarce chips, third re-check** (LCSC feed 11:25 UTC): all five codes 0, prices unchanged; LM4040B30 / C30 10 each. Recorded in `hardware/bom/p1-scarce-chips.md`, `tools/order_plan.py` (rerun). Broker step still 22 Dec 2026.
 - **Noticed, not changed:** `build_all.py --only fab` regenerates `hardware/fab/print-plates.csv` with ST-611 tallest 8.0 instead of 11.0 (committed file is stale against the code); reverted to keep this change scoped; check with the next P1 print-order review.
-- **Working book Edition 12.** Next question **Q114**, next decision **D136**. Hand-off prompt: `docs/prompts/phase-8-continue-20-prompt.md`.
+- **Working book Edition 12, then 13 with D136.** Next question **Q114**, next decision **D137**. Hand-off prompt: `docs/prompts/phase-8-continue-20-prompt.md`.
 
 ## State (8 Dec 2026 — seventeenth Claude Code session)
 

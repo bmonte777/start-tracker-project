@@ -288,7 +288,7 @@ def readme(r):
         "## 5. Applied (D135, 8 Dec 2026)",
         "",
         "Bruno approved option A. `stcad/joints.py` now carries catalogue masses for GN 421-M5-25-NI (6.0 g), "
-        "GN 421-M5-15-NI (5.0 g) and DIN 464 M3 × 20 stainless for ST-309 (5.0 g; M3 × 25 is not stocked in stainless, Q113 pending), and the coin-screw joint adds nothing (ST-332 is a modelled "
+        "GN 421-M5-15-NI (5.0 g) and DIN 464 M3 × 20 stainless for ST-309 (5.0 g; M3 × 25 is not stocked in stainless, D136), and the coin-screw joint adds nothing (ST-332 is a modelled "
         "part); `stcad/assembly.py` books the hinge pin at 31.3 g. The P1 mass check (rev C wedge parts) moved from "
         f"**{r['p1_check_wedge_g']:.0f} g** to **{r['p1_check_wedge_g_after_d135']:.0f} g**; with the rev D drawings the "
         f"production wedge set is **{r['option_a']['wedge_g']:.1f} g** and head + wedge **{r['option_a']['head_plus_wedge_kg']:.3f} kg**. "
