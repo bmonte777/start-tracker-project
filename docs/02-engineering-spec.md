@@ -271,7 +271,7 @@ A 9 mm GT2 belt on 20 and 60 teeth gives the 3:1 stage with 1.5× tension margin
 | Working tension, 9 mm belt | 27.8 × 9/6 | 41.7 N → margin 1.50 |
 | Static tension per span | Chosen | 14 N |
 | Radial load on the motor shaft | 2 × 14 × sin(154.9°/2) | 27.3 N |
-| Tension check by plucking the span | f = √(T/μ) ÷ 2L, μ = 12.6 g/m, L = 57.2 mm | about 290 Hz |
+| Tension check by plucking the span | f = √(T/μ) ÷ 2L, μ = 12.6 g/m, L = 57.2 mm (200 mm belt) or 58.3 mm (202 mm belt, D132) | about 290 Hz; about 285 Hz with the 202 mm belt |
 | Error from pulley run-out of 0.04 mm | (0.02 mm ÷ 19.1 mm) ÷ 100 | ±2.2″ at the output |
 
 Pulleys are specified with run-out of 0.03 mm or less. A stalled motor pulls harder than the working figure: 46.7 N on altitude and roll at the 1.06 A ceiling, and 55.6 N on azimuth at its 1.20 A cold-slew setting. StallGuard stops the axis when that happens (section 7.3), so the belt carries it only for a moment.

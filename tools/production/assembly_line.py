@@ -37,7 +37,7 @@ TIMES = {
     "press": (40, "press-fit with the arbor press, Loctite 638 where used (bushing, dowel)"),
     "insert": (10, "brass heat-set insert in an MJF part, insert press with a depth stop"),
     "component_set": (420, "strain-wave component set + crossed-roller bearing into the CNC housing, greased (D87); per cartridge"),
-    "belt": (90, "fit belt, set tension to 290 Hz with the tuner app, lock the plate"),
+    "belt": (90, "fit belt, set tension to 290 Hz (285 Hz on a 202 mm belt, D132) with the tuner app, lock the plate"),
     "harness": (120, "route one axis harness through the guides, mate both ends"),
     "connector": (6, "mate one board connector"),
     "gasket": (30, "fit one flat or cord gasket"),

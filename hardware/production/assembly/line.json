@@ -100,7 +100,7 @@
   },
   "belt": {
    "seconds": 90,
-   "basis": "fit belt, set tension to 290 Hz with the tuner app, lock the plate"
+   "basis": "fit belt, set tension to 290 Hz (285 Hz on a 202 mm belt, D132) with the tuner app, lock the plate"
   },
   "harness": {
    "seconds": 120,

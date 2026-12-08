@@ -1,0 +1,17 @@
+Assunto: Pedido de cotação CAN-RFQ-009 - três placas montadas (6 e 2 camadas, só SMT), 100-1.000 conjuntos por ano (Canopus)
+
+Bom dia,
+
+Fabricamos em Portugal a Canopus, uma cabeça motorizada para câmaras: cerca de 100 cabeças por ano agora, a planear
+500 e 1.000. Cada cabeça tem uma placa principal de seis camadas (100 x 60 mm, vias no pad, componentes nas duas faces),
+três placas redondas de 30 mm para os encoders e uma placa da bateria, tudo SMT.
+
+Podem cotá-las chave na mão (placas, componentes, montagem, AOI e raio X) para 100, 500 e 1.000 conjuntos por ano, com
+um stock de reserva de quatro circuitos escassos? Testamos e programamos as placas nós mesmos, nos nossos jigs.
+
+O PDF em anexo (em inglês) tem os detalhes e as perguntas, o Excel é para os preços e o zip tem os Gerbers, as listas de
+materiais, os ficheiros de colocação, os esquemas e os STEP. Compramos como empresa, com número de contribuinte.
+
+Resposta até 15 de janeiro de 2027 se possível. Obrigado.
+
+Canopus

@@ -39,7 +39,7 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 7"
+EDITION = "Edition 8"
 DATE = datetime.date(2026, 12, 8)
 D = T.DAY
 MM = 72 / 25.4
@@ -162,6 +162,8 @@ BOOK = [
         pdf("hardware/production/rfq/gaskets/canopus-gasket-rfq.pdf", "RFQ CAN-RFQ-005 die-cut gaskets"),
         pdf("hardware/production/rfq/moulded-parts/canopus-moulding-rfq.pdf", "RFQ CAN-RFQ-006 moulded parts and tools"),
         pdf("hardware/production/rfq/motors-pulleys-belts-clamp/canopus-drive-rfq.pdf", "RFQ CAN-RFQ-007 motors, pulleys, belts, clamp"),
+        pdf("hardware/production/rfq/cnc-parts/canopus-cnc-rfq.pdf", "RFQ CAN-RFQ-008 CNC metal parts"),
+        pdf("hardware/production/rfq/boards/canopus-boards-rfq.pdf", "RFQ CAN-RFQ-009 assembled boards"),
     ]),
     ("9", "User guide", "How the head is used: the operating chapters of the manual.", [
         md("docs/09-user-guide.md", "User guide"),

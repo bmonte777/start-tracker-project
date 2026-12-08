@@ -202,7 +202,7 @@ def selftest():
                 assert int(float(pl[p]["Qty per head"])) == q, (p, q, pl[p]["Qty per head"])
     assert P.Z_SMALL == 20 and P.Z_LARGE == 60 and P.BELT_L == 200.0 and P.BELT_W == 9.0
     assert P.PULLEY20["flange_d"] == 18.0 and P.PULLEY60["flange_d"] == 42.0 and P.PULLEY60["bolt_n"] == 4
-    # D23 / Q109: a 202 mm belt (European Gates list) moves the motor 1.0 mm; the ST-207 slots (9.4 long, M3 clear 3.4) give +-3.0
+    # D23 / D132: a 202 mm belt (European Gates list) moves the motor 1.0 mm; the ST-207 slots (9.4 long, M3 clear 3.4) give +-3.0
     assert P.belt_centre(202.0) - P.belt_centre(200.0) < (9.4 - 3.4) / 2 - 1.0
     assert P.CLAMP["L"] == 60.0 and P.CLAMP["H"] <= 13.0 and P.CLAMP["mass"] <= 0.075
     assert {x[2] for x in LINES} == set(KINDS)

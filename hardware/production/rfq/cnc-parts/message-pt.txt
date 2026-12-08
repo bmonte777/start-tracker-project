@@ -1,0 +1,18 @@
+Assunto: Pedido de cotação CAN-RFQ-008 - cinco peças maquinadas CNC em alumínio e inox, anodizadas, 100-1.000 conjuntos por ano (Canopus)
+
+Bom dia,
+
+Fabricamos em Portugal a Canopus, uma cabeça motorizada para câmaras, de uso exterior: cerca de 100 cabeças por ano
+agora, a planear 500 e 1.000. A cunha de latitude e a base são maquinadas: quatro placas e perfis em alumínio 6061-T6
+(anodizado natural ou anodizado duro, dois com uma escala marcada a laser) e um pino torneado e retificado em inox 303,
+seis peças por cabeça.
+
+Podem cotá-las para 100, 500 e 1.000 cabeças por ano, com relatório de primeira amostra? Cada peça tem um desenho de
+duas folhas com as tolerâncias geométricas (ISO 1101) e as fixações, e um ficheiro STEP.
+
+O PDF em anexo (em inglês) tem os detalhes e as perguntas, o Excel é para os preços e o zip tem os desenhos e os STEP.
+Compramos como empresa, com número de contribuinte.
+
+Resposta até 22 de janeiro de 2027 se possível. Obrigado.
+
+Canopus

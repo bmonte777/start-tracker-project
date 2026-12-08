@@ -246,6 +246,8 @@ Each cartridge has one plug to the head: a JST-GH 15-way socket on the cartridge
 
 Each motor sits on a plate (ST-207) that slides on the cartridge walls. One M3 × 12 screw in the tension block pushes it until each span carries 14 N, then four M3 button screws with washers lock it. Check it either way: pluck the span and read about 290 Hz on a phone tuner app, or press the middle of the 57 mm span with 2 N (a 200 g weight) and see about 2 mm of deflection.
 
+**Belt length (D132, 8 Dec 2026).** Either Gates 2MGT 9 mm belt may be fitted: **200 mm** (100 teeth, D23; North American list) or **202 mm** (101 teeth; European list, which has no 200). The 202 mm belt moves the motor 1.0 mm (centre distance 58.6 → 59.6 mm) and the ST-207 slots allow ±3.0 mm, so nothing else changes. Its free span is 58.3 mm instead of 57.2 mm, so the same 14 N reads **about 285 Hz** instead of about 290 Hz (291 and 286 Hz calculated). The 2 mm deflection check is the same for both.
+
 ## Parts list and cost
 
 The parts list has 131 lines and goes down to the last screw, washer and insert. Rev C adds the wedge interface (ST-331, ST-332, ST-333 and a second ST-307): about €41 more for one prototype, €11 more at 1,000.
@@ -348,7 +350,7 @@ Press each reducer into its housing (the crush ribs centre it), fit the 60T pull
 | 60T pulley ST-205 to reducer input stub (x3) | 12 × M3 × 12 ISO 4762 | 2.5 mm key | 1.5 | Loctite 243; pattern to confirm on the Laifual drawing |
 | Motor to motor plate ST-207 (x3) | 12 × M3 × 8 ISO 4762 | 2.5 mm key | 1 | Loctite 243 |
 | Motor plate to housing walls (x3) | 12 × M3 × 8 ISO 7380 | 2 mm key | 0.6 | with washer ST-750; tighten after tensioning |
-| Belt tension screw (x3) | 3 × M3 × 12 ISO 4762 | 2.5 mm key | 0.3 | turn until the span reads 290 Hz |
+| Belt tension screw (x3) | 3 × M3 × 12 ISO 4762 | 2.5 mm key | 0.3 | turn until the span reads 290 Hz (200 mm belt) or 285 Hz (202 mm, D132) |
 | Encoder board ST-520 to carrier (x3) | 6 × M3 × 6 ISO 7380 | 2 mm key | 0.3 | cuts its own thread in ASA |
 | Carrier ST-212/216 posts to housing flange (x3) | 6 × M3 × 30 ISO 4762 | 2.5 mm key | 0.5 | - |
 
@@ -457,7 +459,7 @@ Close the pack once at the bench, fit the tray to the door, then slide the pack 
 
 ### Final checks
 
-1. **Belt tension, each axis:** pluck the middle of the long span; the tuner should read about 290 Hz. Or hang 200 g on the middle of the span: it should deflect about 2 mm. Tighten the four plate screws only after this.
+1. **Belt tension, each axis:** pluck the middle of the long span; the tuner should read about 290 Hz (about 285 Hz with a 202 mm belt, D132). Or hang 200 g on the middle of the span: it should deflect about 2 mm. Tighten the four plate screws only after this.
 2. **Free running:** with the motors unplugged, turn each motor pulley by hand for a few turns; it should feel even, with no tight spot or belt rub.
 3. **Balance:** mount the payload, loosen the clamp, and slide the foot or plate (or the tube in its rings, for a refractor on a dovetail) until it sits level on the altitude axis. The app's balance check then rocks altitude ±5° and compares motor load each way. Short collar feet (P2) may run out of clamp before full balance; up to 0.6 N·m left over is fine.
 4. **Roll limits:** pick the payload type in the app (or the nearest envelope), roll slowly to its limits from the payload table and confirm the gaps; set the soft limits a few degrees inside. Tell the app whether the wedge and a pier extension are fitted, so it applies the right tripod limits.
