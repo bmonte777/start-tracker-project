@@ -1,6 +1,6 @@
 # Canopus working book
 
-`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 5 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 on 8 Dec added the ST-930 frame and ST-331 rev D; Edition 5 adds the rest of deliverable 2: ST-302, ST-305, ST-319, ST-315 rev E, ST-317 and ST-318 with the drawings index, D123–D127 and the twelfth instalment of Phase 8). It is 532 pages in the "Turned" style (D118); D121 keeps its scope and format.
+`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 6 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 on 8 Dec added the ST-930 frame and ST-331 rev D; Edition 5 added ST-302, ST-305, ST-319, ST-315 rev E, ST-317 and ST-318 with the drawings index, D123–D127 and the twelfth instalment of Phase 8; Edition 6 adds the battery pack rev D drawings ST-605, ST-612, ST-610, ST-606, ST-611 and ST-613, the gaskets ST-325 and ST-327, ST-301 and ST-304, the gasket RFQ CAN-RFQ-005, D128 and the thirteenth instalment). It is 576 pages in the "Turned" style (D118); D121 keeps its scope and format.
 
 ## What is in it
 
@@ -30,7 +30,7 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 
 - A4, both sides, flip on the long edge, at actual size (100 %).
 - Colour is best (violet marks and the coloured schematics); black and white still reads.
-- 532 pages = 266 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
+- 576 pages = 288 sheets. A print shop can coil-bind it or split it into two ring binders: Parts 1–6, then Part 7 to the appendices.
 
 ## Rebuilding
 

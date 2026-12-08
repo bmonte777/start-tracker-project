@@ -38,9 +38,10 @@ REPLY_BY = "22 January 2027"
 VOLS = (100, 500, 1000)
 
 # ---------------------------------------------------------------- inputs read from the repo
-PACK_IDS = ("ST-601", "ST-602", "ST-603", "ST-604", "ST-605", "ST-606", "ST-607", "ST-608", "ST-610", "ST-611", "ST-612")
+PACK_IDS = ("ST-601", "ST-602", "ST-603", "ST-604", "ST-605", "ST-606", "ST-607", "ST-608", "ST-610", "ST-611", "ST-612",
+            "ST-613", "ST-614")
 CELL_ID = "ST-601"
-KIT_IDS = ("ST-602", "ST-603", "ST-604", "ST-605", "ST-606", "ST-608", "ST-610", "ST-611", "ST-612")  # what we would consign
+KIT_IDS = ("ST-602", "ST-603", "ST-604", "ST-605", "ST-606", "ST-608", "ST-610", "ST-611", "ST-612", "ST-613", "ST-614")  # what we would consign
 
 
 def parts():
@@ -90,7 +91,7 @@ def costs():
         labour = lab_h * LABOUR_RATE[j]
         own = cells + nickel + kit + CONSUMABLES + labour
         # what a bought pack has to beat: the parts the assembler would supply plus our labour. The kit (board, shell,
-        # holders, connector, gasket, light pipe) is consigned and costs the same either way.
+        # holders, connector, seal, light pipe, overlay, RTV) is consigned and costs the same either way.
         breakeven_a = cells + nickel + CONSUMABLES + labour          # option A: assembler buys the cells
         breakeven_b = nickel + CONSUMABLES + labour                  # option B: we consign the cells too
         res[n] = dict(cells=round(cells, 2), nickel=round(nickel, 2), kit=round(kit, 2), consumables=CONSUMABLES,
@@ -125,7 +126,10 @@ STEPS = [
      "golden image (data memory, one file for all packs), write the pack serial, calibrate voltage, current and "
      "temperature, seal. TI method: data-memory programming for mass production (SLUA743); TI's BQ-PRODUCTION-SW does "
      "golden image + calibration in one run", "2 min", "EV2400, laptop"),
-    ("8", "Close", "Pack gasket ST-610 in its groove, light pipe ST-611, upper shell ST-612, four screws (ST-605/612)",
+    ("8", "Close", "Foam seal ST-610 on the lower shell's wall top (adhesive side down, over the four screw bosses), light "
+     "pipe ST-611 onto its pad, upper shell ST-612, four screws (ST-605/612) until the rim stops on the lower shell. The "
+     "blade connector ST-608 was bonded into the lower shell's window with RTV silicone (ST-614) in a batch the day before; "
+     "window overlay ST-613 on the upper shell (both Q106/Q107, pending; the RTV bead is not yet in the line minutes)",
      "1.4 min", "Torque screwdriver"),
     ("9", "Charge and check", "On the charger rack (E07): charge to the storage voltage 7.70 V at 1 A (about 90 min, "
      "unattended). Read the gauge: cell voltages within 30 mV (pending P1, row 9), cycle count 0, state of health 100 %, "
@@ -172,8 +176,8 @@ def build_md(c):
     a("## 1. The pack\n")
     a("2S2P, four Molicel INR21700-P50B (ST-601), 7.2 V nominal, 10 Ah, 72 Wh. ST-602 board: BQ40Z50-R2 gauge and "
       "protector (ST-603), BQ294700 second-level protector and a three-terminal fuse (ST-604), four LEDs and a button. "
-      "Two end holders ST-606, shell halves ST-605/612 with the cord gasket ST-610, light pipe ST-611, 5-way blade "
-      "connector ST-608. Outside 50 × 50 × 103 mm.\n")
+      "Two end holders ST-606, shell halves ST-605/612 with the die-cut foam seal ST-610, light pipe ST-611 behind a window "
+      "overlay ST-613, 5-way blade connector ST-608 bonded in a closed window with RTV (ST-614). Outside 50 × 50 × 103 mm.\n")
     a("## 2. Build steps (S1, the helper)\n")
     a("| # | Step | What | Time | Tools |\n|---|---|---|---|---|")
     for n, s, w, t, tool in STEPS:
@@ -317,8 +321,8 @@ reply form is attached (<i>canopus-pack-quote-form.xlsx</i>), drawings and STEP 
 <tr><th>Board (ST-602)</th><td>2-layer, 5 solder tabs to the cell strips; BQ40Z50-R2 gauge and protector, BQ294700 second-level
 protector with a 15 A three-terminal fuse, 4 LEDs and a button; SMBus on the 5-way blade connector</td></tr>
 <tr><th>Interconnect</th><td>0.15 × 8 mm pure nickel (Ni200/201), resistance spot welded, 16 welds per pack</td></tr>
-<tr><th>Mechanics</th><td>two cell end holders (ST-606), shell halves ST-605 / ST-612 with a cord gasket (ST-610), light pipe
-(ST-611), four screws; outside 50 × 50 × 103 mm. Shell parts are MJF PA12 now and injection-moulded from 500 heads</td></tr>
+<tr><th>Mechanics</th><td>two cell end holders (ST-606), shell halves ST-605 / ST-612 with a die-cut foam seal (ST-610), light pipe
+(ST-611) behind a window overlay (ST-613), blade connector bonded with RTV silicone (ST-614), four screws; outside 50 × 50 × 103 mm. Shell parts are MJF PA12 now and injection-moulded from 500 heads</td></tr>
 <tr><th>Gauge set-up</th><td>one golden image (data memory file) from us, pack serial written per pack, voltage / current /
 temperature calibration, then sealed</td></tr>
 </table>
@@ -349,7 +353,7 @@ capacity (≥ 9,700 mAh).</li>
 <li>Welding method, cell-sorting equipment and limits, and your test equipment for the gauge.</li>
 <li>NRE: welding fixture, test fixture, gauge programming set-up. One-off or per lot?</li>
 <li>Lead time for the samples (line S) and for a lot of 100; stock you would hold for us.</li>
-<li>Can you take over the shell closing (gasket, four screws) or should packs come back open?</li>
+<li>Can you take over the shell closing (foam seal, four screws, connector bonding) or should packs come back open?</li>
 </ol>
 
 <h2>5. Commercial</h2>
@@ -358,8 +362,8 @@ capacity (≥ 9,700 mAh).</li>
 <li>We buy as a business with an EU VAT number.</li></ul>
 
 <h2>6. Attached</h2>
-<p><i>canopus-pack-drawings.zip</i>: drawings (PDF) and STEP of the shell halves ST-605 / ST-612, holders ST-606, gasket ST-610
-and light pipe ST-611; the ST-602 board as STEP and its schematic. Gerbers, BOM and placement on request (option C).</p>
+<p><i>canopus-pack-drawings.zip</i>: production drawings rev D (PDF) and STEP of the shell halves ST-605 / ST-612, holders ST-606,
+foam seal ST-610 and light pipe ST-611, and the window overlay ST-613 rev A (DXF for the two die-cut parts); the ST-602 board as STEP and its schematic. Gerbers, BOM and placement on request (option C).</p>
 <p class="small">Canopus · {RFQ_NO} · {DATE}.</p>
 </div><script>{JS}</script></body></html>
 """
@@ -430,12 +434,16 @@ Canopus
 
 
 def write_zip(path):
-    files = [("hardware/drawings/ST-605.pdf", "ST-605-pack-shell-lower.pdf"), ("hardware/drawings/ST-612.pdf", "ST-612-pack-shell-upper.pdf"),
-             ("hardware/drawings/ST-606.pdf", "ST-606-cell-holder.pdf"), ("hardware/drawings/ST-610.pdf", "ST-610-pack-gasket.pdf"),
-             ("hardware/drawings/ST-611.pdf", "ST-611-light-pipe.pdf"), ("hardware/cad/step/ST-605.step", "ST-605.step"),
-             ("hardware/cad/step/ST-612.step", "ST-612.step"), ("hardware/cad/step/ST-606.step", "ST-606.step"),
-             ("hardware/cad/step/ST-611.step", "ST-611.step"), ("hardware/electronics/fab/st-602/st-602.step", "ST-602-board.step"),
-             ("hardware/electronics/fab/st-602/st-602-schematic.pdf", "ST-602-schematic.pdf")]
+    # production revisions of deliverable 2 (8 Dec 2026): rev D, overlay rev A
+    D = "hardware/production/drawings/"
+    files = [(D + f"{pid}-rev-{rv}.{ext}", f"{pid}-{nm}-rev-{rv}.{ext}")
+             for pid, rv, nm in (("ST-605", "D", "pack-shell-lower"), ("ST-612", "D", "pack-shell-upper"),
+                                 ("ST-606", "D", "cell-holder"), ("ST-610", "D", "pack-seal"), ("ST-611", "D", "light-pipe"),
+                                 ("ST-613", "A", "window-overlay"))
+             for ext in ("pdf", "step")]
+    files += [(D + "ST-610-rev-D.dxf", "ST-610-pack-seal-rev-D.dxf"), (D + "ST-613-rev-A.dxf", "ST-613-window-overlay-rev-A.dxf"),
+              ("hardware/electronics/fab/st-602/st-602.step", "ST-602-board.step"),
+              ("hardware/electronics/fab/st-602/st-602-schematic.pdf", "ST-602-schematic.pdf")]
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for src, name in files:
             p = os.path.join(ROOT, src)

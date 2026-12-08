@@ -59,7 +59,7 @@ ORDERS = {
     "drive": ("J", "Pulleys, belts and pins (Misumi Europe; Gates belt distributor)", 3, "https://eu.misumi-ec.com/",
               "stock items, 1-2 weeks (est); the 60T pulley is made to the set maker's drawing"),
     "seals": ("K", "Simply Bearings (V-rings, O-ring)", 3, "https://simplybearings.co.uk/", "stock items, about 1 week (est)"),
-    "rs": ("L", "RS Portugal (O-ring cord for the D98 seals, thread locker and grease)", 3, "https://pt.rs-online.com/", "stock items, 1-3 days"),
+    "rs": ("L", "RS Portugal (O-ring cord for the D98 seals, RTV silicone, thread locker and grease)", 3, "https://pt.rs-online.com/", "stock items, 1-3 days"),
     "fasteners": ("M", "Accu (stainless screws and washers) and Fastener Express (7075 screws)", 3,
                   "https://accu-components.com/", "Accu 1-3 days; Fastener Express from the USA, 1-2 weeks (est)"),
     "inserts": ("N", "3DJake Portugal (Ruthex heat-set inserts)", 3, "https://www.3djake.pt/", "stock items, 1-3 days"),
@@ -72,6 +72,8 @@ ORDERS = {
     "testkit": ("T", "P2 test kit, EU shops (Thomann, expondo, paulimot, local hardware store)", 3, "", "stock items, 1-2 weeks"),
     "munbyn": ("U", "Munbyn EU (box label printer)", 3, "https://de.munbyn.com/", "stock item"),
     "eurosender": ("V", "Eurosender (transit test and field-use shipping)", 4, "https://www.eurosender.com/", "booked on the pilot day it is needed"),
+    "gaskets": ("W", "Gasket converter chosen from CAN-RFQ-005 (Stokvis Celix, Marian Europe or Dr. Dietrich Müller)", 1,
+                "hardware/production/rfq/gaskets/", "from the quote: samples about 2-3 weeks (est); added 8 Dec 2026"),
 }
 
 # Which order each production part goes to.
@@ -83,7 +85,8 @@ PART_ORDER = {
     **{i: "stepperonline" for i in ("ST-203", "ST-214")},
     **{i: "drive" for i in ("ST-204", "ST-205", "ST-206", "ST-209", "ST-304", "ST-306", "ST-308", "ST-309", "ST-333")},
     **{i: "seals" for i in ("ST-213", "ST-218", "ST-219", "ST-329")},
-    **{i: "rs" for i in ("ST-323", "ST-324", "ST-325", "ST-327", "ST-328", "ST-610", "ST-708")},
+    **{i: "rs" for i in ("ST-323", "ST-324", "ST-328", "ST-614", "ST-708")},
+    **{i: "gaskets" for i in ("ST-325", "ST-327", "ST-610", "ST-613")},
     **{i: "inserts" for i in ("ST-760", "ST-761", "ST-762")},
     **{i: "camera" for i in ("ST-307", "ST-314", "ST-321", "ST-330", "ST-332")},
     **{i: "electronics" for i in ("ST-512", "ST-516", "ST-530", "ST-531", "ST-532", "ST-326")},
@@ -110,8 +113,12 @@ PN = {
     "ST-314": "Sunwayfoto DDC-60i", "ST-601": "Molicel INR-21700-P50B", "ST-804": "RAJA CAD4535AES + foam insert (CAN-RFQ-004)",
     "ST-760": "Ruthex M3 standard", "ST-761": "Ruthex M4 standard", "ST-762": "Ruthex M5 standard",
 }
-for _i in ("ST-323", "ST-324", "ST-325", "ST-327", "ST-328", "ST-610"):
+for _i in ("ST-323", "ST-324", "ST-328"):
     PN[_i] = "RS PRO 159-1490 (3 mm NBR cord, 8.5 m reel)"
+for _i in ("ST-325", "ST-327", "ST-610"):
+    PN[_i] = f"{_i} rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/{_i}-rev-D.dxf)"
+PN["ST-613"] = "ST-613 rev A overlay (hardware/production/drawings/ST-613-rev-A.dxf)"
+PN["ST-614"] = "Momentive RTV162, 82.8 ml tube"
 LINKS = {
     "ST-323": "https://pt.rs-online.com/web/p/o-ring-cords/1591490",
 }
@@ -378,10 +385,21 @@ GUIDE = {
         check="19 of each pulley and belt (6 x 3 + 1 spare cartridge).", send="The order confirmations."),
     "seals": dict(why="V-rings for azimuth (VA-75) and altitude and roll (VA-65 = V-65A, D104), and the roll O-ring.",
                   files=[], steps=SHOP, check="NBR, not FKM (the listing links show FKM; pick NBR on the page).", send="The confirmation."),
-    "rs": dict(why="3.0 mm NBR 70 cord for the D98 cord seals (cut to length and joined at S3), Loctite and grease.",
-               files=[], steps=SHOP + ["Cord: two 8.5 m reels of RS PRO 159-1490 cover all 8 heads' gaskets (the rows ST-323 to "
-                                       "ST-610 are the same cord; buy the reels, not 50 pieces). Add Loctite 406 to join the ends."],
-               check="2 reels of cord; the per-gasket rows are for the cost model only.", send="The confirmation."),
+    "rs": dict(why="3.0 mm NBR 70 cord for the D98 cord seals (cut to length and joined at S3), RTV silicone for the pack "
+                   "connector, Loctite and grease.",
+               files=[], steps=SHOP + ["Cord: two 8.5 m reels of RS PRO 159-1490 cover all 8 heads' cord seals (the rows ST-323, "
+                                       "ST-324 and ST-328 are the same cord; buy the reels, not 24 pieces). Add Loctite 406 to join "
+                                       "the ends.", "RTV: one 82.8 ml tube of Momentive RTV162 (ST-614) is enough for every pilot pack."],
+               check="2 reels of cord and 1 tube of RTV162; the per-gasket rows are for the cost model only.", send="The confirmation."),
+    "gaskets": dict(
+        why="The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (Q106), and the pack "
+            "window overlay ST-613 (Q107).",
+        files=["hardware/production/rfq/gaskets/ (CAN-RFQ-005 and the DXF/STEP files)", "hardware/production/drawings/ST-613-rev-A.pdf"],
+        steps=["Gaskets: reply to the CAN-RFQ-005 supplier I recommended after the quotes, ordering 10 sets (line S of the RFQ) "
+               "at the quoted price. Ask them to measure the sheet thickness (1.6 +-0.25).",
+               "Overlay ST-613: ask the same converter whether it also prints and cuts it; if not, I name a label printer at G0."],
+        check="10 sets of three gaskets; 10 overlays. Prices in this plan are the cost-model estimates until the quote.",
+        send="The order confirmation and the thickness they measured."),
     "fasteners": dict(why="Screws and washers for six heads + 20 % (stainless at Accu, 7075 aluminium at Fastener Express).",
                       files=["hardware/bom/production-parts-list.csv"], steps=SHOP,
                       check="Round each quantity up to the shop's pack size.", send="Both confirmations."),

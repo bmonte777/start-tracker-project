@@ -3,6 +3,13 @@
 Branch `phase-3-mechanical-design`. Rev C, 22 Nov 2026. Read this first if you pick the work up in a new chat.
 
 
+## 8 Dec 2026, twelfth Claude Code session (Phase 8, deliverable 2, D128)
+- New `stcad/parts_pack.py`: production pack rev D in world coordinates (split Z 80, foam 1.6 → 1.0, rim 0.8 × 1.0, drafts 0.5°): `build_pack_lower_prod`, `build_pack_upper_prod`, `build_pack_foam`, `build_cell_holder_prod`, `build_light_pipe_prod`, `build_overlay` (ST-613), `build_bezel_foam` (ST-327), `build_door_foam` (ST-325); tool dicts `LOWER_TOOL`, `UPPER_TOOL`, `HOLDER_TOOL`, `PIPE_TOOL`. The P1 pack in `parts_misc.py` is unchanged. Note: the P1 assembly shows the +Y cell holder unturned (drawing not affected).
+- `parts_struct.build_base(prod=True)`: ST-301 rev D, six radial ribs 4 wide in the R13–R35 pocket, tab pocket R4, 0.6 lead-in under the 12 H7 bore. `build_hinge_pin_prod()`: ST-304 rev D, turned, 0.5 chamfers, M3 taps.
+- `params.MAT`: PC/ABS-FR, PA66-GF30-FR, PC, SI-FOAM, PET-OVL, 303.
+- `drawings.py`: die-cut notes (HT-800 thickness), cylindricity symbol, options `gap` and `max_scale`, two decimals for masses under 10 g. `dfm_parts.py` writes a DXF for flat die-cut parts.
+- Needs build123d 0.14 (0.10 fails on `OCP.collections`), numba, and brotli for the PDF fonts.
+
 ## 8 Dec 2026 (Phase 8, deliverable 2, D122)
 - `stcad/drawings.py` draws GD&T: a PartDef can carry `datums` (letter, view, point, normal, text), `gdt` (ISO 1101 frames: flatness, parallelism, perpendicularity, position, profile, circularity, runout), `dfm` and `make`. Datum symbols go on the views; a part with `gdt` gets sheet 2 (frames, how it is made, what changed). The title block is now `_title()`. Parts without GD&T draw as before.
 - `parts_struct.build_wedge_upper(prod=True)`: ST-331 production rev D (pocket corners R3.2, dowel holes 4 H7 through, tap depths). Drawn by `tools/production/dfm_parts.py` into `hardware/production/drawings/`; the P1 set keeps rev C.

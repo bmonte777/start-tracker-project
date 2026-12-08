@@ -118,13 +118,15 @@ NEW_LINES = []  # (id, name, qty, make/buy, supplier, process100, process1000, c
 MJF_PARTS = {
     "ST-212": (7, "small"), "ST-216": (7, "small"), "ST-217": (111, "cover"),
     "ST-315": (26, "cover"), "ST-317": (20, "cover"), "ST-318": (20, "cover"), "ST-319": (29, "cover"),   # deliverable 2 STEP masses (8 Dec)
-    "ST-605": (30, "cover"), "ST-606": (2, "small"), "ST-612": (32, "cover"), "ST-611": (2, "small"),
+    "ST-605": (35, "cover"), "ST-606": (3, "small"), "ST-612": (33, "cover"), "ST-611": (2, "small"),   # rev D STEP masses (8 Dec, twelfth session)
 }
 TPU_PARTS = {"ST-316": 0.5, "ST-320": 2, "ST-322": 0.2}   # stay printed TPU (D88): JLC3DP TPU, priced as MJF per gram + handling
-CORD_MM = {"ST-323": 360, "ST-324": 390, "ST-328": 280, "ST-610": 306}  # O-ring cord (D98), length est; ST-324 from ST-319 rev D (387 mm)
-# die-cut closed-cell silicone foam, 1.6 mm (D126 bezel; Q105 door, pending): blank about 60 x 73 / 66 x 66 mm = 0.0044 m2.
-# Retail sheet: Zoro G2595568, silicone foam 1/16 in, 24 x 24 in, USD 110.99 (8 Dec 2026) = about USD 300 / m2 = USD 1.30 a blank
-FOAM_EUR = {"ST-327": (1.20, 0.70, 0.55), "ST-325": (1.20, 0.70, 0.55)}
+CORD_MM = {"ST-323": 360, "ST-324": 390, "ST-328": 280}  # O-ring cord (D98), length est; ST-324 from ST-319 rev D (387 mm)
+# die-cut closed-cell silicone foam HT-800 1.6 mm (D126 bezel, D128 door, Q106 pack, pending): blank area x sheet price
+# + die-cutting margin. Sheet: Silex UK, HT800 1.6 mm x 915 mm x 1 m, GBP 71.36 ex VAT (8 Dec 2026) = about EUR 90 / m2.
+# Quoted by CAN-RFQ-005 (hardware/production/rfq/gaskets/).
+FOAM_EUR = {"ST-327": (0.95, 0.60, 0.45), "ST-325": (0.60, 0.40, 0.30), "ST-610": (0.75, 0.45, 0.35)}
+FOAM_SRC = "https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/"
 # deliverable 2 (8 Dec 2026): ST-319 rev D has 12 screws and 12 inserts (D125, was 8); the tray-to-door screws are M3 x 6 (were x 8)
 QTY_PROD = {"ST-723": 18, "ST-760": 79, "ST-721": 16, "ST-722": 14}
 CORD_EUR_M = (0.60, 0.45, 0.35)    # est: 3.0 mm NBR/EPDM O-ring cord per metre incl. cut and bond, at 100 / 500 / 1,000
@@ -216,12 +218,18 @@ def apply_production():
             note=f"about {mm} mm of cord, cut and bonded")
     for pid, p in FOAM_EUR.items():
         put(pid, cur="EUR", p=list(p), make="buy", supplier="die-cutter (Rogers BISCO HT-800 class foam)",
-            process="die-cut closed-cell silicone foam 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126; door Q105)",
-            label="est: blank area x retail sheet price, less at volume",
-            source="https://www.zoro.com/zoro-select-foam-rubber-silicone-116thick-24x24-zusassr-f-226/i/G2595568/", date="8 Dec 2026",
-            note="quote it with the foam RFQ; HT-800 data: rogerscorp.com BISCO HT-800")
+            process="die-cut closed-cell silicone foam HT-800 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126, D128; pack Q106)",
+            label="est: blank area x sheet price (EUR 90 / m2) + die-cutting margin",
+            source=FOAM_SRC, date="8 Dec 2026",
+            note="quoted by CAN-RFQ-005 (gaskets); thickness 1.6 +-0.25 asked of the converter")
+    if "ST-610" in FOAM_EUR:
+        put("ST-610", name="Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)", make="buy")
     for pid, q in QTY_PROD.items():
         put(pid, qty=q)
+    # deliverable 2, twelfth session (8 Dec 2026): base plate rev D (6 ribs, same set-ups) and turned hinge pin rev D
+    put("ST-301", note="rev D: 6 radial ribs under the tripod ring (+9 g), same two set-ups, price unchanged (est)")
+    put("ST-304", process="303 stainless turned, 8 h6 ground, ends tapped M3 (rev D)",
+        note="Misumi PSSFGW is f8; INA W08 h6 stainless is the bought alternative; turned to drawing from 500 heads")
     for pid in ("ST-210", "ST-211"):
         put(pid, process="aluminium 6061-T6 CNC, anodised (D88); carries the crossed-roller bearing in case 1 (D87)",
             label="est (JLCCNC class, spec 9.1 production column); 500 interpolated", supplier="JLCCNC (Xometry Europe backup)")
@@ -240,6 +248,16 @@ def apply_production():
             note="AIFit Lab (US reseller) lists every LHT-III size at USD 270, no tiers. Honpine FHG-III-17 USD 625 at ozrobotics; "
                  "Homwing HST 17-100 USD 266.67 FOB (Made-in-China)")
     NEW_LINES.extend([
+        dict(id="ST-613", name="Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A)",
+             group=group_of("ST-613"), qty=1, make="buy", supplier="overlay printer (Autotex V150 + 3M 467MP class)",
+             process="die-cut printed polyester overlay sealing the light-pipe window (Q107 pending)", cur="EUR",
+             p=[0.60, 0.30, 0.20], label="est: small printed overlay, set-up heavy at 100", case="all", date="8 Dec 2026",
+             source="no quote yet", note="37.6 x 15.6 mm; quote it with the label printer (box label, D112)"),
+        dict(id="ST-614", name="Neutral-cure RTV silicone round the pack connector ST-608 (Momentive RTV162 class), per pack",
+             group=group_of("ST-614"), qty=1, make="buy", supplier="Buerklin / Farnell", process="bead of about 0.3 ml, cured 24 h",
+             cur="EUR", p=[0.10, 0.08, 0.06], label="list price 8 Dec 2026 (EUR 22 per 83 ml tube) x 0.3 ml + waste; less in 310 ml cartridges",
+             source="https://buerklin.com/en/p/momentive/sealants-potting-compounds/rtv-162-weiss-83ml/12L698", case="all",
+             date="8 Dec 2026", note="Seals the closed connector window of ST-605 rev D"),
         dict(id="ST-221", name="Strain-wave component set, hollow, size 17, 100:1 (circular spline, flexspline, wave generator)",
              group=group_of("ST-221"), qty=2, process="bought component set in our CNC housing ST-211 (D87)", make="buy",
              supplier="Laifual / Leaderdrive / Homwing / Fenghua (CAN-RFQ-001)", cur="USD", p=[140.0 * t for t in RED_TAPER],

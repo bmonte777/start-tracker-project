@@ -6,12 +6,12 @@
 |---|---|---|
 | `canopus-pack-rfq.pdf` | The request: the pack, lines A (their cells), B (our cells), C (they make the board), S (10 samples), T (UN 38.3 test), process and test, questions, commercial (3 pages) | **Yes, attach** |
 | `canopus-pack-quote-form.xlsx` | Reply form: one yellow row per line, prices at 500 and 1,000 a year, plus the questions | **Yes, attach** |
-| `canopus-pack-drawings.zip` | Drawings (PDF) and STEP of the shell halves, holders, gasket and light pipe; ST-602 board STEP and schematic (11 files) | **Yes, attach** |
+| `canopus-pack-drawings.zip` | Production drawings rev D (PDF) and STEP of the shell halves, holders, foam seal and light pipe, the window overlay rev A, DXF of the two die-cut parts; ST-602 board STEP and schematic (16 files; rev D since 8 Dec 2026) | **Yes, attach** |
 | `message.txt` | Short text to paste into the message box | Paste |
 | `canopus-pack-rfq.html` | Same as the PDF, for the screen (Day/Night toggle) | No |
 | `quotes/` | Replies, saved as `YYYY-MM-DD-<supplier>.pdf` or `.md` | — |
 
-**What a quote has to beat (from the build plan, section 6):** our own pack costs EUR 35.68 at 500 heads and EUR 32.12 at 1,000. The board, shell and other kit parts are consigned and cost the same either way, so a bought pack wins if its price delivered to Lisbon is under **EUR 22.48 / 20.44** (option A, their cells) or **EUR 5.18 / 4.37** (option B, our cells). Our own labour is only EUR 3–4 a pack, so expect our own line to stay cheaper unless the helper's time is needed at 1,000 heads.
+**What a quote has to beat (from the build plan, section 6):** our own pack costs EUR 36.37 at 500 heads and EUR 32.62 at 1,000 (8 Dec 2026, with the rev D pack parts; was EUR 35.68 / 32.12). The board, shell and other kit parts are consigned and cost the same either way, so a bought pack wins if its price delivered to Lisbon is under **EUR 22.48 / 20.44** (option A, their cells) or **EUR 5.18 / 4.37** (option B, our cells). Our own labour is only EUR 3–4 a pack, so expect our own line to stay cheaper unless the helper's time is needed at 1,000 heads.
 
 **Reply by:** 22 January 2027. Send it when the 500-head order is in sight; it can wait until then.
 

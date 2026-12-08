@@ -165,12 +165,12 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
     ext = {"front": (bb.size.X, bb.size.Z), "top": (bb.size.X, bb.size.Y), "left": (bb.size.Y, bb.size.Z)}
     W = VIEWS[2] - VIEWS[0] - 6
     H = VIEWS[3] - VIEWS[1] - 10
-    G2 = 20.0                                   # paper gap between views, mm
+    G2 = opt.get("gap", 20.0)                  # paper gap between views, mm
 
     def fit(vs):
         v0 = vs[0]
         best = None
-        for sc in SCALES:
+        for sc in [x for x in SCALES if x <= opt.get("max_scale", 99)]:
             w = ext[v0][0] * sc + (G2 + ext["left"][0] * sc if "left" in vs else 0)
             others = [v for v in vs[1:] if v in ("top", "front")]
             h = ext[v0][1] * sc + sum(G2 + ext[v][1] * sc for v in others)
@@ -423,6 +423,10 @@ def _gdt_sym(ax, kind, cx, cy, h=2.6):
         ax.plot([cx - r, cx + r], [cy - r * 0.45, cy - r * 0.45], **k)
     elif kind == "circularity":
         ax.add_patch(MCircle((cx, cy), r * 0.8, fill=False, ec=INK, lw=0.4))
+    elif kind == "cylindricity":
+        ax.add_patch(MCircle((cx, cy), r * 0.6, fill=False, ec=INK, lw=0.4))
+        for o in (-0.25 * r, 0.25 * r):
+            ax.plot([cx + o - 0.55 * r, cx + o + 0.55 * r], [cy - r, cy + r], **k)
     elif kind == "runout":
         ax.annotate("", xy=(cx + r * 0.7, cy + r), xytext=(cx - r * 0.7, cy - r),
                     arrowprops=dict(arrowstyle="-|>", lw=0.4, color=INK, mutation_scale=4))
@@ -460,7 +464,7 @@ def _title(ax, pd, scale_txt, sheet_txt):
     rows = [
         ("Part", pd.pid, 0), ("Name", pd.name, 1),
         ("Material", m.get("label", pd.material), 2), ("Finish", pd.finish or "-", 3),
-        ("General tol.", pd.tol or "-", 4), ("Mass", f"{kg * 1000:.0f} g (calc.)", 5),
+        ("General tol.", pd.tol or "-", 4), ("Mass", (f"{kg * 1000:.0f}" if kg >= 0.01 else f"{kg * 1000:.2f}") + " g (calc.)", 5),
     ]
     x0, y0 = TB[0] + 2, TB[3] - 4.2
     for lab, val, i in rows:
@@ -629,6 +633,10 @@ def _panel(ax, pd, d0, iso=None, dry=False):
                  "R0.5 min, ribs and bosses 60 % of the wall at most.",
                  "PL = parting line (chain line); G = gate; E = ejector pins (round, flush +0/-0.1). No gate vestige or "
                  "ejector mark on the A side or on a seal face."] + notes
+    elif pd.kind == "die-cut":
+        notes = [f"Die-cut (steel-rule or rotary die) from {m.get('label', pd.material)}. {m.get('finish', '')}.",
+                 "Outline and holes +-0.3. Thickness 1.6 +-0.25: Rogers gives HT-800 1.6 as 1.60 +-0.51, so the converter selects or measures the sheet (the squeeze to 1.0 needs it). No splice; one piece, cut on the "
+                 "liner (kiss-cut), supplied on sheets or a roll. DXF of the outline with the STEP."] + notes
     elif pd.kind == "turned":
         notes = ["General tolerance ISO 2768-m. Surface Ra 1.6.", "Threads ISO metric coarse, 6H."] + notes
     notes.append("Feature positions: from datum O, in the axes shown on each view. STEP file is the master geometry.")

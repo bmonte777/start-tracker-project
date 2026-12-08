@@ -300,4 +300,12 @@ The reasoning is in `docs/08-production.md`, section "Board test page, box label
 | D127 | Battery door seal (Q104) | ST-318 seals radially: a short plug on the door carries the 3.0 mm cord in a radial groove and is pushed into a smooth sealing collar in the body opening (made with the body's production revision); the two snap hooks only hold the door. Tool-free, as on P1. Approved: "Radial seal (Recommended)". **8 Dec 2026, while drawing: does not fit** (3.5 mm of body under the opening; the tray is wider than a plug bore). Q105 (pending) proposes the bezel's foam seal instead |
 
 
-Also 8 Dec 2026: D98's groove depth is corrected from 2.15 to **2.27 ± 0.08 mm**, as stack-up row S12b-FIX already used (2.15 reaches 32.8 % squeeze at worst case; 2.27 gives 16.1–28.9 %). Open: **Q105** (battery door: the bezel's foam seal in place of D127). Next question **Q106**, next decision **D128**.
+Also 8 Dec 2026: D98's groove depth is corrected from 2.15 to **2.27 ± 0.08 mm**, as stack-up row S12b-FIX already used (2.15 reaches 32.8 % squeeze at worst case; 2.27 gives 16.1–28.9 %).
+
+## 8 Dec 2026 (twelfth Claude Code session) — battery door seal (Bruno: Q105 "Approve"; the six drawings of the eleventh session and the working book Edition 5 "all fine as read")
+
+| # | Topic | Decision |
+|---|---|---|
+| D128 | Battery door seal (Q105, replaces D127) | ST-318 rev D seals like the bezel (D126): a die-cut closed-cell silicone foam gasket ST-325 rev D, 1.6 mm (Rogers BISCO HT-800 or equal), squeezed to 1.0 mm inside a 1.0 × 1.0 hard-stop rim on the door edge; door 66 mm wide. Two top hooks pass through the opening and catch behind its top edge; two bottom tongues hook into a groove under the body (ST-310 rev D); rev C's hook slots in the body wall go. Still tool-free: tongues in, swing up, press. D127's radial seal is dropped: there is 3.5 mm of body under the opening and the tray is wider than a plug bore. P1 keeps rev C. Approved: "Approve (Recommended)" |
+
+Open: **Q106** (pack shell seal) and **Q107** (pack light pipe seal), carried on as recommended, pending approval; **Q108** (moulding RFQ CAN-RFQ-006 and motors/pulleys/belts/clamp RFQ CAN-RFQ-007 next), pending. Next question **Q109**, next decision **D129**.

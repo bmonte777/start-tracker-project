@@ -8,7 +8,7 @@ worst case; D98's text says 2.15, which gives 32.8 % at worst and fails), cut in
 stop. The rim is the thickness of the flat gasket it replaces, so outer faces do not move. Screws sit outside the cord
 loop; the groove bends round each screw pad with a bend radius of at least 6 mm (2 x cord).
 Bezel (D126): die-cut closed-cell silicone foam 1.6 mm squeezed to 1.0 by a hard-stop rim on its edge.
-Battery door: D127's radial seal does not fit (see ST-318 below); foam gasket as the bezel, Q105 pending.
+Battery door (D128, replaces D127, whose radial seal does not fit): foam gasket as the bezel.
 """
 import math
 
@@ -201,10 +201,10 @@ TRAY_TOOL = dict(
 )
 
 
-# ============================================================================== ST-318 battery door, rev D (Q105 pending)
+# ============================================================================== ST-318 battery door, rev D (D128)
 # D127 (radial seal) does not fit: below the opening the body has 3.5 mm including its floor wall, so no sealing collar
 # and groove can go round it, and the tray, fixed to the door, is wider than a plug ring's bore can be. Carried on with
-# Q105 (pending): the bezel's foam gasket (D126) on a hard-stop rim, held by two top hooks inside the opening and two
+# D128 (Q105, approved 8 Dec): the bezel's foam gasket (D126) on a hard-stop rim, held by two top hooks inside the opening and two
 # bottom tongues (P1: two hooks through slots outside the gasket).
 DOOR_W, DOOR_Z = 66.0, (PZ0 - 7.0, PZ0 + P.PACK["H"] + 9.0)     # P1: 62 wide
 DOOR_OPEN_TOP = PZ0 + P.PACK["H"] + 3.0                         # body opening top edge (Z 106)
@@ -234,7 +234,7 @@ def build_door_prod():
     s = extrude(pl * fm, 4.0, taper=DRAFT_TEX)                                       # rim face Y YD-1 to outer face YD+3
     s -= plate_xz(offset(f, -1.0), YD, 1.01)                                         # inside the rim: inner face at YD
     feat("land", "rim 1.0 x 1.0", (xc, YD - 1.0, DOOR_Z[1] - 0.5), "-Y", 1.0,
-         "hard-stop rim on the body wall; foam gasket 1.6 -> 1.0 inside it (Q105, as D126)")
+         "hard-stop rim on the body wall; foam gasket 1.6 -> 1.0 inside it (D128, as D126)")
     plg = Plane(origin=(0, YD + 3.0 - 0.01, 0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))
     s += extrude(plg * (Pos(xc, -(PZ0 + 24)) * RectangleRounded(28, 12, 2)), 4.01, taper=DRAFT_TEX)      # finger grip
     feat("pad", "28 x 12", (xc, YD + 3, PZ0 + 24), "Y", 4.0, "finger grip, 2 deg, textured")

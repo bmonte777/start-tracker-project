@@ -139,3 +139,11 @@ Landed EUR 1,473 / 1,229 / 1,105 (100 / 500 / 1,000 heads with component sets). 
 
 Tests: stack-up self-test ok, measure 30 results, cost workbook 0 errors; firmware and apps not touched. Open: **Q105** (door sealed with the bezel's foam instead of D127; recommended yes). Next question **Q106**, next decision **D128**. Next prompt: `docs/prompts/phase-8-continue-13-prompt.md`.
 
+**Update 8 Dec 2026 (twelfth Claude Code session):** still nothing ordered, measured or quoted; 0.6.0 builds not installed yet; the eleventh session's drawings and working book Ed. 5 approved as read. Q105 approved → **D128** (door sealed by foam ST-325 like the bezel). Done:
+- **Deliverable 2 for the rest of the non-reducer parts** (`tools/production/dfm_parts.py`, 17 entries; `hardware/cad/stcad/parts_pack.py`): battery pack rev D (shells ST-605/612 with foam seal ST-610, cell holder ST-606, clear PC light pipe ST-611, new window overlay ST-613 rev A; connector in a closed window with RTV ST-614), ST-301 base plate rev D (ribbed), ST-304 hinge pin rev D (turned), ST-325/327 gaskets drawn with DXF. Bought parts ST-306/308/309/330/332 not drawn. Pack fit 78 pairs, 0 overlaps.
+- **Gasket RFQ CAN-RFQ-005** (`hardware/production/rfq/gaskets/`), ready to send.
+- **Cost:** gaskets from the Silex HT-800 sheet price; landed EUR 1,482 / 1,231 / 1,106 (100 / 500 / 1,000 heads, component sets). P2 order plan rev E: gaskets in order W, EUR 17,900.
+- P1 door hook slots need no tape fix (T12 is P2-only).
+- **Working book Edition 6** (576 pages).
+
+Tests: stack-up self-test ok (no input changed), measure 30 results, cost workbook 0 errors, RFQ and P2 plan self-tests ok; firmware and apps not touched. Open: **Q106** (pack foam seal instead of the D98 cord) and **Q107** (light-pipe overlay instead of a TPU lip), both carried on as recommended; **Q108** (moulding RFQ and motors/pulleys/belts/clamp RFQ next). Next question **Q109**, next decision **D129**. Next prompt: `docs/prompts/phase-8-continue-14-prompt.md`.

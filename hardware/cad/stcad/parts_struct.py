@@ -38,7 +38,11 @@ def cbore_hole(s, size, x, y, z_face, depth, direction="+Z"):
 
 
 # ============================================================================== ST-301 base plate
-def build_base():
+BASE_RIBS = 6                         # production rev D: radial ribs in the ring pocket (tripod plate bears on them)
+BASE_RIB_W = 4.0
+
+
+def build_base(prod=False):
     f = _hull([Circle(42.0), Pos(48, 0) * RectangleRounded(36, 52, 8)])
     s = extrude(f, P.Z_BASE_TOP)
     s += cyl(10.0, 4.0, z=P.Z_BASE_TOP)                                  # pivot spigot
@@ -52,9 +56,23 @@ def build_base():
         s -= cyl(P.TAP["M5"] / 2, 20, x, y, -1)
     feat("tap", "M5", (45.3, 21.1, P.Z_BASE_TOP), "-Z", None, "2x at R50, +/-25 deg; azimuth lock screws", 2)
     # lightening ring pocket from below
-    s -= extrude(Circle(35.0) - Circle(13.0), 6.0)                       # 2 mm skin (D35)
+    if not prod:
+        s -= extrude(Circle(35.0) - Circle(13.0), 6.0)                   # 2 mm skin (D35)
+        s -= Pos(50, 0) * extrude(RectangleRounded(16, 26, 4), 5.0)
+        feat("pocket", "R13-R35", (0, 0, 0), "Z", 5.0, "lightening, from below; plus 16 x 26 under the tab")
+        return s
+    ring = Circle(35.0) - Circle(13.0)
+    for k in range(BASE_RIBS):                                          # ribs between the pockets, at 30 deg + k x 60
+        a = 30.0 + 60.0 * k
+        ring -= Rot(0, 0, a) * Pos(24.0, 0) * Rectangle(26.0, BASE_RIB_W)
+    ring = offset(offset(ring, -3.2), 3.2)                              # R3.2 corners: one 6 mm end mill (L/D 1)
+    s -= extrude(ring, 6.0)
+    feat("pocket", "6x R13-R35", (24.0, 0, 0), "Z", 6.0,
+         "6 pockets from below between 6 radial ribs 4 wide (rev C: one open ring); corners R3.2; 2.0 skin", 6)
     s -= Pos(50, 0) * extrude(RectangleRounded(16, 26, 4), 5.0)
-    feat("pocket", "R13-R35", (0, 0, 0), "Z", 5.0, "lightening, from below; plus 16 x 26 under the tab")
+    feat("pocket", "16 x 26 R4", (50, 0, 0), "Z", 5.0, "under the tab, from below; 8 mm end mill")
+    s -= cyl(6.6, 0.6, z=-0.01)
+    feat("cbore", "13.2 x 0.6", (0, 0, 0), "Z", 0.6, "lead-in 0.6 x 45 deg at the underside of the 12 H7 bore: ST-307 is pressed from below")
     return s
 
 
@@ -557,3 +575,21 @@ STRUCT_PARTS = [
                      finish=P.MAT["6061"]["finish"], tol="ISO 2768-m; pilot 36 H7; clamp seat parallel to the roll axis within 0.05",
                      group="3xx", color=(0.72, 0.73, 0.76))),
 ]
+
+
+# ============================================================================== ST-304 hinge pin, production rev D
+def build_hinge_pin_prod():
+    """Turned 303 pin, 8 h6 x 80, centreless ground, both ends tapped M3 x 8 on a 2.5 x 10 drill, 0.5 x 45 deg chamfers.
+    World frame: on the wedge hinge axis (along Y) at X WEDGE_HINGE_X, Z WEDGE_HINGE_Z (rev C was a bought Misumi shaft)."""
+    from build123d import Cone
+    x, z = P.WEDGE_HINGE_X, P.WEDGE_HINGE_Z
+    s = cyl(3.5, 80.0, x, -40.0, z, "Y")
+    s += cyl(4.0, 79.0, x, -39.5, z, "Y")
+    cone = Cone(4.0, 3.5, 0.5, align=None)                               # 0.5 x 45 deg chamfer: R4 at its base, R3.5 at the end
+    s += Pos(x, 39.5, z) * Rot(-90, 0, 0) * cone                           # +Y end: cone axis along +Y
+    s += Pos(x, -39.5, z) * Rot(90, 0, 0) * cone                           # -Y end: cone axis along -Y
+    for sgn in (-1, 1):
+        s -= cyl(P.TAP["M3"] / 2, 10.0, x, sgn * 40.01, z, "-Y" if sgn > 0 else "Y")
+    feat("pin", "8 h6", (x, 0, z), "Y", 80.0, "centreless ground Ra 0.4; 0.5 x 45 deg chamfer both ends")
+    feat("tap", "M3", (x, 40.0, z), "-Y", 8.0, "2x M3 x 8 full thread on a 2.5 x 10 drill, one each end (retaining screws M3x6 ISO 7380)", 2)
+    return s

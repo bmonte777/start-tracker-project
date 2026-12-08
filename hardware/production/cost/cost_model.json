@@ -28,69 +28,69 @@
   "sets": {
    "by_volume": {
     "100": {
-     "materials": 1204.56,
-     "scrap": 60.23,
-     "freight": 48.18,
-     "duty": 24.09,
+     "materials": 1207.01,
+     "scrap": 60.35,
+     "freight": 48.28,
+     "duty": 24.14,
      "labour": 81.75,
-     "cogs": 1418.81,
+     "cogs": 1421.53,
      "tooling_total": 6061.4,
      "tooling_per_head": 60.61,
-     "landed": 1479.42,
+     "landed": 1482.14,
      "reducers": 486.04,
      "retail": {
-      "2.0x": 2959.0,
-      "2.5x": 3699.0,
-      "3.5x": 5178.0
+      "2.0x": 2964.0,
+      "2.5x": 3705.0,
+      "3.5x": 5188.0
      },
      "retail_vat": {
-      "2.0x": 3639.0,
-      "2.5x": 4549.0,
-      "3.5x": 6369.0
+      "2.0x": 3646.0,
+      "2.5x": 4558.0,
+      "3.5x": 6381.0
      }
     },
     "500": {
-     "materials": 999.41,
-     "scrap": 49.97,
-     "freight": 39.98,
+     "materials": 999.7,
+     "scrap": 49.99,
+     "freight": 39.99,
      "duty": 19.99,
      "labour": 60.48,
-     "cogs": 1169.82,
+     "cogs": 1170.15,
      "tooling_total": 30247.04,
      "tooling_per_head": 60.49,
-     "landed": 1230.32,
+     "landed": 1230.64,
      "reducers": 448.55,
      "retail": {
       "2.0x": 2461.0,
-      "2.5x": 3076.0,
-      "3.5x": 4306.0
+      "2.5x": 3077.0,
+      "3.5x": 4307.0
      },
      "retail_vat": {
       "2.0x": 3027.0,
-      "2.5x": 3783.0,
-      "3.5x": 5297.0
+      "2.5x": 3784.0,
+      "3.5x": 5298.0
      }
     },
     "1000": {
-     "materials": 923.71,
+     "materials": 923.86,
      "scrap": 46.19,
      "freight": 36.95,
-     "duty": 18.47,
+     "duty": 18.48,
      "labour": 49.94,
-     "cogs": 1075.26,
+     "cogs": 1075.43,
      "tooling_total": 30908.04,
      "tooling_per_head": 30.91,
-     "landed": 1106.17,
+     "landed": 1106.34,
      "reducers": 411.06,
      "retail": {
-      "2.0x": 2212.0,
-      "2.5x": 2765.0,
+      "2.0x": 2213.0,
+      "2.5x": 2766.0,
       "3.5x": 3872.0
      },
      "retail_vat": {
-      "2.0x": 2721.0,
-      "2.5x": 3401.0,
-      "3.5x": 4762.0
+      "2.0x": 2722.0,
+      "2.5x": 3402.0,
+      "3.5x": 4763.0
      }
     }
    },
@@ -101,9 +101,9 @@
      565.86
     ],
     "Structure, wedge, clamp, covers (ST-3xx)": [
-     284.87,
-     226.98,
-     210.0
+     284.02,
+     226.58,
+     209.65
     ],
     "Electronics (ST-5xx)": [
      79.98,
@@ -111,9 +111,9 @@
      65.62
     ],
     "Battery pack (ST-6xx)": [
-     45.33,
-     32.03,
-     29.1
+     48.63,
+     32.72,
+     29.6
     ],
     "Fasteners, seals, consumables (ST-7xx)": [
      26.61,
@@ -130,68 +130,68 @@
   "housed": {
    "by_volume": {
     "100": {
-     "materials": 1468.41,
-     "scrap": 73.42,
-     "freight": 58.74,
-     "duty": 29.37,
+     "materials": 1470.86,
+     "scrap": 73.54,
+     "freight": 58.83,
+     "duty": 29.42,
      "labour": 81.75,
-     "cogs": 1711.68,
+     "cogs": 1714.41,
      "tooling_total": 6061.4,
      "tooling_per_head": 60.61,
-     "landed": 1772.3,
+     "landed": 1775.02,
      "reducers": 749.9,
      "retail": {
-      "2.0x": 3545.0,
-      "2.5x": 4431.0,
-      "3.5x": 6203.0
+      "2.0x": 3550.0,
+      "2.5x": 4438.0,
+      "3.5x": 6213.0
      },
      "retail_vat": {
-      "2.0x": 4360.0,
-      "2.5x": 5450.0,
-      "3.5x": 7630.0
+      "2.0x": 4367.0,
+      "2.5x": 5458.0,
+      "3.5x": 7641.0
      }
     },
     "500": {
-     "materials": 1225.77,
-     "scrap": 61.29,
-     "freight": 49.03,
+     "materials": 1226.06,
+     "scrap": 61.3,
+     "freight": 49.04,
      "duty": 24.52,
      "labour": 60.48,
-     "cogs": 1421.08,
+     "cogs": 1421.41,
      "tooling_total": 30247.04,
      "tooling_per_head": 60.49,
-     "landed": 1481.58,
+     "landed": 1481.9,
      "reducers": 674.91,
      "retail": {
-      "2.0x": 2963.0,
-      "2.5x": 3704.0,
-      "3.5x": 5186.0
+      "2.0x": 2964.0,
+      "2.5x": 3705.0,
+      "3.5x": 5187.0
      },
      "retail_vat": {
       "2.0x": 3645.0,
-      "2.5x": 4556.0,
-      "3.5x": 6378.0
+      "2.5x": 4557.0,
+      "3.5x": 6380.0
      }
     },
     "1000": {
-     "materials": 1112.58,
-     "scrap": 55.63,
-     "freight": 44.5,
+     "materials": 1112.73,
+     "scrap": 55.64,
+     "freight": 44.51,
      "duty": 22.25,
      "labour": 49.94,
-     "cogs": 1284.9,
+     "cogs": 1285.07,
      "tooling_total": 30908.04,
      "tooling_per_head": 30.91,
-     "landed": 1315.81,
+     "landed": 1315.98,
      "reducers": 599.92,
      "retail": {
       "2.0x": 2632.0,
       "2.5x": 3290.0,
-      "3.5x": 4605.0
+      "3.5x": 4606.0
      },
      "retail_vat": {
       "2.0x": 3237.0,
-      "2.5x": 4046.0,
+      "2.5x": 4047.0,
       "3.5x": 5665.0
      }
     }
@@ -203,9 +203,9 @@
      754.73
     ],
     "Structure, wedge, clamp, covers (ST-3xx)": [
-     284.87,
-     226.98,
-     210.0
+     284.02,
+     226.58,
+     209.65
     ],
     "Electronics (ST-5xx)": [
      79.98,
@@ -213,9 +213,9 @@
      65.62
     ],
     "Battery pack (ST-6xx)": [
-     45.33,
-     32.03,
-     29.1
+     48.63,
+     32.72,
+     29.6
     ],
     "Fasteners, seals, consumables (ST-7xx)": [
      26.61,
@@ -230,7 +230,7 @@
    }
   }
  },
- "lines": 122,
+ "lines": 124,
  "tooling": [
   {
    "name": "Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",

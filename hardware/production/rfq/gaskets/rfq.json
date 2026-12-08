@@ -1,0 +1,74 @@
+{
+ "rfq": "CAN-RFQ-005",
+ "date": "8 December 2026",
+ "reply_by": "15 January 2027",
+ "volumes": [
+  100,
+  500,
+  1000
+ ],
+ "p2_sets": 10,
+ "zip": [
+  "ST-327-rev-D.dxf",
+  "ST-327-rev-D.step",
+  "ST-327-rev-D.pdf",
+  "ST-325-rev-D.dxf",
+  "ST-325-rev-D.step",
+  "ST-325-rev-D.pdf",
+  "ST-610-rev-D.dxf",
+  "ST-610-rev-D.step",
+  "ST-610-rev-D.pdf"
+ ],
+ "gaskets": [
+  {
+   "line": "G1",
+   "part": "ST-327",
+   "name": "Bezel seal",
+   "outline": "116 x 70 R5, opening 102 x 65 R1, six holes 3.4",
+   "where": "front bezel, inside a 1.0 x 1.0 hard-stop rim",
+   "per_head": 1
+  },
+  {
+   "line": "G2",
+   "part": "ST-325",
+   "name": "Battery door seal",
+   "outline": "64 x 64 R3, opening 57 x 57 R2",
+   "where": "battery door, inside a 1.0 x 1.0 hard-stop rim",
+   "per_head": 1
+  },
+  {
+   "line": "G3",
+   "part": "ST-610",
+   "name": "Battery pack seal",
+   "outline": "48.4 x 101.4, band 1.6 wide, four pads 7 with holes 3.6, opening 45.2 x 98.2 R1",
+   "where": "battery pack shell joint, inside a 0.8 x 1.0 hard-stop rim",
+   "per_head": 1
+  }
+ ],
+ "lines": [
+  {
+   "line": "G1",
+   "scope": "ST-327 Bezel seal (1 per head): 116 x 70 R5, opening 102 x 65 R1, six holes 3.4"
+  },
+  {
+   "line": "G2",
+   "scope": "ST-325 Battery door seal (1 per head): 64 x 64 R3, opening 57 x 57 R2"
+  },
+  {
+   "line": "G3",
+   "scope": "ST-610 Battery pack seal (1 per head): 48.4 x 101.4, band 1.6 wide, four pads 7 with holes 3.6, opening 45.2 x 98.2 R1"
+  },
+  {
+   "line": "S",
+   "scope": "Samples: 10 sets (G1 + G2 + G3) for our pilot batch: Cut without a die if you can (plotter, laser or water-jet), from the same material as the series parts, in Q1 2027"
+  },
+  {
+   "line": "D",
+   "scope": "Dies or tooling for G1-G3: One-off price per die, life in cuts, ownership; or say if you cut without dies at these volumes"
+  },
+  {
+   "line": "O",
+   "scope": "Option: your equivalent material: If you would rather offer another closed-cell silicone foam 1.6 mm (e.g. BISCO HT-870 soft, or your own grade), quote it as an option with its datasheet"
+  }
+ ]
+}

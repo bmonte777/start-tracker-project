@@ -3,33 +3,33 @@
   "100": {
    "cells": 18.5,
    "nickel": 0.73,
-   "kit": 24.82,
+   "kit": 28.12,
    "consumables": 0.46,
    "labour_min": 13.6,
    "labour": 5.67,
-   "own_total": 50.18,
+   "own_total": 53.48,
    "breakeven_option_a": 25.36,
    "breakeven_option_b": 6.86
   },
   "500": {
    "cells": 17.3,
    "nickel": 0.53,
-   "kit": 13.2,
+   "kit": 13.89,
    "consumables": 0.46,
    "labour_min": 10.5,
    "labour": 4.19,
-   "own_total": 35.68,
+   "own_total": 36.37,
    "breakeven_option_a": 22.48,
    "breakeven_option_b": 5.18
   },
   "1000": {
    "cells": 16.07,
    "nickel": 0.46,
-   "kit": 11.68,
+   "kit": 12.18,
    "consumables": 0.46,
    "labour_min": 9.4,
    "labour": 3.45,
-   "own_total": 32.12,
+   "own_total": 32.62,
    "breakeven_option_a": 20.44,
    "breakeven_option_b": 4.37
   }
@@ -111,7 +111,7 @@
   "ST-605": {
    "name": "Pack shell, lower half",
    "line": [
-    7.64,
+    8.91,
     2.22,
     1.85
    ],
@@ -120,7 +120,7 @@
   "ST-606": {
    "name": "Cell holder (end)",
    "line": [
-    1.02,
+    1.53,
     1.76,
     1.48
    ],
@@ -145,13 +145,13 @@
    "label": "est; 500 interpolated"
   },
   "ST-610": {
-   "name": "Pack gasket",
+   "name": "Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)",
    "line": [
-    0.18,
-    0.14,
-    0.11
+    0.75,
+    0.45,
+    0.35
    ],
-   "label": "est: cord length x price per metre"
+   "label": "est: blank area x sheet price (EUR 90 / m2) + die-cutting margin"
   },
   "ST-611": {
    "name": "Pack light pipe + button",
@@ -165,11 +165,29 @@
   "ST-612": {
    "name": "Pack shell, upper half",
    "line": [
-    8.15,
+    8.4,
     2.22,
     1.85
    ],
    "label": "est: MJF g x rate at 100; moulded piece price at 500/1,000"
+  },
+  "ST-613": {
+   "name": "Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A)",
+   "line": [
+    0.6,
+    0.3,
+    0.2
+   ],
+   "label": "est: small printed overlay, set-up heavy at 100"
+  },
+  "ST-614": {
+   "name": "Neutral-cure RTV silicone round the pack connector ST-608 (Momentive RTV162 class), per pack",
+   "line": [
+    0.1,
+    0.08,
+    0.06
+   ],
+   "label": "list price 8 Dec 2026 (EUR 22 per 83 ml tube) x 0.3 ml + waste; less in 310 ml cartridges"
   }
  }
 }

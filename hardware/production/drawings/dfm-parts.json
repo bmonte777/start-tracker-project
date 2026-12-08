@@ -1,4 +1,37 @@
 {
+ "ST-301": {
+  "id": "ST-301",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Base plate, production",
+  "process": "CNC 6061-T6 at every volume (D88): 3-axis mill, two set-ups (or lathe + mill)",
+  "dfm": [
+   "Six radial ribs 4 wide in the lightening pocket from below (rev C: one open ring R13-R35 with a 2.0 skin). A tripod's top plate (often 50-65 across) now bears on the ribs, not on a 2 mm skin, and the skin no longer chatters when it is cut. Corners R3.2: one 6 mm end mill, 6 deep (L/D 1).",
+   "Spigot 20 h7 and bore 12 H7 finished in the same set-up (coaxial 0.05): ST-302 pivots on the spigot, the tripod screw in the bushing ST-307.",
+   "0.6 x 45 deg lead-in at the underside of the 12 H7 bore: ST-307 is pressed from below with Loctite 641.",
+   "Hard anodise (rev C: clear 10 um): the wedge lower plate turns on the top face and the push screws ST-306 bear on the 6 h9 boss.",
+   "Unchanged: outline, thickness 8, spigot, boss, the two M5 lock taps. No other part changes; no stack-up row changes."
+  ],
+  "mass_g": 105.64,
+  "mass_p1_g": 96.3,
+  "size_mm": "108.0 x 84.0 x 14.0",
+  "gdt": 7,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-301-rev-D.pdf",
+   "hardware/production/drawings/ST-301-rev-D.step",
+   "hardware/production/drawings/ST-301-rev-D.png",
+   "hardware/production/drawings/ST-301-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
  "ST-302": {
   "id": "ST-302",
   "rev": "D",
@@ -28,6 +61,35 @@
    "hardware/production/drawings/ST-302-rev-D.step",
    "hardware/production/drawings/ST-302-rev-D.png",
    "hardware/production/drawings/ST-302-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-304": {
+  "id": "ST-304",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Wedge hinge pin, production",
+  "process": "Turned on a bar-fed lathe from 303 stainless, centreless ground (rev C: bought Misumi shaft)",
+  "dfm": [
+   "Made, not bought, from 500 heads: a turned and ground pin from the same turner as the encoder tubes ST-208/215 (D88), so no catalogue shaft at catalogue price. P2 and the first 100 may keep the configured Misumi shaft as a second source (same size, ends tapped).",
+   "M3 taps 8 full thread on a 2.5 x 10 drill, both ends; 0.5 x 45 deg chamfers so it enters the 8 H7 bores of ST-302 and ST-331 without a burr.",
+   "Unchanged: 8 h6 x 80, the retaining screws M3x6 ISO 7380 with washers ST-751."
+  ],
+  "mass_g": 31.34,
+  "mass_p1_g": 32.2,
+  "size_mm": "8.0 x 80.0 x 8.0",
+  "gdt": 3,
+  "datums": [
+   "A"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-304-rev-D.pdf",
+   "hardware/production/drawings/ST-304-rev-D.step",
+   "hardware/production/drawings/ST-304-rev-D.png",
+   "hardware/production/drawings/ST-304-rev-D-2.png"
   ],
   "fit": [],
   "fit_ok": true,
@@ -141,16 +203,16 @@
   "id": "ST-318",
   "rev": "D",
   "p1_rev": "C",
-  "name": "Battery door, production (Q105 pending)",
+  "name": "Battery door, production",
   "process": "Injection-moulded, aluminium tool, from 500 heads (D107); MJF PA12 from the same STEP at 100 heads (D88); family tool with the tray ST-317",
   "dfm": [
-   "D127's radial seal does not fit: under the opening the body has 3.5 mm including its 2 mm floor, so no sealing collar and groove can go round it, and the tray, fixed to the door, is wider than the bore of a plug ring could be. Carried on with Q105 (pending): the bezel's foam seal.",
+   "D127's radial seal does not fit: under the opening the body has 3.5 mm including its 2 mm floor, so no sealing collar and groove can go round it, and the tray, fixed to the door, is wider than the bore of a plug ring could be. D128 (Q105, approved 8 Dec 2026) replaces D127: the bezel's foam seal.",
    "Seal: die-cut HT-800 foam 1.6 (ST-325 rev D) inside a 1.0 x 1.0 hard-stop rim on the door edge, squeezed to 1.0 (37.5 %); about 0.1 kN closing force, which snap hooks can hold. Door 66 wide (rev C: 62) so the foam band is 3.5 wide at the sides.",
    "Hooks: the two top hooks now pass through the opening and catch behind its top edge (0.8 mm, 0.8 mm flex room above the pack); two bottom tongues hook into a groove under the body. Rev C's hook slots were in the body wall outside the gasket: a leak path. No tool, as before: tongues in first, swing up, press.",
    "Tray bosses 7 x 7 with M3x6 thread-forming holes leaving 1.0 to the outer face (rev C: M3x8 in a 2.9 hole in a 3.0 plate, 0.1 skin: sink marks or a break-through on the A side).",
    "Draft 2 deg on the textured outer face, edges and finger grip; hooks and tongues formed by four lifters (stated side actions); everything else opens in the draw."
   ],
-  "mass_g": 20.4,
+  "mass_g": 20.39,
   "mass_p1_g": 18.7,
   "size_mm": "66.0 x 12.5 x 67.0",
   "gdt": 5,
@@ -278,6 +340,56 @@
    ]
   }
  },
+ "ST-325": {
+  "id": "ST-325",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Battery door seal, die-cut foam, production",
+  "process": "Die-cut closed-cell silicone foam 1.6 mm (D128)",
+  "dfm": [
+   "D128: HT-800 foam 1.6 inside the door's 1.0 x 1.0 rim, squeezed to 1.0 (37.5 %). Replaces the printed TPU gasket (rev C) and D127's cord."
+  ],
+  "mass_g": 0.43,
+  "mass_p1_g": 0.0,
+  "size_mm": "64.0 x 64.0 x 1.6",
+  "gdt": 0,
+  "datums": [],
+  "files": [
+   "hardware/production/drawings/ST-325-rev-D.pdf",
+   "hardware/production/drawings/ST-325-rev-D.step",
+   "hardware/production/drawings/ST-325-rev-D.png",
+   "hardware/production/drawings/ST-325-rev-D.dxf"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-327": {
+  "id": "ST-327",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Bezel seal, die-cut foam, production",
+  "process": "Die-cut closed-cell silicone foam 1.6 mm (D126)",
+  "dfm": [
+   "D126: HT-800 foam 1.6 inside the bezel's 1.0 x 1.0 rim, squeezed to 1.0 (37.5 %); seals round the six screws itself. Replaces the printed TPU gasket (rev C)."
+  ],
+  "mass_g": 0.72,
+  "mass_p1_g": 0.0,
+  "size_mm": "116.0 x 70.0 x 1.6",
+  "gdt": 0,
+  "datums": [],
+  "files": [
+   "hardware/production/drawings/ST-327-rev-D.pdf",
+   "hardware/production/drawings/ST-327-rev-D.step",
+   "hardware/production/drawings/ST-327-rev-D.png",
+   "hardware/production/drawings/ST-327-rev-D.dxf"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
  "ST-331": {
   "id": "ST-331",
   "rev": "D",
@@ -311,5 +423,194 @@
   "fit_ok": true,
   "interfaces": [],
   "extra": {}
+ },
+ "ST-605": {
+  "id": "ST-605",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Pack shell, lower half, production",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D107); family tool for the two halves; MJF PA12 from the same STEP at 100 heads (D88)",
+  "dfm": [
+   "Seal (Q106, pending): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to 1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals round the four screws itself, as the bezel's (D126). Area 560 mm2: about 40-90 N to close, which the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).",
+   "Split raised 2.5 (Z 77.5 -> 80.0), so the blade connector ST-608 sits in a closed window 20.2 x 8.2 with 2.4 of wall above it (rev C: a notch open to the split, unsealed). The connector is bonded and sealed in it with neutral-cure RTV silicone from inside; two posts behind it take the mating force. Its position does not change.",
+   "Outline kept: 50 x 103 with R2 vertical edges, side walls drafted 0.5 deg toward the floor, so the shell is never wider than rev C (0.24 less at the floor). Inside walls drafted 0.5 deg: 0.54 left to the cells where they are widest, 0.09 to the cell holders at the floor.",
+   "Walls and floor 2.4 (rev C); bosses 7 OD round 3.4, cored from below by the 6 x 3 counterbore; inside corners R1.",
+   "Board rib (D58) unchanged; label recess 38 x 63 x 0.6 for the pack serial label (D112).",
+   "Material PC/ABS FR, UL 94 V-0 (a Li-ion pack; rev C printed ASA). D13: the customer never opens it; the factory opens it with the 2.5 mm key (four M3x30)."
+  ],
+  "mass_g": 35.47,
+  "mass_p1_g": 33.3,
+  "size_mm": "50.0 x 103.0 x 27.0",
+  "gdt": 6,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-605-rev-D.pdf",
+   "hardware/production/drawings/ST-605-rev-D.step",
+   "hardware/production/drawings/ST-605-rev-D.png",
+   "hardware/production/drawings/ST-605-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-606": {
+  "id": "ST-606",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Cell holder (end), production",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D88, D107); MJF PA12 at 100",
+  "dfm": [
+   "Outline 44.6 square with C1.5 corners (rev C: 45.0, sharp): it clears the shells' 0.5 deg inside draft (0.09 at the floor) and their R1 inside corners.",
+   "Pocket side 43.0 square: rev C left 0.45 of wall outside each pocket, too thin to fill. Each pocket now opens to the edge over a 6.9 mm arc; it still holds the cell over far more than half its round.",
+   "Pocket walls 1 deg draft (21.9 at the mouth); back plate 1.0 with the 16 windows for the nickel strip (D60 notches kept, 6 x 3.5).",
+   "PA66-GF30 FR, UL 94 V-0, halogen-free (D88; rev C printed ASA): next to the cells.",
+   "Both holders are the same part. The +Y holder is fitted turned over, pockets toward the cells (the P1 assembly model shows it unturned; the drawing is not affected)."
+  ],
+  "mass_g": 2.63,
+  "mass_p1_g": 3.1,
+  "size_mm": "44.6 x 3.0 x 44.6",
+  "gdt": 4,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-606-rev-D.pdf",
+   "hardware/production/drawings/ST-606-rev-D.step",
+   "hardware/production/drawings/ST-606-rev-D.png",
+   "hardware/production/drawings/ST-606-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-610": {
+  "id": "ST-610",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Pack seal, die-cut foam, production",
+  "process": "Die-cut closed-cell silicone foam 1.6 mm (Q106, pending; as D126, D128)",
+  "dfm": [
+   "Seal (Q106, pending): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to 1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals round the four screws itself, as the bezel's (D126). Area 560 mm2: about 40-90 N to close, which the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).",
+   "Replaces the printed TPU gasket 1.0 (rev C), which sat between two flat faces with nothing to stop the squeeze."
+  ],
+  "mass_g": 0.29,
+  "mass_p1_g": 0.3,
+  "size_mm": "48.4 x 101.4 x 1.6",
+  "gdt": 0,
+  "datums": [],
+  "files": [
+   "hardware/production/drawings/ST-610-rev-D.pdf",
+   "hardware/production/drawings/ST-610-rev-D.step",
+   "hardware/production/drawings/ST-610-rev-D.png",
+   "hardware/production/drawings/ST-610-rev-D.dxf"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-611": {
+  "id": "ST-611",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Pack light pipe and button, production",
+  "process": "Injection-moulded clear PC, aluminium tool with polished light faces, from 500 heads (D88); clear resin print at 100",
+  "dfm": [
+   "No TPU lip (rev C: 0.5 TPU printed on the flange, which a clear PC moulding cannot carry without a two-shot tool). The window is sealed from outside by the overlay ST-613 (Q107, pending).",
+   "No finger nub: the front face touches the back of the overlay, which the finger presses; the pipe slides 0.3 to the gauge button as before (D59). The flange seats on a flat pad inside the wall (the wall itself is drafted).",
+   "Pipe 29.2 x 7.2 (rev C), end and boss at the same place (2.0 before the board, boss 0.3 over the button).",
+   "Clear PC, polished light faces; gate on the flange edge, ejectors on the flange back: no mark on a light face."
+  ],
+  "mass_g": 1.89,
+  "mass_p1_g": 2.1,
+  "size_mm": "33.2 x 6.9 x 11.2",
+  "gdt": 4,
+  "datums": [
+   "A",
+   "B"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-611-rev-D.pdf",
+   "hardware/production/drawings/ST-611-rev-D.step",
+   "hardware/production/drawings/ST-611-rev-D.png",
+   "hardware/production/drawings/ST-611-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-612": {
+  "id": "ST-612",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Pack shell, upper half, production",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D107); family tool for the two halves; MJF PA12 from the same STEP at 100 heads (D88)",
+  "dfm": [
+   "Hard-stop rim 0.8 wide x 1.0 tall on the outer edge of the split face (the rev C gasket's thickness): it stops on the lower shell's land and hides the foam; the foam ST-610 rev D is squeezed 1.6 -> 1.0 inside it (Q106, pending).",
+   "Split face at Z 81 (rev C 78.5): the shell is 2.5 shorter, the lower one 2.5 taller; the outline does not change. Side walls drafted 0.5 deg toward the top (never wider than rev C), inside walls 0.5 deg.",
+   "Light pipe (Q107, pending): the window 30 x 8 stays; inside it a flat pad 35 x 13.2 is the flange seat (the drafted wall is not flat); outside it a recess 38 x 16 x 0.3 takes the window overlay ST-613, which seals it. Rev C relied on a TPU lip printed on the pipe flange, which a clear PC moulding cannot carry without a two-shot tool.",
+   "Insert bosses 7 OD round 4.0 x 6 holes: brass M3 inserts, ultrasonic in the moulding, heat-set in MJF.",
+   "Board rib (D58) and the 30 x 40 x 0.4 recess on the top unchanged."
+  ],
+  "mass_g": 32.6,
+  "mass_p1_g": 34.9,
+  "size_mm": "50.0 x 103.0 x 23.0",
+  "gdt": 7,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-612-rev-D.pdf",
+   "hardware/production/drawings/ST-612-rev-D.step",
+   "hardware/production/drawings/ST-612-rev-D.png",
+   "hardware/production/drawings/ST-612-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-613": {
+  "id": "ST-613",
+  "rev": "A",
+  "p1_rev": "-",
+  "name": "Pack window overlay (new)",
+  "process": "Printed and die-cut graphic overlay: hardcoated polyester 0.15 (Autotex V150) + acrylic PSA 0.06 (3M 467MP) (Q107, pending)",
+  "dfm": [
+   "New part (Q107, pending): seals the light-pipe window and is what the finger presses; replaces rev C's TPU lip.",
+   "37.6 x 15.6 R1, 0.21 thick in a 0.3 recess, so it sits 0.09 under the face and cannot be peeled by the tray."
+  ],
+  "mass_g": 0.17,
+  "mass_p1_g": 0.0,
+  "size_mm": "37.6 x 0.2 x 15.6",
+  "gdt": 0,
+  "datums": [],
+  "files": [
+   "hardware/production/drawings/ST-613-rev-A.pdf",
+   "hardware/production/drawings/ST-613-rev-A.step",
+   "hardware/production/drawings/ST-613-rev-A.png",
+   "hardware/production/drawings/ST-613-rev-A.dxf"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "pack-fit": {
+  "pairs": 78,
+  "overlaps": [],
+  "outline_mm": "50.00 x 103.00 x 50.00",
+  "outline_p1": "50.00 x 103.00 x 50.00"
  }
 }
