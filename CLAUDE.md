@@ -144,6 +144,6 @@ Tests: stack-up self-test ok, measure 30 results, cost workbook 0 errors; firmwa
 - **Gasket RFQ CAN-RFQ-005** (`hardware/production/rfq/gaskets/`), ready to send.
 - **Cost:** gaskets from the Silex HT-800 sheet price; landed EUR 1,482 / 1,231 / 1,106 (100 / 500 / 1,000 heads, component sets). P2 order plan rev E: gaskets in order W, EUR 17,900.
 - P1 door hook slots need no tape fix (T12 is P2-only).
-- **Working book Edition 6.**
+- **Working book Edition 6** (576 pages).
 
 Tests: stack-up self-test ok (no input changed), measure 30 results, cost workbook 0 errors, RFQ and P2 plan self-tests ok; firmware and apps not touched. Open: **Q106** (pack foam seal instead of the D98 cord) and **Q107** (light-pipe overlay instead of a TPU lip), both carried on as recommended; **Q108** (moulding RFQ and motors/pulleys/belts/clamp RFQ next). Next question **Q109**, next decision **D129**. Next prompt: `docs/prompts/phase-8-continue-14-prompt.md`.

@@ -19,7 +19,7 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 - **Pack build plan and CAN-RFQ-003** follow the rev D pack (step 8: foam seal, RTV-bonded connector, overlay; zip of rev D drawings, 16 files); own pack EUR 53.48 / 36.37 / 32.62 (was 50.18 / 35.68 / 32.12). The RTV bead (about 0.5 min) is not yet in the line minutes.
 - **P1 door tape fix:** not needed. T12 is a P2-only test (spec) and P2 has the rev D door without slots.
 - **Weight:** pack −1 g, ST-301 +9.3 g; head + wedge about 5.77 kg (D91 ≤ 5.75); head alone 5.14 kg since ST-313 rev D. The CNC reducer housings must win it back.
-- **Working book:** Edition 6.
+- **Working book:** Edition 6 (576 pages).
 - **Checks:** dfm_parts 17 entries (fit ok, pack fit ok), stack-up self-test (no input changed), measure 30 results, cost model, gasket and foam RFQ self-tests, P2 plan self-test OK. Firmware and apps not touched.
 - **Open: Q106, Q107, Q108** (moulding RFQ CAN-RFQ-006 and motors/pulleys/belts/clamp RFQ CAN-RFQ-007 next). **Next question Q109, next decision D129.** Hand-off prompt: `docs/prompts/phase-8-continue-14-prompt.md`.
 
