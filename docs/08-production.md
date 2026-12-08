@@ -75,6 +75,13 @@ ST-217 waits for the cartridge parts. Landed cost per head with component sets: 
 - **Line model:** the pack RTV bead and overlay, and the door gasket, are in; labour 3.31 / 2.54 / 2.29 h.
 - **Cost:** landed **EUR 1,483 / 1,242 / 1,112** at 100 / 500 / 1,000 heads (component sets).
 
+**8 Dec 2026 (fifteenth instalment, fourteenth Claude Code session).** Still nothing ordered, measured or quoted; no supplier reply; the 0.6.0 builds not installed yet; CAN-RFQ-006, -007 and the working book Edition 7 read right. You approved **Q109–Q110** (D132 belt 200 or 202 mm, D133 the next two RFQs). Done:
+
+- **CNC-parts RFQ CAN-RFQ-008** (`hardware/production/rfq/cnc-parts/`): the five drawn metal parts with their set-ups, tolerance frames, finishes and a first-article report. To beat: EUR 66.43 / 46.78 / 40.22 per head.
+- **Boards RFQ CAN-RFQ-009** (`hardware/production/rfq/boards/`): the three boards turnkey, with a buffer of the scarce chips. To JLCPCB and Exatronic. To beat: EUR 72.08 / 63.12 / 60.23 per head.
+- **Finding:** TPS25751DREFR, MT6835GT-STD-R and RV-3028-C7 are out of stock at LCSC and DigiKey. This touches the P1 order first (**Q111**).
+- **Cost:** unchanged, landed **EUR 1,483 / 1,242 / 1,112**.
+
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
 Bruno approved all six recommendations on 24 Nov ("Q67-Q72 - Approved recommendations"). They are D87–D92 in `docs/02-decisions-log.md` and the Project's `claude/02-decisions-log.md`.
@@ -126,6 +133,8 @@ Aluminium tools usually last several thousand shots, well beyond the first 1,000
 ## Scarce board parts in production (D90)
 
 None of the three needs a board change: one needs buffer stock, one gets a same-footprint alternate, and the third is in stock at JLCPCB. Stock was read on 24 Nov 2026 and moves daily.
+
+**Update, 8 Dec 2026:** TPS25751DREFR, MT6835GT-STD-R and RV-3028-C7 (C3019759) all showed **0 at LCSC and DigiKey**. The buffer is asked of the assemblers in CAN-RFQ-009. For P1's few pieces, see Q111 (fifteenth instalment).
 
 | Part | What was found | Production fix | Check before adopting |
 | --- | --- | --- | --- |
@@ -671,12 +680,73 @@ Two findings: the **light pipe needs its own tool** (clear PC cannot share the P
 
 | # | Question | Answer |
 | --- | --- | --- |
-| **Q109** | **Belt length: allow a 202 mm Gates 2MGT belt (202-2MGT3-9, European stock) as well as D23's 200 mm (North American list only)?** **Recommended: yes.** The motor plate's slots take the 1.0 mm longer centre distance; nothing is redrawn; the tension check becomes about 285 Hz for 202 mm. P0/P1 can use either. The other way: keep 200 mm and import it from the US (customs, about USD 9.39 each), or redesign to 194 mm (would need the slots moved). | Pending; carried on as recommended (the RFQ asks for either) |
-| **Q110** | **Next while nothing arrives: write CAN-RFQ-008 CNC parts for the five drawn metal parts (ST-331, ST-302, ST-305 ×2, ST-301, ST-304 rev D) to JLCCNC, Xometry Europe and two Portuguese CNC shops, and CAN-RFQ-009 boards for ST-501 rev B (fab files done) with ST-520 and ST-602 at their P1 revisions, to JLCPCB and one EU assembler?** **Recommended: yes.** The metal parts are drawn to rev D with GD&T and STEP, so a CNC quote replaces the JLCCNC-class estimates now; the board quote fixes the boards' share of the landed cost. The cartridge housings join the CNC RFQ when the reducer drawings arrive. | Pending |
+| **Q109** → **D132** | **Belt length: allow a 202 mm Gates 2MGT belt (202-2MGT3-9, European stock) as well as D23's 200 mm (North American list only)?** **Recommended: yes.** The motor plate's slots take the 1.0 mm longer centre distance; nothing is redrawn; the tension check becomes about 285 Hz for 202 mm. P0/P1 can use either. The other way: keep 200 mm and import it from the US (customs, about USD 9.39 each), or redesign to 194 mm (would need the slots moved). | Pending; carried on as recommended (the RFQ asks for either) |
+| **Q110** → **D133** | **Next while nothing arrives: write CAN-RFQ-008 CNC parts for the five drawn metal parts (ST-331, ST-302, ST-305 ×2, ST-301, ST-304 rev D) to JLCCNC, Xometry Europe and two Portuguese CNC shops, and CAN-RFQ-009 boards for ST-501 rev B (fab files done) with ST-520 and ST-602 at their P1 revisions, to JLCPCB and one EU assembler?** **Recommended: yes.** The metal parts are drawn to rev D with GD&T and STEP, so a CNC quote replaces the JLCCNC-class estimates now; the board quote fixes the boards' share of the landed cost. The cartridge housings join the CNC RFQ when the reducer drawings arrive. | Pending |
 
 **Assembly line.** The pack's RTV bead (30 s) and window overlay (15 s), and the battery-door gasket ST-325 (30 s, missing since D128), are now in the line model (`tools/production/assembly_line.py`). Labour per head **3.31 / 2.54 / 2.29 h** at 100 / 500 / 1,000 (was 3.27 / 2.52 / 2.27); own pack EUR 53.94 / 36.72 / 32.91.
 
 **Cost.** Landed per head with component sets **EUR 1,483 / 1,242 / 1,112** at 100 / 500 / 1,000 heads (was 1,482 / 1,231 / 1,106); housed units 1,776 / 1,493 / 1,322. The rise at 500 and 1,000 is the moulds (USD +6,000). Workbook recalculated, 0 errors. P2 pilot unchanged at EUR 17,900 (P2 heads use printed parts).
+
+## The CNC-parts RFQ and the boards RFQ (8 Dec 2026, fifteenth instalment)
+
+Still nothing ordered, measured or quoted, and no supplier reply. You approved Q109 and Q110 (D132, D133).
+
+**D132, belt length.** Either Gates 2MGT 9 mm belt may be fitted: 200 mm (D23) or 202 mm (the European list). The 202 mm belt moves the motor 1.0 mm inside the ±3.0 mm slots of ST-207. The same 14 N then reads about 285 Hz on the tuner instead of about 290 Hz (span 58.3 mm instead of 57.2 mm; 286 and 291 Hz calculated). This is written into:
+- the mechanical design (section "Belt tension") and the spec;
+- the joints table, the P0 build guide, the line model and the line plan;
+- the parts-list name and the P2 order plan.
+
+P0/P1 keep the 200 mm belts of their order.
+
+**CAN-RFQ-008, CNC parts** (`hardware/production/rfq/cnc-parts/`, made by `tools/production/cnc_rfq.py`). Five lines, six pieces per head, each with its rev D drawing (two sheets) and STEP in the zip:
+
+| Line | Part | Per head | Material, process | Finish | Price to beat, EUR per piece at 100 / 500 / 1,000 |
+| --- | --- | --- | --- | --- | --- |
+| C1 | ST-331 wedge top plate | 1 | 6061-T6, 3-axis mill, four set-ups | bead-blast, clear anodise 10 µm | 16.38 / 11.61 / 10.01 |
+| C2 | ST-302 wedge lower plate | 1 | 6061-T6, four set-ups | clear anodise; azimuth scale laser-marked | 16.38 / 11.61 / 10.01 |
+| C3 | ST-305 latitude arc | 2 | 6061-T6, 2D profile from 6 mm plate | clear anodise; latitude scale laser-marked | 9.10 / 6.37 / 5.46 |
+| C4 | ST-301 base plate | 1 | 6061-T6, two set-ups | hard anodise 25 µm | 13.65 / 9.55 / 8.19 |
+| C5 | ST-304 hinge pin | 1 | 303, turned, centreless ground 8 h6 | passivated | 1.82 / 1.27 / 1.09 |
+
+The request carries the set-ups and every tolerance frame of each drawing, and asks for a material certificate (EN 10204 3.1). It also asks for:
+- **FA** first article: 5 parts per line, with a measured report;
+- option **P**: pressing the dowels and the bushing;
+- option **M**: a logo mark.
+
+The cartridge housings ST-210/211 are listed as C6/C7 for later. Together the five lines are **EUR 66.43 / 46.78 / 40.22 per head** in the cost model now: that is what a quote has to beat. Suppliers: CNC_SUPPLIERS.
+
+**CAN-RFQ-009, boards** (`hardware/production/rfq/boards/`, made by `tools/production/boards_rfq.py`). Turnkey: bare board, parts, assembly, AOI and X-ray. The zip holds, per board, the Gerbers, BOM, placement file, schematic and STEP.
+
+| Line | Board | Per head | Bare board | Parts | Price to beat, EUR per board |
+| --- | --- | --- | --- | --- | --- |
+| A1 | ST-501 rev B mainboard | 1 | 100 × 60 mm, 6 layers, via-in-pad, ENIG | 321, both sides | 53.41 / 46.35 / 43.97 |
+| A2 | ST-520 rev A encoder board | 3 | Ø 30 mm, 2 layers | 9, both sides | 4.39 / 4.09 / 3.99 |
+| A3 | ST-602 rev A battery board | 1 | 32 × 40 mm, 2 layers | 48, top | 5.50 / 4.50 / 4.29 |
+
+Price to beat: **EUR 72.08 / 63.12 / 60.23 per head**, the board lines plus the chips the parts list prices apart. The request also:
+- lists the 22 lines without an LCSC number (generic parts for the assembler to propose; named parts to buy or for us to consign);
+- keeps the test points free for our jigs;
+- leaves out programming and coating (we do both at S1, D113).
+
+It asks for a buffer stock **X** of the four D90 chips (first 100 heads + 10 %, franchised channels only), and two options: **F** functional test on our jigs at 1,000 heads (D113) and **D** a serial 2D code (D119). Suppliers:
+- **JLCPCB**: the P0/P1 house. Standard PCBA does six layers and both sides; consigned parts accepted since August 2026; function test and coating offered.
+- **Exatronic** (Aveiro): a Portuguese EMS with 3D AOI, X-ray, ICT and functional test; it buys the components.
+- In reserve: **HFA** (Águeda) and **AISLER** (Aachen).
+
+**Finding: three scarce chips are out of stock.** On 8 Dec, TPS25751DREFR, MT6835GT-STD-R and RV-3028-C7 show **0 at LCSC and at DigiKey**:
+- TPS25751DREFR: DigiKey expects 3,000 on 7 Oct 2027; TI.com is out of stock.
+- MT6835GT-STD-R: 850 at LCSC on 24 Nov, now 0; DigiKey refuses backorders.
+- RV-3028-C7: DigiKey expects 1,000 on 7 May 2027.
+
+This touches P1 first (2, 5 and 2 pieces). The P0/P1 order plan now says so. **Q111** asks whether a broker may supply P1's few pieces if no franchised source has them.
+
+**Cost.** No price changed. The cost model now notes which RFQ will replace each CNC and board estimate. Landed per head with component sets **EUR 1,483 / 1,242 / 1,112** at 100 / 500 / 1,000 heads; housed 1,776 / 1,493 / 1,322. Workbook recalculated, 0 errors. P2 pilot EUR 17,900.
+
+### Questions, 8 Dec 2026 (fifteenth instalment)
+
+| # | Question | Answer |
+| --- | --- | --- |
+| **Q111** | **P1 needs 2 TPS25751DREFR, 5 MT6835GT-STD-R and 2 RV-3028-C7, all at 0 stock at LCSC and DigiKey on 8 Dec. If no franchised source has them when you order P1, may these small quantities come from a broker, as an exception to D90 for P1 only, tested on arrival?** **Recommended:** first search every franchised source and the makers' own stores (next session); a broker only for P1 and only if that search finds nothing. | pending |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -769,14 +839,14 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
 | 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
-| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003, foam inserts CAN-RFQ-004, die-cut gaskets CAN-RFQ-005, moulded parts CAN-RFQ-006 and drive parts CAN-RFQ-007 written and ready to send; boards, CNC and MJF parts wait for their revisions | CAD revisions for the made parts |
+| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003, foam inserts CAN-RFQ-004, die-cut gaskets CAN-RFQ-005, moulded parts CAN-RFQ-006, drive parts CAN-RFQ-007, CNC parts CAN-RFQ-008 and boards CAN-RFQ-009 written and ready to send; MJF parts and the cartridge housings wait for their revisions | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
 | 8 Assembly line, end-of-line test, factory-test firmware | Done on paper and in the simulator (7 Dec): line plan rev B, factory-test mode with the PEC run-in and the loaded check (D111), station app, equipment RFQ, board tests at S1 | P1 build times; 18 limits pending P1 |
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,900 (rev E, gaskets as die-cut parts); **order plan** (203 lines, 23 orders A–W) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, fourteenth instalment | All of the above |
+| 13 Phase 8 report | This doc, fifteenth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -800,7 +870,9 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Look at the six production drawings of the twelfth instalment: fine as read (8 Dec).
 - [x] Answer Q106–Q108 (pack foam seal, light-pipe overlay, the next two RFQs): approved 8 Dec 2026, D129–D131.
 - [x] Look at the ten production drawings of the thirteenth instalment: fine as read (8 Dec).
-- [ ] Answer **Q109** (allow a 202 mm belt as well as 200 mm) and **Q110** (CNC-parts and boards RFQs next). Recommended: yes to both.
+- [x] Answer Q109–Q110 (202 mm belt; CNC-parts and boards RFQs): approved 8 Dec 2026, D132–D133.
+- [ ] Answer **Q111** (a broker for P1's few scarce chips, only if no franchised source has them). Recommended: search first, broker for P1 only.
+- [ ] Send the CNC-parts RFQ CAN-RFQ-008 (`hardware/production/rfq/cnc-parts/`, steps in its README) and the boards RFQ CAN-RFQ-009 (`hardware/production/rfq/boards/`, steps in its README).
 - [ ] Send the moulding RFQ CAN-RFQ-006 (`hardware/production/rfq/moulded-parts/`, steps in its README) to Socem, MBB Mold and Ineo.
 - [ ] Send the drive-parts RFQ CAN-RFQ-007 (`hardware/production/rfq/motors-pulleys-belts-clamp/`, steps in its README): motors to StepperOnline and JKONGMOTOR, pulleys to JLCMC, RobotDigg and MISUMI, belts to KeilriemenExpress and Rodavigo, clamp to Sunwayfoto, Leofoto and Fotopro.
 - [ ] Send the gasket RFQ CAN-RFQ-005 (`hardware/production/rfq/gaskets/`, steps in its README) to Stokvis Celix, Marian Europe and Dr. Dietrich Müller.
