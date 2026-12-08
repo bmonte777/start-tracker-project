@@ -834,6 +834,9 @@ Bruno, 8 Dec: still nothing sent, ordered, arrived, measured or quoted; no look 
 ## Fifth re-check (8 Dec 2026, twenty-first instalment)
 
 Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests, no LCSC alert, no Destaco STEP, no RFQ sent, nothing ordered or measured, no reply); working book Edition 14 approved as read. LCSC product data read 12:46 UTC: all five scarce-chip codes still **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. No design, cost or plan changed.
+## Sixth re-check (8 Dec 2026, twenty-second instalment)
+
+Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests, no LCSC alert, no Destaco STEP, no RFQ sent, nothing ordered or measured, no reply); working book Edition 15 approved as read. LCSC product data read 14:11 UTC: all five scarce-chip codes still **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. No design, cost or plan changed.
 
 ## Weight and spec budgets (estimate, pending CAD)
 
