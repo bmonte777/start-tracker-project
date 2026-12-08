@@ -4,6 +4,20 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — sixteenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; no samples asked yet; Destaco STEP not downloaded; 0.6.0 not installed; nothing wrong reported in the fifteenth session's work. No new question or decision.
+- **Repo:** branch `claude/hopeful-feynman-790yfn` from `main` (after PR 30).
+- **Scarce chips re-checked** (same day, LCSC product-data feed read directly): C30169739, C2932578, C2984637, C3019759, C3304278 all 0 (C3304278 read for the first time). Mouser still unreadable here; search-engine copies of its pages disagree and are undated (8,627 / 2,012), so Bruno's look at mouser.pt is the only reliable reading. MT6835 broker step dated **22 Dec 2026**. Recorded in `hardware/bom/p1-scarce-chips.md` ("Re-check"), `tools/order_plan.py` (notes only; 69 lines, totals unchanged), Phase 7 doc S5 and guide B2.
+- **ST-934 sliver fixed:** the neck was R16 pin 2's lower thermal spoke on a 0.09 mm strip of F.Cu pour (DRC placed it at the zone corner). `design.py` `solid_tracked_gnd_pads()`: SMD ground pads with their own ground track join the pours solidly (58 pads). DRC 0 errors / **0 warnings** / 0 unconnected, parity 0; `pathwidth.py` all ok; fab files and KiCad renders regenerated. Turned picture `08-st934-board.png` not redrawn (pour change at pad edges only).
+- **LM4040B30** (ST-934 U6): 10 at LCSC on 8 Dec. Same-pad alternative **LM4040C30IDCKR C701882** (±0.5 %, 10 in stock; the station's per-channel calibration absorbs it). Named in `design.py` and the P2 order guide (order F, step 8).
+- **ST-613 overlay price:** no public price list (Maverick Label, Express Corp, MPC: quote forms; Labelprint24 calculator has no polyester). Estimate kept; cost-model note updated; workbook regenerated and recalculated (0 errors), totals unchanged.
+- **P1 assembly:** the +Y cell holder turned 180° about Z (`stcad/assembly.py`), as in the production fit check; no overlaps; `out/checks.json` unchanged; assembly STEPs regenerated.
+- **P2 order plan** rerun: takes in ST-930 rev C's stud and nuts (text; EUR 15 unchanged).
+- **Not done:** Destaco STEP check (Bruno downloads it); KA3305P 1 mA current steps (recorded only).
+- Landed EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900; jigs EUR 1,334. Firmware and apps not touched.
+- **Working book Edition 10.** Next question **Q112**, next decision **D135**. Hand-off prompt: `docs/prompts/phase-8-continue-18-prompt.md`.
+
 ## State (8 Dec 2026 — fifteenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; 0.6.0 not installed; CAN-RFQ-008, -009 and working book Ed. 8 read right. **Q111 → D134** (broker for the prototypes' scarce chips, only after a franchised search finds nothing; checked on arrival; P2 and production keep D90).

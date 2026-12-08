@@ -4,7 +4,7 @@ Branch `phase-3-mechanical-design`. Rev C, 22 Nov 2026. Read this first if you p
 
 
 ## 8 Dec 2026, twelfth Claude Code session (Phase 8, deliverable 2, D128)
-- New `stcad/parts_pack.py`: production pack rev D in world coordinates (split Z 80, foam 1.6 → 1.0, rim 0.8 × 1.0, drafts 0.5°): `build_pack_lower_prod`, `build_pack_upper_prod`, `build_pack_foam`, `build_cell_holder_prod`, `build_light_pipe_prod`, `build_overlay` (ST-613), `build_bezel_foam` (ST-327), `build_door_foam` (ST-325); tool dicts `LOWER_TOOL`, `UPPER_TOOL`, `HOLDER_TOOL`, `PIPE_TOOL`. The P1 pack in `parts_misc.py` is unchanged. Note: the P1 assembly shows the +Y cell holder unturned (drawing not affected).
+- New `stcad/parts_pack.py`: production pack rev D in world coordinates (split Z 80, foam 1.6 → 1.0, rim 0.8 × 1.0, drafts 0.5°): `build_pack_lower_prod`, `build_pack_upper_prod`, `build_pack_foam`, `build_cell_holder_prod`, `build_light_pipe_prod`, `build_overlay` (ST-613), `build_bezel_foam` (ST-327), `build_door_foam` (ST-325); tool dicts `LOWER_TOOL`, `UPPER_TOOL`, `HOLDER_TOOL`, `PIPE_TOOL`. The P1 pack in `parts_misc.py` is unchanged. ~~Note: the P1 assembly shows the +Y cell holder unturned~~ fixed 8 Dec (sixteenth session): `assembly.py` turns it 180° about Z; no overlaps, checks unchanged.
 - `parts_struct.build_base(prod=True)`: ST-301 rev D, six radial ribs 4 wide in the R13–R35 pocket, tab pocket R4, 0.6 lead-in under the 12 H7 bore. `build_hinge_pin_prod()`: ST-304 rev D, turned, 0.5 chamfers, M3 taps.
 - `params.MAT`: PC/ABS-FR, PA66-GF30-FR, PC, SI-FOAM, PET-OVL, 303.
 - `drawings.py`: die-cut notes (HT-800 thickness), cylindricity symbol, options `gap` and `max_scale`, two decimals for masses under 10 g. `dfm_parts.py` writes a DXF for flat die-cut parts.

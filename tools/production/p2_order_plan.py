@@ -334,7 +334,7 @@ GUIDE = {
                "ST-602: 2 layers, lead-free HASL, **PCB Qty** 10, **PCBA Qty** 7. U1 C2845123, U2 C414622; F1 (the fuse) stays "
                "unticked: it is fitted by hand.",
                "ST-934: 4 layers, lead-free HASL, **PCB Qty** 5, **PCBA Qty** 2, **Assembly Side** *Top Side*. If LM4040B30 shows "
-               "short stock, tell me: the alternative is LM4040QEEM3-3.0 (C2870540) after a footprint check.",
+               "short stock, pick LM4040C30IDCKR (C701882) instead: same SC-70 pads, 0.5 % (the station's calibration takes it out).",
                "Pay for all four together. Forward me the order confirmation e-mail."],
         check="PCBA 7 / 19 / 7 / 2. The board prices in this plan are estimates (◆ P1, row 17) until the order page shows them.",
         send="The order confirmation and, later, the shipping notice."),

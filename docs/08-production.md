@@ -474,7 +474,7 @@ The figures:
 
 - 100 × 90 mm, four layers: inner ground and 3.3 V planes. Two layers left ground islands that could not be joined.
 - 126 parts, 114 of them placed by JLCPCB; BOM 22 lines, all with LCSC numbers.
-- ERC clean; DRC 0 errors and 0 unconnected. Ten warnings remain: silkscreen overlaps and one ground-pour sliver at a corner.
+- ERC clean; DRC 0 errors and 0 unconnected. The ten warnings of 7 Dec are gone: the silkscreen overlaps on 8 Dec (eleventh instalment), the ground-pour sliver on 8 Dec (seventeenth instalment).
 - The supply and load paths are at least 0.8 mm wide (1.0 mm on VIN and VDUT). By IPC-2221 an outer 35 µm track 0.8 mm wide carries 2.0 A at 10 °C rise, against 1.5 A full scale.
 
 **Firmware** (`firmware/jig/`, version 1.0.0, Pico SDK). One text line in, one JSON line out: `id`, `mux`, `adc`, `ishunt`, `relay`, `vload`, `spi`, `smb`, `pwm`, `pin`, `status`, `help`.
@@ -490,7 +490,7 @@ The figures:
 
 **Open points for P1:**
 
-- The LM4040B30 reference had only 10 in stock at LCSC on 7 Dec. LM4040QEEM3-3.0 (C2870540) is the alternative.
+- The LM4040B30 reference had only 10 in stock at LCSC on 7 Dec (still 10 on 8 Dec). Two boards need two. If it runs short, LM4040C30IDCKR (C701882, 10 in stock) fits the same SC-70 pads; its 0.5 % is taken out by the station's calibration. LM4040QEEM3-3.0 (C2870540) would need a new footprint.
 - ~~The bring-up firmware's menu item 9 cannot hold the 10 V and 16 V motor rails~~: closed in the tenth instalment (menu item H).
 - ~~The release image prints no RP2354A version line~~: closed in the tenth instalment (`RP2354A firmware x.y.z …`; console on J5 as well).
 - The KA3305P reads current in 1 mA steps, so the cell-simulator current is recorded only, not judged.
@@ -777,6 +777,22 @@ The jig cost is unchanged (EUR 1,334). Destaco's STEP is behind a CAD tab that c
 
 Landed cost and P2 budget unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Nothing has run on hardware. Firmware and apps were not touched.
 
+## Re-check, and four carried-over gaps closed (8 Dec 2026, seventeenth instalment)
+
+Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted yet; no supplier reply; 0.6.0 not installed. So this instalment re-checked the scarce chips and worked through the carried-over gaps.
+
+**Scarce chips, same-day re-check** (LCSC's own product data, read directly): TPS25751DREFR C30169739, MT6835GT-STD-R C2932578, MT6835GT-A10K C2984637, RV-3028-C7 QC C3019759 and QA C3304278 all show **0**. C3304278 could be read for the first time. Mouser's TPS25751 page still cannot be read here. Search-engine copies of Mouser's own pages disagree (8,627 on mouser.com, 2,012 on mouser.ca with a date already past), so only Bruno's look at mouser.pt counts. Nothing changes in the routes. The broker step for the MT6835 now has a date: **22 Dec 2026**, two weeks after the search. Record: `hardware/bom/p1-scarce-chips.md`, section "Re-check"; order plan notes updated (prices and totals unchanged).
+
+**ST-934 ground-pour sliver: fixed.** KiCad reported it at the zone's corner, but a width test of the front ground fill found the real place. The lower thermal spoke of R16's ground pad ended on a 0.09 mm strip of pour. That pad already reaches ground through its own track and via, so the spoke carried nothing. Now every SMD ground pad that has its own ground track joins the pour solidly (58 pads); the other pads keep their spokes. DRC: **0 errors, 0 warnings, 0 unconnected**, schematic parity 0; power paths still ≥ 0.8 mm. Gerbers, drill files, STEP and the KiCad renders regenerated. Placement and routes are unchanged.
+
+**LM4040B30 stock** (ST-934 U6): 10 at LCSC on 8 Dec; two boards need two. Same-pad alternative: **LM4040C30IDCKR** (C701882, ±0.5 %, 10 in stock). The station's per-channel calibration (`station-cal.json`) takes out the extra 0.3 %. The P2 order guide (order F, step 8) now names it. LM4040QEEM3-3.0 is SOT-23 and would need a new footprint.
+
+**ST-613 overlay price:** none found. No overlay maker publishes a price list; Maverick Label, Express Corp and MPC offer quote forms only. Labelprint24's public calculator offers PP, PE and PVC film but no polyester. The estimate stays (EUR 0.60 / 0.30 / 0.20 at 100 / 500 / 1,000), under 0.1 % of landed cost. The label printer quotes it with the box label (D112).
+
+**P1 assembly model:** the +Y cell holder now faces the cells (turned 180° about Z), as in the production fit check. No overlaps with the cells, board or shells; the Phase 3 checks are unchanged.
+
+**P2 order plan** rerun: it also takes in last instalment's ST-930 rev C stud and nuts (text only, EUR 15 as before). Landed cost and P2 budget unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Nothing has run on hardware; firmware and apps not touched.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.
@@ -866,7 +882,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 1 Process per part | Done (section 3, D88) | — |
 | 2 DFM revisions, STEP, A4 drawings with GD&T | Every part that does not touch the reducers done (8 Dec, D122–D130): ST-331, ST-302, ST-305, ST-301 (CNC); ST-304 (turned); ST-319, ST-315 rev E, ST-317, ST-318, pack ST-605, ST-612, ST-606, ST-611 (moulded); ST-325, ST-327, ST-610, ST-613 (die-cut); index in `hardware/production/drawings/README.md`. No handle (D124) | The cartridge parts, ST-217, and the body and tower revisions wait on the reducer drawings (D87) and Laifual (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
-| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
+| 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs); ST-934 DRC without warnings (8 Dec, seventeenth instalment) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
 | 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003, foam inserts CAN-RFQ-004, die-cut gaskets CAN-RFQ-005, moulded parts CAN-RFQ-006, drive parts CAN-RFQ-007, CNC parts CAN-RFQ-008 and boards CAN-RFQ-009 written and ready to send; MJF parts and the cartridge housings wait for their revisions | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
@@ -875,7 +891,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,900 (rev E, gaskets as die-cut parts); **order plan** (203 lines, 23 orders A–W) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, sixteenth instalment | All of the above |
+| 13 Phase 8 report | This doc, seventeenth instalment | All of the above |
 
 **For you, in this order:**
 

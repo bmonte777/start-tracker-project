@@ -272,7 +272,10 @@ def apply_production():
              group=group_of("ST-613"), qty=1, make="buy", supplier="overlay printer (Autotex V150 + 3M 467MP class)",
              process="die-cut printed polyester overlay sealing the light-pipe window (D130)", cur="EUR",
              p=[0.60, 0.30, 0.20], label="est: small printed overlay, set-up heavy at 100", case="all", date="8 Dec 2026",
-             source="no quote yet", note="37.6 x 15.6 mm; quote it with the label printer (box label, D112)"),
+             source="no quote yet; searched 8 Dec 2026 (16th session): no overlay maker publishes a price list (Maverick Label, "
+                    "Express Corp, MPC: quote forms only); Labelprint24's public calculator has PP/PE/PVC film, no polyester",
+             note="37.6 x 15.6 mm; quote it with the label printer (box label, D112). At EUR 0.20-0.60 it moves landed cost "
+                  "by under 0.1 %"),
         dict(id="ST-614", name="Neutral-cure RTV silicone round the pack connector ST-608 (Momentive RTV162 class), per pack",
              group=group_of("ST-614"), qty=1, make="buy", supplier="Buerklin / Farnell", process="bead of about 0.3 ml, cured 24 h",
              cur="EUR", p=[0.10, 0.08, 0.06], label="list price 8 Dec 2026 (EUR 22 per 83 ml tube) x 0.3 ml + waste; less in 310 ml cartridges",

@@ -155,8 +155,9 @@ def items():
     I("Pack-side blade connector", "ST-608", "az", Pos(PK_CX, P.PACK_Y0, PK_ZM - 4) * Rot(0, 0, 180),
       B.blade_connector, mass=0.008, color=(0.9, 0.9, 0.9), explode=(0, 100, 0))
     ycell = P.PACK_Y0 + P.PACK["wall"] + 12.0 + 3.0
+    # both holders face the cells: the +Y one is turned 180 deg about Z (as the production fit check, dfm_parts.py)
     I("Cell holder -Y", "ST-606", "az", Pos(PK_CX, ycell - 3.0, PK_CZ), None, color=g["ST-606"].color, explode=(0, 100, 0))
-    I("Cell holder +Y", "ST-606", "az", Pos(PK_CX, ycell + P.CELL_L, PK_CZ), None, color=g["ST-606"].color, explode=(0, 100, 0))
+    I("Cell holder +Y", "ST-606", "az", Pos(PK_CX, ycell + P.CELL_L + 3.0, PK_CZ) * Rot(0, 0, 180), None, color=g["ST-606"].color, explode=(0, 100, 0))
     for k, (dx, dz) in enumerate([(-11.1, -11.1), (11.1, -11.1), (-11.1, 11.1), (11.1, 11.1)]):
         I(f"Cell P50B {k + 1}", "ST-601", "az", Pos(PK_CX + dx, ycell, PK_CZ + dz), B.cell, mass=P.CELL_M,
           color=(0.15, 0.35, 0.70), explode=(0, 100, 0))

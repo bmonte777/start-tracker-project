@@ -217,7 +217,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 - **5.** On the placement view check that each chip's red pin-1 dot sits on the board's pin-1 mark. **Save to cart**.
 - **6.** ST-520: same steps, 2 layers, lead-free HASL, **PCB Qty** 20, **Assembly Side** *Both Sides*, **PCBA Qty** 19. U1 must show C2932578.
 - **7.** ST-602: 2 layers, lead-free HASL, **PCB Qty** 10, **PCBA Qty** 7. U1 C2845123, U2 C414622; F1 (the fuse) stays unticked: it is fitted by hand.
-- **8.** ST-934: 4 layers, lead-free HASL, **PCB Qty** 5, **PCBA Qty** 2, **Assembly Side** *Top Side*. If LM4040B30 shows short stock, tell me: the alternative is LM4040QEEM3-3.0 (C2870540) after a footprint check.
+- **8.** ST-934: 4 layers, lead-free HASL, **PCB Qty** 5, **PCBA Qty** 2, **Assembly Side** *Top Side*. If LM4040B30 shows short stock, pick LM4040C30IDCKR (C701882) instead: same SC-70 pads, 0.5 % (the station's calibration takes it out).
 - **9.** Pay for all four together. Forward me the order confirmation e-mail.
 
 | ID | Item | Qty | Part no. / file | EUR | ◆ P1 |
@@ -618,7 +618,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 | ST-930 | [ST-930: Linear ball bushing LMF12UU, round flange (DHM 04050403)](https://www.dhm-online.com/en/linear-bushings-with-round-flange/315-round-flange-linear-bearing-lmf12uu.html) | 2 | — | 9.76 |  |
 | ST-930 | [ST-930: Guide post 12 h6 x 165, hardened and ground, M6 both ends (cncshop.at, cut to length)](https://www.cncshop.at/Linearwelle-Praezisionswelle-O-12-mm-gehaertet-millimetergenauer-Zuschnitt) | 2 | — | 24.00 |  |
 | ST-930 | ST-930: Hex standoffs M4 female-female 30 mm (4) and 25 mm (4), brass; shims 0.1 mm | 1 | — | 8.00 |  |
-| ST-930 | ST-930: Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 lock nut, PU 90A washer, 4 rubber feet M6 | 1 | — | 15.00 |  |
+| ST-930 | ST-930: Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 stud DIN 976-1 (length in the frame check) with three M8 nuts ISO 4032, PU 90A washer, 4 rubber feet M6 | 1 | — | 15.00 |  |
 | station | [station: Raspberry Pi Pico 2 H SC1632 (plugs into ST-934's sockets)](https://www.tme.eu/lu/en/details/sc1632/raspberry-pi-embedded/raspberry-pi/raspberry-pi-pico-2-h/) | 1 | — | 5.36 |  |
 | station | [station: Raspberry Pi Debug Probe SC0889 (SWD to the RP2354A)](https://www.tme.eu/pt/details/sc0889/) | 1 | — | 11.11 |  |
 | station | [station: Pololu 1317 CP2102N USB-UART with DTR + RTS (ESP32 auto-boot)](https://www.digikey.pt/en/products/detail/pololu/1317/18069949) | 1 | — | 13.27 |  |
