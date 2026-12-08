@@ -216,6 +216,10 @@ MAT = {
     "POM-C": dict(rho=1.41, label="POM-C acetal copolymer (machined)", finish="As machined, edges broken"),
     "PETG": dict(rho=1.27, label="PETG (clear)", walls=3, infill=1.00, layer=0.20, temps="250 / 75 C / off",
                  dry="65 C, 6 h", pattern="concentric"),
+    # Phase 8 production (D88, D107): injection-moulded covers from 500 heads; material chosen at the moulding RFQ
+    "PC/ABS": dict(rho=1.15, label="PC/ABS, UV-stabilised, black (or ASA UV; chosen at the RFQ)",
+                   finish="Moulded; outer face texture MT-11010 or similar", shrink="0.5-0.7 %"),
+    "PA66-GF30": dict(rho=1.36, label="PA66-GF30, black", finish="Moulded, as from the tool", shrink="0.3-0.5 % flow, 0.8-1.0 % cross"),
 }
 LINE_W = 0.42          # extrusion width, mm
 

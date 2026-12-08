@@ -39,7 +39,7 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 4"
+EDITION = "Edition 5"
 DATE = datetime.date(2026, 12, 8)
 D = T.DAY
 MM = 72 / 25.4
@@ -131,8 +131,14 @@ BOOK = [
         *drawings("hardware/production/fixtures/drawings", "Fixture"),
         md("hardware/production/board-jigs/README.md", "Board test and programming jigs ST-930 to ST-934"),
         *drawings("hardware/production/board-jigs/drawings", "Jig"),
-        pdf("hardware/production/drawings/ST-315-rev-D.pdf", "ST-315 front bezel, rev D (production)"),
-        pdf("hardware/production/drawings/ST-331-rev-D.pdf", "ST-331 wedge top plate, rev D (production, deliverable 2)"),
+        md("hardware/production/drawings/README.md", "Production drawings (deliverable 2)"),
+        pdf("hardware/production/drawings/ST-331-rev-D.pdf", "ST-331 wedge top plate, rev D (production)"),
+        pdf("hardware/production/drawings/ST-302-rev-D.pdf", "ST-302 wedge lower plate, rev D (production)"),
+        pdf("hardware/production/drawings/ST-305-rev-D.pdf", "ST-305 latitude arc, rev D (production)"),
+        pdf("hardware/production/drawings/ST-319-rev-D.pdf", "ST-319 top cover, rev D (production)"),
+        pdf("hardware/production/drawings/ST-315-rev-E.pdf", "ST-315 front bezel, rev E (production)"),
+        pdf("hardware/production/drawings/ST-317-rev-D.pdf", "ST-317 battery tray, rev D (production)"),
+        pdf("hardware/production/drawings/ST-318-rev-D.pdf", "ST-318 battery door, rev D (production, Q105 pending)"),
         md("hardware/production/packaging/README.md", "Packaging"),
         pdf("hardware/production/packaging/foam-layers.pdf", "Foam insert layers"),
         gen("packaging", "Packaging prints: box, labels, quick-start card"),

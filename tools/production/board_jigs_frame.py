@@ -15,7 +15,7 @@ Every insert set (nest -1, probe plate -2, pressure plate -3) drops into this on
   ST-930-7  plunger coupling, 6061 turned: screwed to the platen; the plunger thread goes into it with a lock nut and
             a 2 mm polyurethane washer, so the clamp goes over centre with the bushing flanges already on the stops.
 
-Why a push-pull clamp and not the vertical hold-down DE201 of rev A (Q100, pending approval): the 201-U holds 440 N and
+Why a push-pull clamp and not the vertical hold-down DE201 of rev A (Q100, approved 8 Dec: D123): the 201-U holds 440 N and
 reaches only 15.9 mm under its bar (Destaco catalogue MC-VHD 11-12), so it cannot drive a platen through the 30+ mm the
 operator needs to lay a board on the tooling pins. A push-pull plunger both lowers and lifts the platen, so no return
 springs are needed.

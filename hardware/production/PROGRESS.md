@@ -4,6 +4,32 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — eleventh Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: ST-331 rev D reads right; nothing ordered, arrived or measured; no supplier reply; no quote; 0.6.0 not installed; working book Ed. 4 fine. **Q100 → D123** (Destaco 603-M); **Q101–Q104 → D124–D127** (no handle; cover 12 screws with the cord inside; bezel foam; door radial seal). The "nothing arrived" path of `docs/prompts/phase-8-continue-12-prompt.md` ran.
+- **Repo:** branch `claude/fervent-einstein-6ayndx` from `main`.
+- **Deliverable 2 done for every non-reducer part** (`tools/production/dfm_parts.py`, index `hardware/production/drawings/README.md`):
+  - **CNC:** ST-302 rev D (true arc slots, slot ends, R3.2 pockets, thread depths) and ST-305 rev D (R2 corners, one solid with true arcs).
+  - **Moulded, in `hardware/cad/stcad/parts_mould.py`:**
+    - ST-319 rev D: O-ring 3.0 × ID 117–119 in a 4.2 × 2.27 groove on a 1.0 rim; 12 screws.
+    - ST-315 rev E: foam 1.6 → 1.0, D99 chamfer, 6.0 bosses. Rev D files removed; `bezel_prod.py` now only writes the port figure.
+    - ST-317 rev D: open slots, drafted rails, M3 × 6.
+    - ST-318 rev D: foam, top hooks inside the opening, bottom tongues.
+  - Each moulded drawing shows the parting line, gates, ejectors and lifters (PartDef `mould`).
+  - The fit check runs against the P1 assembly. Its one hit is expected: the door tongue groove in ST-310 rev D.
+- **D127 does not fit** (3.5 mm of body under the opening; the tray is wider than a plug bore). The door is drawn with the foam seal: **Q105 pending**. P1's door hook slots are a leak path, outside the gasket.
+- **D98 depth corrected:** 2.15 → 2.27 ± 0.08 (S12b-FIX; 2.15 gives 32.8 % at worst case). The stack-up is unchanged; self-test ok.
+- **ST-310 rev D interface list** (ledge, 12 bosses, flat foam faces, tongue grooves, no hook slots) is in the drawings README. It is drawn with the CNC housings. **ST-217 is deferred** with the cartridge parts: it sits on the sleeve and the pad, and as a closed shell it needs a split.
+- **Cost model:**
+  - `QTY_PROD`: ST-723 18, ST-760 79, ST-721 16, ST-722 14.
+  - Foam seals ST-325/327 at EUR 1.20 / 0.70 / 0.55 (est, from the Zoro sheet price).
+  - ST-324 at 390 mm.
+  - MJF masses from the STEPs.
+  - Landed **EUR 1,479 / 1,230 / 1,106**; workbook recalculated, 0 errors.
+- **Working book:** Edition 5.
+- **Checks:** dfm_parts (7 parts, fit ok), stack-up self-test, measure 30 results, cost model. The P1 part volumes are unchanged (checked before and after). Firmware and apps not touched.
+- **Next question Q106, next decision D128.** Hand-off prompt: `docs/prompts/phase-8-continue-13-prompt.md`.
+
 ## State (8 Dec 2026 — tenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 7–8 Dec: the P2 order guides and working book Edition 3 read right; nothing ordered, arrived or measured; no supplier reply; no quote; 0.6.0 builds not installed. **Q99 approved → D122** (deliverable 2 now on the parts that do not touch the reducers). The "nothing arrived" path of `docs/prompts/phase-8-continue-11-prompt.md` ran.

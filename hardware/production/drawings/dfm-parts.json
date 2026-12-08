@@ -1,4 +1,283 @@
 {
+ "ST-302": {
+  "id": "ST-302",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Wedge lower plate, production",
+  "process": "CNC 6061-T6 at every volume (D88): 3-axis mill, four set-ups",
+  "dfm": [
+   "Azimuth lock slots: true milled arc slots, 5.5 wide on R50, end centres at 25 +- 8 deg, full-round ends. Rev C made each slot from nine overlapping 5.5 holes 2 deg apart: nine drill cycles and a scalloped edge under the washer.",
+   "Fine-adjust slot 6 x 10 with full-round ends R3, cut by one 6 mm end mill through 10 mm. Rev C had square inside corners, which no cutter can make.",
+   "Lightening pockets: every corner R3.2 minimum (6 mm end mill, 8 mm deep, L/D 1.3); the material kept round the arc slots now follows the slot shape.",
+   "Push-screw taps M5: 10 full thread from the tab face, then a 4.2 drill on into the slot. Rev C called 19 mm of thread: a long-reach tap and a broken-tap risk.",
+   "The three rest pads are face-milled together in set-up 2 (one common zone, parallel to A within 0.05), not ground: no grinding operation.",
+   "Azimuth scale laser-marked after anodising instead of engraved 0.2 deep: no engraving tool or set-up.",
+   "Unchanged: underside, pivot bore, hinge axis, rest-pad height, clamp, tangent-screw and push-screw positions. No other part changes; no stack-up row changes."
+  ],
+  "mass_g": 248.1,
+  "mass_p1_g": 245.1,
+  "size_mm": "137.0 x 118.0 x 38.0",
+  "gdt": 8,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-302-rev-D.pdf",
+   "hardware/production/drawings/ST-302-rev-D.step",
+   "hardware/production/drawings/ST-302-rev-D.png",
+   "hardware/production/drawings/ST-302-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-305": {
+  "id": "ST-305",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Wedge latitude arc, production",
+  "process": "CNC 6061-T6 at every volume (D88): 2D profile from 6 mm plate, one set-up",
+  "dfm": [
+   "One 2D profile from 6.0 mm 6061-T6 plate: both faces are the plate's own (6.0 +-0.1), so the part needs one set-up and no facing.",
+   "Inside corners of the outline R2 (4 mm end mill through 6 mm, L/D 1.5). Rev C had sharp corners where the tab and the block meet the arc.",
+   "Latitude scale laser-marked after anodising instead of engraved 0.2 deep.",
+   "The CAD model is one solid with true arcs about the hinge axis. Rev C's file held three touching solids and a 31-segment polygon for each arc, which quoting and CAM tools read as three parts and many short lines.",
+   "Note corrected: the arcs bolt to the wedge top plate ST-331 (rev C said ST-303).",
+   "Unchanged: outline radii about the hinge axis, the two holes, thickness. No other part changes; no stack-up row changes."
+  ],
+  "mass_g": 10.0,
+  "mass_p1_g": 9.9,
+  "size_mm": "28.1 x 6.0 x 41.1",
+  "gdt": 4,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-305-rev-D.pdf",
+   "hardware/production/drawings/ST-305-rev-D.step",
+   "hardware/production/drawings/ST-305-rev-D.png",
+   "hardware/production/drawings/ST-305-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-315": {
+  "id": "ST-315",
+  "rev": "E",
+  "p1_rev": "C",
+  "name": "Front bezel with OLED window, production",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D107); MJF PA12 from the same STEP at 100 heads (D88)",
+  "dfm": [
+   "Rev E = rev D (sealed USB-C openings, gasket seal lands, plug recess; D105) plus the changes below.",
+   "Seal (D126): die-cut closed-cell silicone foam 1.6 thick (Rogers BISCO HT-800 or equal) replaces the printed TPU gasket ST-327; a 1.0 x 1.0 rim on the edge of the inner face is the hard stop, so the foam is squeezed to 1.0 (37.5 %) and the bezel sits where rev D did. The foam seals round the six screw holes itself.",
+   "Closing force: HT-800 needs 41-97 kPa at 25 % (Rogers); over the 1.7 cm2-per-cm gasket band that is about 0.1-0.2 kN in all, so the six screws and the 3 mm bezel are enough.",
+   "D99 45 deg chamfer behind the OLED window is now in the model (rev D drew a straight window).",
+   "Mainboard bosses 6.0 OD (rev D: 7.0): wall 1.75 round the 2.5 hole, 58 % of the 3.0 wall, so no sink on the textured face; 1 deg draft.",
+   "Edge draft 2 deg (textured); every opening is a shut-off in the draw direction: no side action.",
+   "Foam band at the top and bottom of the opening is 2.5 wide (the end face has 4 mm there): the narrowest part, checked in the P2 IPX4 test and the IPX6 sample (D89)."
+  ],
+  "mass_g": 26.1,
+  "mass_p1_g": 26.3,
+  "size_mm": "9.0 x 118.0 x 72.0",
+  "gdt": 8,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-315-rev-E.pdf",
+   "hardware/production/drawings/ST-315-rev-E.step",
+   "hardware/production/drawings/ST-315-rev-E.png",
+   "hardware/production/drawings/ST-315-rev-E-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [
+   "ST-310 rev D: end face flat 0.2 under the foam band; opening, inserts and screws as rev C."
+  ],
+  "extra": {}
+ },
+ "ST-317": {
+  "id": "ST-317",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Battery bay tray, production",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D107); MJF PA12 from the same STEP at 100 heads (D88); family tool with the door ST-318",
+  "dfm": [
+   "Front-flange screw holes become 3.4 slots open to the top edge: formed by the core and cavity shut-off, so the tool needs no side action (rev C: two holes square to the draw).",
+   "Floor and flange 2.0, rails 1.6 as rev C; rails drafted 1 deg (0.2 clear of the pack at the root, 0.5 at the top); inside corners R0.5.",
+   "Screws to the door M3x6 ISO 7380 (rev C: M3x8, which ran to 0.1 mm under the door's outer face).",
+   "Same outline as rev C: the bay, the rails in the body and the pack do not change."
+  ],
+  "mass_g": 20.2,
+  "mass_p1_g": 22.0,
+  "size_mm": "53.6 x 107.0 x 20.0",
+  "gdt": 5,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-317-rev-D.pdf",
+   "hardware/production/drawings/ST-317-rev-D.step",
+   "hardware/production/drawings/ST-317-rev-D.png",
+   "hardware/production/drawings/ST-317-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
+ },
+ "ST-318": {
+  "id": "ST-318",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Battery door, production (Q105 pending)",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D107); MJF PA12 from the same STEP at 100 heads (D88); family tool with the tray ST-317",
+  "dfm": [
+   "D127's radial seal does not fit: under the opening the body has 3.5 mm including its 2 mm floor, so no sealing collar and groove can go round it, and the tray, fixed to the door, is wider than the bore of a plug ring could be. Carried on with Q105 (pending): the bezel's foam seal.",
+   "Seal: die-cut HT-800 foam 1.6 (ST-325 rev D) inside a 1.0 x 1.0 hard-stop rim on the door edge, squeezed to 1.0 (37.5 %); about 0.1 kN closing force, which snap hooks can hold. Door 66 wide (rev C: 62) so the foam band is 3.5 wide at the sides.",
+   "Hooks: the two top hooks now pass through the opening and catch behind its top edge (0.8 mm, 0.8 mm flex room above the pack); two bottom tongues hook into a groove under the body. Rev C's hook slots were in the body wall outside the gasket: a leak path. No tool, as before: tongues in first, swing up, press.",
+   "Tray bosses 7 x 7 with M3x6 thread-forming holes leaving 1.0 to the outer face (rev C: M3x8 in a 2.9 hole in a 3.0 plate, 0.1 skin: sink marks or a break-through on the A side).",
+   "Draft 2 deg on the textured outer face, edges and finger grip; hooks and tongues formed by four lifters (stated side actions); everything else opens in the draw."
+  ],
+  "mass_g": 20.4,
+  "mass_p1_g": 18.7,
+  "size_mm": "66.0 x 12.5 x 67.0",
+  "gdt": 5,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-318-rev-D.pdf",
+   "hardware/production/drawings/ST-318-rev-D.step",
+   "hardware/production/drawings/ST-318-rev-D.png",
+   "hardware/production/drawings/ST-318-rev-D-2.png"
+  ],
+  "fit": [
+   {
+    "part": "ST-310",
+    "name": "Azimuth body",
+    "mm3": 36.0,
+    "expected": true,
+    "why": "groove under the body for the two bottom tongues (ST-310 rev D)"
+   }
+  ],
+  "fit_ok": true,
+  "interfaces": [
+   "ST-310 rev D: +Y wall face flat 0.2 over the door area (66 x 66); a groove 1.2 deep x 12 wide x 3 long under the body for each bottom tongue; rev C's two hook slots above the opening go."
+  ],
+  "extra": {}
+ },
+ "ST-319": {
+  "id": "ST-319",
+  "rev": "D",
+  "p1_rev": "C",
+  "name": "Top cover with GNSS window, production",
+  "process": "Injection-moulded, aluminium tool, from 500 heads (D107); MJF PA12 from the same STEP at 100 heads (D88)",
+  "dfm": [
+   "Seal (D98, D125): the 1.0 flat TPU gasket ST-324 is replaced by a 3.0 mm NBR 70 O-ring in a 4.2 x 2.27 groove cut in a moulded 1.0 mm rim. The rim face is the hard stop, so the squeeze is set by the groove depth alone: 16.1-28.9 % worst case (stack-up S12b-FIX, groove 2.27 +-0.08). D98's text says 2.15 deep; that gives 32.8 % at worst and is not used.",
+   "The rim is the gasket's thickness, so the top face stays at Z 129 and no other part moves.",
+   "Screws: 12 M3 (rev C: 8), at most 34 mm apart along the cord (D98: 40), all outside the cord loop. The groove bends round each screw pad (7.5 mm about the screw centre), elsewhere at least R6 (2 x cord). Groove centreline 387 mm: a standard O-ring 3.0 x ID 117-119 fits it with 1-3 % stretch (spliced cord from the D98 reel for P2).",
+   "Draft 2 deg on the textured sides, 1 deg on the rim walls, ribs and pockets; no undercut, no side action.",
+   "Three ribs 1.5 x 2.5 (50 % of the 3.0 wall), root R0.5: they hold the 146 mm span flat against warp and screw load.",
+   "Bubble-level pocket: a 0.8 boss under it, so its floor is 1.3 thick (rev C: 0.5, which fills last and short-shots).",
+   "GNSS window 28 x 28 (rev C: 34 x 34) for the 25 x 25 patch: it clears the screw pads at the cord bends.",
+   "Customer (D13): the cover still comes off with the 2 mm hex key; the O-ring is held in its groove by four spots of Loctite 406, so it stays in when the cover is lifted."
+  ],
+  "mass_g": 28.8,
+  "mass_p1_g": 27.9,
+  "size_mm": "62.0 x 146.0 x 4.0",
+  "gdt": 7,
+  "datums": [
+   "A",
+   "B",
+   "C"
+  ],
+  "files": [
+   "hardware/production/drawings/ST-319-rev-D.pdf",
+   "hardware/production/drawings/ST-319-rev-D.step",
+   "hardware/production/drawings/ST-319-rev-D.png",
+   "hardware/production/drawings/ST-319-rev-D-2.png"
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [
+   "ST-310 rev D: flat ledge under the rim from the cover outline in to the rim's inner edge (at least 7.2 wide, 15.6 at the screw pads); the top opening becomes the area inside it, about 48 x 125 (rev C: 56 x 140). Ledge flat 0.1, Ra 3.2 or better where the cord runs.",
+   "ST-310 rev D: 12 M3 insert bosses at the new screw positions (the 8 of rev C go); the five at the X -152 end are short (Z 118.5-125), clear of the mainboard's top edge (Z 116)."
+  ],
+  "extra": {
+   "oring": {
+    "path_mm": 387.4,
+    "id_range": [
+     116.7,
+     119.1
+    ],
+    "id_nominal": 118
+   },
+   "screws": [
+    [
+     -145.3033008588991,
+     -51.30330085889911
+    ],
+    [
+     -121.0,
+     -53.5
+    ],
+    [
+     -96.6966991411009,
+     -51.30330085889911
+    ],
+    [
+     -94.5,
+     -17.5
+    ],
+    [
+     -94.5,
+     15.0
+    ],
+    [
+     -94.5,
+     47.5
+    ],
+    [
+     -96.6966991411009,
+     81.3033008588991
+    ],
+    [
+     -121.0,
+     83.5
+    ],
+    [
+     -145.3033008588991,
+     81.3033008588991
+    ],
+    [
+     -147.5,
+     47.5
+    ],
+    [
+     -147.5,
+     15.0
+    ],
+    [
+     -147.5,
+     -17.5
+    ]
+   ]
+  }
+ },
  "ST-331": {
   "id": "ST-331",
   "rev": "D",
@@ -27,6 +306,10 @@
    "hardware/production/drawings/ST-331-rev-D.step",
    "hardware/production/drawings/ST-331-rev-D.png",
    "hardware/production/drawings/ST-331-rev-D-2.png"
-  ]
+  ],
+  "fit": [],
+  "fit_ok": true,
+  "interfaces": [],
+  "extra": {}
  }
 }

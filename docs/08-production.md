@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-8 Dec 2026 · Bruno · Eleventh instalment (D122; ST-930 press frame drawn; deliverable 2 started with ST-331 rev D)
+8 Dec 2026 · Bruno · Twelfth instalment (D123–D127; deliverable 2: wedge parts, covers, bezel, tray and door drawn; Q105 open)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -38,6 +38,27 @@ No prices have been quoted to us yet. Every price below is either a list price w
 **7 Dec 2026 (tenth instalment, ninth Claude Code session).** Still nothing ordered, measured or quoted; ST-934 rev A approved as drawn. Done: the two firmware gaps of the board-test station closed (bring-up menu item **H** holds the motor rail at 0/10/16 V; the release image prints the line `RP2354A firmware x.y.z (MOTR), link protocol n`), and a third one found and fixed: the ESP32 console was on USB port A only, so the station's adapter on J5 would have seen nothing. The console is now UART0 (J5) with USB as a second output. **Deliverable 12, next part:** the **P2 order plan** (198 lines, 22 supplier orders, EUR 17,745 before VAT, EUR 8,597 of it ◆ P1) and the **order guides** per supplier (PDF, 27 pages). The spare boards of P2 now get their chips (+EUR 49). Landed cost unchanged. Firmware unit tests 43/43. No new question.
 
 **8 Dec 2026 (eleventh instalment, tenth Claude Code session).** Still nothing ordered, measured or quoted; the 0.6.0 builds not installed yet; the P2 order guides and the working book Edition 3 read right. You approved Q99 (D122: deliverable 2 starts on the parts that do not touch the reducers). Done: the **ST-930 press frame** drawn (eight 6061 parts, STEP, A4 drawings, JLCCNC steps; checked closed and open with all three jigs), with a **Destaco 603-M** straight-line clamp in place of the DE201, which cannot drive the platen (Q100, pending approval); the jigs come to **EUR 1,334** and the P2 pilot to **EUR 17,843**. The **ST-934 silkscreen warnings** are cleared (copper unchanged, DRC 0/0). **Deliverable 2 started:** GD&T in the drawing generator, and the first part end to end, **ST-331 wedge top plate rev D**, sent to you for review. Landed cost: EUR 1,473 / 1,229 / 1,105 (EUR 1 more at 100 heads).
+
+**8 Dec 2026 (twelfth instalment, eleventh Claude Code session).** Still nothing ordered, measured or quoted. The 0.6.0 builds are not installed yet. ST-331 rev D reads right, and the working book Edition 4 is fine. You approved:
+
+- **Q100** (D123): the Destaco 603-M clamp.
+- **Q101** (D124): no handle.
+- **Q102** (D125): top cover with 12 screws and the cord inside them.
+- **Q103** (D126): foam seal on the bezel.
+- **Q104** (D127): radial seal on the door.
+
+**Deliverable 2 done for every part that does not touch the reducers.** Each part below is drawn in the ST-331 form, and each passes the collision check against P1:
+
+- **Wedge, machined:** ST-302 and ST-305.
+- **Moulded:** ST-319 top cover, ST-315 bezel (now rev E), ST-317 tray and ST-318 door.
+
+Three things came up while drawing them:
+
+- **D127 cannot be built.** There is not enough body under the door opening for a sealing collar. The door is drawn with the bezel's foam seal instead: **Q105, pending**.
+- **P1's door hook slots let water in.** They sit outside the gasket. Production moves the hooks inside the opening.
+- **D98's groove depth of 2.15 mm is wrong.** At worst case it gives 32.8 % squeeze. The stack-up's 2.27 mm is now used.
+
+ST-217 waits for the cartridge parts. Landed cost per head with component sets: **EUR 1,479 / 1,230 / 1,106** at 100 / 500 / 1,000 heads (was EUR 1,473 / 1,229 / 1,105). The rise comes from 4 more screws and 4 more inserts, two foam gaskets, and the drawn masses.
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -252,7 +273,7 @@ Nothing changes for the customer (D13): the same cables, the same two ports, no 
 
 ![ST-501 rev A and rev B around the two USB-C sockets](img/08-st501-prod-usbc.png)
 
-**ST-315 rev D, production bezel** (`build_bezel(prod=True)` in `hardware/cad/stcad/parts_misc.py`; drawing `hardware/production/drawings/ST-315-rev-D.pdf`, STEP beside it; generator `tools/production/bezel_prod.py`). P1's ST-315 stays at rev C in the P1 drawing set.
+**ST-315 rev D, production bezel** (`build_bezel(prod=True)` in `hardware/cad/stcad/parts_misc.py`; drawn on 6 Dec as rev D by `tools/production/bezel_prod.py`; superseded on 8 Dec by **rev E** (foam seal D126, D99 chamfer, 6.0 bosses), `hardware/production/drawings/ST-315-rev-E.pdf`). P1's ST-315 stays at rev C in the P1 drawing set.
 
 - Openings 9.14 × 3.36 R1.43, +0 / −0.04 (GCT's panel spec).
 - A seal land round each opening on the inner face, out to GCT's gasket-pocket size 11.00 × 5.50 R1.60, **0.15 mm high** (a parameter). The tool is cut steel-safe at 0.10 and raised to 0.10–0.30 from the first P2 squeeze test.
@@ -466,9 +487,94 @@ Tests: firmware unit 43/43 (+6: hold levels, limits and timer; menu and RP2354A 
 
 **ST-930 press frame (deliverable 4).** Drawn in build123d beside the jig plates (`tools/production/board_jigs_frame.py`, run by `board_jigs.py`; files in `hardware/production/board-jigs/`, section 3 of its README). Base, platen, bridge and clamp upright in 6061 plate, four locating pillars, two stop sleeves and a plunger coupling turned; two 12 h6 × 165 posts with LMF12UU bushings. All three pressure plates now have their top face at one height (ST-932-3 and ST-933-3 thicker), so the frame closes to one fixed stop for every jig. Checks, run with every jig: closed height, probe stroke (all 53 probes at 4.3 mm), probe reach read from the plate solids, loading gap when open (ST-931 16.6 mm, the least), receptacle tails, clamp force and stroke, bushings on the posts: all pass. Frame EUR 336 (clamp and bushings page prices; the JLCCNC parts estimated, as JLCCNC gives a price only after upload and sign-in); jigs EUR 1,334; P2 EUR 17,843 (+EUR 98).
 
-**Q100 (new, pending approval; carried on as recommended).** Rev A of the jig README named a Destaco **DE201** vertical hold-down clamp for the press. That clamp (Destaco 201-U) holds 440 N and reaches only 15.9 mm under its bar (Destaco catalogue MC-VHD 11–12), so it cannot drive the platen through the 30 mm the operator needs to lay a board on its pins. Recommended: a **Destaco 603-M** straight-line (push-pull) clamp: 31.8 mm travel, 2,670 N, M8 plunger (catalogue MC-SLA 5–6), EUR 74.37 excl. VAT at Partao, in stock (read 7 Dec 2026). Its plunger is screwed to the platen, so it also lifts it: no return springs. Other options: Destaco 608-M (41.3 mm, no EU price found), Bessey STC-IHH25 (35 mm, about EUR 23, self-adjusting, a different action). +EUR 44 against the DE201.
+**Q100 (approved 8 Dec 2026: D123).** Rev A of the jig README named a Destaco **DE201** vertical hold-down clamp for the press. That clamp (Destaco 201-U) holds 440 N and reaches only 15.9 mm under its bar (Destaco catalogue MC-VHD 11–12), so it cannot drive the platen through the 30 mm the operator needs to lay a board on its pins. Recommended: a **Destaco 603-M** straight-line (push-pull) clamp: 31.8 mm travel, 2,670 N, M8 plunger (catalogue MC-SLA 5–6), EUR 74.37 excl. VAT at Partao, in stock (read 7 Dec 2026). Its plunger is screwed to the platen, so it also lifts it: no return springs. Other options: Destaco 608-M (41.3 mm, no EU price found), Bessey STC-IHH25 (35 mm, about EUR 23, self-adjusting, a different action). +EUR 44 against the DE201.
 
 **Deliverable 2, first part (D122).** The drawing generator now draws GD&T: datum symbols (ISO 5459) on the views, and a second sheet with the tolerance frames (ISO 1101), how the part is made and what changed for manufacture. First part end to end: **ST-331 wedge top plate, production rev D** (`tools/production/dfm_parts.py` → `hardware/production/drawings/ST-331-rev-D.pdf/.step`). CNC 6061 at every volume (D88). Changes: pocket corners R3.2 for a 6 mm cutter (the rib junctions were sharp), dowel holes 4 H7 through instead of blind, M5 taps called out 8 full thread on an 11 mm drill, four set-ups stated. Datums: A top face, B and C the dowel holes, D the hinge bore; eight frames (flatness 0.03 of A, dowel holes Ø0.05 to A, hinge bore parallel 0.05 to A and Ø0.1 to A|B|C, and so on). Mass 126.7 g (rev C 125.6 g). Nothing another part sees moves, so no stack-up row changes. P1 keeps rev C. The rest of the non-reducer parts follow in this form once you have looked at it.
+
+## Deliverable 2: wedge, covers, bezel, tray and door (8 Dec 2026, twelfth instalment)
+
+Every part that does not touch the reducers now has a production revision, drawn in the ST-331 form. Each one has:
+
+- the DFM for its process;
+- a STEP file;
+- an A4 drawing on two sheets: views and datums on sheet 1; on sheet 2 the ISO 1101 frames, how it is made, the tool for moulded parts, and what changed from rev C;
+- a collision check against the P1 assembly.
+
+Index, seal specs and the body changes: `hardware/production/drawings/README.md`. Generator: `tools/production/dfm_parts.py`, with the moulded parts in `hardware/cad/stcad/parts_mould.py`. The P1 files are unchanged (the P1 part volumes were checked before and after).
+
+| Part | Rev | Process | Mass g (rev C) | What changed |
+| --- | --- | --- | --- | --- |
+| ST-302 wedge lower plate | D | CNC 6061 | 248.1 (245.1) | True milled arc slots (rev C: nine drilled holes each). A fine-adjust slot one cutter can make. Pockets R3.2. Push-screw thread 10 instead of 19. Rest pads face-milled together. Scale laser-marked |
+| ST-305 latitude arc × 2 | D | CNC 6061, 2D profile from 6 mm plate | 10.0 (9.9) | Inside corners R2. One solid with true arcs (rev C's file was three solids and polygons). Note corrected to ST-331 |
+| ST-319 top cover | D | Moulded (MJF at 100) | 28.8 (27.9) | O-ring 3.0 × ID 117–119 in a 4.2 × 2.27 groove on a 1.0 mm hard-stop rim; 12 screws ≤ 34 mm apart, all outside the cord (D125). Drafts 1°/2°, ribs 1.5 on a 3.0 wall, one gate, no side action |
+| ST-315 front bezel | **E** | Moulded (MJF at 100) | 26.1 (26.3) | Rev D (sealed USB-C) plus: foam gasket 1.6 → 1.0 on a hard-stop rim (D126), D99 chamfer modelled, bosses 6.0 OD (no sink on the textured face), 2° edge draft. Replaces rev D |
+| ST-317 battery tray | D | Moulded, family tool with ST-318 | 20.2 (22.0) | Screw holes become slots open to the edge, so no side action is needed. Rails drafted 1°. Screws M3 × 6 |
+| ST-318 battery door | D | Moulded, four lifters | 20.4 (18.7) | **Q105, pending:** foam seal on a hard-stop rim. Top hooks inside the opening, bottom tongues under the body. Door 66 wide |
+
+**What the moulded parts follow:**
+
+- **Draft:** 1° minimum, 2° on textured faces.
+- **Walls:** 3.0, ribs at most 60 % of that.
+- **Radii:** R0.5 or more inside.
+- **Gates and ejector pins:** marked on the drawing, never on a seal face.
+- **Parting line:** drawn.
+- **Undercuts:** each is either a shut-off or a named lifter.
+
+**Cord seal on the top cover:**
+
+- The groove bends round each screw pad (7.5 mm about the screw) and is R6 or more elsewhere.
+- The groove's centre path is 387.4 mm. A standard 3.0 mm O-ring with ID 117–119 fits it with 1–3 % stretch.
+- For P2, cord from the D98 reel, cut to length and spliced, does the same job.
+
+**Groove depth (D98 corrected).** D98's text says 2.15 mm deep. With the stack-up's tolerances that gives 32.8 % squeeze at worst case. Row S12b-FIX uses 2.27 ± 0.08: 16.1–28.9 %, inside the 15–30 % window. The drawings, cost model and this doc use 2.27. The stack-up itself does not change, so it was not rerun beyond its self-test.
+
+**D127 cannot be built, so the door is drawn for Q105.** Two reasons:
+
+- Under the door opening the body has 3.5 mm, its 2 mm floor included. A sealing collar and groove cannot go round the opening.
+- The tray is screwed to the door and is wider than any plug ring's bore could be.
+
+So the door is drawn with the bezel's seal, waiting for your answer:
+
+- a 1.6 mm foam gasket inside a 1.0 mm hard-stop rim;
+- about 0.1 kN of closing force, which the hooks can hold.
+
+The P1 door's two hooks go through slots in the body wall *outside* the gasket. That is a leak path, and P1 keeps it. In production, two top hooks go through the opening itself and catch behind its top edge. Two tongues hook into a groove under the body. The door is still tool-free: tongues in first, swing it up, press.
+
+**What the body ST-310 must change in its production revision.** It is drawn with the CNC cartridge housings; the README lists each change:
+
+- a flat ledge under the cover rim (top opening about 48 × 125, was 56 × 140);
+- 12 insert bosses at the new screw positions;
+- flat faces under the bezel and door foam;
+- two tongue grooves;
+- no hook slots.
+
+**Not drawn yet:**
+
+- **ST-217 roll enclosure.** It sits on the roll cartridge sleeve and seals on the arm pad, so it waits for the reducer drawings (D85, D87). It is also a closed shell, which cannot be moulded in one piece: it needs a split.
+- **The handle.** There is none (D124).
+
+**Cost.** The cost model now has:
+
+- 12 cover screws and inserts (+4 each);
+- tray screws M3 × 6;
+- the cover O-ring at 390 mm;
+- the bezel and door seals as die-cut foam: estimate EUR 1.20 / 0.70 / 0.55 each, from the area times the retail sheet price ([Zoro G2595568](https://www.zoro.com/zoro-select-foam-rubber-silicone-116thick-24x24-zusassr-f-226/i/G2595568/), USD 110.99 for 610 × 610 × 1.6 mm, read 8 Dec);
+- the drawn masses for the MJF price at 100 heads.
+
+Landed cost per head, component sets: **EUR 1,479 / 1,230 / 1,106** at 100 / 500 / 1,000 heads.
+
+**Weight.** Against rev C: the wedge parts +4.3 g (ST-331 +1.1, ST-302 +3.0, two ST-305 +0.2), the covers +0.6 g (cover +0.9, bezel −0.2, tray −1.8, door +1.7). The head's weight estimate (5.14 kg) does not move.
+
+### Questions and decisions, 8 Dec 2026
+
+| # | Question | Answer |
+| --- | --- | --- |
+| Q100 | Destaco 603-M straight-line clamp for the ST-930 press | Approved: D123 |
+| Q101 | The CAD has no handle: add one or not? | No handle: D124 |
+| Q102 | Top cover seal: 12 screws, cord inside them, 1.0 mm rim as the hard stop | Approved: D125 |
+| Q103 | Bezel: foam gasket (the cord needs 13 mm of ledge; there is 4 mm) | Foam gasket: D126 |
+| Q104 | Door: radial cord seal | Approved: D127. It turned out not to fit: see Q105 |
+| **Q105** | **Door: seal it like the bezel instead?** A 1.6 mm foam gasket on a 1.0 mm hard-stop rim; top hooks inside the opening, tongues under the body; tool-free as before. **Recommended: yes.** Other options: four captive thumb screws with a cord seal (needs a flange round the opening about as wide as the cover ledge, which the body's wall and floor do not leave room for), or keep P1's hooks and accept the leak path (fails IPX4, T12) | **Pending** |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -508,7 +614,7 @@ The full report, with every contributor and its source, is `hardware/production/
 | Clamp seat (D20) | 45 ± 0.5 mm | pass | pass | pass |
 | OLED in the bezel window | margin ≥ 0 | pass; edge rows hide past 18° (WC 4.6°) | pass | chamfer (D99): 39° (WC 18°) |
 | USB-C in the bezel opening | margin ≥ 0 | WC -0.22 mm: may touch; RSS pass | same | sealed socket (D89) replaces it |
-| Housing seals | squeeze 15–30 % | 1 mm flat gasket on MJF: cannot take the 0.9 mm face error | 2.5 mm cord on MJF: 8.1–37.0 % | 3.0 mm cord, 2.15 groove: 16.1–28.9 % |
+| Housing seals | squeeze 15–30 % | 1 mm flat gasket on MJF: cannot take the 0.9 mm face error | 2.5 mm cord on MJF: 8.1–37.0 % | 3.0 mm cord, 2.27 ± 0.08 groove: 16.1–28.9 % (D98's text said 2.15: corrected 8 Dec) |
 
 **What the stack-ups found, in order of importance.**
 
@@ -517,7 +623,7 @@ The full report, with every contributor and its source, is `hardware/production/
 3. **Encoder gap.** With the typical package height (A = A1 + A2 = 1.00 mm) the P1 gap is 1.03 mm nominal, not the 0.81 mm of D48, which used the 1.20 mm maximum. The worst case still reaches contact (−0.49 mm). The main terms are the board thickness (±0.16, because the board is located by its top face), the 80 mm tube length at ISO 2768-m (±0.3) and the printed carrier. RSS gives 0.45–1.61 mm, about 10 ppm below 0.2 mm, so P1 is fine on a bench check, as D48 planned. In production the board sits chip-side down on three pads in the CNC housing, located by two pins (D96): 1.50 mm, worst case 1.08–1.92.
 4. **Encoder off-axis offset.** The datasheet allows 0.3 mm, for a 10 mm magnet; ours is 6 mm. P1 reaches 1.61 mm worst case: the carrier floats on its screws and the tube flange has up to 0.3 mm of play. Most of the resulting error is first-harmonic and the per-unit `cal.encoder` map removes it, but the production fix (pins, 28 h7/H7 flange) brings it to 0.32 mm worst case and 0.11 mm RSS.
 5. **Belt and pulleys.** The adjustment range is enough in every case. P1's printed housing can misalign the pulleys (0.86° worst case against 0.25°); the CNC housings pass on RSS. The 60T pulley on an H7/g6 bore runs out up to 0.071 mm against the spec's 0.03; that only moves the EQ budget from 2.19″ to 2.22″, but a light press (D97) meets the spec.
-6. **Seals.** A 1 mm flat gasket has about 0.15 mm of useful compression; MJF faces can differ by 0.9 mm over 150 mm, so low spots leak. A 3.0 mm cord in a 2.15 mm groove with hard stops stays at 15–30 % squeeze in moulded parts (D98). It needs a local flange about 6 mm wide around each joint; that goes into the moulding revisions.
+6. **Seals.** A 1 mm flat gasket has about 0.15 mm of useful compression; MJF faces can differ by 0.9 mm over 150 mm, so low spots leak. A 3.0 mm cord in a 2.27 ± 0.08 mm groove with hard stops stays at 15–30 % squeeze in moulded parts (D98; its text said 2.15, which reaches 32.8 % at worst case: corrected 8 Dec). It needs a local flange about 6 mm wide around each joint; that goes into the moulding revisions.
 
 **Budget checks.** No change touches the torque, power or stiffness budgets. Accuracy: D97 brings the belt term back to 0.20″ (EQ total 2.18″). Weight: ST-313 rev D is 28 g heavier (149 → 177 g), so the D87 estimate goes from 5.11 to about **5.14 kg** for the head alone, 0.04 kg over D91. The CNC-housing redesign (deliverable 2) must find that back. **Customer-handled parts (D13):** none of D94–D99 changes how the customer swaps the pack, a cartridge or the covers; with D98 the cord stays in its groove when a cover comes off.
 
@@ -557,7 +663,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | Deliverable (brief) | State | Waiting on |
 | --- | --- | --- |
 | 1 Process per part | Done (section 3, D88) | — |
-| 2 DFM revisions, STEP, A4 drawings with GD&T | Started 8 Dec (D122): GD&T in the drawing generator; ST-331 wedge top plate rev D done and sent for review | Your look at ST-331; then covers, bezel, door, handle, wedge parts; the cartridge parts wait on the reducer drawings (D87) and Laifual (D85) |
+| 2 DFM revisions, STEP, A4 drawings with GD&T | Every part that does not touch the reducers done (8 Dec, D122–D127): ST-331, ST-302, ST-305 (CNC); ST-319, ST-315 rev E, ST-317, ST-318 (moulded); index in `hardware/production/drawings/README.md`. No handle (D124) | Q105 (door seal). The cartridge parts, ST-217, and the body and tower revisions wait on the reducer drawings (D87) and Laifual (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
 | 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
@@ -568,7 +674,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,843 (rev D, frame drawn); **order plan** (201 lines, 22 orders A–V) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, eleventh instalment | All of the above |
+| 13 Phase 8 report | This doc, twelfth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -584,9 +690,12 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q95–Q96 (board serials; T10/T11 test gear with the P1 order): approved 7 Dec 2026, D119–D120.
 - [x] Answer Q98 (working book as built): approved 7 Dec 2026, D121.
 - [x] Answer Q99 (deliverable 2 before the reducer reply): approved 8 Dec 2026, D122.
-- [ ] Look at the ST-331 rev D drawing (deliverable 2, first part) and say if the form is right for the other parts.
-- [ ] Answer Q100 (Destaco 603-M straight-line clamp for the ST-930 frame instead of the DE201).
+- [x] Look at the ST-331 rev D drawing: the form reads right (8 Dec); the other parts follow it.
+- [x] Answer Q100 (Destaco 603-M straight-line clamp for the ST-930 frame): approved 8 Dec 2026, D123.
 - [x] Look at the ST-934 board picture: approved as drawn (7 Dec).
+- [x] Answer Q101–Q104 (handle, top cover seal, bezel seal, door seal): approved 8 Dec 2026, D124–D127.
+- [ ] Answer **Q105**: seal the battery door with the bezel's foam gasket (D127's radial seal does not fit). Recommended: yes.
+- [ ] Look at the six new production drawings (`hardware/production/drawings/`, or Part 8 of the working book Edition 5).
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.
 - [ ] Send the reducer RFQ CAN-RFQ-001 (`hardware/production/rfq/reducers/`: PDF + Excel form + message; steps in its README) to Laifual and the other five makers.

@@ -129,3 +129,13 @@ Tests: firmware unit 43/43, protocol 18/18, check_all 40/40, node 64/64, check-a
 - **Working book Edition 4** (532 pages).
 
 Landed EUR 1,473 / 1,229 / 1,105 (100 / 500 / 1,000 heads with component sets). Firmware and apps not touched. Open: Q100; ST-331 form review. Next question **Q101**, next decision **D123**. Next prompt: `docs/prompts/phase-8-continue-12-prompt.md`.
+
+**Update 8 Dec 2026 (eleventh Claude Code session):** still nothing ordered, measured or quoted; 0.6.0 builds not installed yet; ST-331 rev D and working book Ed. 4 approved as read. Q100–Q104 approved → D123 (Destaco 603-M), D124 (no handle), D125 (top cover: 12 screws, cord inside them, 1.0 rim hard stop), D126 (bezel foam seal), D127 (door radial seal, later found not to fit). Done:
+- **Deliverable 2 for every non-reducer part** (`tools/production/dfm_parts.py`, `hardware/cad/stcad/parts_mould.py`; index `hardware/production/drawings/README.md`): ST-302 and ST-305 rev D (CNC); ST-319 rev D, ST-315 rev E, ST-317 rev D and ST-318 rev D (moulded, with parting line, gates, ejectors and lifters drawn). All pass the collision check against P1.
+- **D98 groove depth corrected** 2.15 → 2.27 ± 0.08 (S12b-FIX).
+- **ST-310 rev D interface list** written. ST-217 deferred with the cartridge parts.
+- **Cost model:** +4 cover screws and inserts, foam seals. Landed EUR 1,479 / 1,230 / 1,106 (100 / 500 / 1,000 heads, component sets).
+- **Working book Edition 5.**
+
+Tests: stack-up self-test ok, measure 30 results, cost workbook 0 errors; firmware and apps not touched. Open: **Q105** (door sealed with the bezel's foam instead of D127; recommended yes). Next question **Q106**, next decision **D128**. Next prompt: `docs/prompts/phase-8-continue-13-prompt.md`.
+

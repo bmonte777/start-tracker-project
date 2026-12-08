@@ -1,9 +1,7 @@
 """ST-315 front bezel, production revision D (D105): sealed USB-C openings, gasket seal lands, plug recess.
 
-Writes, without touching the P1 drawing set (ST-315 rev C stays in hardware/drawings/):
-  hardware/production/drawings/ST-315-rev-D.pdf     A4 drawing, same layout as the P1 set
-  hardware/production/drawings/ST-315-rev-D.step    master geometry
-  docs/img/08-st315-prod.png                        detail: section through port A with socket and gasket
+Writes docs/img/08-st315-prod.png, the section through port A with socket and gasket. The rev D drawing it used to
+write is superseded by rev E (8 Dec 2026: foam seal D126, D99 chamfer, 6.0 bosses), drawn by tools/production/dfm_parts.py.
 
 usage: python3 tools/production/bezel_prod.py      (about 1 min; needs build123d, matplotlib)
        python3 tools/production/bezel_prod.py --figure-only     only docs/img/08-st315-prod.png
@@ -94,24 +92,10 @@ def section_png(fn):
 
 
 def main():
-    if "--figure-only" in sys.argv:
-        section_png(os.path.join(ROOT, "docs", "img", "08-st315-prod.png"))
-        print("wrote docs/img/08-st315-prod.png")
-        return
-    from stcad import drawings as D            # the A4 drawing renderer (needs numba); not needed for the figure
-    os.makedirs(OUT, exist_ok=True)
-    P.PART_REV["ST-315"] = REV                     # this process only; the P1 set keeps rev C
-    pd = PartDef("ST-315", "Front bezel, production (sealed USB-C)", "moulded", "PC/ABS or ASA (UV), moulded", 1,
-                 lambda: M.build_bezel(prod=True), finish="Outer face textured; seal lands smooth",
-                 tol="ISO 20457 TG5; openings and lands as noted", notes=NOTES, group="3xx", color=(0.12, 0.12, 0.13))
-    shape = pd.get()
-    pd.mass_kg = shape.volume / 1000.0 * RHO_PCABS / 1000.0
-    export_step(shape, os.path.join(OUT, "ST-315-rev-D.step"))
-    iso = D.iso_image(pd, os.path.join(OUT, "ST-315-rev-D-iso.png"))
-    fn, _ = D.draw_part(pd, OUT, 1, 1, iso)
-    shutil.move(fn, os.path.join(OUT, "ST-315-rev-D.pdf"))
+    """Rev D's drawing is superseded by rev E (foam seal D126, D99 chamfer, 6.0 bosses), drawn by dfm_parts.py with the
+    other deliverable 2 parts. This script now writes only the port section figure."""
     section_png(os.path.join(ROOT, "docs", "img", "08-st315-prod.png"))
-    print("ST-315 rev D:", round(pd.mass_kg * 1000), "g;", len(pd.features), "features ->", OUT)
+    print("wrote docs/img/08-st315-prod.png (the ST-315 drawing is rev E: python3 tools/production/dfm_parts.py ST-315)")
 
 
 if __name__ == "__main__":

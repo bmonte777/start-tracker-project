@@ -276,8 +276,53 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
             else:
                 px, py = ox + (bb.max.Y - fy) * s, oy + (fz - bb.min.Z) * s
             _datum_symbol(ax, px, py, _paper_dir(v, dnorm), dl)
-        # diameter callouts for bores/pins whose axis looks at the viewer
+        # moulded parts: parting line (chain line), gate G and ejector E marks
+        mould = getattr(pd, "mould", None) or {}
+        if mould.get("parting"):
+            pa, lvl = mould["parting"]
+            lv = lvl - {"X": d0[0], "Y": d0[1], "Z": d0[2]}[pa]
+            seg = None
+            if v == "front" and pa == "Z":
+                yy = oy + (lv - bb.min.Z) * s
+                seg = ((ox - 4, yy), (ox + w + 4, yy))
+            elif v == "left" and pa == "Z":
+                yy = oy + (lv - bb.min.Z) * s
+                seg = ((ox - 4, yy), (ox + w + 4, yy))
+            elif v in ("front", "top") and pa == "X":
+                xx = ox + (lv - bb.min.X) * s
+                seg = ((xx, oy - 4), (xx, oy + h + 4))
+            elif v == "top" and pa == "Y":
+                yy = oy + (lv - bb.min.Y) * s
+                seg = ((ox - 4, yy), (ox + w + 4, yy))
+            elif v == "left" and pa == "Y":
+                xx = ox + (bb.max.Y - lv) * s
+                seg = ((xx, oy - 4), (xx, oy + h + 4))
+            if seg:
+                ax.plot([seg[0][0], seg[1][0]], [seg[0][1], seg[1][1]], color=INK, lw=0.3, ls=(0, (8, 1.5, 1, 1.5)))
+                lab_at = seg[0] if seg[0][0] == seg[1][0] else seg[1]          # vertical line: label at the bottom end
+                ax.text(lab_at[0] + 0.8, lab_at[1] - (2.2 if lab_at is seg[0] else -0.6), "PL", fontsize=4.8, color=INK, fontweight=600)
         look = {"front": "Y", "top": "Z", "left": "X"}[v]
+
+        def _paper(q):
+            fx, fy, fz = (q[0] - d0[0], q[1] - d0[1], q[2] - d0[2])
+            if v == "front":
+                return ox + (fx - bb.min.X) * s, oy + (fz - bb.min.Z) * s
+            if v == "top":
+                return ox + (fx - bb.min.X) * s, oy + (fy - bb.min.Y) * s
+            return ox + (bb.max.Y - fy) * s, oy + (fz - bb.min.Z) * s
+        for q in mould.get("gates", []):                   # (x, y, z, view) : drawn on that view only
+            if q[3] != v:
+                continue
+            px, py = _paper(q)
+            ax.add_patch(MPoly([(px - 1.4, py + 2.6), (px + 1.4, py + 2.6), (px, py)], closed=True, fc=INK, ec=INK, lw=0.3, zorder=6))
+            ax.text(px, py + 4.3, "G", fontsize=5.2, ha="center", va="center", fontweight=600, zorder=6)
+        for q in mould.get("ejectors", []):                # (x, y, z, axis): drawn where the pin looks at the viewer
+            if q[3].strip("-") != look:
+                continue
+            px, py = _paper(q)
+            ax.add_patch(MCircle((px, py), 1.05, fill=True, fc="white", ec=INK, lw=0.35, zorder=6))
+            ax.text(px, py - 0.05, "E", fontsize=3.4, ha="center", va="center", zorder=7)
+        # diameter callouts for bores/pins whose axis looks at the viewer
         k = 0
         for f in pd.features:
             if f.kind not in ("bore", "pin") or f.axis.strip("-") != look:
@@ -300,8 +345,8 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
                         arrowprops=dict(arrowstyle="-|>", lw=0.25, color="k", mutation_scale=4),
                         bbox=dict(fc="white", ec="none", pad=0.1))
             k += 1
-    # iso image, bottom of the notes panel
-    if iso_png is not None and len(pd.features) <= 9:
+    # iso image, bottom of the notes panel, when the feature table leaves room for it
+    if iso_png is not None and _panel(None, pd, d0, dry=True) >= PANEL[1] + 52:
         box_iso = (PANEL[0] + 6, PANEL[1] + 2, 76, 46)
         ia = fig.add_axes([box_iso[0] / A4[0], box_iso[1] / A4[1], box_iso[2] / A4[0], box_iso[3] / A4[1]])
         ia.imshow(plt.imread(iso_png))
@@ -309,7 +354,7 @@ def draw_part(pd, out_dir, sheet_no, sheet_total, iso_png=None):
         ax.text(PANEL[0] + 2, PANEL[1] + 48.5, "ISOMETRIC (not to scale)", fontsize=5)
     _title(ax, pd, SCALE_TXT.get(s, f"{s}"), f"{sheet_no} / {sheet_total}" if not pd.gdt else "1 / 2")
     # panel: notes + feature table
-    _panel(ax, pd, d0)
+    _panel(ax, pd, d0, iso=iso_png is not None and _panel(None, pd, d0, dry=True) >= PANEL[1] + 52)
     fn = os.path.join(out_dir, f"{pd.pid}.pdf")
     if pd.gdt:
         from matplotlib.backends.backend_pdf import PdfPages
@@ -445,8 +490,41 @@ def _title(ax, pd, scale_txt, sheet_txt):
     ax.plot([TB[0], TB[2]], [TB[1] + 4, TB[1] + 4], color=INK, lw=0.3)
 
 
+def _flow(ax, blocks, regions, fs, draw):
+    """Flow titled numbered lists through regions [(x0, x1, y_top, y_bottom)] at font size fs. Returns True if it fits."""
+    lh, cw = fs * 0.57, fs * 0.19                 # line height and mean character width, mm
+    ri = 0
+    x0, x1, y, yb = regions[0]
+    for title, items in blocks:
+        if not items:
+            continue
+        if y - 4.6 - lh < yb:                     # title would sit alone at the bottom: next region
+            ri += 1
+            if ri >= len(regions):
+                return False
+            x0, x1, y, yb = regions[ri]
+        if draw:
+            ax.text(x0, y, title, fontsize=6.5, fontweight="bold")
+        y -= 4.6
+        for i, d in enumerate(items, 1):
+            lines = _wrap(d, int((x1 - x0 - 4) / cw))
+            if y - lh * len(lines) < yb:
+                ri += 1
+                if ri >= len(regions):
+                    return False
+                x0, x1, y, yb = regions[ri]
+            for j, line in enumerate(lines):
+                if draw:
+                    ax.text(x0 + (0 if j == 0 else 4), y, (f"{i}. " if j == 0 else "") + line, fontsize=fs)
+                y -= lh
+            y -= 0.8
+        y -= 3
+    return True
+
+
 def _gdt_sheet(pd, scale_txt):
-    """Page 2 of a drawing with GD&T: datums, tolerance frames (ISO 1101) and the production (DFM) record."""
+    """Page 2 of a drawing with GD&T: datums and tolerance frames (ISO 1101) on the left; how it is made, the tool
+    (moulded parts) and the production (DFM) record on the right, flowed so that nothing reaches the title block."""
     fig = plt.figure(figsize=(A4[0] / 25.4, A4[1] / 25.4))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, A4[0])
@@ -460,6 +538,8 @@ def _gdt_sheet(pd, scale_txt):
     ax.text(x, y, "GEOMETRICAL TOLERANCES", fontsize=9, fontweight=600)
     ax.text(x, y - 4.6, "ISO 1101 tolerance frames, ISO 5459 datums, ISO 8015 independency. Features not toleranced here: "
             + (pd.tol or "general tolerance") + ".", fontsize=5.6, color=MUTED)
+    xr = 158.0                                    # right column
+    ax.plot([xr - 4, xr - 4], [TB[3] + 3, 178.0], color=LINE, lw=0.4)
     y -= 12
     ax.text(x, y, "DATUMS", fontsize=6.5, fontweight="bold")
     y -= 5.2
@@ -472,29 +552,23 @@ def _gdt_sheet(pd, scale_txt):
     ax.text(x, y, "TOLERANCE FRAMES", fontsize=6.5, fontweight="bold")
     y -= 2
     for g in pd.gdt:
+        lines = _wrap(g.get("feature", ""), 70)
         y -= 6.0
-        w = _gdt_frame(ax, x, y, g)
-        ax.text(x + 48, y + 1.4, g.get("feature", ""), fontsize=6.0)
+        _gdt_frame(ax, x, y, g)
+        for j, line in enumerate(lines):
+            ax.text(x + 48, y + 1.4 - 3.0 * j, line, fontsize=5.8)
+        y -= 3.0 * (len(lines) - 1)
     y -= 9
-    make = getattr(pd, "make", None) or []
-    if make:
-        ax.text(x, y, "HOW IT IS MADE", fontsize=6.5, fontweight="bold")
-        y -= 4.6
-        for i, d in enumerate(make, 1):
-            for j, line in enumerate(_wrap(d, 150)):
-                ax.text(x + (0 if j == 0 else 4), y, (f"{i}. " if j == 0 else "") + line, fontsize=5.6)
-                y -= 3.2
-            y -= 0.8
-        y -= 3
-    dfm = getattr(pd, "dfm", None) or []
-    if dfm:
-        ax.text(x, y, "PRODUCTION REVISION: WHAT CHANGED FOR MANUFACTURE (DFM)", fontsize=6.5, fontweight="bold")
-        y -= 4.6
-        for i, d in enumerate(dfm, 1):
-            for j, line in enumerate(_wrap(d, 150)):
-                ax.text(x + (0 if j == 0 else 4), y, (f"{i}. " if j == 0 else "") + line, fontsize=5.6)
-                y -= 3.2
-            y -= 0.8
+    blocks = [("HOW IT IS MADE", list(getattr(pd, "make", None) or [])),
+              ("THE TOOL (MOULDED PARTS)", list((getattr(pd, "mould", None) or {}).get("tool", []))),
+              ("PRODUCTION REVISION: WHAT CHANGED FOR MANUFACTURE (DFM)", list(getattr(pd, "dfm", None) or []))]
+    regions = [(xr, FRAME[2] - 3, 180.0, TB[3] + 3), (x, xr - 8, y, TB[3] + 3), (x, TB[0] - 3, TB[3] + 1, FRAME[1] + 3)]
+    for fs in (5.6, 5.3, 5.0, 4.7, 4.4):
+        if _flow(ax, blocks, regions, fs, False):
+            _flow(ax, blocks, regions, fs, True)
+            break
+    else:
+        raise ValueError(f"{pd.pid}: the GD&T sheet text does not fit; shorten the make / tool / DFM notes")
     return fig
 
 
@@ -519,7 +593,18 @@ def _wrap(t, n):
     return lines
 
 
-def _panel(ax, pd, d0):
+def _panel(ax, pd, d0, iso=None, dry=False):
+    """Notes and feature table. dry=True: draw nothing, return the y where the full table would end."""
+    if dry:
+        class _Null:
+            def text(self, *a, **k):
+                pass
+
+            def plot(self, *a, **k):
+                pass
+        ax = _Null()
+    if iso is None:
+        iso = len(pd.features) <= 9
     x, y = PANEL[0] + 2, PANEL[3] - 4
     ax.text(x, y, "NOTES", fontsize=6.5, fontweight="bold")
     y -= 4.2
@@ -537,6 +622,13 @@ def _panel(ax, pd, d0):
     elif pd.kind == "machined":
         notes = ["General tolerance ISO 2768-m. Fits as stated in the table (H7 / h9).",
                  "Threads ISO metric coarse, 6H. Break all sharp edges 0.2-0.5.", "Surface Ra 3.2 unless stated."] + notes
+    elif pd.kind == "moulded":
+        notes = [f"Injection-moulded in an aluminium tool (D88, D107): {m.get('label', pd.material)}. Shrinkage "
+                 f"{m.get('shrink', '-')} is the moulder's to apply.",
+                 "Draft 1 deg minimum on faces parallel to the draw, 2 deg on textured faces, unless stated. Inside corners "
+                 "R0.5 min, ribs and bosses 60 % of the wall at most.",
+                 "PL = parting line (chain line); G = gate; E = ejector pins (round, flush +0/-0.1). No gate vestige or "
+                 "ejector mark on the A side or on a seal face."] + notes
     elif pd.kind == "turned":
         notes = ["General tolerance ISO 2768-m. Surface Ra 1.6.", "Threads ISO metric coarse, 6H."] + notes
     notes.append("Feature positions: from datum O, in the axes shown on each view. STEP file is the master geometry.")
@@ -559,9 +651,11 @@ def _panel(ax, pd, d0):
     y -= 2.8
     kinds = {"thru": "thru", "tap": "tap", "insert": "insert", "cbore": "c'bore", "bore": "bore", "pin": "spigot",
              "slot": "slot", "pocket": "pocket", "pad": "pad", "opening": "opening", "skirt": "skirt", "snap": "snap",
-             "face": "face", "shell": "shell", "thread": "thread"}
+             "face": "face", "shell": "shell", "thread": "thread", "groove": "groove", "rib": "rib", "boss": "boss",
+             "gate": "gate", "ejector": "ejector", "lifter": "lifter", "land": "land"}
     for f in pd.features:
-        if y < PANEL[1] + (54 if len(pd.features) <= 9 else 4):
+        rowh = 3.0 + 2.2 * min(2, len(_wrap(f.note, 70))) if f.note else 3.0
+        if not dry and y - rowh < PANEL[1] + (54 if iso else 4):
             ax.text(x, y, "... more in the STEP file", fontsize=4.5)
             break
         vals = [str(f.qty), kinds.get(f.kind, f.kind), f.size[:17], _fmt(f.pos[0] - d0[0]), _fmt(f.pos[1] - d0[1]),
@@ -574,6 +668,7 @@ def _panel(ax, pd, d0):
                 ax.text(x + 5, y, line, fontsize=4.0, color="0.3")
                 y -= 2.2
         y -= 0.5
+    return y
 
 
 def iso_image(pd, path, az=-50, el=28):

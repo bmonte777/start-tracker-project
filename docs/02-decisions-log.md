@@ -284,3 +284,20 @@ The reasoning is in `docs/08-production.md`, section "Board test page, box label
 |---|---|---|
 | D122 | Deliverable 2 before the reducer reply (Q99) | Deliverable 2 (DFM revisions, STEP, A4 drawings with GD&T) starts now on the parts that do not touch the reducers: covers, bezel, battery door, handle, wedge. One part is done end to end and shown first (ST-331 wedge top plate, production rev D, 8 Dec 2026), then the rest in the same form. The reducer reply then changes only the cartridge parts. Approved: "Yes (Recommended)" |
 
+## 8 Dec 2026 (eleventh Claude Code session) — press clamp (Bruno: Q100 "Approve 603-M")
+
+| # | Topic | Decision |
+|---|---|---|
+| D123 | Press clamp for the ST-930 frame (Q100) | The board-jig press frame ST-930 rev B uses a **Destaco 603-M** straight-line (push-pull) clamp: 31.8 mm plunger travel, 2,670 N holding, EUR 74.37 at Partao, in stock on 8 Dec 2026. It replaces the DE201 vertical hold-down clamp of rev A (Destaco 201-U: 440 N, 15.9 mm under the bar), which cannot drive the platen's 30 mm stroke. The upright ST-930-8 has ±8 mm slots and the coupling ST-930-7 takes up the rest on the plunger thread; check the retracted/extended lengths against Destaco's STEP when it can be downloaded. Approved: "Approve 603-M (Recommended)" |
+
+## 8 Dec 2026 (eleventh Claude Code session) — deliverable 2, covers and seals (Bruno: Q101–Q104 as recommended)
+
+| # | Topic | Decision |
+|---|---|---|
+| D124 | Handle (Q101) | No handle in production. The head is carried by the tower and arm, as on P1; the box foam holds it. D122's "handle" is dropped from deliverable 2. Approved: "No handle (Recommended)" |
+| D125 | Top cover seal layout (Q102, applies D98) | ST-319 rev D: 12 M3 screws (was 8) along the cover edge, at most 40 mm apart; the 3.0 mm cord runs in a groove inside them and bends round each screw pad, so no screw hole is inside the seal. A 1.0 mm moulded rim (the old gasket's thickness) is the hard stop, so the top face does not move. The body ST-310 gets, in its production revision, a wider ledge under the rim (its top opening about 10 mm smaller each side) and the 12 insert bosses. Approved: "Approve (Recommended)" |
+| D126 | Bezel seal (Q103, the one exception to D98) | ST-315 keeps its size, openings and six screws. It seals with a die-cut closed-cell silicone foam gasket, 1.6 mm, squeezed to 1.0 mm by a hard-stop rim on the bezel edge (replaces the printed TPU ST-327). Reason: the cord needs about 13 mm of ledge round the screws; the body end face has 4 mm above and below the board opening, which cannot shrink because the board goes in through it. Approved: "Foam gasket (Recommended)" |
+| D127 | Battery door seal (Q104) | ST-318 seals radially: a short plug on the door carries the 3.0 mm cord in a radial groove and is pushed into a smooth sealing collar in the body opening (made with the body's production revision); the two snap hooks only hold the door. Tool-free, as on P1. Approved: "Radial seal (Recommended)". **8 Dec 2026, while drawing: does not fit** (3.5 mm of body under the opening; the tray is wider than a plug bore). Q105 (pending) proposes the bezel's foam seal instead |
+
+
+Also 8 Dec 2026: D98's groove depth is corrected from 2.15 to **2.27 ± 0.08 mm**, as stack-up row S12b-FIX already used (2.15 reaches 32.8 % squeeze at worst case; 2.27 gives 16.1–28.9 %). Open: **Q105** (battery door: the bezel's foam seal in place of D127). Next question **Q106**, next decision **D128**.
