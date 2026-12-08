@@ -41,6 +41,7 @@ Ask me, in one batched question:
   - Material with a 3.1 certificate; set-ups and every tolerance frame from the drawings; laser-marked scales.
   - Also asked: FA first article (5 parts per line, measured report), option P to press the dowels and bushing, option M logo. ST-210/211 later as C6/C7.
   - Price to beat: EUR 66.43 / 46.78 / 40.22 per head.
+  - Suppliers: JLCCNC (C1–C4 only: no 303, no stainless passivation, no grinding, no inspection report), Xometry Europe, Techmatic (Águeda), Tecnisata (Sintra); Rodrimaq, SISMA, Micronorma in reserve; anodiser Caetano Coatings.
   - The self-test ties every drawn metal part to one line.
 - **CAN-RFQ-009 boards** (`hardware/production/rfq/boards/`, `tools/production/boards_rfq.py`):
   - Lines: A1 ST-501 rev B (6 layers, via-in-pad, 321 parts), A2 ST-520 rev A ×3, A3 ST-602 rev A; turnkey.

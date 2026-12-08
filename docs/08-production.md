@@ -77,7 +77,7 @@ ST-217 waits for the cartridge parts. Landed cost per head with component sets: 
 
 **8 Dec 2026 (fifteenth instalment, fourteenth Claude Code session).** Still nothing ordered, measured or quoted; no supplier reply; the 0.6.0 builds not installed yet; CAN-RFQ-006, -007 and the working book Edition 7 read right. You approved **Q109–Q110** (D132 belt 200 or 202 mm, D133 the next two RFQs). Done:
 
-- **CNC-parts RFQ CAN-RFQ-008** (`hardware/production/rfq/cnc-parts/`): the five drawn metal parts with their set-ups, tolerance frames, finishes and a first-article report. To beat: EUR 66.43 / 46.78 / 40.22 per head.
+- **CNC-parts RFQ CAN-RFQ-008** (`hardware/production/rfq/cnc-parts/`): the five drawn metal parts with their set-ups, tolerance frames, finishes and a first-article report. To JLCCNC, Xometry Europe, Techmatic and Tecnisata. To beat: EUR 66.43 / 46.78 / 40.22 per head.
 - **Boards RFQ CAN-RFQ-009** (`hardware/production/rfq/boards/`): the three boards turnkey, with a buffer of the scarce chips. To JLCPCB and Exatronic. To beat: EUR 72.08 / 63.12 / 60.23 per head.
 - **Finding:** TPS25751DREFR, MT6835GT-STD-R and RV-3028-C7 are out of stock at LCSC and DigiKey. This touches the P1 order first (**Q111**).
 - **Cost:** unchanged, landed **EUR 1,483 / 1,242 / 1,112**.
@@ -713,7 +713,14 @@ The request carries the set-ups and every tolerance frame of each drawing, and a
 - option **P**: pressing the dowels and the bushing;
 - option **M**: a logo mark.
 
-The cartridge housings ST-210/211 are listed as C6/C7 for later. Together the five lines are **EUR 66.43 / 46.78 / 40.22 per head** in the cost model now: that is what a quote has to beat. Suppliers: CNC_SUPPLIERS.
+The cartridge housings ST-210/211 are listed as C6/C7 for later. Together the five lines are **EUR 66.43 / 46.78 / 40.22 per head** in the cost model now: that is what a quote has to beat. Suppliers:
+- **JLCCNC** for C1–C4. It has no 303, no stainless passivation and no centreless grinding, and above 20 pieces it quotes by hand.
+- **Xometry Europe** for all five lines, with CMM and first-article reports as options.
+- **Techmatic** (Águeda): milling, Swiss turning, cylindrical grinding, hard anodise through partners.
+- **Tecnisata** (Sintra).
+- In reserve: Rodrimaq, SISMA and Micronorma; anodiser Caetano Coatings (Carregado).
+
+No Portuguese firm found says on its site that it does type III hard anodising in-house.
 
 **CAN-RFQ-009, boards** (`hardware/production/rfq/boards/`, made by `tools/production/boards_rfq.py`). Turnkey: bare board, parts, assembly, AOI and X-ray. The zip holds, per board, the Gerbers, BOM, placement file, schematic and STEP.
 

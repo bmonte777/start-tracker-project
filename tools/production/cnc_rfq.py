@@ -152,6 +152,7 @@ lot size you assume and any set-up, programming or fixture cost charged apart (o
 <li>Prices excl. VAT, delivered to Lisbon (DAP), finish and marking included. If you send the anodising or marking out, say so and
 include it.</li>
 <li>Lead time for the first lot and for repeat lots.</li>
+<li>If you make only some lines (for example the milled plates C1–C4 and not the ground pin C5), quote those and leave the rest blank.</li>
 </ul>
 <table><tr><th>Line</th><th>Also</th></tr>{lines}</table>
 <p>Later, on the same terms, when the reducer drawings arrive (please say if you would take them):</p>

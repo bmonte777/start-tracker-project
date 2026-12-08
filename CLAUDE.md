@@ -157,3 +157,11 @@ Tests: stack-up self-test ok (no input changed), measure 30 results, cost workbo
 
 A fresh container needs `pip install --break-system-packages build123d matplotlib ezdxf numba brotli markdown mdx_truly_sane_lists` for the CAD, drawing and book scripts. Firmware and apps not touched. Open: **Q109** (allow a 202 mm belt: Gates' European list has no 200 mm; the motor-plate slots take it) and **Q110** (CNC-parts RFQ CAN-RFQ-008 and boards RFQ CAN-RFQ-009 next). Next question **Q111**, next decision **D132**. Next prompt: `docs/prompts/phase-8-continue-15-prompt.md`.
 
+**Update 8 Dec 2026 (fourteenth Claude Code session):** still nothing ordered, measured or quoted; 0.6.0 builds not installed yet; CAN-RFQ-006/-007 and working book Ed. 7 approved as read. Q109–Q110 approved → D132 (belt 200 or 202 mm; tuner about 290 / 285 Hz), D133 (two more RFQs). Done:
+- **CAN-RFQ-008 CNC parts** (`hardware/production/rfq/cnc-parts/`, `tools/production/cnc_rfq.py`): ST-331, ST-302, ST-305 ×2, ST-301, ST-304 rev D with set-ups, frames and first-article report. To JLCCNC (C1–C4), Xometry Europe, Techmatic and Tecnisata.
+- **CAN-RFQ-009 boards** (`hardware/production/rfq/boards/`, `tools/production/boards_rfq.py`): ST-501 rev B, ST-520 ×3, ST-602 turnkey, with the D90 chip buffer. To JLCPCB and Exatronic.
+- **Finding:** TPS25751DREFR, MT6835GT-STD-R and RV-3028-C7 are at 0 stock at LCSC and DigiKey (8 Dec); P1 order plan notes updated.
+- Landed unchanged: EUR 1,483 / 1,242 / 1,112.
+- **Working book Edition 8.**
+
+Firmware and apps not touched. Open: **Q111** (broker for P1's few scarce chips, only if no franchised source has them). Next question **Q112**, next decision **D134**. Next prompt: `docs/prompts/phase-8-continue-16-prompt.md`.
