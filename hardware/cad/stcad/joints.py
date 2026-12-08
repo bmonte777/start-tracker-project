@@ -7,19 +7,19 @@ Torques: A2-70 steel into 6061 thread or the reducer flange (Loctite 243), or in
 from . import params as P
 
 KEY = {("ISO 4762", "M3"): "2.5", ("ISO 4762", "M4"): "3", ("ISO 7380", "M3"): "2", ("ISO 7380", "M4"): "2.5",
-       ("ISO 7380", "M5"): "3", ("thumb", "M5"): "none", ("thumb", "M3"): "none", ("coin", "3/8"): "coin"}
+       ("ISO 7380", "M5"): "3", ("thumb", "M5"): "none", ("thumb", "M3"): "none", ("GN 421", "M5"): "none", ("coin", "3/8"): "coin"}
 
 # (step, joint, standard, size, length, qty, into, torque Nm, locker, note)
 JOINTS = [
     # ---- wedge and base
     (1, "3/8in-16 bushing ST-307 into base ST-301", "-", "-", 0, 1, "press", 0, "638", "press in, wipe off, cure 1 h"),
     (1, "Base ST-301 to wedge lower plate ST-302 (azimuth lock)", "ISO 7380", "M5", 12, 2, "alu", 4.5, "-", "with washer ST-752; leave loose until set"),
-    (1, "Azimuth fine-adjust push screws ST-306", "thumb", "M5", 25, 2, "alu", 0, "-", "finger tight, push the base boss"),
+    (1, "Azimuth fine-adjust push screws ST-306", "GN 421", "M5", 25, 2, "alu", 0, "-", "finger tight, push the base boss; Ganter GN 421-M5-25-NI (D135)"),
     (5, "Latitude arcs ST-305 to wedge top plate ST-331", "ISO 7380", "M5", 12, 4, "alu", 4.5, "243", ""),
     (5, "Dowels ST-333 into wedge top plate ST-331", "-", "-", 0, 2, "press", 0, "-", "press into the 6 mm blind holes from the top, 4 mm proud"),
     (5, "Hinge pin ST-304 retaining screws", "ISO 7380", "M3", 6, 2, "alu", 1.0, "243", "with large washer ST-751 each end"),
-    (5, "Latitude clamp knobs ST-308", "thumb", "M5", 16, 2, "alu", 0, "-", "finger tight"),
-    (5, "Latitude tangent screw ST-309 (D38)", "thumb", "M3", 25, 1, "alu", 0, "-", ""),
+    (5, "Latitude clamp knobs ST-308", "GN 421", "M5", 15, 2, "alu", 0, "-", "finger tight; Ganter GN 421-M5-15-NI (D135)"),
+    (5, "Latitude tangent screw ST-309 (D38)", "thumb", "M3", 20, 1, "alu", 0, "-", "DIN 464 M3 x 20 stainless (Q113, pending: no stainless M3 x 25 is stocked)"),
     (5, "Head onto the wedge top plate ST-331 (D39)", "coin", "3/8", 10, 1, "head", 0, "-", "coin-slot screw ST-332 from below, wedge tilted to 45 deg; dowels locate"),
     # ---- azimuth cartridge (and the same for altitude and roll)
     (2, "Reducer size 17 to cartridge housing ST-211 (x2 axes)", "ISO 4762", "M3", 50, 24, "insert", 0.6, "-", "12 per reducer, criss-cross; 7075 aluminium screws, 0.6 N\u00b7m max"),
@@ -72,7 +72,16 @@ WASHERS = [("ISO 7089", "M3", 12, "motor plate clamp"), ("ISO 7093", "M3", 2, "h
 ALU7075 = {("ISO 4762", "M3", 50), ("ISO 4762", "M3", 45)}
 
 
+# Catalogue masses in g per piece, used instead of the formula (D135, weight study 8 Dec 2026):
+#   GN 421-NI: upper estimates (JW Winco lists 3.6 g, Ganter 4 g for GN 421.10 M5);
+#   DIN 464 M3 x 20 stainless: TME lists 5 g gross for Elesa+Ganter DIN464-M3-20-NI (Q113: was M3 x 25);
+#   3/8in coin screw x 10: ST-332 is a modelled part in assembly.py (12 g), so the joint adds nothing (was counted twice).
+CATALOGUE_G = {("GN 421", "M5", 25): 6.0, ("GN 421", "M5", 15): 5.0, ("thumb", "M3", 20): 5.0, ("coin", "3/8", 10): 0.0}
+
+
 def screw_mass_g(size, length, std):
+    if (std, size, length) in CATALOGUE_G:
+        return CATALOGUE_G[(std, size, length)]
     if (std, size, length) in ALU7075:
         return _steel_screw_g(size, length, std) * 2.81 / 7.9
     return _steel_screw_g(size, length, std)

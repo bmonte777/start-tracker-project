@@ -75,7 +75,8 @@ def items():
     I("Wedge lower plate", "ST-302", "ground", ident, None, color=g["ST-302"].color, explode=(0, 0, -160), **W)
     I("Latitude arc +Y", "ST-305", "wedge", ident, None, color=g["ST-305"].color, explode=(0, 60, -110), **W)
     I("Latitude arc -Y", "ST-305", "wedge", Pos(0, -(P.WEDGE_W + 6.0), 0), None, color=g["ST-305"].color, explode=(0, -60, -110), **W)
-    I("Hinge pin 8 h6", "ST-304", "ground", Pos(P.WEDGE_HINGE_X, 0, P.WEDGE_HINGE_Z), B.hinge_pin, mass=0.041, color=(0.85, 0.85, 0.88), explode=(0, -150, -130), **W)
+    I("Hinge pin 8 h6", "ST-304", "ground", Pos(P.WEDGE_HINGE_X, 0, P.WEDGE_HINGE_Z), B.hinge_pin, mass=0.0313,   # 31.3 g, ST-304 rev D drawing (was 41 g; D135 weight study)
+      color=(0.85, 0.85, 0.88), explode=(0, -150, -130), **W)
     I("3/8in-16 bushing (base)", "ST-307", "ground", ident, B.bushing38, mass=0.006, color=(0.85, 0.85, 0.88), explode=(0, 0, -230), **W)
     I("Wedge top plate", "ST-331", "wedge", ident, None, color=g["ST-331"].color, explode=(0, 0, -110), **W)
     import math as _m

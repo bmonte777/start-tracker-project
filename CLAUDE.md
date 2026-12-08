@@ -190,3 +190,12 @@ Landed and P2 unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Firmware and
 - **Working book Edition 11.**
 
 Landed and P2 unchanged. Firmware and apps not touched. Open: **Q112**. Next question **Q113**, next decision **D135**. Next prompt: `docs/prompts/phase-8-continue-19-prompt.md`.
+
+**Update 8 Dec 2026 (eighteenth Claude Code session):** still nothing sent, ordered, arrived, measured or quoted; the 0.6.0 Android and Windows builds are installed and work (no head to connect yet). Q112 approved (A) → **D135**: ST-306/308 are Ganter GN 421-M5-25-NI / -M5-15-NI plastic-knob screws. Done:
+- **D135 applied** to the parts list, joint table (catalogue masses, coin screw no longer counted twice), hinge pin 31.3 g, cost model, P2 order plan and P1 shopping list.
+- **P1 mass check:** wedge 0.585 kg, head + wedge 6.812 kg (head alone 6.227 kg unchanged), all checks pass. Production: wedge 0.599 kg, head + wedge **5.739 kg** (D91: 5.75).
+- **New P1 check P1-W1** (latitude clamp with P5, an hour, no creep) in the Phase 7 doc.
+- **Scarce chips re-checked** (LCSC): all five codes 0; MT6835 broker step still 22 Dec 2026.
+- **Working book Edition 12.**
+
+Landed EUR 1,488 / 1,246 / 1,117 (100 / 500 / 1,000 heads, component sets); P2 EUR 17,934. Firmware and apps not touched. Open: **Q113** (ST-309 as stainless DIN 464 M3 × 20, since M3 × 25 is not stocked in stainless; carried on as recommended). Next question **Q114**, next decision **D136**. Next prompt: `docs/prompts/phase-8-continue-20-prompt.md`.

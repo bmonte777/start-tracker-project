@@ -1,4 +1,4 @@
-"""Canopus - Phase 8: weight study for the wedge set against D91 (Q112, pending approval).
+"""Canopus - Phase 8: weight study for the wedge set against D91 (Q112; option A approved 8 Dec 2026 as D135).
 
 D91: head alone <= 5.1 kg; the removable wedge adds <= 0.62 kg; head + wedge <= 5.75 kg.
 Before this study the estimate was head 5.14 kg + wedge set 0.633 kg = 5.77 kg.
@@ -14,7 +14,7 @@ What it does:
          (Accu SKT-M5-25-A1 / SKT-M5-16-A1, 'weight per 100 units' 1.87 / 1.67 kg, read 8 Dec 2026) gives 18.7 / 16.7 g.
   3. Compares three options (Q112):
        A  plastic-head knurled screws with stainless studs (Ganter GN 421-M5-25-NI, GN 421-M5-15-NI) for ST-306 and
-          ST-308; ST-309 stays stainless DIN 464 M3 x 25. No drawing changes. (recommended)
+          ST-308; ST-309 stays stainless DIN 464 M3 x 25. No drawing changes. (recommended; approved, D135)
        B  keep stainless knobs; take the 20 g out of the plates and the pin: cross ribs 5 -> 4 mm on ST-302 / ST-331,
           base ribs 4 -> 3 mm on ST-301 (masses from the CAD), titanium hinge pin.
        C  change nothing and restate D91 at the corrected figure.
@@ -36,6 +36,7 @@ OUT = os.path.join(ROOT, "hardware", "production", "weight")
 FIG = os.path.join(ROOT, "docs", "img", "08-weight-study.png")
 DATE = "2026-12-08"
 
+P1_BOOKED_G = 619.0           # P1 mass check wedge_kg before D135 (checks.json of 8 Dec 2026, seventeenth session)
 HEAD_KG = 5.14                 # head alone with component-set reducers and ST-313 rev D (docs/08-production.md)
 D91_HEAD, D91_WEDGE, D91_TOTAL = 5.10, 0.62, 5.75
 
@@ -61,6 +62,29 @@ GN421_USD = (1.96, 1.47)       # JW Winco, stainless stud, 1-99 / 500+ (read 8 D
 USD_EUR = 0.91
 
 
+# The wedge joints and the screw formula as booked before D135 (joints.py before 8 Dec 2026), frozen here so the
+# study keeps showing what it found; joints.py now carries the catalogue masses.
+BOOKED_JOINTS = [
+    ("Base ST-301 to wedge lower plate ST-302 (azimuth lock)", "ISO 7380", "M5", 12, 2),
+    ("Azimuth fine-adjust push screws ST-306", "thumb", "M5", 25, 2),
+    ("Latitude arcs ST-305 to wedge top plate ST-331", "ISO 7380", "M5", 12, 4),
+    ("Hinge pin ST-304 retaining screws", "ISO 7380", "M3", 6, 2),
+    ("Latitude clamp knobs ST-308", "thumb", "M5", 16, 2),
+    ("Latitude tangent screw ST-309 (D38)", "thumb", "M3", 25, 1),
+    ("Head onto the wedge top plate ST-331 (D39)", "coin", "3/8", 10, 1),
+]
+
+
+def _booked_screw_g(size, length, std):
+    d = {"M3": 3.0, "M4": 4.0, "M5": 5.0}.get(size, 0)
+    if not d:
+        return 14.0 if size == "3/8" else 4.0
+    shank = 3.1416 / 4 * (d * 0.9) ** 2 * length * 7.9e-3
+    head = {"ISO 4762": {"M3": 0.45, "M4": 1.0, "M5": 1.7}, "ISO 7380": {"M3": 0.35, "M4": 0.8, "M5": 1.4},
+            "thumb": {"M3": 2.0, "M5": 6.0}}.get(std, {}).get(size, 1.0)
+    return shank + head
+
+
 def wedge_parts():
     """The wedge set (leaves with the wedge, D39), production revisions, as booked before this study."""
     from stcad import joints as J
@@ -77,9 +101,8 @@ def wedge_parts():
         ("ST-333", "Dowel 4 m6 x 10", 2, 1.0, "assembly.py"),
         ("ST-332", "Wedge coin screw 3/8in-16 x 10 (modelled part)", 1, 12.0, "assembly.py"),
     ]
-    for (_st, j, std, size, L, qty, *_r) in J.JOINTS:
-        if j in J.WEDGE_JOINTS and std != "-":
-            rows.append(("joint", f"{j}: {std} {size} x {L}", qty, round(J.screw_mass_g(size, L, std), 2), "joints.py formula"))
+    for (j, std, size, L, qty) in BOOKED_JOINTS:
+        rows.append(("joint", f"{j}: {std} {size} x {L}", qty, round(_booked_screw_g(size, L, std), 2), "joints.py formula"))
     wg = sum({"M3": 0.1, "M4": 0.3, "M5": 0.45}[sz] * q for _, sz, q, use in J.WASHERS if use in J.WEDGE_WASHERS)
     rows.append(("washers", "Washers (hinge pin ends, azimuth lock)", 1, round(wg, 2), "joints.py"))
     return rows
@@ -103,7 +126,7 @@ def study():
     rows = wedge_parts()
     booked = total(rows)
     checks = json.load(open(os.path.join(ROOT, "hardware", "cad", "out", "checks.json")))["mass"]
-    p1_wedge = checks["wedge_kg"] * 1000
+    p1_wedge = checks["wedge_kg"] * 1000        # P1 mass check now (after D135 was applied to joints.py / assembly.py)
 
     pin_g = next(g for (i, _n, _q, g, _s) in rows if i == "ST-304")
     pin_drawing = 31.34
@@ -146,7 +169,7 @@ def study():
                 note="GN 421-NI at JW Winco's 500+ price against the parts-list estimates at 1,000; the booked "
                      "stainless estimates are themselves unquoted. A production 'GN 421-NI or equal' quote should be lower.")
     return dict(date=DATE, d91=dict(head=D91_HEAD, wedge=D91_WEDGE, total=D91_TOTAL), head_kg=HEAD_KG,
-                p1_check_wedge_g=round(p1_wedge, 1),
+                p1_check_wedge_g=P1_BOOKED_G, p1_check_wedge_g_after_d135=round(p1_wedge, 1),
                 rows=[dict(id=i, name=n, qty=q, g_each=g, source=s) for (i, n, q, g, s) in rows],
                 booked=res(booked), corrections=[dict(what=t, g=round(d, 1)) for t, d in corr],
                 corrected=res(corrected),
@@ -186,7 +209,7 @@ def readme(r):
     def tbl(changes):
         return "\n".join(f"| {c['what']} | {c['g']:+.1f} |" for c in changes)
     L = [
-        "# Weight study: the wedge set against D91 (Q112, pending approval)",
+        "# Weight study: the wedge set against D91 (Q112 → D135, option A approved)",
         "",
         f"{DATE} · Canopus Phase 8 · built by `tools/production/weight_study.py` (rerun it after any wedge part changes).",
         "",
@@ -262,6 +285,16 @@ def readme(r):
         "`stcad/assembly.py`, and the mass check is rerun (the Phase 3 figures move by the same grams).",
         "- No drawing changes: the taps, slots and towers stay as drawn.",
         "",
+        "## 5. Applied (D135, 8 Dec 2026)",
+        "",
+        "Bruno approved option A. `stcad/joints.py` now carries catalogue masses for GN 421-M5-25-NI (6.0 g), "
+        "GN 421-M5-15-NI (5.0 g) and DIN 464 M3 × 20 stainless for ST-309 (5.0 g; M3 × 25 is not stocked in stainless, Q113 pending), and the coin-screw joint adds nothing (ST-332 is a modelled "
+        "part); `stcad/assembly.py` books the hinge pin at 31.3 g. The P1 mass check (rev C wedge parts) moved from "
+        f"**{r['p1_check_wedge_g']:.0f} g** to **{r['p1_check_wedge_g_after_d135']:.0f} g**; with the rev D drawings the "
+        f"production wedge set is **{r['option_a']['wedge_g']:.1f} g** and head + wedge **{r['option_a']['head_plus_wedge_kg']:.3f} kg**. "
+        "Parts list, cost model and P2 order plan carry GN 421-NI at JW Winco's list price. P1 check: clamp the latitude "
+        "with payload P5 and leave it an hour; no creep (docs/07-prototype.md, P1 check P1-W1).",
+        "",
         "Sources (read 8 Dec 2026): "
         "[Accu M5 × 25](https://accu-components.com/us/knurled-thumb-screws-din-464/21252-SKT-M5-25-A1), "
         "[Accu M5 × 16](https://accu-components.com/us/knurled-thumb-screws-din-464/21250-SKT-M5-16-A1), "
@@ -283,7 +316,9 @@ def main():
     if "--check" in sys.argv:
         # the booked total must reproduce the documented 0.633 kg (P1 check + rev D deltas)
         ok &= abs(r["booked"]["wedge_g"] - 633) < 2.0
-        ok &= abs(r["p1_check_wedge_g"] - 619) < 1.0
+        # after D135 the P1 check must have moved by the corrections and option A, on the P1 (rev C) parts
+        exp = P1_BOOKED_G + sum(c["g"] for c in r["corrections"]) + sum(c["g"] for c in r["option_a"]["changes"])
+        ok &= abs(r["p1_check_wedge_g_after_d135"] - exp) < 2.0
         ok &= r["option_a"]["total_ok"] and r["option_a"]["wedge_ok"]
         ok &= not r["corrected"]["total_ok"]
         print("check", "ok" if ok else "FAILED")

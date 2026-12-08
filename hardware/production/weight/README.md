@@ -1,4 +1,4 @@
-# Weight study: the wedge set against D91 (Q112, pending approval)
+# Weight study: the wedge set against D91 (Q112 → D135, option A approved)
 
 2026-12-08 · Canopus Phase 8 · built by `tools/production/weight_study.py` (rerun it after any wedge part changes).
 
@@ -74,5 +74,9 @@ Head + wedge **5.767 kg**: still 17 g over, with less stiff plates (the ribs car
 - Parts list, cost model and P2 order plan: ST-306 / ST-308 become GN 421-M5-25-NI / GN 421-M5-15-NI; P1 shopping list the same, from Ganter's shop or a Ganter dealer (JW Winco in the US).
 - Joint table and P1 mass check: the three corrections and the catalogue masses go into `stcad/joints.py` and `stcad/assembly.py`, and the mass check is rerun (the Phase 3 figures move by the same grams).
 - No drawing changes: the taps, slots and towers stay as drawn.
+
+## 5. Applied (D135, 8 Dec 2026)
+
+Bruno approved option A. `stcad/joints.py` now carries catalogue masses for GN 421-M5-25-NI (6.0 g), GN 421-M5-15-NI (5.0 g) and DIN 464 M3 × 20 stainless for ST-309 (5.0 g; M3 × 25 is not stocked in stainless, Q113 pending), and the coin-screw joint adds nothing (ST-332 is a modelled part); `stcad/assembly.py` books the hinge pin at 31.3 g. The P1 mass check (rev C wedge parts) moved from **619 g** to **585 g**; with the rev D drawings the production wedge set is **598.6 g** and head + wedge **5.739 kg**. Parts list, cost model and P2 order plan carry GN 421-NI at JW Winco's list price. P1 check: clamp the latitude with payload P5 and leave it an hour; no creep (docs/07-prototype.md, P1 check P1-W1).
 
 Sources (read 8 Dec 2026): [Accu M5 × 25](https://accu-components.com/us/knurled-thumb-screws-din-464/21252-SKT-M5-25-A1), [Accu M5 × 16](https://accu-components.com/us/knurled-thumb-screws-din-464/21250-SKT-M5-16-A1), [JW Winco GN 421 stainless stud](https://www.jwwinco.com/en-us/products/2.2-Tensioning-clamping-with-handles/Knurled-screws-nuts/GN-421-Nylon-Plastic-Hollow-Knurled-Knobs-with-Stainless-Steel-Threaded-Stud), [Ganter GN 421](https://www.ganternorm.com/en/products/2.2-Tensioning-clamping-withknobs/Knurled-screws-Knurled-nuts/GN-421-Knurled-Screws-Plastic-Threaded-Stud-Stainless-Steel).

@@ -100,7 +100,7 @@ def joint_ops():
         if kind == "-":                                   # press fits
             ops.append((st, f"Step {step}: {name}", "press", n))
             continue
-        el = "screw_thumb" if kind in ("thumb", "coin") else "screw"
+        el = "screw_thumb" if kind in ("thumb", "GN 421", "coin") else "screw"
         sec = TIMES[el][0] + (TIMES["loctite"][0] if glue == "243" else 0) + (TIMES["pattern"][0] if "criss-cross" in note else 0)
         ops.append((st, f"Step {step}: {name}", (el, sec), n))
         if any(name.startswith(k) for k in INSERT_JOINTS) and size in inserts:

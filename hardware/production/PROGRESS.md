@@ -4,6 +4,20 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — eighteenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: Q112 → **A** (D135). Nothing sent, ordered, arrived, measured or quoted; no supplier reply; mouser.pt, samples, LCSC alert and Destaco STEP not done. The 0.6.0 Android and Windows builds are installed and work (no head to connect yet).
+- **Repo:** branch `claude/friendly-brahmagupta-u5lgut` from `main` (after PR 32).
+- **D135 applied:** ST-306 / ST-308 → Ganter GN 421-M5-25-NI / -M5-15-NI in `stcad/bom.py` (JW Winco list USD 1.96 / 1.47), `tools/production/cost_model.py` (override, label "list price"), `stcad/fab.py` (pending mark removed). `stcad/joints.py`: new `CATALOGUE_G` (GN 421 6.0 / 5.0 g, DIN 464 M3 5.0 g, coin 3/8 × 10 = 0 because ST-332 is modelled); joint std "GN 421" (key "none"; `assembly_line.py` times it as a thumb screw). `stcad/assembly.py`: hinge pin 31.3 g.
+- **P1 mass check rerun** (`build_all.py --only bom,checks`, 5 min): wedge 0.619 → **0.585 kg**, head + wedge 6.846 → **6.812 kg**, head alone 6.227 (unchanged), all checks pass. Phase 3 doc: joint rows and a dated mass note.
+- **Weight study** frozen as a record (`BOOKED_JOINTS`, `_booked_screw_g` keep the pre-D135 figures); new section 5 "Applied"; `--check` now tests that the P1 check moved by the corrections + option A (ok).
+- **Cost:** landed **EUR 1,488 / 1,246 / 1,117** (sets), 1,781 / 1,498 / 1,326 (housed); workbook recalculated, 0 errors in 1,020 formulas. P2 order plan **EUR 17,934** (ST-306/308 in order J). Line model unchanged.
+- **Phase 7 doc:** new P1 check **P1-W1** (latitude clamp with P5, 1 h, no creep; fallback stainless DIN 464 knobs).
+- **ST-309 (Q113, pending):** no stainless DIN 464 M3 × 25 stocked anywhere (Elesa+Ganter/TME and JW Winco stop at M3 × 20; Kipp K0140 and Blohm start at M4; Halder and McMaster stop at 16). The tower tap is 12 deep blind, so M3 × 20 gives the same travel. Carried on: joint M3 × 20, parts list and shopping list SAM Screws and more 4641320 (EUR 4.69 incl. VAT, in stock), production Elesa+Ganter DIN464-M3-20-NI.
+- **Scarce chips, third re-check** (LCSC feed 11:25 UTC): all five codes 0, prices unchanged; LM4040B30 / C30 10 each. Recorded in `hardware/bom/p1-scarce-chips.md`, `tools/order_plan.py` (rerun). Broker step still 22 Dec 2026.
+- **Noticed, not changed:** `build_all.py --only fab` regenerates `hardware/fab/print-plates.csv` with ST-611 tallest 8.0 instead of 11.0 (committed file is stale against the code); reverted to keep this change scoped; check with the next P1 print-order review.
+- **Working book Edition 12.** Next question **Q114**, next decision **D136**. Hand-off prompt: `docs/prompts/phase-8-continue-20-prompt.md`.
+
 ## State (8 Dec 2026 — seventeenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: nothing yet on any front: mouser.pt not looked at, no sample requests sent, no LCSC stock alert, Destaco STEP not downloaded, no RFQ sent, nothing ordered/arrived/measured, no supplier reply, 0.6.0 not installed, nothing wrong reported in the sixteenth session's work. He approved the recommended path (re-check, weight study as Q112).

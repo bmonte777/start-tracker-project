@@ -809,6 +809,18 @@ Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests
 
 **Found on the way:** Accu, the P1 source of ST-306/308/309, marks its stainless DIN 464 range discontinued and out of stock. The P1 shopping list now names the GN 421 screws (marked pending Q112). The head alone (5.14 kg against 5.1) is untouched by this study: it waits for the CNC cartridge housings.
 
+## Wedge knobs applied (D135) and a third re-check (8 Dec 2026, nineteenth instalment)
+
+Bruno, 8 Dec: Q112 answered **A**; nothing sent, ordered, arrived, measured or quoted; the 0.6.0 Android and Windows builds are installed and "working perfectly, at least without a tracker" (not yet tried with a head, since none exists).
+
+**D135 applied.** ST-306 ×2 are Ganter GN 421-M5-25-NI, ST-308 ×2 GN 421-M5-15-NI, in the parts list, cost model, P2 order plan and P1 shopping list. The joint table (`stcad/joints.py`) books catalogue masses for the knurled screws, the coin-screw joint no longer adds 14 g on top of the modelled ST-332, and `stcad/assembly.py` books the hinge pin at 31.3 g. The P1 mass check (rev C wedge parts) moved from 0.619 to **0.585 kg** for the wedge and from 6.846 to **6.812 kg** for head + wedge; the head alone (6.227 kg, P1 housed reducers) did not move, and every fit, motion and payload check still passes. With the rev D drawings and component-set reducers: wedge set **0.599 kg**, head + wedge **5.739 kg** (D91: 5.75). Phase 7 has a new P1 check, **P1-W1**: latitude clamped with payload P5 for an hour, no creep.
+
+**Cost.** GN 421-NI at JW Winco's list price (USD 1.96, 1.47 from 500) instead of unquoted stainless estimates: landed **EUR 1,488 / 1,246 / 1,117** per head at 100 / 500 / 1,000 with component sets (was 1,483 / 1,242 / 1,112); housed 1,781 / 1,498 / 1,326. A volume quote for "GN 421-NI or equal" should bring it back down. P2 order plan **EUR 17,934** (was 17,900). Assembly time unchanged (a knob is a knob). The retail recommendation does not change: landed stays above EUR 800, so the recommendation stays "not set — wait for CAN-RFQ-001" (section "Recommended retail price").
+
+**ST-309, P1 source (Q113, pending).** No maker or shop stocks a **stainless** DIN 464 M3 × 25: Elesa+Ganter's stainless M3 stops at 20 mm (TME table), as do JW Winco's; Kipp K0140 and Blohm start at M4 in stainless; Halder stops at 16; McMaster at 16. M3 × 25 exists only in steel or as a special order. The tower's M3 tap is 12 mm deep and blind, so the thread travel is the same with a 20 mm screw. **Recommended:** DIN 464 M3 × 20 stainless A1, SAM Screws and more art. 4641320 (EUR 4.69 incl. VAT, in stock, ships to Portugal; [page](https://www.screwsandmore.de/1-stueck-raendelschraube-din-464-a1-m3x20/4641320)); production: Elesa+Ganter DIN464-M3-20-NI. Carried on as recommended in the joint table, parts list and P1 shopping list, marked pending.
+
+**Scarce chips, third re-check.** LCSC product data read 11:25 UTC: TPS25751DREFR, MT6835GT-STD-R (and A10K), RV-3028-C7 QC and QA all **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.
