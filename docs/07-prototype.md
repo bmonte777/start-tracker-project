@@ -40,9 +40,10 @@ Checking prices and stock turned up four problems in the files and four supply r
 | F2 | Port B controller part number could not be ordered | `st-501-bom.csv`, U6 | No distributor lists TPS25752ARSMR. [Mouser](https://www.mouser.com/c/?q=TPS25752) lists only TPS25752ASRSMR, in the same 4 × 4 mm RSM package. The [TPS25752A datasheet](https://edgeworker.ti.com/lit/gpn/tps25752a) names it as the orderable part | U6 changed to TPS25752ASRSMR; all 32 pins and the pad match the datasheet's pin table | Fixed (D84) |
 | F3 | The 60T pulley link points to the wrong pulley | `hardware/fab/shopping-list.csv`, ST-205 | [RS 236-5741](https://uk.rs-online.com/web/p/belt-pulleys/2365741) is an Optibelt 3 mm HTD pulley, not GT2 2 mm. ST-205 is really a custom flanged pulley bolted to the reducer input | Do not buy it | D85 |
 | F4 | ST-205's bolt pattern is not confirmed | `hardware/cad/stcad/bought.py`, `params.py` | Reducer envelopes use the Harmonic Drive SHF outline (4 × Ø3.4 on PCD 17) | Correct it from Laifual's LHT-III drawing | D85, waiting for the drawing |
-| S1 | TPS25751DREFR (port A, U3) nearly sold out | ST-501 | [Mouser](https://www.mouser.com/c/?q=TPS25751): two reads differ (78 in stock, then 0); 12,000 due 15 Jan 2027. [DigiKey](https://www.digikey.com/en/products/result?keywords=TPS25751DREFR): 0, next stock 7 Oct 2027 | Buy two this week. P0 runs from the bench supply without it, using a USB-A to C cable for data | Order first |
+| S1 | TPS25751DREFR (port A, U3) nearly sold out | ST-501 | [Mouser](https://www.mouser.com/c/?q=TPS25751): two reads differ (78 in stock, then 0); 12,000 due 15 Jan 2027. [DigiKey](https://www.digikey.com/en/products/result?keywords=TPS25751DREFR): 0, next stock 7 Oct 2027 | Buy two this week. P0 runs from the bench supply without it, using a USB-A to C cable for data. **8 Dec 2026:** no franchised stock found anywhere; Mouser's page could not be read, so check mouser.pt and backorder 2 against 15 Jan 2027 if it shows 0 (`hardware/bom/p1-scarce-chips.md`) | Order first; broker only under D134 |
 | S2 | GNSS module MAX-M10S out of stock | ST-501, U24 | [Mouser](https://www.mouser.com/c/?q=MAX-M10S-00B): 0, 14,712 due 4 Jan 2027 | Fit later by hand | D83 |
-| S3 | Clock RV-3028-C7 out of stock | ST-501, U23 | [Mouser](https://www.mouser.com/c/?q=RV-3028-C7): 0, 191,489 on order, no date shown | Fit later by hand | D83 |
+| S3 | Clock RV-3028-C7 out of stock | ST-501, U23 | [Mouser](https://www.mouser.com/c/?q=RV-3028-C7): 0, 191,489 on order, no date shown. 8 Dec 2026: 0 everywhere; DigiKey QA 30 Apr 2027, QC 7 May 2027 | Ask Micro Crystal for 5 free samples (guide B2); fit later by hand | D83, D134 |
+| S5 | Encoder MT6835GT-STD-R out of stock | ST-520, U1 | 8 Dec 2026: [LCSC C2932578](https://www.lcsc.com/product-detail/C2932578.html) 0 (850 on 24 Nov), DigiKey 0 and no backorders, not listed elsewhere; broker Win Source shows 28,430 | **Blocks P0.** Samples from MagnTek and Ineltek and an LCSC stock alert (guide B2); a broker after about two weeks (D134); ST-520 with U1 unticked, soldered by hand | D134 |
 | S4 | TMC2209 drivers: the tray part had only 21 at LCSC | ST-501 | Changed to the reel part [LCSC C2150710](https://www.lcsc.com/product-detail/C2150710.html) (D106): 11,089 at LCSC, 20,095 in the JLCPCB parts library on 6 Dec 2026; two boards need 6 | Buy 6 into the JLCPCB parts account now | Wave 1 |
 | F6 | Stage A step 4 names the wrong test pad | `docs/04-electronics.md` 11, Stage A | The ST-520 pads are TP1 3.3 V, TP2 GND, TP3 CS, TP4 SCK, TP5 MISO, TP6 MOSI, TP7 CAL_EN, **TP8 PWM**, TP9 NTC (`cartridge-board/design.py`, model). The plan said TP9 | Doc corrected; the companion uses TP8. Supply current 15–25 mA widened to the datasheet's 15–28 mA | Fixed (doc) |
 | F7 | Bring-up item p would time out on the real rig | `bringup.cpp`, `tests.c` | With the encoder on the output a full turn at 1°/s takes 6 min; the menu waited 5 min. A full turn from the start position also twists the leads a whole turn on the P0 rig (D81) | Timeout 15 min; the sweep is centred on the start (half a turn back, one turn, back); `cal.encoder` on azimuth sweeps −180…+180° around the current position | Fixed (firmware) |
@@ -72,7 +73,7 @@ Place the orders in the sequence below, so that the long-lead items start first 
 **Order sequence**
 
 1. **Today:** send the Laifual quote request (guide below). Ask for price, lead time, shipping to Portugal and the LHT-III drawing.
-2. **Today:** in JLCPCB Parts Manager, buy the wave-1 ICs into your parts account, TPS25751DREFR first. Sourced parts take 2–3 weeks to arrive at JLCPCB.
+2. **Today:** in JLCPCB Parts Manager, buy the wave-1 ICs into your parts account, TPS25751DREFR first (or backorder it at Mouser, see S1). Sourced parts take 2–3 weeks to arrive at JLCPCB. Also today: the sample requests of guide B2 (clock and encoder).
 3. **This week:** JLCCNC (ST-303, ST-208, ST-207) and JLC3DP (ST-211, ST-212, ST-310, ST-315). Both are quick and do not depend on the boards.
 4. **This week:** motors, belts, 20T pulleys, magnets, harness parts, screws, inserts and the bench tools.
 5. **When the sourced ICs show in your parts account:** order the boards (ST-501 and ST-520). If U23 or U24 is still missing, leave it unfitted (D83).
@@ -99,6 +100,16 @@ All files come from the repo on github.com: open **bmonte777/start-tracker-proje
 4. Click **JLCPCB Parts** (the parts JLCPCB stocks itself), search `C2150710` and buy 6, then `C2932578` and buy 5.
 5. Pay. The parts show under **My Parts Lib** when they reach JLCPCB (2–3 weeks for sourced parts). A part that is out of stock can be backordered there or left out (D83).
 
+### B2. Scarce chips: samples and, only if needed, a broker (D134; 8 Dec 2026)
+
+On 8 Dec 2026 no franchised seller had the encoder MT6835GT-STD-R or the clock RV-3028-C7, and none showed TPS25751DREFR either (Mouser could not be read). The full search, with sources, is in `hardware/bom/p1-scarce-chips.md`, and its last section has the point-and-click steps:
+
+1. Micro Crystal's free-sample form: 5 × RV-3028-C7.
+2. MagnTek's contact form and Ineltek: 5 × MT6835GT-STD-R as samples; on lcsc.com, **Notify me** on C2932578.
+3. Only if nothing comes in about two weeks: a quote from the broker Win Source for 6 MT6835 (D134, prototypes only). Send me the reply before paying.
+4. Broker parts get the incoming check in the bring-up companion (section "Chips bought from a broker") before they go on a board.
+
+
 ### C. JLCPCB: assembled boards (once the parts from B are in your account)
 
 1. Download `hardware/electronics/fab/st-501/st-501-gerbers.zip`, `st-501-bom.csv` and `st-501-cpl.csv` (same for `st-520`).
@@ -107,7 +118,7 @@ All files come from the repo on github.com: open **bmonte777/start-tracker-proje
 4. Switch **PCB Assembly** on: **Assembly Side** *Both Sides*, **PCBA Qty** 2, **Tooling holes** *Added by JLCPCB*. Click **Next**.
 5. Upload the BOM and CPL files and click **Process BOM & CPL**. Lines U3, U6, U7, U21, U23, U24 and BT1 should match the parts in your account; U6 shows as TPS25752ASRSMR (corrected file, D84). A line with no match: pick the suggested part (Phase 4 doc, 8.3) or untick it.
 6. On the placement view, check that each chip's red pin-1 dot sits on the board's pin-1 mark; rotate any that do not. **Save to cart**.
-7. Repeat for `st-520`: **PCB Qty** 5, 2 layers, lead-free HASL, **Assembly Side** *Both Sides*, **PCBA Qty** 5. U1 must show C2932578.
+7. Repeat for `st-520`: **PCB Qty** 5, 2 layers, lead-free HASL, **Assembly Side** *Both Sides*, **PCBA Qty** 5. U1 must show C2932578. If the encoder is not in your parts account (S5), untick U1: the boards come without it and it is soldered by hand with flux and the fine tip (TSSOP-16), then checked at Stage A.
 8. Pay for both together. I check the order confirmation e-mail if you forward it.
 
 ### D. JLCCNC: machined parts

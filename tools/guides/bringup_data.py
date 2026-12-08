@@ -29,7 +29,7 @@ BEFORE = [
         "<b>Connect to the board</b> → pick the board's serial port → the menu appears. Use the key buttons or type into the box. Leave <b>Save each test to its own file</b> ticked: every test ends in a file named e.g. <code>P0-A_k_az_142310.txt</code>.",
         "Send me the files in the chat, or copy them into <code>docs/measurements/P0/A/</code>. Take a photo of anything you measure by hand (multimeter, scope) and send it too.",
     ]),
-    ("Chips bought from a broker (D134, P1 only)", [
+    ("Chips bought from a broker (D134, prototypes only)", [
         "Only if a TPS25751, MT6835 or RV-3028 came from a broker because no franchised seller had it. Do this when the parts arrive, before they go to JLCPCB or onto a board.",
         "Look at the packing: a sealed moisture-barrier bag with a humidity card (the dots blue, not pink) and a label with the maker's part number and a date code. All pieces of one part should carry the same date code and lot.",
         "Photograph the top of every chip under the magnifier, sharp enough to read the marking, and one beside a ruler. Send me the photos: I compare the marking and size with the maker's datasheet. Do not fit a chip whose marking I have not checked.",
