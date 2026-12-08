@@ -182,3 +182,11 @@ Landed and P2 unchanged. Firmware and apps not touched. Next question **Q112**, 
 - **Working book Edition 10.**
 
 Landed and P2 unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Firmware and apps not touched. Next question **Q112**, next decision **D135**. Next prompt: `docs/prompts/phase-8-continue-18-prompt.md`.
+
+**Update 8 Dec 2026 (seventeenth Claude Code session):** still nothing sent, ordered, arrived, measured or quoted; mouser.pt not checked and no samples asked yet; 0.6.0 not installed. Done:
+- **Scarce chips re-checked** (LCSC, same day): all five codes 0. Win Source step for the MT6835 still **22 Dec 2026**.
+- **Weight study** (`tools/production/weight_study.py` → `hardware/production/weight/`). Three bookkeeping errors corrected in the study: coin screw counted twice, hinge pin 41 → 31.3 g, stainless thumb screws 8–9 → 16.7–18.7 g. With them the wedge set is 0.647 kg and head + wedge **5.787 kg** (D91: 5.75). **Q112, pending:** Ganter GN 421 plastic-head knobs for ST-306/308 → **5.739 kg**, ≤ +EUR 3.9 per head, no drawing change.
+- **Found:** Accu's stainless DIN 464 thumb screws (P1 source) are discontinued. The P1 shopping list names GN 421 (pending).
+- **Working book Edition 11.**
+
+Landed and P2 unchanged. Firmware and apps not touched. Open: **Q112**. Next question **Q113**, next decision **D135**. Next prompt: `docs/prompts/phase-8-continue-19-prompt.md`.

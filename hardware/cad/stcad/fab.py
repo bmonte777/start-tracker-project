@@ -140,7 +140,7 @@ SHOP = [  # (ID, what to buy, qty per head, buy from, link)
     ("ST-209", "Magnet 6 x 2.5 mm diametric N35SH", 3, "LCSC / magnet supplier", ""),
     ("ST-213 / 218 / 219", "V-rings VA-75 (1), VA-65 (2: altitude and roll) (NBR)", 3, "Simply Bearings / RS (SKF)", "https://simplybearings.co.uk/shop/p83314/VA25-NITRILE-Rubber-V-Ring-For-Shafts-24-27mm/product_info.html"),
     ("ST-304", "Hinge pin 8 h6 x 80, ends tapped M3", 1, "Misumi (shaft, one end / both ends tapped)", ""),
-    ("ST-306 / 308 / 309", "Thumb screws M5 x 25 (2), M5 x 16 (2), M3 x 25 knurled (1), stainless", 5, "Accu", "https://accu-components.com/"),
+    ("ST-306 / 308 / 309", "Knurled screws, plastic knob, stainless stud: Ganter GN 421-M5-25-NI (2, ST-306), GN 421-M5-15-NI (2, ST-308) [Q112, pending]; knurled thumb screw DIN 464 M3 x 25 stainless (1, ST-309). Accu marks its DIN 464 range discontinued (8 Dec 2026)", 5, "Ganter web shop or a Ganter dealer (JW Winco lists GN 421-NI at USD 1.96)", "https://www.ganternorm.com/en/products/2.2-Tensioning-clamping-withknobs/Knurled-screws-Knurled-nuts/GN-421-Knurled-Screws-Plastic-Threaded-Stud-Stainless-Steel"),
     ("ST-307", "3/8in-16 stainless thread bushing, OD 12 x 8 (base and head base)", 2, "camera hardware supplier", ""),
     ("ST-332", "3/8in-16 x 10 coin-slot camera screw (head onto the wedge)", 1, "camera hardware supplier", ""),
     ("ST-333", "Dowel pin 4 m6 x 10, stainless", 2, "Accu", "https://accu-components.com/"),
