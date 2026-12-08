@@ -838,6 +838,10 @@ Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests
 
 Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests, no LCSC alert, no Destaco STEP, no RFQ sent, nothing ordered or measured, no reply); working book Edition 15 approved as read. LCSC product data read 14:11 UTC: all five scarce-chip codes still **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. No design, cost or plan changed.
 
+## Seventh re-check (8 Dec 2026, twenty-third instalment)
+
+Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests, no LCSC alert, no Destaco STEP, no RFQ sent, nothing ordered or measured, no reply); working book Edition 16 approved as read. LCSC product data read 14:31 UTC: all five scarce-chip codes still **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. No design, cost or plan changed.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.
