@@ -1,0 +1,17 @@
+Subject: RFQ CAN-RFQ-008 - five CNC aluminium and stainless parts, anodised, 100-1,000 sets a year (Canopus)
+
+Hello,
+
+We make Canopus, an outdoor motorised camera head, in Portugal: about 100 heads a year now, planning for 500 and 1,000.
+Its latitude wedge and base are machined: four 6061-T6 plates and profiles (clear or hard anodised, two with a
+laser-marked scale) and one turned and ground 303 stainless pin, six pieces per head.
+
+Could you quote them at 100, 500 and 1,000 heads a year, with a first-article report? Each part has a two-sheet drawing
+with tolerance frames (ISO 1101) and set-ups, and a STEP file.
+
+The attached PDF gives the details and questions, the Excel form is for your prices, and the zip holds the drawings and
+STEP files. We buy as a business with an EU VAT number.
+
+Reply by 22 January 2027 if possible. Thank you.
+
+Canopus

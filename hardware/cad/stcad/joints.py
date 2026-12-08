@@ -27,7 +27,7 @@ JOINTS = [
     (2, "60T pulley ST-205 to reducer input stub (x3)", "ISO 4762", "M3", 12, 12, "reducer", 1.5, "243", "pattern to confirm on the Laifual drawing"),
     (2, "Motor to motor plate ST-207 (x3)", "ISO 4762", "M3", 8, 12, "motor", 1.0, "243", ""),
     (2, "Motor plate to housing walls (x3)", "ISO 7380", "M3", 8, 12, "insert", 0.6, "-", "with washer ST-750; tighten after tensioning"),
-    (2, "Belt tension screw (x3)", "ISO 4762", "M3", 12, 3, "alu", 0.3, "-", "turn until the span reads 290 Hz"),
+    (2, "Belt tension screw (x3)", "ISO 4762", "M3", 12, 3, "alu", 0.3, "-", "turn until the span reads 290 Hz (200 mm belt) or 285 Hz (202 mm, D132)"),
     (2, "Encoder board ST-520 to carrier (x3)", "ISO 7380", "M3", 6, 6, "plastic", 0.3, "-", "cuts its own thread in ASA"),
     (2, "Carrier ST-212/216 posts to housing flange (x3)", "ISO 4762", "M3", 30, 6, "insert", 0.5, "-", ""),
     (4, "3/8in-16 bushing ST-307 into head base ST-303", "-", "-", 0, 1, "press", 0, "638", "press in, wipe off, cure 1 h"),

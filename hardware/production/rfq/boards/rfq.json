@@ -1,0 +1,269 @@
+{
+ "rfq": "CAN-RFQ-009",
+ "date": "8 December 2026",
+ "reply_by": "15 January 2027",
+ "volumes": [
+  100,
+  500,
+  1000
+ ],
+ "first_article": 5,
+ "zip": [
+  "st-501-prod/st-501-prod-gerbers.zip",
+  "st-501-prod/st-501-prod-bom.csv",
+  "st-501-prod/st-501-prod-cpl.csv",
+  "st-501-prod/st-501-prod-schematic.pdf",
+  "st-501-prod/st-501-prod.step",
+  "st-520/st-520-gerbers.zip",
+  "st-520/st-520-bom.csv",
+  "st-520/st-520-cpl.csv",
+  "st-520/st-520-schematic.pdf",
+  "st-520/st-520.step",
+  "st-602/st-602-gerbers.zip",
+  "st-602/st-602-bom.csv",
+  "st-602/st-602-cpl.csv",
+  "st-602/st-602-schematic.pdf",
+  "st-602/st-602.step"
+ ],
+ "boards": [
+  {
+   "line": "A1",
+   "part": "ST-501",
+   "rev": "B",
+   "name": "Mainboard (production)",
+   "per_head": 1,
+   "size_mm": [
+    100,
+    60
+   ],
+   "layers": 6,
+   "bom_lines": 93,
+   "placed": 321,
+   "sides": [
+    "Bottom",
+    "Top"
+   ],
+   "finish": "ENIG",
+   "no_lcsc": [
+    {
+     "value": "MS621FE",
+     "part": "MS621FE-FL11E",
+     "qty": 1
+    },
+    {
+     "value": "47n",
+     "part": "47 nF X7R 25 V 0402",
+     "qty": 2
+    },
+    {
+     "value": "47u 25V",
+     "part": "47 uF 25 V polymer",
+     "qty": 1
+    },
+    {
+     "value": "100u 10V",
+     "part": "100 uF 10 V polymer",
+     "qty": 1
+    },
+    {
+     "value": "15n",
+     "part": "15 nF X7R 50 V 0402",
+     "qty": 1
+    },
+    {
+     "value": "39p",
+     "part": "39 pF C0G 50 V 0402",
+     "qty": 1
+    },
+    {
+     "value": "100u 25V",
+     "part": "100 uF 25 V polymer hybrid",
+     "qty": 2
+    },
+    {
+     "value": "PESD24VS1UB",
+     "part": "PESD24VS1UB",
+     "qty": 4
+    },
+    {
+     "value": "ESD5Z5.0T1G",
+     "part": "ESD5Z5.0T1G",
+     "qty": 2
+    },
+    {
+     "value": "USB-C A",
+     "part": "USB4725-03-C",
+     "qty": 1
+    },
+    {
+     "value": "USB-C B",
+     "part": "USB4725-03-C",
+     "qty": 1
+    },
+    {
+     "value": "2u2",
+     "part": "MWSC0630H2R2MT",
+     "qty": 1
+    },
+    {
+     "value": "3u3",
+     "part": "AOTA-B201610S3R3-101-T",
+     "qty": 1
+    },
+    {
+     "value": "0R01",
+     "part": "0.010 ohm 1 % 1 W current sense",
+     "qty": 1
+    },
+    {
+     "value": "0R15",
+     "part": "0.15 ohm 1 % 0.5 W current sense",
+     "qty": 6
+    },
+    {
+     "value": "TPS25751DREFR",
+     "part": "TPS25751DREFR",
+     "qty": 1
+    },
+    {
+     "value": "TPS25752ASRSMR",
+     "part": "TPS25752ASRSMR",
+     "qty": 1
+    },
+    {
+     "value": "TPS55288RPMR",
+     "part": "TPS55288RPMR",
+     "qty": 1
+    },
+    {
+     "value": "LSM6DSVTR",
+     "part": "LSM6DSVTR",
+     "qty": 1
+    },
+    {
+     "value": "RV-3028-C7",
+     "part": "RV-3028-C7 32.768kHz 1ppm TA QC",
+     "qty": 1
+    },
+    {
+     "value": "MAX-M10S",
+     "part": "MAX-M10S-00B",
+     "qty": 1
+    }
+   ],
+   "current_eur_per_board": [
+    53.41,
+    46.35,
+    43.97
+   ]
+  },
+  {
+   "line": "A2",
+   "part": "ST-520",
+   "rev": "A",
+   "name": "Cartridge encoder board (round, 30 mm)",
+   "per_head": 3,
+   "size_mm": [
+    30,
+    30
+   ],
+   "layers": 2,
+   "bom_lines": 9,
+   "placed": 9,
+   "sides": [
+    "Bottom",
+    "Top"
+   ],
+   "finish": "ENIG or lead-free HASL",
+   "no_lcsc": [],
+   "current_eur_per_board": [
+    4.39,
+    4.09,
+    3.99
+   ]
+  },
+  {
+   "line": "A3",
+   "part": "ST-602",
+   "rev": "A",
+   "name": "Battery board (inside the 2S2P Li-ion pack)",
+   "per_head": 1,
+   "size_mm": [
+    32,
+    40
+   ],
+   "layers": 2,
+   "bom_lines": 19,
+   "placed": 48,
+   "sides": [
+    "Top"
+   ],
+   "finish": "ENIG or lead-free HASL",
+   "no_lcsc": [
+    {
+     "value": "ITV4030L0815",
+     "part": "ITV4030L0815NR",
+     "qty": 1
+    }
+   ],
+   "current_eur_per_board": [
+    5.5,
+    4.5,
+    4.29
+   ]
+  }
+ ],
+ "buffer": [
+  {
+   "part": "TPS25751DREFR",
+   "maker": "Texas Instruments",
+   "where": "ST-501 U3",
+   "qty": 110,
+   "note": "USB-C PD controller, LCSC C30169739. On 8 Dec 2026: 0 at LCSC, 0 at DigiKey (next 3,000 expected 7 Oct 2027, 26 weeks), TI.com out of stock. Buffer of 110 as soon as a franchised source has stock (D90); for 1,000 heads a scheduled order at least 12 weeks ahead; no brokers"
+  },
+  {
+   "part": "TMC2209-LA-T",
+   "maker": "Analog Devices (Trinamic)",
+   "where": "ST-501, 3 per board",
+   "qty": 330,
+   "note": "stepper drivers; LCSC C2150710 (reel)"
+  },
+  {
+   "part": "MT6835GT-STD-R",
+   "maker": "NOVOSENSE (formerly MagnTek)",
+   "where": "ST-520 U1",
+   "qty": 330,
+   "note": "21-bit magnetic encoder, LCSC C2932578. On 8 Dec 2026: 0 at LCSC, 0 at DigiKey (backorders refused)"
+  },
+  {
+   "part": "RV-3028-C7 32.768kHz 1ppm-TA-QC",
+   "maker": "Micro Crystal",
+   "where": "ST-501 U23",
+   "qty": 110,
+   "note": "real-time clock, LCSC C3019759 (D90). On 8 Dec 2026: 0 at LCSC, 0 at DigiKey (1,000 expected 7 May 2027)"
+  }
+ ],
+ "extra": [
+  {
+   "line": "S",
+   "scope": "First article: 5 boards of each kind: Assembled from the first lot's materials, with the AOI and X-ray records; we test them on our own jigs before the series"
+  },
+  {
+   "line": "X",
+   "scope": "Buffer stock of the scarce chips (table 3): Bought by you from franchised channels, held for our orders and used first-in first-out; price and storage terms apart"
+  },
+  {
+   "line": "F",
+   "scope": "Option, at 1,000 heads a year: functional test on our jigs: We lend the test jigs (pogo-pin nests for each board, an interface board and a Windows station program; about 2 min per mainboard). Price per board, and what you need from us"
+  },
+  {
+   "line": "D",
+   "scope": "Option: a serial 2D code (Data Matrix) on each board: Printed or laser-marked in the free area marked on the silkscreen layer, readable by a phone; we key our test records to it"
+  }
+ ],
+ "current_eur_per_head": [
+  72.08,
+  63.12,
+  60.23
+ ]
+}

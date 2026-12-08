@@ -1,0 +1,17 @@
+Subject: RFQ CAN-RFQ-009 - three assembled boards (6-layer and 2-layer, all SMT), 100-1,000 sets a year (Canopus)
+
+Hello,
+
+We make Canopus, a 3-axis motorised camera head, in Portugal: about 100 heads a year now, planning for 500 and 1,000.
+Each head has a six-layer mainboard (100 x 60 mm, via-in-pad, parts on both faces), three round 30 mm encoder boards
+and one battery board, all SMT.
+
+Could you quote them turnkey (bare boards, parts, assembly, AOI and X-ray) at 100, 500 and 1,000 sets a year, with a
+buffer stock of four scarce chips? We test and program the boards ourselves on our own jigs.
+
+The attached PDF gives the details and questions, the Excel form is for your prices, and the zip holds the Gerbers,
+bills of materials, placement files, schematics and STEP files. We buy as a business with an EU VAT number.
+
+Reply by 15 January 2027 if possible. Thank you.
+
+Canopus

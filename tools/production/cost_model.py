@@ -116,6 +116,18 @@ def put(pid, **kw):
     PROD.setdefault(pid, {}).update(kw)
 
 
+# D133 (8 Dec 2026): metal parts and boards asked by CAN-RFQ-008 (tools/production/cnc_rfq.py) and CAN-RFQ-009
+# (tools/production/boards_rfq.py); the estimates stay until the quotes are back.
+RFQ_ASKED = {"ST-331": "asked by CAN-RFQ-008 line C1", "ST-302": "asked by CAN-RFQ-008 line C2",
+             "ST-305": "asked by CAN-RFQ-008 line C3", "ST-301": "asked by CAN-RFQ-008 line C4",
+             "ST-304": "asked by CAN-RFQ-008 line C5",
+             "ST-501": "asked by CAN-RFQ-009 line A1 (rev B, turnkey with its chips)",
+             "ST-520": "asked by CAN-RFQ-009 line A2 (turnkey with the MT6835)",
+             "ST-602": "asked by CAN-RFQ-009 line A3 (turnkey with its chips)",
+             "ST-506": "TPS25751DREFR: 0 at LCSC (C30169739) and DigiKey on 8 Dec 2026; buffer asked by CAN-RFQ-009",
+             "ST-521": "MT6835GT-STD-R: 0 at LCSC (C2932578) and DigiKey on 8 Dec 2026; buffer asked by CAN-RFQ-009"}
+
+
 # Reducers (D87): housed units for the "housed" case, component sets + crossed-roller bearings for the "sets" case.
 # Filled in from the research of 6 Dec (see RESEARCH below); the spec's USD 95 per set stays until a price is found.
 NEW_LINES = []  # (id, name, qty, make/buy, supplier, process100, process1000, case, group)
@@ -317,10 +329,10 @@ def apply_production():
         source="https://sunwayfoto.com/collections/qr-clamps", date=DATE,
         note="DDC-60i (D35) is no longer in Sunwayfoto's own store; still at dealers (tanotis INR 6,350, photogear NZD 64). "
              "OEM quote asked by CAN-RFQ-007 line C1 (8 Dec 2026): DDC-60i again or an equal <= 13 mm, <= 75 g")
-    put("ST-206", cur="USD", p=[10.19, 10.19, 10.19], label=f"list price {DATE} (Gates 200-2MGT-09, no tiers)",
+    put("ST-206", name="Timing belt 2GT, 200 or 202 mm closed loop (100 or 101 teeth), 9 mm wide (D132)", cur="USD", p=[10.19, 10.19, 10.19], label=f"list price {DATE} (Gates 200-2MGT-09, no tiers)",
         source="https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/", date=DATE,
         note="GoVets USD 13.99 special / 19.59 regular. 200 mm is on Gates' North American list only; Europe stocks 194 and "
-             "202 mm (KeilriemenExpress 202-2MGT3-9 EUR 15.94 incl. VAT); 202 fits the ST-207 slots (Q109). Asked by CAN-RFQ-007 B1")
+             "202 mm (KeilriemenExpress 202-2MGT3-9 EUR 15.94 incl. VAT); 202 fits the ST-207 slots (D132). Asked by CAN-RFQ-007 B1")
     put("ST-204", cur="USD", p=[1.80, 0.98, 0.98], label=f"list price {DATE} (generic GT2 20T 5 mm bore, FOB)",
         source="https://ycgear.en.made-in-china.com/product/LslEtmQjOgkv/China-20-Teeth-5mm-Bore-Gt2-Timing-Belt-Pulley-Aluminum-Synchronous-Pulley.html",
         date=DATE, note="USD 1.80 at 100+ (YC Gear); USD 0.98 at 400+ (Alibaba listing, search result). TIR <= 0.03 and 2 x M4 set "
@@ -409,6 +421,9 @@ def build_lines():
         if pid not in by:
             raise KeyError(f"PROD names {pid}, which is not in the master list or NEW_LINES")
         by[pid].update(kw)
+    for pid, n in RFQ_ASKED.items():               # D133: which open RFQ will replace the estimate
+        if pid in by:
+            by[pid]["note"] = (by[pid]["note"] + "; " if by[pid]["note"] else "") + n
     for d in lines:
         d["p"] = [round(float(x), 4) for x in d["p"]]
         k = {"USD": fx, "GBP": INPUTS["gbp_eur"][0], "EUR": 1.0}[d["cur"]]

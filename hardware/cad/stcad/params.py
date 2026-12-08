@@ -110,6 +110,7 @@ Z_SMALL, Z_LARGE = 20, 60
 PD_SMALL = Z_SMALL * GT2_PITCH / math.pi          # 12.73
 PD_LARGE = Z_LARGE * GT2_PITCH / math.pi          # 38.20
 BELT_L = 200.0
+BELT_L_ALT = 202.0                                  # D132: Gates European list (202-2MGT3-9); either may be fitted
 BELT_W = 9.0
 
 

@@ -1,0 +1,153 @@
+{
+ "rfq": "CAN-RFQ-008",
+ "date": "8 December 2026",
+ "reply_by": "22 January 2027",
+ "volumes": [
+  100,
+  500,
+  1000
+ ],
+ "first_article": 5,
+ "zip": [
+  "ST-331-rev-D.pdf",
+  "ST-331-rev-D.step",
+  "ST-302-rev-D.pdf",
+  "ST-302-rev-D.step",
+  "ST-305-rev-D.pdf",
+  "ST-305-rev-D.step",
+  "ST-301-rev-D.pdf",
+  "ST-301-rev-D.step",
+  "ST-304-rev-D.pdf",
+  "ST-304-rev-D.step"
+ ],
+ "lines": [
+  {
+   "line": "C1",
+   "part": "ST-331",
+   "rev": "D",
+   "name": "Wedge top plate, production",
+   "per_head": 1,
+   "material": "Aluminium 6061-T6 (EN AW-6061 T6 / T651 plate), certificate EN 10204 3.1",
+   "process": "CNC 6061-T6 at every volume (D88): 3-axis mill, four set-ups",
+   "finish": "Bead-blasted, clear anodised 10 um; hinge bore and dowel holes masked or reamed after anodise",
+   "mass_g": 126.7,
+   "size_mm": "115.0 x 92.0 x 24.0",
+   "frames": 8,
+   "note": "Mask or ream the hinge bore 8 H7 and the two dowel holes 4 H7 after anodising.",
+   "current_eur": [
+    16.38,
+    11.61,
+    10.01
+   ]
+  },
+  {
+   "line": "C2",
+   "part": "ST-302",
+   "rev": "D",
+   "name": "Wedge lower plate, production",
+   "per_head": 1,
+   "material": "Aluminium 6061-T6 (EN AW-6061 T6 / T651 plate), certificate EN 10204 3.1",
+   "process": "CNC 6061-T6 at every volume (D88): 3-axis mill, four set-ups",
+   "finish": "Bead-blasted, clear anodised 10 um; pivot and hinge bores masked or reamed after anodise",
+   "mass_g": 248.1,
+   "size_mm": "137.0 x 118.0 x 38.0",
+   "frames": 8,
+   "note": "Mask or ream the pivot bore 20 H7 and the hinge bore 8 H7 after anodising. Laser-mark the azimuth scale after anodising (+-10 deg, every 1 deg, numbers every 5 deg; artwork on the drawing).",
+   "current_eur": [
+    16.38,
+    11.61,
+    10.01
+   ]
+  },
+  {
+   "line": "C3",
+   "part": "ST-305",
+   "rev": "D",
+   "name": "Wedge latitude arc, production",
+   "per_head": 2,
+   "material": "Aluminium 6061-T6 (EN AW-6061 T6 / T651 plate), certificate EN 10204 3.1",
+   "process": "CNC 6061-T6 at every volume (D88): 2D profile from 6 mm plate, one set-up",
+   "finish": "Bead-blasted, clear anodised 10 um",
+   "mass_g": 10.0,
+   "size_mm": "28.1 x 6.0 x 41.1",
+   "frames": 4,
+   "note": "Two per head, the same part. Several per plate (2D profile, both faces the plate's own). Laser-mark the latitude scale after anodising (15-90 deg every 5 deg, numbers every 15 deg).",
+   "current_eur": [
+    9.1,
+    6.37,
+    5.46
+   ]
+  },
+  {
+   "line": "C4",
+   "part": "ST-301",
+   "rev": "D",
+   "name": "Base plate, production",
+   "per_head": 1,
+   "material": "Aluminium 6061-T6 (EN AW-6061 T6 / T651 plate), certificate EN 10204 3.1",
+   "process": "CNC 6061-T6 at every volume (D88): 3-axis mill, two set-ups (or lathe + mill)",
+   "finish": "Bead-blasted, hard anodised 25 um (the azimuth turns on the top face); 12 H7 bore masked",
+   "mass_g": 105.64,
+   "size_mm": "108.0 x 84.0 x 14.0",
+   "frames": 7,
+   "note": "Hard anodise type III, 25 um, natural colour; mask the 12 H7 bore. Spigot 20 h7 and bore 12 H7 in one set-up.",
+   "current_eur": [
+    13.65,
+    9.55,
+    8.19
+   ]
+  },
+  {
+   "line": "C5",
+   "part": "ST-304",
+   "rev": "D",
+   "name": "Wedge hinge pin, production",
+   "per_head": 1,
+   "material": "Stainless steel 303 (1.4305) bar, certificate EN 10204 3.1",
+   "process": "Turned on a bar-fed lathe from 303 stainless, centreless ground (rev C: bought Misumi shaft)",
+   "finish": "Ground Ra 0.4 on the 8 h6; ends as turned; passivated",
+   "mass_g": 31.34,
+   "size_mm": "8.0 x 80.0 x 8.0",
+   "frames": 3,
+   "note": "Turned from bar, centreless ground to 8 h6, Ra 0.4; tapped M3 both ends; passivated. A catalogue shaft 8 h6 x 80 with M3 tapped ends is welcome as an alternative: name it.",
+   "current_eur": [
+    1.82,
+    1.27,
+    1.09
+   ]
+  }
+ ],
+ "current_eur_per_head": [
+  66.43,
+  46.78,
+  40.22
+ ],
+ "later": [
+  {
+   "line": "C6",
+   "part": "ST-210",
+   "name": "Azimuth cartridge housing, CNC 6061 (D88)",
+   "when": "with the reducer drawings (D85, D87)"
+  },
+  {
+   "line": "C7",
+   "part": "ST-211",
+   "name": "Altitude / roll cartridge housing, CNC 6061, 2 per head (D88)",
+   "when": "with the reducer drawings (D85, D87)"
+  }
+ ],
+ "extra": [
+  {
+   "line": "FA",
+   "scope": "First article: 5 parts of each line, with a measured report: Every tolerance frame on sheet 2 measured (CMM or gauges), anodise thickness, material certificate EN 10204 3.1; before the first series lot"
+  },
+  {
+   "line": "P",
+   "scope": "Option: press the parts we supply into the plates after anodising: Two dowels ST-333 (4 m6 x 10) into ST-331, 4.0 +-0.1 proud; the 3/8\"-16 bushing ST-307 into ST-301 from below, flush 0/-0.2; both with Loctite 641. Price per plate; we supply the dowels and bushings, or you buy them"
+  },
+  {
+   "line": "M",
+   "scope": "Option: our logo laser-marked on ST-302 (one 20 x 8 mm mark): Price per piece; artwork with the order"
+  }
+ ]
+}

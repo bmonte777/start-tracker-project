@@ -4,6 +4,32 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — fourteenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; 0.6.0 not installed; CAN-RFQ-006, -007 and working book Ed. 7 read right. **Q109–Q110 → D132–D133** (belt 200 or 202 mm; the CNC and boards RFQs).
+- **Repo:** branch `claude/upbeat-bardeen-24gns1` from `main` (after PR 28).
+- **D132 applied:** belt-tension text (290 Hz on 200 mm, 285 Hz on 202 mm; 291 / 286 Hz calculated) in `docs/03-mechanical-design.md`, `docs/02-engineering-spec.md`, `stcad/joints.py`, `docs/guides/p0-build-guide.html`, `assembly_line.py` and the line plan; `params.BELT_L_ALT = 202.0`; ST-206 renamed in the cost model; P2 order plan text.
+- **CAN-RFQ-008 CNC parts** (`tools/production/cnc_rfq.py` → `hardware/production/rfq/cnc-parts/`):
+  - Lines C1 ST-331, C2 ST-302, C3 ST-305 ×2, C4 ST-301, C5 ST-304 rev D. Set-ups and tolerance frames come from `dfm_parts.PARTS`.
+  - FA first article (5 per line, 3.1 certificate), options P (press dowels and bushing) and M (logo); C6/C7 ST-210/211 later.
+  - Price to beat EUR 66.43 / 46.78 / 40.22 per head.
+  - Suppliers: JLCCNC (C1–C4 only), Xometry Europe, Techmatic, Tecnisata; reserves Rodrimaq, SISMA, Micronorma; anodiser Caetano Coatings.
+  - `--check` passes.
+- **CAN-RFQ-009 boards** (`tools/production/boards_rfq.py` → `hardware/production/rfq/boards/`):
+  - Lines A1 ST-501 rev B, A2 ST-520 rev A ×3, A3 ST-602 rev A, turnkey; 22 lines without an LCSC number listed.
+  - Buffer X of the D90 chips; options F (function test on our jigs, D113) and D (2D code, D119).
+  - Price to beat EUR 72.08 / 63.12 / 60.23 per head.
+  - Suppliers: JLCPCB, Exatronic (Aveiro); reserves HFA, AISLER.
+  - `--check` passes. JLCPCB pages refuse automated reading (facts from search-engine text).
+- **Finding:** TPS25751DREFR (LCSC C30169739), MT6835GT-STD-R (C2932578; 850 on 24 Nov) and RV-3028-C7 (C3019759) are at 0 at LCSC and DigiKey on 8 Dec. P0/P1 order plan notes updated (`tools/order_plan.py` rerun). **Q111** asks about a broker for P1's few pieces.
+- **Cost model:** `RFQ_ASKED` notes point the CNC parts, boards and two chips at the RFQs. Landed unchanged: **EUR 1,483 / 1,242 / 1,112** (component sets), 1,776 / 1,493 / 1,322 (housed). Workbook recalculated, 0 errors (1,020 formulas). P2 EUR 17,900.
+- **Working book:** Edition 8 (adds CAN-RFQ-008 and -009).
+- **Checks:**
+  - RFQ self-tests: drive, moulding, gasket, CNC, boards.
+  - Stack-up self-test (outputs unchanged), measure 30 results, P2 order plan self-test (203 lines, EUR 17,900.33), cost workbook 0 errors.
+  - Firmware and apps not touched.
+- **Open: Q111.** Next question **Q112**, next decision **D134**. Hand-off prompt: `docs/prompts/phase-8-continue-16-prompt.md`.
+
 ## State (8 Dec 2026 — thirteenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: the ten drawings of the twelfth session and working book Ed. 6 read right; nothing ordered, arrived, measured or quoted; no supplier reply; 0.6.0 not installed. **Q106–Q108 → D129–D131** (pack foam seal and RTV connector window; light-pipe overlay; the next two RFQs). The "nothing arrived" path of `docs/prompts/phase-8-continue-14-prompt.md` ran.

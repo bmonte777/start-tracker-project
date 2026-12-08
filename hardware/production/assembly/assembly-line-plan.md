@@ -29,7 +29,7 @@ The head moves in one direction along a U-shaped bench: kit in at one end, box o
 | Station | Who | Work | Operator min | With 15 % | Runs alone |
 | --- | --- | --- | --- | --- | --- |
 | **S1** Kit check, inserts, battery packs | helper | Scan the kits against the list; 34 heat-set inserts into the MJF body and tower (22 M3, 8 M4, 4 M5; the moulded parts arrive with theirs); build the pack: check four cells, spot-weld 16 strips, solder the pack board, program the gauge, gasket, close; pack on the charger rack (`hardware/production/packs/pack-build-plan.md`); test and program the five boards on the pogo-pin jigs ST-931/932/933 (`hardware/production/board-jigs/`, D113) | 22.4 | 25.8 | 90 min (pack charge and gauge check) |
-| **S2** Cartridges, three axes | Bruno | Strain-wave component set and crossed-roller bearing into each CNC housing (D87), reducer screws criss-cross at 0.6 N·m, 60T pulley, motor plate, belt at 290 Hz, encoder carrier and board; turn each by hand and look at the encoder gap | 50.1 | 57.6 | — |
+| **S2** Cartridges, three axes | Bruno | Strain-wave component set and crossed-roller bearing into each CNC housing (D87), reducer screws criss-cross at 0.6 N·m, 60T pulley, motor plate, belt at 290 Hz (285 Hz on a 202 mm belt, D132), encoder carrier and board; turn each by hand and look at the encoder gap | 50.1 | 57.6 | — |
 | **S3** Head mechanics | helper | Base and wedge (steps 1, 5), azimuth cartridge into the body, head base plate, tower with gasket, altitude cartridge, arm, roll cartridge and enclosure, roll shelf and Arca clamp (steps 3–8); route the three axis harnesses | 37.2 | 42.8 | — |
 | **S4** Electronics, covers, firmware | Bruno | Mainboard to the bezel (with the two USB-C gaskets USBTJ-04 on the production board, D105), connectors, bezel and top cover with their gaskets (step 9), tray and door (step 10); write both chips and the serial number with the station script; labels | 9.1 | 10.5 | — |
 | **S5** End-of-line test | Bruno | Head on the test stand, charger and test plugs in, start `factory.start` with the serial, answer six prompts, then leave it; the station app saves the report and prints the label | 5.5 | 6.3 | 42.5 min |
@@ -50,7 +50,7 @@ Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rf
 | Charger/tester rack for 4 packs, with the gauge read over SMBus | pack charge to storage voltage and gauge check | S1 |
 | Two preset torque screwdrivers, 0.3–1.2 and 1.0–5.0 N·m (electric at 1,000 heads) | every screw | S2, S3, S4 |
 | Small arbor press | bushings, dowels, component sets | S2, S3 |
-| Phone with a guitar-tuner app (or a belt tension meter) | belts at 290 Hz | S2 |
+| Phone with a guitar-tuner app (or a belt tension meter) | belts at 290 Hz (285 Hz on a 202 mm belt, D132) | S2 |
 | Two test stands: a plate with a 3/8″ stud, a 15 W port-B load lamp, a shutter tester on the 2.5 mm jack, a USB-C PD charger | end-of-line test | S5 |
 | Laptop with the station app (Windows app, Factory test page); label printer with 36 mm tape (62 × 36 mm labels) | test reports, serial and QR labels | S4, S5 |
 | ESD mat and wrist strap at S4 | board handling | S4 |
@@ -63,7 +63,7 @@ Priced on 7 Dec 2026 (D108): list prices with sources in `hardware/production/rf
 | Insert depth | S1 | press depth stop; flush to 0.1 mm by eye | proud inserts that lift the covers off their gaskets |
 | Cell match | S1 | voltage within 10 mV, resistance within 10 % before welding | pack imbalance |
 | Reducer turns smoothly | S2 | turn the 60T pulley a full turn by hand | a wave generator or bearing seated wrong |
-| Belt at 290 Hz | S2 | tuner app, ±15 Hz | slack belt (lost motion), tight belt (motor bearing load) |
+| Belt at 290 Hz (285 Hz on a 202 mm belt, D132) | S2 | tuner app, ±15 Hz | slack belt (lost motion), tight belt (motor bearing load) |
 | Encoder gap | S2 | look through the carrier window: magnet centred, board square | most encoder failures the test would find later |
 | Torque | S2–S4 | preset drivers; one audit per day with a torque checker | loose reducer screws |
 | Gaskets present | S3, S4 | look before closing each cover | leaks (IPX4 is a P2 test) |
