@@ -831,6 +831,10 @@ Bruno, 8 Dec: still nothing sent, ordered, arrived, measured or quoted; no look 
 
 **Scarce chips, fourth re-check.** LCSC product data read 12:36 UTC: TPS25751DREFR, MT6835GT-STD-R (and A10K), RV-3028-C7 QC and QA all **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. The three "today" steps in `hardware/bom/p1-scarce-chips.md` (mouser.pt, Micro Crystal samples, MagnTek/Ineltek samples and the LCSC alert) are still open.
 
+## Fifth re-check (8 Dec 2026, twenty-first instalment)
+
+Bruno, 8 Dec: nothing yet on any front (no look at mouser.pt, no sample requests, no LCSC alert, no Destaco STEP, no RFQ sent, nothing ordered or measured, no reply); working book Edition 14 approved as read. LCSC product data read 12:46 UTC: all five scarce-chip codes still **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. No design, cost or plan changed.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.

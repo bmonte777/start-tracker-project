@@ -207,3 +207,5 @@ Landed EUR 1,488 / 1,246 / 1,117 (100 / 500 / 1,000 heads, component sets); P2 E
 - **Working book Edition 14.**
 
 Landed and P2 unchanged (EUR 1,488 / 1,246 / 1,117; P2 EUR 17,934). Firmware and apps not touched. Next question **Q114**, next decision **D137**. Next prompt: `docs/prompts/phase-8-continue-21-prompt.md`.
+
+**Update 8 Dec 2026 (twentieth Claude Code session):** still nothing sent, ordered, arrived, measured or quoted; working book Ed. 14 approved as read; no new decision. Done: scarce chips, fifth re-check (LCSC 12:46 UTC: all five codes 0; MT6835 broker step still 22 Dec 2026), order plan rerun (totals unchanged), **working book Edition 15**. Landed and P2 unchanged (EUR 1,488 / 1,246 / 1,117; P2 EUR 17,934). Firmware and apps not touched. Next question **Q114**, next decision **D137**. Next prompt: `docs/prompts/phase-8-continue-22-prompt.md`.

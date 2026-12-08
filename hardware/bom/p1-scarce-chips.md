@@ -105,6 +105,8 @@ Nothing changed, so the routes below stay. The two-week mark for the MT6835 (ste
 
 **Fourth re-check (8 Dec 2026, nineteenth session).** Bruno: still no look at mouser.pt, no sample requests, no stock alert, no reply from anyone. LCSC product-data feed read at 12:36 UTC: C30169739, C2932578, C2984637, C3019759 and C3304278 all **0**, prices unchanged (USD 2.3406, 4.9132, 6.8663, 2.7017, 2.7915 @1). LM4040B30 C2156877: 10; LM4040C30 C701882: 10. Broker date for the MT6835 still **22 Dec 2026**; steps 1–3 below are still the "today" steps.
 
+**Fifth re-check (8 Dec 2026, twentieth session).** Bruno: still nothing done on any front (no look at mouser.pt, no sample requests, no stock alert, no RFQ sent, nothing ordered, no reply); working book Edition 14 approved. LCSC product-data feed read at 12:46 UTC: C30169739, C2932578, C2984637, C3019759 and C3304278 all **0**, prices unchanged (USD 2.3406, 4.9132, 6.8663, 2.7017, 2.7915 @1). LM4040B30 C2156877: 10 (USD 1.4656); LM4040C30 C701882: 10 (USD 0.8010). Broker date for the MT6835 still **22 Dec 2026**; steps 1–3 below are still the "today" steps.
+
 ## What to do (point and click)
 
 1. **TPS25751, today.** Open [mouser.pt](https://www.mouser.pt/ProductDetail/Texas-Instruments/TPS25751DREFR) in your browser. If it shows stock, put **3** in the basket (2 + 1 spare) and order. If it shows 0, put **2** in the basket anyway: Mouser takes them as a backorder against the 15 Jan 2027 delivery. Tell me what the page showed. Ordering through JLCPCB Global sourcing works too, but direct is faster to read.
