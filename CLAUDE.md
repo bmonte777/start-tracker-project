@@ -199,3 +199,11 @@ Landed and P2 unchanged. Firmware and apps not touched. Open: **Q112**. Next que
 - **Working book Edition 13** (with D136).
 
 Landed EUR 1,488 / 1,246 / 1,117 (100 / 500 / 1,000 heads, component sets); P2 EUR 17,934. Firmware and apps not touched. Q113 approved → **D136** (ST-309 is a stainless DIN 464 M3 × 20; M3 × 25 is not stocked in stainless). Nothing open. Next question **Q114**, next decision **D137**. Next prompt: `docs/prompts/phase-8-continue-20-prompt.md`.
+
+**Update 8 Dec 2026 (nineteenth Claude Code session):** still nothing sent, ordered, arrived, measured or quoted; working book Ed. 13 approved as read; no new decision. Done:
+- **P1 print plate:** `hardware/fab/print-plates.csv` regenerated; ST-611 is the P1 rev C printed pipe, 8.0 mm tall (11.0 was the pre-D59 pipe).
+- **CNC order PDFs** in `hardware/fab/cnc/` brought into Turned (they still had the old title block); text identical to `hardware/drawings/`.
+- **Scarce chips, fourth re-check** (LCSC): all five codes 0; MT6835 broker step still 22 Dec 2026.
+- **Working book Edition 14.**
+
+Landed and P2 unchanged (EUR 1,488 / 1,246 / 1,117; P2 EUR 17,934). Firmware and apps not touched. Next question **Q114**, next decision **D137**. Next prompt: `docs/prompts/phase-8-continue-21-prompt.md`.

@@ -4,6 +4,17 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — nineteenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; mouser.pt, samples, LCSC alert and Destaco STEP not done; working book Ed. 13 approved as read.
+- **Repo:** branch `claude/happy-cerf-u7oa10` from `main` (after PR 34).
+- **Print plate:** `hardware/fab/print-plates.csv` regenerated (`build_all.py --only fab`): ST-611 is the P1 rev C printed pipe, 8.0 mm tall (the 11.0 was the pre-D59 long pipe). Totals unchanged (6 plates, 727 g, 44.4 h).
+- **CNC PDFs** `hardware/fab/cnc/*.pdf` (10 files) were stale: old title block from before D118. Regenerated; text identical to `hardware/drawings/` page for page. Committed.
+- **Scarce chips, fourth re-check** (LCSC feed 12:36 UTC): all five codes 0, prices unchanged; LM4040B30 / C30 10 each. `hardware/bom/p1-scarce-chips.md`, `tools/order_plan.py` (rerun, totals unchanged). Broker step still 22 Dec 2026.
+- **Not done:** Destaco STEP check (no file); KA3305P 1 mA steps (recorded only).
+- Landed EUR 1,488 / 1,246 / 1,117; P2 EUR 17,934 (unchanged). Firmware and apps not touched.
+- **Working book Edition 14.** Next question **Q114**, next decision **D137**. Hand-off prompt: `docs/prompts/phase-8-continue-21-prompt.md`.
+
 ## State (8 Dec 2026 — eighteenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: Q112 → **A** (D135). Nothing sent, ordered, arrived, measured or quoted; no supplier reply; mouser.pt, samples, LCSC alert and Destaco STEP not done. The 0.6.0 Android and Windows builds are installed and work (no head to connect yet).
