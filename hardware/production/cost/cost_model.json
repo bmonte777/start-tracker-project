@@ -14,9 +14,9 @@
    22.0
   ],
   "labour_hours": [
-   3.27,
-   2.52,
-   2.27
+   3.31,
+   2.54,
+   2.29
   ],
   "markups": [
    2.0,
@@ -32,21 +32,21 @@
      "scrap": 60.35,
      "freight": 48.28,
      "duty": 24.14,
-     "labour": 81.75,
-     "cogs": 1421.53,
+     "labour": 82.75,
+     "cogs": 1422.53,
      "tooling_total": 6061.4,
      "tooling_per_head": 60.61,
-     "landed": 1482.14,
+     "landed": 1483.14,
      "reducers": 486.04,
      "retail": {
-      "2.0x": 2964.0,
-      "2.5x": 3705.0,
-      "3.5x": 5188.0
+      "2.0x": 2966.0,
+      "2.5x": 3708.0,
+      "3.5x": 5191.0
      },
      "retail_vat": {
-      "2.0x": 3646.0,
-      "2.5x": 4558.0,
-      "3.5x": 6381.0
+      "2.0x": 3649.0,
+      "2.5x": 4561.0,
+      "3.5x": 6385.0
      }
     },
     "500": {
@@ -54,21 +54,21 @@
      "scrap": 49.99,
      "freight": 39.99,
      "duty": 19.99,
-     "labour": 60.48,
-     "cogs": 1170.15,
-     "tooling_total": 30247.04,
-     "tooling_per_head": 60.49,
-     "landed": 1230.64,
+     "labour": 60.96,
+     "cogs": 1170.63,
+     "tooling_total": 35801.84,
+     "tooling_per_head": 71.6,
+     "landed": 1242.23,
      "reducers": 448.55,
      "retail": {
-      "2.0x": 2461.0,
-      "2.5x": 3077.0,
-      "3.5x": 4307.0
+      "2.0x": 2484.0,
+      "2.5x": 3106.0,
+      "3.5x": 4348.0
      },
      "retail_vat": {
-      "2.0x": 3027.0,
-      "2.5x": 3784.0,
-      "3.5x": 5298.0
+      "2.0x": 3056.0,
+      "2.5x": 3820.0,
+      "3.5x": 5348.0
      }
     },
     "1000": {
@@ -76,21 +76,21 @@
      "scrap": 46.19,
      "freight": 36.95,
      "duty": 18.48,
-     "labour": 49.94,
-     "cogs": 1075.43,
-     "tooling_total": 30908.04,
-     "tooling_per_head": 30.91,
-     "landed": 1106.34,
+     "labour": 50.38,
+     "cogs": 1075.87,
+     "tooling_total": 36462.84,
+     "tooling_per_head": 36.46,
+     "landed": 1112.33,
      "reducers": 411.06,
      "retail": {
-      "2.0x": 2213.0,
-      "2.5x": 2766.0,
-      "3.5x": 3872.0
+      "2.0x": 2225.0,
+      "2.5x": 2781.0,
+      "3.5x": 3893.0
      },
      "retail_vat": {
-      "2.0x": 2722.0,
-      "2.5x": 3402.0,
-      "3.5x": 4763.0
+      "2.0x": 2736.0,
+      "2.5x": 3420.0,
+      "3.5x": 4789.0
      }
     }
    },
@@ -134,21 +134,21 @@
      "scrap": 73.54,
      "freight": 58.83,
      "duty": 29.42,
-     "labour": 81.75,
-     "cogs": 1714.41,
+     "labour": 82.75,
+     "cogs": 1715.41,
      "tooling_total": 6061.4,
      "tooling_per_head": 60.61,
-     "landed": 1775.02,
+     "landed": 1776.02,
      "reducers": 749.9,
      "retail": {
-      "2.0x": 3550.0,
-      "2.5x": 4438.0,
-      "3.5x": 6213.0
+      "2.0x": 3552.0,
+      "2.5x": 4440.0,
+      "3.5x": 6216.0
      },
      "retail_vat": {
-      "2.0x": 4367.0,
-      "2.5x": 5458.0,
-      "3.5x": 7641.0
+      "2.0x": 4369.0,
+      "2.5x": 5461.0,
+      "3.5x": 7646.0
      }
     },
     "500": {
@@ -156,21 +156,21 @@
      "scrap": 61.3,
      "freight": 49.04,
      "duty": 24.52,
-     "labour": 60.48,
-     "cogs": 1421.41,
-     "tooling_total": 30247.04,
-     "tooling_per_head": 60.49,
-     "landed": 1481.9,
+     "labour": 60.96,
+     "cogs": 1421.89,
+     "tooling_total": 35801.84,
+     "tooling_per_head": 71.6,
+     "landed": 1493.49,
      "reducers": 674.91,
      "retail": {
-      "2.0x": 2964.0,
-      "2.5x": 3705.0,
-      "3.5x": 5187.0
+      "2.0x": 2987.0,
+      "2.5x": 3734.0,
+      "3.5x": 5227.0
      },
      "retail_vat": {
-      "2.0x": 3645.0,
-      "2.5x": 4557.0,
-      "3.5x": 6380.0
+      "2.0x": 3674.0,
+      "2.5x": 4592.0,
+      "3.5x": 6429.0
      }
     },
     "1000": {
@@ -178,21 +178,21 @@
      "scrap": 55.64,
      "freight": 44.51,
      "duty": 22.25,
-     "labour": 49.94,
-     "cogs": 1285.07,
-     "tooling_total": 30908.04,
-     "tooling_per_head": 30.91,
-     "landed": 1315.98,
+     "labour": 50.38,
+     "cogs": 1285.51,
+     "tooling_total": 36462.84,
+     "tooling_per_head": 36.46,
+     "landed": 1321.97,
      "reducers": 599.92,
      "retail": {
-      "2.0x": 2632.0,
-      "2.5x": 3290.0,
-      "3.5x": 4606.0
+      "2.0x": 2644.0,
+      "2.5x": 3305.0,
+      "3.5x": 4627.0
      },
      "retail_vat": {
-      "2.0x": 3237.0,
-      "2.5x": 4047.0,
-      "3.5x": 5665.0
+      "2.0x": 3252.0,
+      "2.5x": 4065.0,
+      "3.5x": 5691.0
      }
     }
    },
@@ -233,8 +233,8 @@
  "lines": 124,
  "tooling": [
   {
-   "name": "Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
-   "amount": 24000.0,
+   "name": "Injection moulds, 7 tools: CAN-RFQ-006 M1 top cover, M2 bezel, M3 tray + door, M4 pack shells, M5 cell holders (+ carriers later), M6 light pipe; M7 roll enclosure ST-217 with the cartridge parts",
+   "amount": 30000.0,
    "currency": "USD",
    "from_heads": 500
   },

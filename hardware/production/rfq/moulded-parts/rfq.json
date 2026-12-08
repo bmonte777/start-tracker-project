@@ -1,0 +1,187 @@
+{
+ "rfq": "CAN-RFQ-006",
+ "date": "8 December 2026",
+ "reply_by": "22 January 2027",
+ "volumes": [
+  500,
+  1000
+ ],
+ "life_shots": 10000,
+ "zip": [
+  "ST-319-rev-D.pdf",
+  "ST-319-rev-D.step",
+  "ST-315-rev-E.pdf",
+  "ST-315-rev-E.step",
+  "ST-317-rev-D.pdf",
+  "ST-317-rev-D.step",
+  "ST-318-rev-D.pdf",
+  "ST-318-rev-D.step",
+  "ST-605-rev-D.pdf",
+  "ST-605-rev-D.step",
+  "ST-612-rev-D.pdf",
+  "ST-612-rev-D.step",
+  "ST-606-rev-D.pdf",
+  "ST-606-rev-D.step",
+  "ST-611-rev-D.pdf",
+  "ST-611-rev-D.step"
+ ],
+ "tools": [
+  {
+   "line": "M1",
+   "name": "Top cover",
+   "parts": [
+    {
+     "part": "ST-319",
+     "per_head": 1,
+     "mass_g": 28.8
+    }
+   ],
+   "material": "PC/ABS, black, UV-stabilised; or ASA (please quote both; we choose with your advice)",
+   "cavities": "1",
+   "slides": 0,
+   "lifters": 0,
+   "finish": "top face and sides textured MT-11010 or similar; groove and rim face polished SPI B-2",
+   "note": "O-ring groove 4.2 x 2.27 +-0.08: steel-safe, cut 2.20 and raised after T1 (drawing sheet 2)",
+   "tool": "aluminium (7075 / QC-10)",
+   "est_usd": 4000
+  },
+  {
+   "line": "M2",
+   "name": "Front bezel",
+   "parts": [
+    {
+     "part": "ST-315",
+     "per_head": 1,
+     "mass_g": 26.1
+    }
+   ],
+   "material": "PC/ABS, black, UV-stabilised; or ASA (please quote both; we choose with your advice)",
+   "cavities": "1",
+   "slides": 0,
+   "lifters": 0,
+   "finish": "outer face and edge textured MT-11010 or similar; seal lands and rim face polished",
+   "note": "openings are shut-offs; USB seal lands steel-safe (0.10, raised to 0.10-0.30 after our pilot squeeze test)",
+   "tool": "aluminium (7075 / QC-10)",
+   "est_usd": 4000
+  },
+  {
+   "line": "M3",
+   "name": "Battery tray + battery door (family)",
+   "parts": [
+    {
+     "part": "ST-317",
+     "per_head": 1,
+     "mass_g": 20.2
+    },
+    {
+     "part": "ST-318",
+     "per_head": 1,
+     "mass_g": 20.39
+    }
+   ],
+   "material": "PA66-GF30, black, heat-stabilised; dried to < 0.2 % before moulding",
+   "cavities": "1 + 1",
+   "slides": 0,
+   "lifters": 4,
+   "finish": "door outer face and edges textured MT-11010 or similar; door rim face plain",
+   "note": "four lifters on the door (two top-hook lips, two tongue lips); the tray needs no side action",
+   "tool": "pre-hardened steel (P20, NAK80) or steel cavity inserts: PA66-GF30 wears aluminium",
+   "est_usd": 6000
+  },
+  {
+   "line": "M4",
+   "name": "Battery pack shells, lower + upper (family)",
+   "parts": [
+    {
+     "part": "ST-605",
+     "per_head": 1,
+     "mass_g": 35.47
+    },
+    {
+     "part": "ST-612",
+     "per_head": 1,
+     "mass_g": 32.6
+    }
+   ],
+   "material": "PC/ABS flame-retardant, UL 94 V-0 at 2.4 mm or thinner, black (Li-ion pack)",
+   "cavities": "1 + 1",
+   "slides": 2,
+   "lifters": 0,
+   "finish": "outside textured (0.5 deg draft: fine texture only, e.g. MT-11000 or VDI 3400 Ref 21); foam land SPI B-2",
+   "note": "one slide per shell: ST-605 connector window from -Y, ST-612 light window and overlay recess from +Y",
+   "tool": "aluminium (7075 / QC-10); slides in steel if you advise it",
+   "est_usd": 6000
+  },
+  {
+   "line": "M5",
+   "name": "Cell holder",
+   "parts": [
+    {
+     "part": "ST-606",
+     "per_head": 2,
+     "mass_g": 2.63
+    }
+   ],
+   "material": "PA66-GF30 flame-retardant, UL 94 V-0, black (holds Li-ion cells)",
+   "cavities": "2",
+   "slides": 0,
+   "lifters": 0,
+   "finish": "plain",
+   "note": "two per pack. Cavities for the cartridge carriers ST-212/216 (drawings to follow) may be added later: price the frame for it",
+   "tool": "pre-hardened steel or steel inserts in a master frame: PA66-GF30 wears aluminium",
+   "est_usd": 3000
+  },
+  {
+   "line": "M6",
+   "name": "Pack light pipe",
+   "parts": [
+    {
+     "part": "ST-611",
+     "per_head": 1,
+     "mass_g": 1.89
+    }
+   ],
+   "material": "Clear polycarbonate, optical grade, dried to < 0.02 %",
+   "cavities": "1",
+   "slides": 0,
+   "lifters": 0,
+   "finish": "light faces (front, end, long faces) polished SPI A-2; flange plain",
+   "note": "gate and ejectors on the flange only: no mark on a light face. Separate tool: clear PC cannot share a family tool with the PA66 holders. A quick-change insert in your master frame is welcome",
+   "tool": "polished steel inserts (SPI A-2) in a master frame",
+   "est_usd": 3000
+  }
+ ],
+ "later": [
+  {
+   "line": "M7",
+   "name": "Roll cartridge enclosure ST-217",
+   "when": "with the cartridge parts (reducer drawings, D85, D87): a closed shell that needs a split",
+   "est_usd": 4000
+  }
+ ],
+ "est_total_usd": 30000,
+ "est_sources": [
+  "https://imprimakers.com/en/3d-printing-molds-casting/",
+  "https://www.protolabs.com/es-es/servicios/moldeo-por-inyeccion/",
+  "https://www.xometry.com/resources/injection-molding/injection-molding-cost/",
+  "https://www.fictiv.com/articles/steel-vs-aluminum-for-injection-molds"
+ ],
+ "lines": [
+  {
+   "line": "T1",
+   "scope": "T1 samples: 10 parts per cavity of every tool, with a dimension report against the tolerance frames on sheet 2 of each drawing"
+  },
+  {
+   "line": "D",
+   "scope": "DFM review of the eight parts"
+  },
+  {
+   "line": "I",
+   "scope": "Option: press the four M3 inserts into ST-612 ultrasonically"
+  },
+  {
+   "line": "A",
+   "scope": "Option: ASA instead of PC/ABS for M1 and M2"
+  }
+ ]
+}

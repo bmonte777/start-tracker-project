@@ -51,7 +51,7 @@ P2 is the first head built from production parts. Each change from the P1 head h
 | Encoder board on three machined pads with two pins, 1.5 mm gap | D96 | FAI (S1 gap stack-up); `encoders.*` on every head |
 | 60T pulley pressed on the wave-generator stub | D97 | FAI (S6 run-out ≤ 0.03 mm); `pec.pp` |
 | MJF PA12 body, tower and covers (dyed black), instead of printed PAHT-CF and ASA | D88 | T7 stiffness on 0001 against P1; T10 at 40 °C on 0003 |
-| Top cover: 3.0 mm O-ring cord in a groove on a hard-stop rim; bezel, door and pack: die-cut silicone foam 1.6 → 1.0 on hard-stop rims, instead of 1 mm flat gaskets | D98, D125, D126, D128, Q106 | Groove FAI; foam thickness on receipt (1.6 ± 0.25); T12 IPX4 on 0002 before and after transit |
+| Top cover: 3.0 mm O-ring cord in a groove on a hard-stop rim; bezel, door and pack: die-cut silicone foam 1.6 → 1.0 on hard-stop rims, instead of 1 mm flat gaskets | D98, D125, D126, D128, D129 | Groove FAI; foam thickness on receipt (1.6 ± 0.25); T12 IPX4 on 0002 before and after transit |
 | Altitude seal VA-65 on the arm hub (ST-312 rev D), ST-303 rev D, ST-313 rev D | D94, D95, D104 | Fit at S3; T12 on 0002 |
 | Sealed USB-C sockets (ST-501 rev B) and bezel ST-315 rev E | D105, D126 | Squeeze on all 8 bezels (sets the seal-land height); T12 on 0002 |
 | Bezel window with the 45° chamfer | D99 | `display` operator step: whole screen readable from 39° off-axis |

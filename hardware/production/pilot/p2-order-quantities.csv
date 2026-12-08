@@ -86,7 +86,7 @@ ST-606,Cell holder (end),Battery pack (ST-6xx),2,14,printed,0.76,1.0,10.64,10.64
 ST-607,Nickel strip set,Battery pack (ST-6xx),1,7,bought,0.73,1.2,5.11,6.13,generic,master-parts-list.csv (Phase 2-4),"parts list, 6-7 Dec 2026"
 ST-608,"Battery blade connector, pack side, 5-way",Battery pack (ST-6xx),1,7,bought,1.82,1.2,12.74,15.29,Amphenol class,master-parts-list.csv (Phase 2-4),"parts list, 6-7 Dec 2026"
 ST-609,"Battery blade connector, head side, 5-way",Battery pack (ST-6xx),1,7,bought,1.82,1.2,12.74,15.29,Amphenol class,master-parts-list.csv (Phase 2-4),"parts list, 6-7 Dec 2026"
-ST-610,"Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)",Battery pack (ST-6xx),1,7,bought,0.75,1.2,5.25,6.30,die-cutter (Rogers BISCO HT-800 class foam),https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/,"parts list, 6-7 Dec 2026"
+ST-610,"Pack seal, die-cut silicone foam HT-800 1.6 (rev D; D129)",Battery pack (ST-6xx),1,7,bought,0.75,1.2,5.25,6.30,die-cutter (Rogers BISCO HT-800 class foam),https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/,"parts list, 6-7 Dec 2026"
 ST-611,Pack light pipe + button,Battery pack (ST-6xx),1,7,printed,0.51,1.0,3.57,3.57,own printer / moulder,doc section 3 (MJF vs moulding),"parts list, 6-7 Dec 2026"
 ST-612,"Pack shell, upper half",Battery pack (ST-6xx),1,7,printed,8.40,1.0,58.80,58.80,own printer (H2S),doc section 3 (MJF vs moulding),"parts list, 6-7 Dec 2026"
 ST-613,"Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A)",Battery pack (ST-6xx),1,7,bought,0.60,1.2,4.20,5.04,overlay printer (Autotex V150 + 3M 467MP class),no quote yet,"parts list, 6-7 Dec 2026"

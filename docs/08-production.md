@@ -1,6 +1,6 @@
 # Phase 8 — Design for mass production
 
-8 Dec 2026 · Bruno · Thirteenth instalment (D128; deliverable 2: battery pack, base plate, hinge pin and gaskets drawn; gasket RFQ CAN-RFQ-005; Q106–Q108 open)
+8 Dec 2026 · Bruno · Fourteenth instalment (D129–D131; moulding RFQ CAN-RFQ-006 and drive-parts RFQ CAN-RFQ-007 written; line model with the pack RTV bead)
 
 Live copy: [Phase 8 — Design for mass production](https://claude.ai/artifact/SLxdWy4yw5mBx9BivGkV6M)
 
@@ -67,6 +67,13 @@ ST-217 waits for the cartridge parts. Landed cost per head with component sets: 
 - **Gasket RFQ CAN-RFQ-005** (`hardware/production/rfq/gaskets/`), ready to send to three Rogers BISCO converters.
 - **Cost:** gaskets from a sheet price (about a third of the old retail estimate), overlay and RTV added: landed **EUR 1,482 / 1,231 / 1,106** at 100 / 500 / 1,000 heads. The P2 order plan buys the gaskets in a new order W: pilot **EUR 17,900**. The pack build plan and the pack RFQ CAN-RFQ-003 now carry the rev D pack (foam seal, RTV, overlay; its drawing zip holds the rev D files): own pack EUR 53.48 / 36.37 / 32.62.
 - The P1 door's hook slots need no tape: T12 is a P2-only test.
+
+**8 Dec 2026 (fourteenth instalment, thirteenth Claude Code session).** Still nothing ordered, measured or quoted; the 0.6.0 builds not installed yet; the ten drawings of the thirteenth instalment and the working book Edition 6 read right. You approved **Q106–Q108** (D129 pack foam seal, D130 light-pipe overlay, D131 the next two RFQs). Done:
+
+- **Moulding RFQ CAN-RFQ-006** (`hardware/production/rfq/moulded-parts/`): six tools, eight parts, from the drawings' mould records; to Socem, MBB Mold and Ineo. The light pipe needs its own tool, and the glass-filled PA66 tools ask for steel: moulds now USD 30,000 for seven tools (was 24,000).
+- **Drive-parts RFQ CAN-RFQ-007** (`hardware/production/rfq/motors-pulleys-belts-clamp/`): motors with an OEM lead option, the 20T pulley, the 60T pulley as "drawing to follow", Gates belts, the 60 mm Arca clamp.
+- **Line model:** the pack RTV bead and overlay, and the door gasket, are in; labour 3.31 / 2.54 / 2.29 h.
+- **Cost:** landed **EUR 1,483 / 1,242 / 1,112** at 100 / 500 / 1,000 heads (component sets).
 
 ## Decisions Q67–Q72 → D87–D92 (approved 24 Nov)
 
@@ -632,9 +639,44 @@ Pack part masses for the MJF price at 100 heads are taken from the STEPs. ST-301
 
 | # | Question | Answer |
 | --- | --- | --- |
-| **Q106** | **Pack shells: seal them with the bezel's die-cut foam (ST-610 rev D, 1.6 → 1.0 inside a 0.8 × 1.0 hard-stop rim) instead of D98's O-ring cord, with the blade connector in a closed window sealed with RTV?** **Recommended: yes.** The other way: a cord groove on a land 7.2 mm wide, which overhangs the cells and needs four 100 mm lifters in each shell tool, or a pack 10 mm wider in both directions, which changes the tray, the body and the door | **Pending** (drawn this way) |
-| **Q107** | **Pack light pipe: seal its window with a printed polyester overlay ST-613 (0.21 mm, adhesive-backed, in a recess) instead of a TPU lip on the pipe?** **Recommended: yes.** The other way: a two-shot PC + TPE pipe (a second tool and higher piece price), or a fixed pipe with a separate sealed button | **Pending** (drawn this way) |
-| **Q108** | **Every part that does not touch the reducers is now drawn. While nothing arrives, write the next two RFQs from those drawings: CAN-RFQ-006 moulded parts (aluminium tools from 500 heads, piece prices at 500 and 1,000 a year) and CAN-RFQ-007 motors, pulleys, belts and the Arca clamp?** **Recommended: yes.** The moulding quote replaces the USD 24,000 tooling estimate and the moulded piece prices, the largest estimates left outside the reducers | **Pending** |
+| **Q106** | **Pack shells: seal them with the bezel's die-cut foam (ST-610 rev D, 1.6 → 1.0 inside a 0.8 × 1.0 hard-stop rim) instead of D98's O-ring cord, with the blade connector in a closed window sealed with RTV?** **Recommended: yes.** The other way: a cord groove on a land 7.2 mm wide, which overhangs the cells and needs four 100 mm lifters in each shell tool, or a pack 10 mm wider in both directions, which changes the tray, the body and the door | **Approved 8 Dec 2026 (D129).** |
+| **Q107** | **Pack light pipe: seal its window with a printed polyester overlay ST-613 (0.21 mm, adhesive-backed, in a recess) instead of a TPU lip on the pipe?** **Recommended: yes.** The other way: a two-shot PC + TPE pipe (a second tool and higher piece price), or a fixed pipe with a separate sealed button | **Approved 8 Dec 2026 (D130).** |
+| **Q108** | **Every part that does not touch the reducers is now drawn. While nothing arrives, write the next two RFQs from those drawings: CAN-RFQ-006 moulded parts (aluminium tools from 500 heads, piece prices at 500 and 1,000 a year) and CAN-RFQ-007 motors, pulleys, belts and the Arca clamp?** **Recommended: yes.** The moulding quote replaces the USD 24,000 tooling estimate and the moulded piece prices, the largest estimates left outside the reducers | **Approved 8 Dec 2026 (D131).** |
+
+## The moulding RFQ and the drive-parts RFQ (8 Dec 2026, fourteenth instalment)
+
+Q106–Q108 were approved (D129–D131): the pack seals with die-cut foam and an RTV-sealed connector window, the light-pipe window with a printed overlay, and the next two RFQs are written from the drawings. The ten drawings of the thirteenth instalment and the working book Edition 6 read right. The pack drawings were rebuilt so their notes carry D129/D130 (no size or mass changed; pack fit 78 pairs, 0 overlaps).
+
+**CAN-RFQ-006, moulded parts** (`hardware/production/rfq/moulded-parts/`, made by `tools/production/moulding_rfq.py`). One line per tool, from each drawing's mould record; the self-test checks that every moulded drawing is in exactly one tool and that slides, lifters, material and quantity match the drawing.
+
+| Line | Tool | Parts | Material | Tool asked | Side actions | Estimate |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1 | Top cover | ST-319 | PC/ABS or ASA | aluminium | none | USD 4,000 |
+| M2 | Front bezel | ST-315 rev E | PC/ABS or ASA | aluminium | none | USD 4,000 |
+| M3 | Tray + door (family) | ST-317, ST-318 | PA66-GF30 | steel or steel inserts | 4 lifters | USD 6,000 |
+| M4 | Pack shells (family) | ST-605, ST-612 | PC/ABS FR V-0 | aluminium | 2 slides | USD 6,000 |
+| M5 | Cell holder, 2 cavities | ST-606 | PA66-GF30 FR V-0 | steel inserts | none | USD 3,000 |
+| M6 | Light pipe | ST-611 | clear PC | polished steel inserts | none | USD 3,000 |
+| (M7) | Roll enclosure, later | ST-217 | – | – | – | USD 4,000 |
+
+Two findings: the **light pipe needs its own tool** (clear PC cannot share the PA66 holder tool, as section 3 had it), and **glass-filled PA66 wears aluminium** ([Fictiv](https://www.fictiv.com/articles/steel-vs-aluminum-for-injection-molds)), so M3 and M5 ask for steel. The cost model now carries the seven tools at **USD 30,000** from 500 heads (was 6 × USD 4,000). Published ranges behind the estimates: a machined aluminium mould EUR 500–5,000 ([Imprimakers](https://imprimakers.com/en/3d-printing-molds-casting/)), Protolabs aluminium from EUR 1,100 with 2,000 shots guaranteed ([Protolabs](https://www.protolabs.com/es-es/servicios/moldeo-por-inyeccion/)), small-part tooling up to USD 10,000 ([Xometry](https://www.xometry.com/resources/injection-molding/injection-molding-cost/)). Suppliers: **Socem** (Martingança, its prototype-mould page offers aluminium or steel moulds for small series), **MBB Mold** (Barcelona, aluminium moulds and its own moulding plant) and **Ineo** (Terrassa, bridge tooling); DRT, Erofio and Vangest in reserve; Protolabs as an online benchmark. The large Marinha Grande toolmakers (TJ Moldes, Iberomoldes, Simoldes, Planimolde) offer no small-series work on their sites.
+
+**CAN-RFQ-007, motors, pulleys, belts and clamp** (`hardware/production/rfq/motors-pulleys-belts-clamp/`, made by `tools/production/drive_rfq.py`). Seven lines, each supplier quotes its own: R1/R2 the 38 and 48 mm steppers with an OEM option for leads cut to 80 mm with the JST PHR-4 crimped on, R3 the NTC bead glued on (D46), P1 the 20T pulley (bore 5 H7, two M4 set screws, TIR ≤ 0.03), P2 the 60T pulley as "drawing to follow" (D85), B1 the belt, C1 the Arca clamp (≤ 13 mm high, ≤ 75 g). Suppliers: StepperOnline and JKONGMOTOR (motors); JLCMC, RobotDigg and MISUMI Europe (pulleys); KeilriemenExpress and Rodavigo (belts); Sunwayfoto, Leofoto and Fotopro (clamp). What the research found:
+
+- **The 200 mm belt is a North American length.** Gates' European 2MGT list goes from 194 to 202 mm ([Gates list, Rodavigo](https://rodavigo.net/datos/articulos/077/correa-sincrona-powergrip-gt3-5mgt-gates.pdf); [KeilriemenExpress](https://www.keilriemenexpress.de/zahnflachriemen-zahnriemen-shop/gates-zahnriemen-powergrip-gt3/zahnflachriemen-2m-gt3/zahnflachriemen-2m-gt3-9-mm.html), EUR 15.94 incl. VAT for 202 mm); 200-2MGT-09 is USD 9.39 at [Royal Supply](https://www.royalsupply.com/store/pc/Gates-200-2MGT-09-PowerGrip-GT3-Synchronous-Belt-9400-2100-4609p17211.htm). A 202 mm belt moves the motor 1.0 mm (centre distance 58.6 → 59.6 mm); the ST-207 slots allow ±3.0 mm. So it fits as drawn; the tuner target drops from about 290 to about 285 Hz. **Q109** below.
+- **The DDC-60i is gone from Sunwayfoto's own store** ([screw-knob clamps](https://www.sunwayfoto.com/collections/screw-knob-clamp-type-1)); its DDC-60X is 75 g. Leofoto's LHC-60 (108.5 g) and Benro's QRC60 (15 mm high) do not fit. The RFQ asks for the DDC-60i as OEM, or an equal.
+- **StepperOnline quotes above 100 pieces through a sales representative** against a blanket order with a 6-month forecast, shipped from Germany ([help centre](https://help.omc-stepperonline.com/hc/s/articles/can-stepperonline-provide-more-discounts)). The model's 100+ list prices are a ceiling.
+
+### Questions, 8 Dec 2026 (fourteenth instalment)
+
+| # | Question | Answer |
+| --- | --- | --- |
+| **Q109** | **Belt length: allow a 202 mm Gates 2MGT belt (202-2MGT3-9, European stock) as well as D23's 200 mm (North American list only)?** **Recommended: yes.** The motor plate's slots take the 1.0 mm longer centre distance; nothing is redrawn; the tension check becomes about 285 Hz for 202 mm. P0/P1 can use either. The other way: keep 200 mm and import it from the US (customs, about USD 9.39 each), or redesign to 194 mm (would need the slots moved). | Pending; carried on as recommended (the RFQ asks for either) |
+| **Q110** | **Next while nothing arrives: write CAN-RFQ-008 CNC parts for the five drawn metal parts (ST-331, ST-302, ST-305 ×2, ST-301, ST-304 rev D) to JLCCNC, Xometry Europe and two Portuguese CNC shops, and CAN-RFQ-009 boards for ST-501 rev B (fab files done) with ST-520 and ST-602 at their P1 revisions, to JLCPCB and one EU assembler?** **Recommended: yes.** The metal parts are drawn to rev D with GD&T and STEP, so a CNC quote replaces the JLCCNC-class estimates now; the board quote fixes the boards' share of the landed cost. The cartridge housings join the CNC RFQ when the reducer drawings arrive. | Pending |
+
+**Assembly line.** The pack's RTV bead (30 s) and window overlay (15 s), and the battery-door gasket ST-325 (30 s, missing since D128), are now in the line model (`tools/production/assembly_line.py`). Labour per head **3.31 / 2.54 / 2.29 h** at 100 / 500 / 1,000 (was 3.27 / 2.52 / 2.27); own pack EUR 53.94 / 36.72 / 32.91.
+
+**Cost.** Landed per head with component sets **EUR 1,483 / 1,242 / 1,112** at 100 / 500 / 1,000 heads (was 1,482 / 1,231 / 1,106); housed units 1,776 / 1,493 / 1,322. The rise at 500 and 1,000 is the moulds (USD +6,000). Workbook recalculated, 0 errors. P2 pilot unchanged at EUR 17,900 (P2 heads use printed parts).
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -723,18 +765,18 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | Deliverable (brief) | State | Waiting on |
 | --- | --- | --- |
 | 1 Process per part | Done (section 3, D88) | — |
-| 2 DFM revisions, STEP, A4 drawings with GD&T | Every part that does not touch the reducers done (8 Dec, D122–D128): ST-331, ST-302, ST-305, ST-301 (CNC); ST-304 (turned); ST-319, ST-315 rev E, ST-317, ST-318, pack ST-605, ST-612, ST-606, ST-611 (moulded); ST-325, ST-327, ST-610, ST-613 (die-cut); index in `hardware/production/drawings/README.md`. No handle (D124) | Q106, Q107 (pack seals). The cartridge parts, ST-217, and the body and tower revisions wait on the reducer drawings (D87) and Laifual (D85) |
+| 2 DFM revisions, STEP, A4 drawings with GD&T | Every part that does not touch the reducers done (8 Dec, D122–D130): ST-331, ST-302, ST-305, ST-301 (CNC); ST-304 (turned); ST-319, ST-315 rev E, ST-317, ST-318, pack ST-605, ST-612, ST-606, ST-611 (moulded); ST-325, ST-327, ST-610, ST-613 (die-cut); index in `hardware/production/drawings/README.md`. No handle (D124) | The cartridge parts, ST-217, and the body and tower revisions wait on the reducer drawings (D87) and Laifual (D85) |
 | 3 Tolerance stack-ups | Done (section "Tolerance stack-ups", D93–D99); altitude seal row added 6 Dec (D95, V-65A, 7.0 mm, pass); rerun when the reducer drawings arrive | Reducer drawings |
 | 4 Production board revisions | Sourcing plan done (D90). Sealed USB-C done (D105): ST-501 rev B routed and checked (ERC, DRC 0/0, power paths), approved 7 Dec, fab files made; ST-315 rev D drawn. Board test and programming jigs ST-930–934 done (7 Dec, EUR 1,235; D113); station app Board test page; ST-934 rev A routed and checked with fab files, its Pico firmware and the Windows station driver (7 Dec, ninth instalment); ST-934 silkscreen cleared and the ST-930 press frame drawn (8 Dec, EUR 1,334 for all jigs) | JLCCNC/JLCPCB quotes for the jigs; run ST-934 and the station on real boards (P1) |
 | 5 Reducer and bought-part quotes | Prices found; reducer RFQ CAN-RFQ-001 ready to send (PDF + Excel form, 6 Dec) | Bruno sends it; suppliers' replies |
-| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003, foam inserts CAN-RFQ-004 and die-cut gaskets CAN-RFQ-005 written and ready to send | CAD revisions for the made parts |
+| 6 RFQ folders and quote guides | Reducers CAN-RFQ-001, equipment CAN-RFQ-002, packs CAN-RFQ-003, foam inserts CAN-RFQ-004, die-cut gaskets CAN-RFQ-005, moulded parts CAN-RFQ-006 and drive parts CAN-RFQ-007 written and ready to send; boards, CNC and MJF parts wait for their revisions | CAD revisions for the made parts |
 | 7 Tooling and fixtures (ST-9xx) | Assembly and test fixtures done (7 Dec): ST-901–905, 911–913, 921 in build123d, cut from the product CAD and fit-checked; drawings, STEP, STL; ST-922 specified. Moulds are priced in the cost model, drawn with deliverable 2 | CNC housing drawing (ST-901/902 pockets); JLCCNC quote |
 | 8 Assembly line, end-of-line test, factory-test firmware | Done on paper and in the simulator (7 Dec): line plan rev B, factory-test mode with the PEC run-in and the loaded check (D111), station app, equipment RFQ, board tests at S1 | P1 build times; 18 limits pending P1 |
 | 9 Pack production | Build plan for our own line (D109) and RFQ CAN-RFQ-003 written (7 Dec) | Quotes at the 500-head order |
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,900 (rev E, gaskets as die-cut parts); **order plan** (203 lines, 23 orders A–W) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, thirteenth instalment | All of the above |
+| 13 Phase 8 report | This doc, fourteenth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -756,8 +798,11 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q101–Q104 (handle, top cover seal, bezel seal, door seal): approved 8 Dec 2026, D124–D127.
 - [x] Answer Q105 (door sealed like the bezel): approved 8 Dec 2026, D128.
 - [x] Look at the six production drawings of the twelfth instalment: fine as read (8 Dec).
-- [ ] Answer **Q106** (pack shells sealed with die-cut foam), **Q107** (light-pipe window overlay) and **Q108** (moulding and motor/pulley/belt/clamp RFQs next). Recommended: yes to all three.
-- [ ] Look at the ten new production drawings (`hardware/production/drawings/`, or Part 8 of the working book Edition 6).
+- [x] Answer Q106–Q108 (pack foam seal, light-pipe overlay, the next two RFQs): approved 8 Dec 2026, D129–D131.
+- [x] Look at the ten production drawings of the thirteenth instalment: fine as read (8 Dec).
+- [ ] Answer **Q109** (allow a 202 mm belt as well as 200 mm) and **Q110** (CNC-parts and boards RFQs next). Recommended: yes to both.
+- [ ] Send the moulding RFQ CAN-RFQ-006 (`hardware/production/rfq/moulded-parts/`, steps in its README) to Socem, MBB Mold and Ineo.
+- [ ] Send the drive-parts RFQ CAN-RFQ-007 (`hardware/production/rfq/motors-pulleys-belts-clamp/`, steps in its README): motors to StepperOnline and JKONGMOTOR, pulleys to JLCMC, RobotDigg and MISUMI, belts to KeilriemenExpress and Rodavigo, clamp to Sunwayfoto, Leofoto and Fotopro.
 - [ ] Send the gasket RFQ CAN-RFQ-005 (`hardware/production/rfq/gaskets/`, steps in its README) to Stokvis Celix, Marian Europe and Dr. Dietrich Müller.
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.

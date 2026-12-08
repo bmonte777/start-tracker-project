@@ -29,12 +29,12 @@ General tolerances: ISO 2768-mK for the machined parts. For the moulded parts, I
 | ST-301 base plate | D (C) | CNC 6061-T6, two set-ups; hard anodise | 105.6 (96.3) | 7 | Six radial ribs 4 wide under the tripod ring (rev C: 2 mm skin). Spigot and bore in one set-up. 0.6 lead-in under the bushing bore. Hard anodise 25 µm. |
 | ST-304 wedge hinge pin | D (C) | Turned 303, ground 8 h6 | 31.3 (32.2) | 3 | Turned to drawing from 500 heads (rev C: Misumi shaft, which is f8). 0.5 chamfers; M3 × 8 thread both ends. |
 | **Battery pack** (closed unit, D13) | | | | | |
-| ST-605 pack shell, lower | D (C) | Moulded PC/ABS FR, one slide; family tool with ST-612; MJF at 100 | 35.5 (33.3) | 6 | Foam seal ST-610 on the wall top (**Q106**). Split raised 2.5 so the blade connector sits in a closed window, sealed with RTV (ST-614); two posts take the mating force. Walls drafted 0.5° inward: outline never wider than rev C. Label recess for the pack serial (D112). |
-| ST-612 pack shell, upper | D (C) | Moulded PC/ABS FR, one slide; MJF at 100 | 32.6 (34.9) | 7 | Hard-stop rim 0.8 × 1.0 on the split face. Flat pad for the light-pipe flange; recess for the overlay ST-613 (**Q107**). Insert bosses for M3. |
-| ST-610 pack seal | D (C) | Die-cut HT-800 foam 1.6, DXF | 0.29 (0.3) | – | Replaces the printed TPU gasket (no stop on the squeeze): foam band 1.6 wide, pads round the four screws (**Q106**). |
+| ST-605 pack shell, lower | D (C) | Moulded PC/ABS FR, one slide; family tool with ST-612; MJF at 100 | 35.5 (33.3) | 6 | Foam seal ST-610 on the wall top (**D129**). Split raised 2.5 so the blade connector sits in a closed window, sealed with RTV (ST-614); two posts take the mating force. Walls drafted 0.5° inward: outline never wider than rev C. Label recess for the pack serial (D112). |
+| ST-612 pack shell, upper | D (C) | Moulded PC/ABS FR, one slide; MJF at 100 | 32.6 (34.9) | 7 | Hard-stop rim 0.8 × 1.0 on the split face. Flat pad for the light-pipe flange; recess for the overlay ST-613 (**D130**). Insert bosses for M3. |
+| ST-610 pack seal | D (C) | Die-cut HT-800 foam 1.6, DXF | 0.29 (0.3) | – | Replaces the printed TPU gasket (no stop on the squeeze): foam band 1.6 wide, pads round the four screws (**D129**). |
 | ST-606 cell holder (× 2) | D (C) | Moulded PA66-GF30 FR; MJF at 100 | 2.6 (3.1) | 4 | 44.6 square with C1.5 corners to clear the shell drafts. Pockets open to the edge (rev C left 0.45 walls). Strip windows and notches (D60) kept. |
-| ST-611 pack light pipe | D (C) | Moulded clear PC, polished light faces | 1.9 (2.1) | 4 | No TPU lip (needs a two-shot tool). The window is sealed by the overlay ST-613 instead (**Q107**). Gate and ejectors off the light faces. |
-| ST-613 pack window overlay | A (new) | Printed polyester 0.15 + 3M 467MP adhesive, die-cut, DXF | 0.17 (–) | – | New (**Q107**): seals the light-pipe window; the finger presses through it. 37.6 × 15.6 R1, sits 0.09 under the face. |
+| ST-611 pack light pipe | D (C) | Moulded clear PC, polished light faces | 1.9 (2.1) | 4 | No TPU lip (needs a two-shot tool). The window is sealed by the overlay ST-613 instead (**D130**). Gate and ejectors off the light faces. |
+| ST-613 pack window overlay | A (new) | Printed polyester 0.15 + 3M 467MP adhesive, die-cut, DXF | 0.17 (–) | – | New (**D130**): seals the light-pipe window; the finger presses through it. 37.6 × 15.6 R1, sits 0.09 under the face. |
 
 **Not drawn here:**
 
@@ -51,9 +51,9 @@ General tolerances: ISO 2768-mK for the machined parts. For the moulded parts, I
 | Top cover ST-319 to body | O-ring 3.0 × ID 117–119 (NBR 70), or 3.0 mm cord from the D98 reel, spliced, for P2. Path 387.4 mm | 4.2 wide × **2.27 ± 0.08** deep in a 1.0 mm rim (hard stop) | 16.1–28.9 % worst case | D98, D125, stack-up S12b-FIX |
 | Bezel ST-315 to body | Die-cut closed-cell silicone foam 1.6 mm (Rogers BISCO HT-800 or equal), part ST-327 | inside a 1.0 × 1.0 hard-stop rim on the bezel edge | 1.6 → 1.0 (37.5 %) | D126 |
 | Door ST-318 to body | The same foam, part ST-325 | inside a 1.0 × 1.0 rim on the door edge | 1.6 → 1.0 (37.5 %) | D128 |
-| Pack shells ST-605 to ST-612 | The same foam, part ST-610 | on the lower wall top, inside a 0.8 × 1.0 rim on the upper shell | 1.6 → 1.0 (37.5 %) | **Q106, pending** (replaces D98's cord for the pack) |
-| Pack blade connector ST-608 | Neutral-cure RTV silicone bead (Momentive RTV162 class), ST-614 | closed window 20.2 × 8.2 in ST-605 | – | **Q106, pending** |
-| Pack light-pipe window | Printed polyester overlay ST-613 on acrylic adhesive | recess 38 × 16 × 0.3 in ST-612 | – | **Q107, pending** (replaces the TPU lip) |
+| Pack shells ST-605 to ST-612 | The same foam, part ST-610 | on the lower wall top, inside a 0.8 × 1.0 rim on the upper shell | 1.6 → 1.0 (37.5 %) | **D129** (replaces D98's cord for the pack) |
+| Pack blade connector ST-608 | Neutral-cure RTV silicone bead (Momentive RTV162 class), ST-614 | closed window 20.2 × 8.2 in ST-605 | – | **D129** |
+| Pack light-pipe window | Printed polyester overlay ST-613 on acrylic adhesive | recess 38 × 16 × 0.3 in ST-612 | – | **D130** (replaces the TPU lip) |
 
 **Groove depth correction.** D98's text says the groove is 2.15 mm deep. With the stack-up's tolerances, that gives 32.8 % squeeze at worst case, which is over the 30 % limit. Stack-up S12b-FIX uses 2.27 ± 0.08, which gives 16.1–28.9 %. The drawings and the cost model use 2.27.
 
@@ -79,10 +79,10 @@ These quantities are in the cost model (`QTY_PROD` in `tools/production/cost_mod
 
 ## Open
 
-- **Q106** (pending, carried on as recommended): the pack shells are sealed with the same die-cut foam on a hard-stop rim (ST-610 rev D), instead of D98's O-ring cord. A cord groove round the pack would need 7.2 mm of land; the 2.4 mm walls give none without undercuts in a moulded shell. The blade connector moves into a closed window sealed with RTV.
-- **Q107** (pending, carried on as recommended): the light-pipe window is sealed by a printed overlay ST-613 instead of a TPU lip on the pipe. A clear PC pipe cannot carry a soft lip without a two-shot tool, and a sliding pipe cannot be sealed by the compressed foam.
+- **D129** (Q106, approved 8 Dec): the pack shells are sealed with the same die-cut foam on a hard-stop rim (ST-610 rev D), instead of D98's O-ring cord. A cord groove round the pack would need 7.2 mm of land; the 2.4 mm walls give none without undercuts in a moulded shell. The blade connector moves into a closed window sealed with RTV.
+- **D130** (Q107, approved 8 Dec): the light-pipe window is sealed by a printed overlay ST-613 instead of a TPU lip on the pipe. A clear PC pipe cannot carry a soft lip without a two-shot tool, and a sliding pipe cannot be sealed by the compressed foam.
 - **Weight.** The pack parts together are 1 g lighter than rev C (shells −0.1 g, holders −0.9 g). The base plate gains 9.3 g for its ribs. The wedge set is then about 0.63 kg (D91 allows 0.62 extra) and head plus wedge about 5.77 kg against ≤ 5.75 kg (D91); the head alone was already 5.14 kg against 5.1 since ST-313 rev D. The CNC reducer housings (deferred) are where the weight has to come back.
-- **Tooling.** The two pack shells need one slide each (ST-605: the connector window, from −Y; ST-612: the light window and overlay recess, from +Y). The cost model's USD 4,000 for the pack family tool is kept until the moulding quote.
+- **Tooling.** The two pack shells need one slide each (ST-605: the connector window, from −Y; ST-612: the light window and overlay recess, from +Y). The cost model's USD 4,000 for the pack family tool is kept until the moulding quote, **CAN-RFQ-006** (`hardware/production/rfq/moulded-parts/`), which asks for every tool drawn here.
 
 See `docs/08-production.md` for the full text.
 

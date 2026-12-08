@@ -4,6 +4,20 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — thirteenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: the ten drawings of the twelfth session and working book Ed. 6 read right; nothing ordered, arrived, measured or quoted; no supplier reply; 0.6.0 not installed. **Q106–Q108 → D129–D131** (pack foam seal and RTV connector window; light-pipe overlay; the next two RFQs). The "nothing arrived" path of `docs/prompts/phase-8-continue-14-prompt.md` ran.
+- **Repo:** branch `claude/happy-keller-w6q47i` from `main` (after PR 27).
+- **Environment:** this container needed `pip install --break-system-packages build123d matplotlib ezdxf numba brotli markdown mdx_truly_sane_lists` (build123d is 0.14 now; drawings unchanged in size and mass).
+- **D129/D130 applied:** text in `dfm_parts.py`, `parts_pack.py`, cost model, pack plan, P2 plan, book list, READMEs; pack drawings ST-605/612/610/606/611/613 rebuilt (masses unchanged; pack fit 78 pairs, 0 overlaps); the gasket and pack RFQ zips carry them. ST-612's mould record now says `slides=1` (was only in the text).
+- **CAN-RFQ-006 moulded parts** (`tools/production/moulding_rfq.py` → `hardware/production/rfq/moulded-parts/`): M1 top cover, M2 bezel, M3 tray + door (4 lifters), M4 pack shells (2 slides), M5 cell holder ×2, M6 light pipe; T1 samples, DFM review, insert and ASA options; 10,000 shots asked. Self-test: every moulded drawing in one tool; slides, lifters, material, quantity match. **Findings:** the light pipe needs its own tool (clear PC); PA66-GF30 wears aluminium, so M3/M5 ask for steel. Suppliers Socem, MBB Mold, Ineo; DRT, Erofio, Vangest reserve; Protolabs benchmark.
+- **CAN-RFQ-007 drive parts** (`tools/production/drive_rfq.py` → `hardware/production/rfq/motors-pulleys-belts-clamp/`): R1/R2 motors with OEM leads (JST PHR-4 crimped), R3 NTC option, P1 20T pulley, P2 60T "drawing to follow", B1 belt 200 or 202 mm, C1 clamp ≤ 13 mm / ≤ 75 g. **Findings:** 200 mm 2MGT is on Gates' North American list only (Europe: 194, 202) → **Q109** (allow 202; ST-207 slots ±3.0 take +1.0 mm; tuner ≈ 285 Hz); DDC-60i gone from Sunwayfoto's store; StepperOnline prices above 100 via sales rep on a blanket order.
+- **Line model:** pack RTV bead 30 s, overlay 15 s, door gasket ST-325 (missing since D128). Labour **3.31 / 2.54 / 2.29 h**; own pack EUR 53.94 / 36.72 / 32.91.
+- **Cost model:** moulds from `moulded-parts/rfq.json`: seven tools USD 30,000 (was 6 × 4,000) from 500; drive-part notes point at CAN-RFQ-007. Landed **EUR 1,483 / 1,242 / 1,112** (component sets), 1,776 / 1,493 / 1,322 (housed). Workbook recalculated, 0 errors. P2 EUR 17,900 (unchanged; belt name in the order plan updated).
+- **Working book:** Edition 7 (adds CAN-RFQ-006 and -007).
+- **Checks:** moulding and drive RFQ self-tests, line model, stack-up self-test 13/13, measure 30 results, P2 plan and pilot self-tests, pack plan self-test, cost workbook 0 errors. Firmware and apps not touched.
+- **Open: Q109; Q110** (CNC-parts RFQ CAN-RFQ-008 and boards RFQ CAN-RFQ-009 next). Next question **Q111**, next decision **D132**. Hand-off prompt: `docs/prompts/phase-8-continue-15-prompt.md`.
+
 ## State (8 Dec 2026 — twelfth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: the six drawings of the eleventh session and working book Ed. 5 read right; nothing ordered, arrived, measured or quoted; 0.6.0 not installed. **Q105 → D128** (door sealed by foam ST-325 like the bezel). The "nothing arrived" path of `docs/prompts/phase-8-continue-13-prompt.md` ran.
@@ -186,14 +200,14 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 | 3 Tolerance stack-ups | done: `tools/production/tolerance_stackups.py` (+ test 12/12) → `hardware/production/tolerances/stackups.md/.json`; doc section "Tolerance stack-ups". Led to ST-303 and ST-313 rev D (D94; `params.PART_REV` puts rev D on their drawings), checks clean (no interference) |
 | 4 Production board revisions | sourcing plan done (D90); sealed USB-C done (D105); ST-501 rev B fab files 7 Dec; board jigs ST-930–934 (7 Dec, D113) and the station Board test page; ST-934 rev A routed with fab files, firmware and station driver (7 Dec, eighth session) |
 | 5 Reducer and bought-part quotes | list prices found; reducer RFQ CAN-RFQ-001 ready to send (6 Dec); no quotes yet |
-| 6 RFQ folders | reducers (CAN-RFQ-001), equipment (CAN-RFQ-002), packs (CAN-RFQ-003) and foam (CAN-RFQ-004) complete (PDF, Excel form, message, steps) |
-| 7 Tooling and fixtures ST-9xx | assembly and test fixtures done 7 Dec (`hardware/production/fixtures/`); moulds priced, drawn with deliverable 2 |
+| 6 RFQ folders | reducers (CAN-RFQ-001), equipment (CAN-RFQ-002), packs (CAN-RFQ-003), foam (CAN-RFQ-004), gaskets (CAN-RFQ-005), moulded parts (CAN-RFQ-006) and drive parts (CAN-RFQ-007) complete (PDF, Excel form, message, steps) |
+| 7 Tooling and fixtures ST-9xx | assembly and test fixtures done 7 Dec (`hardware/production/fixtures/`); moulds drawn with deliverable 2 (mould records on sheet 2) and out to quote as CAN-RFQ-006 (8 Dec) |
 | 8 Assembly, end-of-line test, factory-test firmware | done in the simulator 7 Dec: line plan rev B, factory test with the PEC run-in, station app, equipment RFQ |
 | 9 Pack production | build plan and RFQ CAN-RFQ-003 done 7 Dec |
 | 10 Packaging | done 7 Dec; box label in the station app; foam RFQ CAN-RFQ-004 |
 | 11 Production parts list (Sheet + CSV), retail price | done on list prices 6 Dec: Excel model + CSV; labour from the line plan (6 Dec night); price recommendation waits for CAN-RFQ-001 |
 | 12 P2 pilot plan | draft rev B 7 Dec (D115–D117, test kit priced); order plan and guides wait on P1 and quotes |
-| 13 Phase 8 report | the doc is at its ninth instalment (7 Dec) |
+| 13 Phase 8 report | the doc is at its fourteenth instalment (8 Dec) |
 
 ## Key numbers so far (all estimates or list prices, read 24 Nov)
 

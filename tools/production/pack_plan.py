@@ -129,7 +129,7 @@ STEPS = [
     ("8", "Close", "Foam seal ST-610 on the lower shell's wall top (adhesive side down, over the four screw bosses), light "
      "pipe ST-611 onto its pad, upper shell ST-612, four screws (ST-605/612) until the rim stops on the lower shell. The "
      "blade connector ST-608 was bonded into the lower shell's window with RTV silicone (ST-614) in a batch the day before; "
-     "window overlay ST-613 on the upper shell (both Q106/Q107, pending; the RTV bead is not yet in the line minutes)",
+     "window overlay ST-613 on the upper shell (D129, D130; RTV bead 30 s and overlay 15 s are in the line model, station S1)",
      "1.4 min", "Torque screwdriver"),
     ("9", "Charge and check", "On the charger rack (E07): charge to the storage voltage 7.70 V at 1 A (about 90 min, "
      "unattended). Read the gauge: cell voltages within 30 mV (pending P1, row 9), cycle count 0, state of health 100 %, "

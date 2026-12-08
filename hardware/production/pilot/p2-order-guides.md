@@ -365,7 +365,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 |---|---|---|---|---|---|
 | ST-204 | [GT2 pulley 20T, 9 mm belt, bore 5 mm, 2 x M4 set screws (2 mm key), TIR <= 0.03](https://ycgear.en.made-in-china.com/product/LslEtmQjOgkv/China-20-Teeth-5mm-Bore-Gt2-Timing-Belt-Pulley-Aluminum-Synchronous-Pulley.html) | 19 | — | 38.08 |  |
 | ST-205 | GT2 pulley 60T, 9 mm belt, hollow bore, TIR <= 0.03 | 19 | — | 62.24 | ◆ |
-| ST-206 | [Timing belt 2GT, 200 mm closed loop (100 teeth), 9 mm wide](https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/) | 19 | Gates 2MGT-200-9 | 215.00 |  |
+| ST-206 | [Timing belt 2GT, 200 mm closed loop (100 teeth), 9 mm wide](https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/) | 19 | Gates 2MGT 9 mm, 200 or 202 mm (Q109) | 215.00 |  |
 | ST-209 | Encoder magnet, dia 6 x 2.5, diametric, N35SH | 19 | — | 10.49 |  |
 | ST-304 | Wedge hinge pin, dia 8 h6 x 80, ends tapped M3 | 6 | — | 16.38 | ◆ |
 | ST-306 | Azimuth fine-adjust thumb screw M5 x 25, stainless | 12 | — | 10.08 |  |
@@ -686,7 +686,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 
 ## Order W — Gasket converter chosen from CAN-RFQ-005 (Stokvis Celix, Marian Europe or Dr. Dietrich Müller)
 
-**Wave 1.** The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (Q106), and the pack window overlay ST-613 (Q107). **Lead time:** from the quote: samples about 2-3 weeks (est); added 8 Dec 2026. **Where:** hardware/production/rfq/gaskets/
+**Wave 1.** The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (D129), and the pack window overlay ST-613 (D130). **Lead time:** from the quote: samples about 2-3 weeks (est); added 8 Dec 2026. **Where:** hardware/production/rfq/gaskets/
 
 **Files:**
 
@@ -702,7 +702,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 |---|---|---|---|---|---|
 | ST-325 | [Gasket, battery door](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 6 | ST-325 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-325-rev-D.dxf) | 4.32 |  |
 | ST-327 | [Gasket, bezel](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 6 | ST-327 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-327-rev-D.dxf) | 6.84 |  |
-| ST-610 | [Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 7 | ST-610 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-610-rev-D.dxf) | 6.30 |  |
+| ST-610 | [Pack seal, die-cut silicone foam HT-800 1.6 (rev D; D129)](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 7 | ST-610 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-610-rev-D.dxf) | 6.30 |  |
 | ST-613 | Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A) | 7 | ST-613 rev A overlay (hardware/production/drawings/ST-613-rev-A.dxf) | 5.04 |  |
 | | **Order W** | | | **22.50** | |
 

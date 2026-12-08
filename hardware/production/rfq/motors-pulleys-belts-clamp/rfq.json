@@ -1,0 +1,113 @@
+{
+ "rfq": "CAN-RFQ-007",
+ "date": "8 December 2026",
+ "reply_by": "15 January 2027",
+ "volumes": [
+  100,
+  500,
+  1000
+ ],
+ "lines": [
+  {
+   "line": "R1",
+   "part": "ST-203",
+   "kind": "motor",
+   "name": "Stepper motor NEMA 17, 38 mm (altitude, roll)",
+   "spec": "StepperOnline 17HE15-1504S or equal: 1.8 deg, 42 N.cm holding, 1.5 A, 42 x 42 x 38 mm, 5 mm shaft with D-flat, 4 wires. OEM option: leads cut to 80 mm and crimped into a JST PHR-4 housing (SPH-002T-P0.5S contacts) in the order 1 A+ black, 2 A- blue, 3 B+ green, 4 B- red",
+   "per_head": 2,
+   "current_eur": [
+    3.72,
+    3.72,
+    3.72
+   ]
+  },
+  {
+   "line": "R2",
+   "part": "ST-214",
+   "kind": "motor",
+   "name": "Stepper motor NEMA 17, 48 mm (azimuth)",
+   "spec": "StepperOnline 17HS19-2004S1 or equal: 1.8 deg, 59 N.cm holding, 2.0 A, 42 x 42 x 48 mm, 5 mm shaft with D-flat, 4 wires. OEM option: leads cut to 80 mm, JST PHR-4 in the order 1 A+ black, 2 A- green, 3 B+ red, 4 B- blue",
+   "per_head": 1,
+   "current_eur": [
+    7.43,
+    7.43,
+    7.43
+   ]
+  },
+  {
+   "line": "R3",
+   "part": "ST-203/214",
+   "kind": "motor",
+   "name": "Option: 10 k B3950 NTC bead glued to each motor body",
+   "spec": "Bead next to the lead exit with thermal epoxy, two 100 mm leads, ends stripped and tinned (we solder them to our board)",
+   "per_head": 3,
+   "current_eur": [
+    3.72,
+    3.72,
+    3.72
+   ]
+  },
+  {
+   "line": "P1",
+   "part": "ST-204",
+   "kind": "pulley",
+   "name": "GT2 pulley 20 teeth for 9 mm belt, bore 5 mm",
+   "spec": "Aluminium 6061, anodised; 2 mm GT2 profile (Gates 2MGT compatible); 10 mm tooth width, flanges 18 mm, hub 13 mm x 6 mm; two M4 set screws at 90 deg (2 mm hex key); bore 5 H7; radial run-out (TIR) of the teeth to the bore 0.03 mm or less",
+   "per_head": 3,
+   "current_eur": [
+    1.67,
+    0.91,
+    0.91
+   ]
+  },
+  {
+   "line": "P2",
+   "part": "ST-205",
+   "kind": "pulley",
+   "name": "GT2 pulley 60 teeth for 9 mm belt, hollow bore (drawing to follow)",
+   "spec": "Aluminium 6061, anodised; 10 mm tooth width, flange 42 mm, hub 32 mm x 4 mm; four M3 holes bolt it to the reducer input; bore and bolt pattern from the reducer maker's drawing, which we are waiting for: quote a budget price now, firm price on the drawing",
+   "per_head": 3,
+   "current_eur": [
+    2.73,
+    2.06,
+    1.82
+   ]
+  },
+  {
+   "line": "B1",
+   "part": "ST-206",
+   "kind": "belt",
+   "name": "Timing belt 2 mm GT, 9 mm wide, closed loop: 200 mm (100 teeth) or 202 mm (101 teeth)",
+   "spec": "Gates PowerGrip GT3 2MGT, 9 mm: 200-2MGT-09 (North American list, Gates 9400-2100) or 202-2MGT3-9 (European list); quote the one you stock, we can use either. Or a proven equal with glass or aramid cord (state which); one batch per lot",
+   "per_head": 3,
+   "current_eur": [
+    9.43,
+    9.43,
+    9.43
+   ]
+  },
+  {
+   "line": "C1",
+   "part": "ST-314",
+   "kind": "clamp",
+   "name": "Arca-Swiss clamp, 60 mm, screw knob",
+   "spec": "60 mm jaw, screw knob, safety stop; at most 13 mm high from base to jaw top and at most 75 g (it sets our clamp height); 3/8\"-16 centre thread in the base for one screw from below, two anti-twist holes or pins welcome; black anodised. Reference: Sunwayfoto DDC-60i (71 g, 13 mm high). OEM option: our logo laser-marked on the side",
+   "per_head": 1,
+   "current_eur": [
+    28.0,
+    26.0,
+    24.0
+   ]
+  }
+ ],
+ "extra": [
+  {
+   "line": "S",
+   "scope": "Samples: Motors: 6 of each type (R1/R2 with the OEM leads if offered); pulleys: 10 of P1; belts: 10; clamps: 3"
+  },
+  {
+   "line": "L",
+   "scope": "Lead time and minimum order: Per line: weeks from order, minimum per call-off, and the stock you hold for us if any"
+  }
+ ]
+}

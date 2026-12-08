@@ -393,7 +393,7 @@ PACK_P1 = ["ST-605", "ST-612", "ST-610", "ST-606", "ST-611"]
 PACK_PROCESS = ("Injection-moulded, aluminium tool, from 500 heads (D107); family tool for the two halves; MJF PA12 from the "
                 "same STEP at 100 heads (D88)")
 _foam_area = K.foam_610_face().area
-_seal_610 = (f"Seal (Q106, pending): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to "
+_seal_610 = (f"Seal (D129): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to "
              f"1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals "
              f"round the four screws itself, as the bezel's (D126). Area {_foam_area:.0f} mm2: about 40-90 N to close, which "
              "the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, "
@@ -418,7 +418,7 @@ ST605 = dict(
         "Material PC/ABS FR, UL 94 V-0 (a Li-ion pack; rev C printed ASA). D13: the customer never opens it; the factory "
         "opens it with the 2.5 mm key (four M3x30).",
     ],
-    notes=["PRODUCTION REVISION D (P2 onward; D107, D109, Q106 pending). P1 is built to rev C (printed ASA, TPU gasket).",
+    notes=["PRODUCTION REVISION D (P2 onward; D107, D109, D129). P1 is built to rev C (printed ASA, TPU gasket).",
            "Exception to the draft note: side walls 0.5 deg inside and out, so the pack is never wider than rev C.",
            "Foam ST-610 rev D on the land, PSA side down. Connector ST-608 bonded in its window with neutral-cure RTV silicone."],
     make=["Mould (family tool with ST-612); degate flush (edge gate on the +X side at the parting line, hidden in the bay).",
@@ -454,23 +454,23 @@ ST612 = dict(
     opts=dict(views=("top", "left"), datum="bbox", gap=14.0), fit_skip=PACK_P1,
     dfm=[
         "Hard-stop rim 0.8 wide x 1.0 tall on the outer edge of the split face (the rev C gasket's thickness): it stops "
-        "on the lower shell's land and hides the foam; the foam ST-610 rev D is squeezed 1.6 -> 1.0 inside it (Q106, pending).",
+        "on the lower shell's land and hides the foam; the foam ST-610 rev D is squeezed 1.6 -> 1.0 inside it (D129).",
         "Split face at Z 81 (rev C 78.5): the shell is 2.5 shorter, the lower one 2.5 taller; the outline does not change. "
         "Side walls drafted 0.5 deg toward the top (never wider than rev C), inside walls 0.5 deg.",
-        "Light pipe (Q107, pending): the window 30 x 8 stays; inside it a flat pad 35 x 13.2 is the flange seat (the "
+        "Light pipe (D130): the window 30 x 8 stays; inside it a flat pad 35 x 13.2 is the flange seat (the "
         "drafted wall is not flat); outside it a recess 38 x 16 x 0.3 takes the window overlay ST-613, which seals it. "
         "Rev C relied on a TPU lip printed on the pipe flange, which a clear PC moulding cannot carry without a two-shot tool.",
         "Insert bosses 7 OD round 4.0 x 6 holes: brass M3 inserts, ultrasonic in the moulding, heat-set in MJF.",
         "Board rib (D58) and the 30 x 40 x 0.4 recess on the top unchanged.",
     ],
-    notes=["PRODUCTION REVISION D (P2 onward; D107, D109, Q106 and Q107 pending). P1 is built to rev C (printed ASA).",
+    notes=["PRODUCTION REVISION D (P2 onward; D107, D109, D129, D130). P1 is built to rev C (printed ASA).",
            "Exception to the draft note: side walls 0.5 deg inside and out, so the pack is never wider than rev C.",
            "4x M3 inserts. Light pipe ST-611 rev D from inside, overlay ST-613 rev A outside in its recess."],
     make=["Mould (family tool with ST-605); degate (edge gate on the +X side at the parting line).",
           "Press 4 M3 inserts, ultrasonic (moulded) or 230 C heat-set (MJF), flush to 0.1 under the face.",
           "Fit the light pipe ST-611 from inside, flange on the pad; stick the overlay ST-613 in its recess (clean with IPA, "
           "press 10 s with a roller), clear window over the pipe."],
-    mould=dict(K.UPPER_TOOL, tool=[
+    mould=dict(K.UPPER_TOOL, slides=1, tool=[
         "Family tool with ST-605; edge gate on the +X side at the parting line (G).",
         "Parting line at the rim face, Z 80 (PL): the cavity forms the outside (0.5 deg, textured) and the rim, the core "
         "the inside, bosses, pad and board rib. Draw direction -Z.",
@@ -493,11 +493,11 @@ ST612 = dict(
 ST610 = dict(
     id="ST-610", rev="D", p1_rev="C", name="Pack seal, die-cut foam, production", material="SI-FOAM", kind="die-cut",
     build=K.build_pack_foam, p1_build=lambda: _misc().build_pack_gasket(),
-    process="Die-cut closed-cell silicone foam 1.6 mm (Q106, pending; as D126, D128)", finish="Kiss-cut on a liner; PSA on the land side",
+    process="Die-cut closed-cell silicone foam 1.6 mm (D129; as D126, D128)", finish="Kiss-cut on a liner; PSA on the land side",
     tol="Outline and holes +-0.3; thickness 1.6 +-0.25 (selected; see notes)", opts=dict(views=("top",), datum="bbox"), fit=False, dxf=True,
     dfm=[_seal_610,
          "Replaces the printed TPU gasket 1.0 (rev C), which sat between two flat faces with nothing to stop the squeeze."],
-    notes=["PRODUCTION REVISION D (P2 onward; Q106 pending). P1 keeps the TPU gasket rev C.",
+    notes=["PRODUCTION REVISION D (P2 onward; D129). P1 keeps the TPU gasket rev C.",
            "Outline: the pack outline inset 0.8 (inside the upper shell's rim); opening 45.2 x 98.2 R1; pads 7 round the "
            "4 screws, holes 3.6."],
     make=["Peel from the liner; lay on the lower shell's land, PSA down, pads over the four bosses; press round with a roller."],
@@ -550,13 +550,13 @@ ST611 = dict(
     fit_skip=PACK_P1,
     dfm=[
         "No TPU lip (rev C: 0.5 TPU printed on the flange, which a clear PC moulding cannot carry without a two-shot "
-        "tool). The window is sealed from outside by the overlay ST-613 (Q107, pending).",
+        "tool). The window is sealed from outside by the overlay ST-613 (D130).",
         "No finger nub: the front face touches the back of the overlay, which the finger presses; the pipe slides 0.3 to the "
         "gauge button as before (D59). The flange seats on a flat pad inside the wall (the wall itself is drafted).",
         "Pipe 29.2 x 7.2 (rev C), end and boss at the same place (2.0 before the board, boss 0.3 over the button).",
         "Clear PC, polished light faces; gate on the flange edge, ejectors on the flange back: no mark on a light face.",
     ],
-    notes=["PRODUCTION REVISION D (P2 onward; D88, Q107 pending). P1 is built to rev C (PETG with TPU lip)."],
+    notes=["PRODUCTION REVISION D (P2 onward; D88, D130). P1 is built to rev C (PETG with TPU lip)."],
     make=["Mould; degate on the flange edge.", "Fit from inside the upper shell before it closes; overlay ST-613 outside."],
     mould=dict(K.PIPE_TOOL, tool=[
         "Single cavity (or a family with other clear parts), clear PC dried to < 0.02 %; edge gate on the flange (G).",
@@ -575,12 +575,12 @@ ST611 = dict(
 ST613 = dict(
     id="ST-613", rev="A", p1_rev="-", name="Pack window overlay (new)", material="PET-OVL", kind="die-cut",
     build=K.build_overlay, p1_build=None,
-    process="Printed and die-cut graphic overlay: hardcoated polyester 0.15 (Autotex V150) + acrylic PSA 0.06 (3M 467MP) (Q107, pending)",
+    process="Printed and die-cut graphic overlay: hardcoated polyester 0.15 (Autotex V150) + acrylic PSA 0.06 (3M 467MP) (D130)",
     finish="Printed second-surface: black, clear window 30 x 8 over the pipe, white ring mark; matt hardcoat outside",
     tol="Outline +-0.2, window +-0.2 to the outline", opts=dict(views=("front",), datum="bbox"), fit_skip=PACK_P1, dxf=True,
-    dfm=["New part (Q107, pending): seals the light-pipe window and is what the finger presses; replaces rev C's TPU lip.",
+    dfm=["New part (D130): seals the light-pipe window and is what the finger presses; replaces rev C's TPU lip.",
          "37.6 x 15.6 R1, 0.21 thick in a 0.3 recess, so it sits 0.09 under the face and cannot be peeled by the tray."],
-    notes=["NEW PART, rev A (P2 onward; Q107 pending). Not on P1.",
+    notes=["NEW PART, rev A (P2 onward; D130). Not on P1.",
            "Print: second surface, black flood with a clear window 30 x 8 (the light shows through) and a white ring 6 mm "
            "round the press point. Material: Autotex V150 hardcoated PET 0.15 (MacDermid Autotype; +-10 %) + 3M 467MP adhesive 0.06."],
     make=["Clean the recess with IPA; peel, place against the recess edges, roller-press 10 s."],

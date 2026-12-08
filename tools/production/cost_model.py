@@ -65,12 +65,18 @@ _PACK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
                                     "packaging", "packaging.json")))
 _JIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
                                    "board-jigs", "board-jigs.json")))
+_MOULD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
+                                     "rfq", "moulded-parts", "rfq.json")))
+_MOULD_PARTS = {p["part"] for t in _MOULD["tools"] for p in t["parts"]}
 # Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
 TOOLING = [
     # name, amount, currency, from volume, label, basis
-    ("Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
-     24000.0, "USD", 500, "est", "D88: moulded from aluminium tools; 6 x USD 4,000 (doc section 3). At 500 heads moulding is "
-     "already cheaper than MJF (break-even 407 heads) - D107"),
+    ("Injection moulds, 7 tools: CAN-RFQ-006 M1 top cover, M2 bezel, M3 tray + door, M4 pack shells, M5 cell holders "
+     "(+ carriers later), M6 light pipe; M7 roll enclosure ST-217 with the cartridge parts",
+     float(_MOULD["est_total_usd"]), "USD", 500, "est", "tools/production/moulding_rfq.py (8 Dec 2026): per-tool estimates "
+     "USD 3,000-6,000 (aluminium; steel or steel inserts for PA66-GF30 and the clear pipe), from vendor ranges EUR 500-5,000 "
+     "(Imprimakers) and up to USD 10,000 (Xometry); was 6 x USD 4,000 (doc section 3). The light pipe needs its own tool "
+     "(clear PC cannot share the PA66 holder tool). Moulding from 500 heads - D107"),
     ("Assembly and test fixtures ST-9xx (deliverable 7: cartridge nests, insert-press nests, pack welding nest, test-stand "
      "plates, payload dummy, blade adapter)", _FIX["total_usd"], "USD", 100, "est",
      "tools/production/fixtures.py (7 Dec 2026): MJF parts by weight at the JLC3DP rate, CNC parts estimated; quotes to confirm"),
@@ -122,7 +128,7 @@ MJF_PARTS = {
 }
 TPU_PARTS = {"ST-316": 0.5, "ST-320": 2, "ST-322": 0.2}   # stay printed TPU (D88): JLC3DP TPU, priced as MJF per gram + handling
 CORD_MM = {"ST-323": 360, "ST-324": 390, "ST-328": 280}  # O-ring cord (D98), length est; ST-324 from ST-319 rev D (387 mm)
-# die-cut closed-cell silicone foam HT-800 1.6 mm (D126 bezel, D128 door, Q106 pack, pending): blank area x sheet price
+# die-cut closed-cell silicone foam HT-800 1.6 mm (D126 bezel, D128 door, D129 pack): blank area x sheet price
 # + die-cutting margin. Sheet: Silex UK, HT800 1.6 mm x 915 mm x 1 m, GBP 71.36 ex VAT (8 Dec 2026) = about EUR 90 / m2.
 # Quoted by CAN-RFQ-005 (hardware/production/rfq/gaskets/).
 FOAM_EUR = {"ST-327": (0.95, 0.60, 0.45), "ST-325": (0.60, 0.40, 0.30), "ST-610": (0.75, 0.45, 0.35)}
@@ -194,10 +200,11 @@ def apply_production():
     # --- motors: StepperOnline list prices read 6 Dec 2026 (USD); no published tier above 100 pieces
     put("ST-203", cur="USD", p=[4.02, 4.02, 4.02], label=f"list price {DATE} (100+ tier; OEM quote to come)",
         source="https://www.omc-stepperonline.com/e-series-nema-17-bipolar-42ncm-59-49oz-in-1-5a-42x42x38mm-4-wires-w-1m-cable-connector-17he15-1504s",
-        date=DATE, note="17HE15-1504S: USD 4.72 one, 4.02 at 100+")
+        date=DATE, note="17HE15-1504S: USD 4.72 one, 4.02 at 100+. Above 100 a sales-rep price on a blanket order: asked by "
+                        "CAN-RFQ-007 line R1 with an OEM lead option")
     put("ST-214", cur="USD", p=[8.03, 8.03, 8.03], label=f"list price {DATE} (100+ tier; OEM quote to come)",
         source="https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1",
-        date=DATE, note="17HS19-2004S1: USD 9.62 one, 8.03 at 100+ (D32)")
+        date=DATE, note="17HS19-2004S1: USD 9.62 one, 8.03 at 100+ (D32). Asked by CAN-RFQ-007 line R2")
     # --- housings and printed parts (D88)
     for pid in ("ST-310", "ST-311"):
         put(pid, cur="USD", p=[mjf(184)] * 3, process="MJF PA12, dyed black (D88); moulding re-quoted with the 1,000 order",
@@ -208,7 +215,8 @@ def apply_production():
         put(pid, cur="USD", p=[mjf(g), mould[0], mould[1]],
             process="MJF PA12 at 100; injection-moulded, aluminium tool, at 500 and 1,000 (D88, D107)",
             label="est: MJF g x rate at 100; moulded piece price at 500/1,000", source="doc section 3 (MJF vs moulding)",
-            date=DATE, note=f"{g:g} g as printed; moulded piece USD {mould[0]:.2f} / {mould[1]:.2f} (band USD 0.60-4.00)")
+            date=DATE, note=f"{g:g} g as printed; moulded piece USD {mould[0]:.2f} / {mould[1]:.2f} (band USD 0.60-4.00)"
+            + ("; quoted by CAN-RFQ-006" if pid in _MOULD_PARTS else ""))
     for pid, g in TPU_PARTS.items():
         put(pid, cur="USD", p=[max(0.50, g * 0.30)] * 3, process="TPU 95A printed (D88)",
             label="est: JLC3DP TPU, USD 0.30 / g, USD 0.50 minimum per piece", source="JLC3DP", date=DATE, note=f"{g:g} g")
@@ -218,12 +226,12 @@ def apply_production():
             note=f"about {mm} mm of cord, cut and bonded")
     for pid, p in FOAM_EUR.items():
         put(pid, cur="EUR", p=list(p), make="buy", supplier="die-cutter (Rogers BISCO HT-800 class foam)",
-            process="die-cut closed-cell silicone foam HT-800 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126, D128; pack Q106)",
+            process="die-cut closed-cell silicone foam HT-800 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126, D128; pack D129)",
             label="est: blank area x sheet price (EUR 90 / m2) + die-cutting margin",
             source=FOAM_SRC, date="8 Dec 2026",
             note="quoted by CAN-RFQ-005 (gaskets); thickness 1.6 +-0.25 asked of the converter")
     if "ST-610" in FOAM_EUR:
-        put("ST-610", name="Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)", make="buy")
+        put("ST-610", name="Pack seal, die-cut silicone foam HT-800 1.6 (rev D; D129)", make="buy")
     for pid, q in QTY_PROD.items():
         put(pid, qty=q)
     # deliverable 2, twelfth session (8 Dec 2026): base plate rev D (6 ribs, same set-ups) and turned hinge pin rev D
@@ -250,7 +258,7 @@ def apply_production():
     NEW_LINES.extend([
         dict(id="ST-613", name="Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A)",
              group=group_of("ST-613"), qty=1, make="buy", supplier="overlay printer (Autotex V150 + 3M 467MP class)",
-             process="die-cut printed polyester overlay sealing the light-pipe window (Q107 pending)", cur="EUR",
+             process="die-cut printed polyester overlay sealing the light-pipe window (D130)", cur="EUR",
              p=[0.60, 0.30, 0.20], label="est: small printed overlay, set-up heavy at 100", case="all", date="8 Dec 2026",
              source="no quote yet", note="37.6 x 15.6 mm; quote it with the label printer (box label, D112)"),
         dict(id="ST-614", name="Neutral-cure RTV silicone round the pack connector ST-608 (Momentive RTV162 class), per pack",
@@ -308,14 +316,15 @@ def apply_production():
     put("ST-314", cur="EUR", p=[28.0, 26.0, 24.0], label=f"est from Sunwayfoto's own 60 mm screw clamps {DATE} (USD 28.95-29.95)",
         source="https://sunwayfoto.com/collections/qr-clamps", date=DATE,
         note="DDC-60i (D35) is no longer in Sunwayfoto's own store; still at dealers (tanotis INR 6,350, photogear NZD 64). "
-             "OEM quote in the motors/clamp RFQ")
+             "OEM quote asked by CAN-RFQ-007 line C1 (8 Dec 2026): DDC-60i again or an equal <= 13 mm, <= 75 g")
     put("ST-206", cur="USD", p=[10.19, 10.19, 10.19], label=f"list price {DATE} (Gates 200-2MGT-09, no tiers)",
         source="https://www.zoro.com/gates-timing-belt-200-2mgt-09-200-2mgt-09/i/G916211795/", date=DATE,
-        note="GoVets USD 13.99 special / 19.59 regular. Generic belts not verified")
+        note="GoVets USD 13.99 special / 19.59 regular. 200 mm is on Gates' North American list only; Europe stocks 194 and "
+             "202 mm (KeilriemenExpress 202-2MGT3-9 EUR 15.94 incl. VAT); 202 fits the ST-207 slots (Q109). Asked by CAN-RFQ-007 B1")
     put("ST-204", cur="USD", p=[1.80, 0.98, 0.98], label=f"list price {DATE} (generic GT2 20T 5 mm bore, FOB)",
         source="https://ycgear.en.made-in-china.com/product/LslEtmQjOgkv/China-20-Teeth-5mm-Bore-Gt2-Timing-Belt-Pulley-Aluminum-Synchronous-Pulley.html",
         date=DATE, note="USD 1.80 at 100+ (YC Gear); USD 0.98 at 400+ (Alibaba listing, search result). TIR <= 0.03 and 2 x M4 set "
-                        "screws to be specified in the pulley RFQ")
+                        "screws specified in CAN-RFQ-007 line P1 (8 Dec 2026)")
     put("ST-218", cur="GBP", p=by_ladder({1: 3.11, 5: 3.08, 10: 2.95, 20: 2.89, 50: 2.80, 100: 2.74, 500: 2.58, 1000: 2.18}, 1),
         label=f"list price {DATE} (Simply Bearings VA65 FKM ladder; NBR cheaper)",
         source="https://simplybearings.co.uk/shop/p515245/VA65-FKM-Rubber-V-Ring-For-Shafts-63-68mm/product_info.html", date=DATE,
