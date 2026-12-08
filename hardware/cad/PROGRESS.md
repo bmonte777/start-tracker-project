@@ -77,3 +77,26 @@ ST-312 rev D: altitude V-ring VA-80 replaced by V-65A on a Ø65 h11 seat ring ar
   bought module). ST-602: 0.05 mm to the shell ribs (the groove), 0.91 mm to the light pipe in the model (switch model about 1.1 mm
   tall; datasheet 1.5 mm, so 0.3 mm in reality), 1.6 mm to the cell holder.
 
+
+## Phase 8 deliverable 2 (8 Dec 2026, eleventh Claude Code session)
+
+These are production revisions only. The P1 builders and files are unchanged: the production changes sit behind `prod=True` or in new builders, and the P1 volumes of ST-302, ST-305 and ST-315 were checked before and after.
+
+- **`stcad/parts_struct.py`:**
+  - `build_wedge_lower(prod=True)`: ST-302 rev D, with true arc slots (`arc_slot`) and an `R3.2` pocket border round them, the fine-adjust slot as `SlotOverall`, and new tap depths.
+  - `build_arc(prod=True)`: ST-305 rev D, a true-arc sector rounded with `ARC_R` 2.0 and fused into one solid.
+- **`stcad/parts_mould.py` (new):** the moulded production parts.
+  - ST-319 rev D: cord groove from `cord_region`; 12 screws in `COVER_PROD_SCREWS`; `oring_for` sizes the O-ring.
+  - ST-315 rev E: foam rim, D99 chamfer, 6.0 bosses.
+  - ST-317 rev D and ST-318 rev D.
+  - Each has a `*_TOOL` dict: parting line, gates, ejectors, notes, lifters.
+- **`stcad/core.py`:** PartDef gains a `mould` field.
+- **`stcad/params.py`:** two new materials in `MAT`, PC/ABS and PA66-GF30.
+- **`stcad/drawings.py`:**
+  - On sheet 1: the parting line as a chain line marked "PL", gate triangles "G" and ejector circles "E" from `pd.mould`.
+  - Sheet 2 is in two columns: datums and frames on the left; how it is made, the tool and DFM on the right. Text flows round the title block and the font shrinks from 5.6 to 4.4 pt; if it still does not fit, the build raises an error.
+  - New feature kinds: groove, rib, boss, gate, ejector, lifter, land.
+  - The panel drops the isometric picture when the feature table would overlap it.
+- **Watch for:**
+  - A 2D union can extrude as several touching solids: fuse them with `.fuse(...).clean()`.
+  - For a sketch on a YZ plane with its normal along +X, use `x_dir=(0, 1, 0)`, or Z comes out negative.

@@ -117,11 +117,16 @@ NEW_LINES = []  # (id, name, qty, make/buy, supplier, process100, process1000, c
 # covers and printed parts: (id, grams printed, moulded piece class or None)
 MJF_PARTS = {
     "ST-212": (7, "small"), "ST-216": (7, "small"), "ST-217": (111, "cover"),
-    "ST-315": (24, "cover"), "ST-317": (17, "cover"), "ST-318": (15, "cover"), "ST-319": (26, "cover"),
+    "ST-315": (26, "cover"), "ST-317": (20, "cover"), "ST-318": (20, "cover"), "ST-319": (29, "cover"),   # deliverable 2 STEP masses (8 Dec)
     "ST-605": (30, "cover"), "ST-606": (2, "small"), "ST-612": (32, "cover"), "ST-611": (2, "small"),
 }
 TPU_PARTS = {"ST-316": 0.5, "ST-320": 2, "ST-322": 0.2}   # stay printed TPU (D88): JLC3DP TPU, priced as MJF per gram + handling
-CORD_MM = {"ST-323": 360, "ST-324": 410, "ST-325": 340, "ST-327": 380, "ST-328": 280, "ST-610": 306}  # O-ring cord (D98), length est
+CORD_MM = {"ST-323": 360, "ST-324": 390, "ST-328": 280, "ST-610": 306}  # O-ring cord (D98), length est; ST-324 from ST-319 rev D (387 mm)
+# die-cut closed-cell silicone foam, 1.6 mm (D126 bezel; Q105 door, pending): blank about 60 x 73 / 66 x 66 mm = 0.0044 m2.
+# Retail sheet: Zoro G2595568, silicone foam 1/16 in, 24 x 24 in, USD 110.99 (8 Dec 2026) = about USD 300 / m2 = USD 1.30 a blank
+FOAM_EUR = {"ST-327": (1.20, 0.70, 0.55), "ST-325": (1.20, 0.70, 0.55)}
+# deliverable 2 (8 Dec 2026): ST-319 rev D has 12 screws and 12 inserts (D125, was 8); the tray-to-door screws are M3 x 6 (were x 8)
+QTY_PROD = {"ST-723": 18, "ST-760": 79, "ST-721": 16, "ST-722": 14}
 CORD_EUR_M = (0.60, 0.45, 0.35)    # est: 3.0 mm NBR/EPDM O-ring cord per metre incl. cut and bond, at 100 / 500 / 1,000
 
 
@@ -206,9 +211,17 @@ def apply_production():
         put(pid, cur="USD", p=[max(0.50, g * 0.30)] * 3, process="TPU 95A printed (D88)",
             label="est: JLC3DP TPU, USD 0.30 / g, USD 0.50 minimum per piece", source="JLC3DP", date=DATE, note=f"{g:g} g")
     for pid, mm in CORD_MM.items():
-        put(pid, cur="EUR", p=[mm / 1000 * x for x in CORD_EUR_M], process="3.0 mm O-ring cord in a 2.15 mm groove (D98)",
+        put(pid, cur="EUR", p=[mm / 1000 * x for x in CORD_EUR_M], process="3.0 mm O-ring cord in a 2.27 mm groove (D98, S12b-FIX)",
             label="est: cord length x price per metre", source="D98; length from the CAD outline", date=DATE,
             note=f"about {mm} mm of cord, cut and bonded")
+    for pid, p in FOAM_EUR.items():
+        put(pid, cur="EUR", p=list(p), make="buy", supplier="die-cutter (Rogers BISCO HT-800 class foam)",
+            process="die-cut closed-cell silicone foam 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126; door Q105)",
+            label="est: blank area x retail sheet price, less at volume",
+            source="https://www.zoro.com/zoro-select-foam-rubber-silicone-116thick-24x24-zusassr-f-226/i/G2595568/", date="8 Dec 2026",
+            note="quote it with the foam RFQ; HT-800 data: rogerscorp.com BISCO HT-800")
+    for pid, q in QTY_PROD.items():
+        put(pid, qty=q)
     for pid in ("ST-210", "ST-211"):
         put(pid, process="aluminium 6061-T6 CNC, anodised (D88); carries the crossed-roller bearing in case 1 (D87)",
             label="est (JLCCNC class, spec 9.1 production column); 500 interpolated", supplier="JLCCNC (Xometry Europe backup)")

@@ -2,7 +2,7 @@
 altitude arm ST-312, roll shelf ST-313. Modelled in the world frame (wedge flat, az 0, alt 0, roll 0)."""
 import math
 from build123d import (SlotOverall, Pos, Rot, Plane, extrude, make_hull, Circle, Rectangle, RectangleRounded, Polygon,
-                       offset, Kind, fillet, Axis, Sketch)
+                       offset, Kind, fillet, Axis, Sketch, Part)
 
 
 from . import params as P
@@ -63,7 +63,27 @@ CLAMP_PT = (P.WEDGE_HINGE_X + P.WEDGE_ARC_R * math.cos(math.radians(P.WEDGE_CLAM
             P.WEDGE_HINGE_Z + P.WEDGE_ARC_R * math.sin(math.radians(P.WEDGE_CLAMP_ANG)))
 
 
-def build_wedge_lower():
+def arc_slot(r, a0, half, w):
+    """2D arc slot centred on radius r from angle a0 - half to a0 + half (deg), width w, round ends."""
+    n = 24
+    angs = [a0 - half + k * 2 * half / n for k in range(n + 1)]
+    ro, ri = r + w / 2, r - w / 2
+    pts = [(ro * math.cos(math.radians(a)), ro * math.sin(math.radians(a))) for a in angs]
+    pts += [(ri * math.cos(math.radians(a)), ri * math.sin(math.radians(a))) for a in reversed(angs)]
+    f = Polygon(*pts, align=None)
+    for a in (a0 - half, a0 + half):
+        f += Pos(r * math.cos(math.radians(a)), r * math.sin(math.radians(a))) * Circle(w / 2)
+    return f
+
+
+def build_wedge_lower(prod=False):
+    """Wedge lower plate: pivots on the base ST-301, carries the hinge and the latitude clamp towers.
+
+    prod=True: production revision D (Phase 8 deliverable 2, D122; CNC 6061 at every volume, D88). Changes for machining:
+    azimuth lock slots as true milled arc slots (rev C: nine overlapping drilled holes, a scalloped edge under the washer),
+    fine-adjust slot with full-round ends for a 6 mm cutter (rev C: square corners through 10 mm), pocket corners R3.2,
+    push-screw taps 10 full thread then a 4.2 drill (rev C: 19 mm of thread), clamp taps called out through. Geometry that
+    another part sees (underside, pivot bore, hinge axis, rest pads, slot and tap positions) does not move."""
     z0, z1 = P.Z_BASE_TOP, P.Z_LOWER_TOP
     hx, hz = P.WEDGE_HINGE_X, P.WEDGE_HINGE_Z
     f = RectangleRounded(104, P.WEDGE_W, 8) + Pos(56, 0) * RectangleRounded(20, 48, 6)
@@ -82,25 +102,41 @@ def build_wedge_lower():
         ya, yb = sorted((sy * yw, sy * (yw + 6)))
         s += box(-24, -12, ya, yb, z0, z1)
         s -= cyl(P.TAP["M5"] / 2, 10, CLAMP_PT[0], sy * (yw + 14), CLAMP_PT[1], "-Y" if sy > 0 else "Y")
-    feat("tap", "M5", (CLAMP_PT[0], yw + 13, CLAMP_PT[1]), "-Y", None, "2x clamp knob ST-308 (M5 x 16 thumb screw) presses the arc", 2)
+    feat("tap", "M5", (CLAMP_PT[0], yw + 13, CLAMP_PT[1]), "-Y", None, "2x clamp knob ST-308 (M5 x 16 thumb screw) presses the arc"
+         + ("; through, 7 full thread" if prod else ""), 2)
     s -= cyl(P.TAP["M3"] / 2, 12, CLAMP_PT[0] + 5, yw + 9.5, 46.01, "-Z")
     feat("tap", "M3", (CLAMP_PT[0] + 5, yw + 9.5, 46), "-Z", 12, "+Y tower only: tangent screw for fine adjust (D38)")
     for (x, y) in [(-30, 34), (-30, -34), (40, 0)]:                        # rest pads for the upper plate
         s += cyl(6.0, P.Z_UPPER_BOT - z1, x, y, z1)
-    feat("pad", "12 x 4", (40, 0, z1), "Z", P.Z_UPPER_BOT - z1, "3x rest pads at (-30,+/-34) (40,0); grind flat together", 3)
+    feat("pad", "12 x 4", (40, 0, z1), "Z", P.Z_UPPER_BOT - z1, "3x rest pads at (-30,+/-34) (40,0); "
+         + ("face-milled together in one set-up, common zone" if prod else "grind flat together"), 3)
     s -= cyl(10.05, 4.5, z=z0 - 0.01)
     feat("bore", "20 H7", (0, 0, z0), "Z", 4.5, "pivot, from below")
     s -= cyl(6.0, 30, z=z0 - 1)
     for sy in (-1, 1):                                                     # azimuth lock slots
         a0 = sy * 25
+        if prod:
+            s -= Pos(0, 0, z0 - 1) * extrude(arc_slot(50, a0, 8, P.CLEAR["M5"]), z1 - z0 + 2)
+            continue
         for k in range(-8, 9, 2):
             a = math.radians(a0 + k)
             s -= cyl(P.CLEAR["M5"] / 2, 20, 50 * math.cos(a), 50 * math.sin(a), z0 - 1)
-    feat("slot", "5.5 R50", (45.3, 21.1, z1), "-Z", None, "2x arc slots R50, 25 +/- 8 deg; M5x12 ISO 7380 + washer", 2)
-    s -= box(55, 61, -5, 5, z0 - 1, z1 + 1)                                 # fine-adjust slot
+    feat("slot", "5.5 R50", (45.3, 21.1, z1), "-Z", None, "2x arc slots R50, 25 +/- 8 deg; M5x12 ISO 7380 + washer"
+         + ("; milled, ends full round" if prod else ""), 2)
+    if prod:                                                                 # fine-adjust slot, full-round ends (6 mm cutter)
+        s -= Pos(58, 0, z0 - 1) * Rot(0, 0, 90) * extrude(SlotOverall(10, 6), z1 - z0 + 2)
+    else:
+        s -= box(55, 61, -5, 5, z0 - 1, z1 + 1)                             # fine-adjust slot
+    if prod:
+        feat("slot", "6 x 10", (58, 0, z1), "-Z", None, "fine-adjust slot, through; ends R3 (6 mm cutter)")
     for sy in (-1, 1):
-        s -= cyl(P.TAP["M5"] / 2, 20, 58, sy * 24.5, (z0 + z1) / 2, "-Y" if sy > 0 else "Y")
-    feat("tap", "M5", (58, 24, 13), "-Y", 19, "2x push screws ST-306 from +/-Y into the fine-adjust slot", 2)
+        if prod:
+            yo = sy * 24.0
+            s -= cyl(P.TAP["M5"] / 2, 20, 58, yo + sy * 0.5, (z0 + z1) / 2, "-Y" if sy > 0 else "Y")
+        else:
+            s -= cyl(P.TAP["M5"] / 2, 20, 58, sy * 24.5, (z0 + z1) / 2, "-Y" if sy > 0 else "Y")
+    feat("tap", "M5", (58, 24, 13), "-Y", 10 if prod else 19, "2x push screws ST-306 from +/-Y into the fine-adjust slot"
+         + ("; 10 full thread, then drill 4.2 through to the slot" if prod else ""), 2)
     # W3 (D35): ribbed pockets from below, 2 mm top skin, 5 mm cross ribs, 4 mm rim; material kept round
     # the pivot, the rest pads and the azimuth lock slots
     reg = RectangleRounded(96, 84, 4)
@@ -109,11 +145,17 @@ def build_wedge_lower():
     for (x, y) in [(-30, 34), (-30, -34), (40, 0)]:
         reg -= Pos(x, y) * Circle(8.0)
     for sy in (-1, 1):
+        if prod:
+            reg -= offset(arc_slot(50, sy * 25, 8, P.CLEAR["M5"]), 2.5)
+            continue
         for k in range(-8, 9, 2):
             a = math.radians(sy * 25 + k)
             reg -= Pos(50 * math.cos(a), 50 * math.sin(a)) * Circle(P.CLEAR["M5"] / 2 + 2.5)
+    if prod:
+        reg = offset(offset(reg, -POCKET_R), POCKET_R)                         # every pocket corner R3.2 (6 mm cutter)
     s -= Pos(0, 0, z0 - 0.01) * extrude(reg, (z1 - z0) - 2.0)
-    feat("pocket", "ribbed", (24, 26, z0), "Z", (z1 - z0) - 2.0, "4 ribbed lightening pockets from below, 2 mm skin, 5 mm ribs (W3)", 4)
+    feat("pocket", "ribbed", (24, 26, z0), "Z", (z1 - z0) - 2.0, "4 ribbed lightening pockets from below, 2 mm skin, 5 mm ribs (W3)"
+         + ("; corners R3.2 min, floor corners sharp or R0.5" if prod else ""), 4)
 
     return s
 
@@ -208,12 +250,16 @@ def build_wedge_upper(prod=False):
     return s
 
 
+ARC_R = 2.0                          # production ST-305 profile: inside corners for a 4 mm cutter
 POCKET_R = 3.2                       # production pockets: corner radius for a 6 mm end mill (L/D 1 at 6 mm depth)
 
 
 # ============================================================================== ST-305 latitude arc
-def build_arc():
-    """Fixed to the upper plate side, hangs below the hinge; clamp knob on ST-302 presses it."""
+def build_arc(prod=False):
+    """Fixed to the upper plate side, hangs below the hinge; clamp knob on ST-302 presses it.
+
+    prod=True: production revision D (D122; CNC 6061, D88): a 2D profile from 6 mm plate, every inside corner of the
+    outline R2 (4 mm cutter, L/D 1.5), the holes and the clamp face unchanged."""
     hx, hz = P.WEDGE_HINGE_X, P.WEDGE_HINGE_Z
     R0, R1 = P.WEDGE_ARC_RIN, P.WEDGE_ARC_ROUT
     a_hi, a_lo = P.WEDGE_CLAMP_ANG + 2.0, P.WEDGE_CLAMP_ANG - P.WEDGE_TILT_MAX - 4.0
@@ -221,13 +267,27 @@ def build_arc():
     pts_o = [(hx + R1 * math.cos(math.radians(a)), hz + R1 * math.sin(math.radians(a))) for a in angs]
     pts_i = [(hx + R0 * math.cos(math.radians(a)), hz + R0 * math.sin(math.radians(a))) for a in reversed(angs)]
     sector = Polygon(*(pts_o + pts_i), align=None)
+    if prod:                       # true arcs about the hinge axis (rev C: a 31-segment polygon, poor for CAM)
+        Rb = R1 + 20.0
+        wedge = Polygon((hx, hz), (hx + Rb * math.cos(math.radians(a_hi)), hz + Rb * math.sin(math.radians(a_hi))),
+                        (hx + Rb * math.cos(math.radians((a_hi + a_lo) / 2)), hz + Rb * math.sin(math.radians((a_hi + a_lo) / 2))),
+                        (hx + Rb * math.cos(math.radians(a_lo)), hz + Rb * math.sin(math.radians(a_lo))), align=None)
+        sector = (Pos(hx, hz) * Circle(R1) - Pos(hx, hz) * Circle(R0)) & wedge
     tab = Pos(-40, 26) * RectangleRounded(24, 8, 2)
     y1 = P.WEDGE_W / 2 + 6.0
-    s = plate_xz(sector + tab + Pos(-38, 30) * Rectangle(10, 12), y1, 6.0)    # occupies Y 46..52
+    prof = sector + tab + Pos(-38, 30) * Rectangle(10, 12)
+    if prod:
+        prof = offset(offset(prof, ARC_R), -ARC_R)                          # inside corners R2 (closing)
+    s = plate_xz(prof, y1, 6.0)    # occupies Y 46..52
+    if prod:                       # the 2D union keeps three faces, so the plate came out as three touching solids: fuse
+        sol = s.solids()
+        s = Part(sol[0].fuse(*sol[1:]).clean().wrapped)
     for x in (-46.0, -34.0):
         s -= cyl(P.CLEAR["M5"] / 2, 10, x, y1 - 8, 26.0, "Y")
-    feat("thru", "5.5", (-46, y1, 26), "-Y", None, "2x at X -46 / -34, Z 26; M5x12 ISO 7380 into ST-303", 2)
-    feat("face", "R22-R36", (hx + 31, y1, hz), "-Y", None, "clamp face; engrave latitude 15-90 deg every 5 deg at R31")
+    feat("thru", "5.5", (-46, y1, 26), "-Y", None, "2x at X -46 / -34, Z 26; M5x12 ISO 7380 into "
+         + ("ST-331; datums B (X -46) and C (X -34)" if prod else "ST-303"), 2)
+    feat("face", "R22-R36", (hx + 31, y1, hz), "-Y", None, "clamp face; " + ("latitude scale 15-90 deg every 5 deg at R31, "
+         "laser-marked after anodising" if prod else "engrave latitude 15-90 deg every 5 deg at R31"))
     return s
 
 

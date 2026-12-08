@@ -36,7 +36,7 @@ PART_PRICES = {
     "INGUN KS-100 30 G": (0.61, 10, "TME PT", TME + "ks-10030g/test-probe-sockets/ingun/ks-100-30-g/", "page"),
     "INGUN KS-050 30 E08": (1.96, 10, "TME PT (0 in stock on 7 Dec: order early)", TME + "ks-05030e08/", "page"),
     # ST-930 frame, rev B (8 Dec 2026). The Destaco DE201 (201-U) of rev A is dropped: 440 N and 15.9 mm under its bar
-    # (Destaco catalogue MC-VHD 11-12) cannot drive the platen's 30+ mm stroke (Q100).
+    # (Destaco catalogue MC-VHD 11-12) cannot drive the platen's 30+ mm stroke (Q100 → D123).
     "Destaco 603-M straight-line toggle clamp": (74.37, 1, "Partao (DE603M, in stock)", "https://partao.com/destaco-de603m-clamp-destaco.html", "page"),
     "LMF12UU flanged linear bushing": (4.88, 1, "DHM (IT)", "https://www.dhm-online.com/en/linear-bushings-with-round-flange/315-round-flange-linear-bearing-lmf12uu.html", "page"),
     "Raspberry Pi Debug Probe SC0889": (11.11, 1, "TME PT", TME + "sc0889/", "page"),

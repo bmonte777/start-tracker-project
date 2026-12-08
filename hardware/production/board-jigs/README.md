@@ -101,7 +101,7 @@ The probe maps are drawn from above with the board face-down, in the jig's frame
 
 **How it works.** The probe plate stands on four 30 mm hex standoffs and two locating pillars (on its 6 mm dowel holes). The pressure plate hangs under the platen on four 25 mm standoffs and two pillars. The plunger of a **Destaco 603-M** straight-line toggle clamp (31.8 mm travel, 2,670 N holding, M8 plunger; Destaco catalogue MC-SLA 5–6; EUR 74.37 excl. VAT at [Partao](https://partao.com/destaco-de603m-clamp-destaco.html), in stock, read 7 Dec 2026) is screwed into the coupling at the platen's centre, so the handle both lowers and lifts the platen: no return springs. Closed, the bushing flanges sit on the two stop sleeves: that is the closed height for every jig. Set the plunger thread once so the handle goes over centre with the flanges on the sleeves (the PU washer gives the preload).
 
-**Why not the DE201 of rev A (Q100, pending approval).** The DE201 is Destaco's 201-U: 440 N holding, and only 15.9 mm under its bar (catalogue MC-VHD 11–12). It cannot drive a platen through the 30 mm an operator needs to lay a board on the tooling pins; a straight-line clamp can, and its plunger lifts the platen too. Cost +EUR 44.
+**Why not the DE201 of rev A (Q100, approved 8 Dec: D123).** The DE201 is Destaco's 201-U: 440 N holding, and only 15.9 mm under its bar (catalogue MC-VHD 11–12). It cannot drive a platen through the 30 mm an operator needs to lay a board on the tooling pins; a straight-line clamp can, and its plunger lifts the platen too. Cost +EUR 44.
 
 **Checks (in `board-jigs.json`, run every time):**
 

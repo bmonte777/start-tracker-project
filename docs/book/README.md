@@ -1,6 +1,6 @@
 # Canopus working book
 
-`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 4 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 adds the ST-930 press frame drawings, the first production drawing of deliverable 2, ST-331 rev D, with its GD&T sheet, and the eleventh instalment of Phase 8). It is 532 pages in the "Turned" style (D118); D121 keeps its scope and format.
+`canopus-working-book.pdf` holds every technical design and document of the project in one A4 book, for printing and working on at the bench. Edition 5 is dated 8 Dec 2026 (Editions 1–3 on 7 Dec; Edition 4 on 8 Dec added the ST-930 frame and ST-331 rev D; Edition 5 adds the rest of deliverable 2: ST-302, ST-305, ST-319, ST-315 rev E, ST-317 and ST-318 with the drawings index, D123–D127 and the twelfth instalment of Phase 8). It is 532 pages in the "Turned" style (D118); D121 keeps its scope and format.
 
 ## What is in it
 
@@ -44,3 +44,4 @@ Each part opens on a right-hand page with a divider listing what is in it, and e
 | 2 | 7 Dec 2026 | 490 pages. ST-934 jig interface board schematic and firmware; decisions D119–D121; jig, pilot and cost figures with ST-934 priced from its BOM; Phase 8 document at its ninth instalment |
 | 3 | 7 Dec 2026 | 518 pages. P2 order plan and order guides; Phase 8 document at its tenth instalment; firmware changes for the board-test station |
 | 4 | 8 Dec 2026 | 532 pages. Decision D122; ST-930 press frame rev B (base, platen, bridge, pillars, sleeves, coupling, upright) in the jig drawings; ST-331 wedge top plate rev D, the first deliverable 2 drawing, with its GD&T sheet; jig, pilot and cost figures with the frame priced; Phase 8 document at its eleventh instalment |
+| 5 | 8 Dec 2026 | 552 pages. Decisions D123–D127 and the D98 depth note; the rest of deliverable 2: drawings index, ST-302 and ST-305 rev D, ST-319 rev D, ST-315 rev E (replaces rev D), ST-317 and ST-318 rev D, each with its GD&T and tool sheet; cost model with the 12 cover screws and foam seals; Phase 8 document at its twelfth instalment |

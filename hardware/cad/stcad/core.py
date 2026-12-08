@@ -52,6 +52,10 @@ class PartDef:
     gdt: list = field(default_factory=list)
     dfm: list = field(default_factory=list)          # production record: what changed for manufacture (sheet 2)
     make: list = field(default_factory=list)         # how it is made: set-ups, assembly steps (sheet 2)
+    # moulded parts (Phase 8): draw direction and parting line, drawn on the views. parting: (axis 'X'|'Y'|'Z', level in
+    # the part frame); draw: '+Z' etc. (the direction the cavity half opens). Gates and ejectors are features
+    # (kind 'gate' / 'ejector'), marked G / E on the views.
+    mould: dict = field(default_factory=dict)
 
     def get(self) -> Part:
         if self.shape is None:
