@@ -753,7 +753,29 @@ This touches P1 first (2, 5 and 2 pieces). The P0/P1 order plan now says so. **Q
 
 | # | Question | Answer |
 | --- | --- | --- |
-| **Q111** | **P1 needs 2 TPS25751DREFR, 5 MT6835GT-STD-R and 2 RV-3028-C7, all at 0 stock at LCSC and DigiKey on 8 Dec. If no franchised source has them when you order P1, may these small quantities come from a broker, as an exception to D90 for P1 only, tested on arrival?** **Recommended:** first search every franchised source and the makers' own stores (next session); a broker only for P1 and only if that search finds nothing. | pending |
+| **Q111** | **P1 needs 2 TPS25751DREFR, 5 MT6835GT-STD-R and 2 RV-3028-C7, all at 0 stock at LCSC and DigiKey on 8 Dec. If no franchised source has them when you order P1, may these small quantities come from a broker, as an exception to D90 for P1 only, tested on arrival?** **Recommended:** first search every franchised source and the makers' own stores (next session); a broker only for P1 and only if that search finds nothing. | Approved 8 Dec 2026: **D134** |
+
+## Scarce chips for the prototypes, and the clamp checked (8 Dec 2026, sixteenth instalment)
+
+**D134** (Q111) lets a broker supply the prototypes' few scarce chips, but only if a search of every franchised source and the makers' stores finds none. Broker parts are checked on arrival and proven at bring-up. P2 and production keep D90.
+
+**The search** (8 Dec 2026; full tables with sources in `hardware/bom/p1-scarce-chips.md`) found **no franchised stock of any of the three**:
+- **TPS25751DREFR:** 0 at TI.com, DigiKey (3,000 due 7 Oct 2027), LCSC, JLCPCB and Arrow; not listed at TME or Farnell. Mouser's page could not be read: it had 78 on 1 Nov, and its 12,000 due 15 Jan 2027 is the earliest restock. Route: Bruno checks mouser.pt, buys or backorders 2. The newer TPS25751ADREFR fits the pads but moves liquid detection to GPIO0/2 and needs its own configuration image; it has no stock either. The S and AS variants are a different package.
+- **MT6835GT-STD-R:** 0 at LCSC (it restocks now and then), DigiKey (no backorders), and not listed elsewhere. Every variant (STD, STD-R, M5F, A10K) is the same TSSOP-16 die with EEPROM presets that SPI can rewrite, but A10K is sold out too. Route: samples from MagnTek and Ineltek, an LCSC stock alert, then the broker Win Source (28,430 shown, USD 1.40–1.80, a low price to treat with care). **This one blocks P0**, because the cartridge board needs it; ST-520 can be ordered with U1 unfitted and the chip soldered by hand.
+- **RV-3028-C7:** 0 at DigiKey (QA 30 Apr 2027, QC 7 May 2027), Mouser, LCSC and Dove. Route: Micro Crystal's free-sample form (5 pieces, from the maker). Not needed for P0 (D83).
+
+Changed: the order plan lines ST-506, ST-513, ST-521 (`tools/order_plan.py`; prices unchanged), Phase 4 doc section 8.3, Phase 7 doc rows S1, S3 and the new S5 with order guide B2, and the bring-up companion, which gains "Chips bought from a broker": packing, marking photos, size, and the bring-up steps that prove each chip. P2 sources do not change: it buys through JLCPCB Global sourcing, D90.
+
+**Destaco 603-M checked against its data sheet** (MC-SLA-7/8 and destaco.com, 8 Dec 2026). The plunger is **tapped M8 inside**, 25.4 mm deep, and the spindle is not supplied. The handle swings 190° and drops past the flange plane to lock open. **ST-930 rev C** follows:
+- an M8 × 65 stud joins the plunger to the coupling ST-930-7: 18 mm in the plunger, nut in a hex pocket underneath, top nut over the PU washer;
+- the upright is 92 mm high (was 100), with ±5 mm slots, so its top stays 9.2 mm below the clamp body's rear;
+- a new frame check, *clamp reach*, passes: tip 32.5 mm above the coupling when closed, 17 mm needed.
+
+The jig cost is unchanged (EUR 1,334). Destaco's STEP is behind a CAD tab that could not be read automatically, so check the handle's path in it before ordering.
+
+**MISUMI pulley code:** MISUMI's code list, read from search-engine text, shows only **GPA20GT2090-A-H4/H5/H6** for 20 teeth: plain bore, no set-screw tap. GPA20GT2090-A-P5 is not listed. The CAN-RFQ-007 README now asks MISUMI for H5 with an M3 set-screw tap added.
+
+Landed cost and P2 budget unchanged (EUR 1,483 / 1,242 / 1,112; P2 EUR 17,900). Nothing has run on hardware. Firmware and apps were not touched.
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -853,7 +875,7 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 | 10 Packaging | Done (7 Dec): box, eight-layer foam insert (DXF, STEP), cushion check, box artwork, quick-start card (PDF), box label, printed from the station app at S6; pack in the head (D114); foam RFQ CAN-RFQ-004 ready | Foam quotes and cushion curve; corrugator quote for a printed box (500 heads) |
 | 11 Production parts list and retail price | Done on list prices (6 Dec): Excel model + CSV, two reducer cases, retail at 2.0/2.5/3.5×, market rechecked; recommended price waits for CAN-RFQ-001 | Quotes (Q84 approved: D107) |
 | 12 P2 pilot plan | Draft rev C (7 Dec): batch (D115), line order, gates G0–G2, test matrix, what P2 measures, order quantities, test kit priced, budget EUR 17,900 (rev E, gaskets as die-cut parts); **order plan** (203 lines, 23 orders A–W) and **order guides** per supplier (PDF) | P1 report (everything marked ◆ P1) and the quotes: quoted prices into the plan at G0 |
-| 13 Phase 8 report | This doc, fifteenth instalment | All of the above |
+| 13 Phase 8 report | This doc, sixteenth instalment | All of the above |
 
 **For you, in this order:**
 
@@ -878,7 +900,9 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q106–Q108 (pack foam seal, light-pipe overlay, the next two RFQs): approved 8 Dec 2026, D129–D131.
 - [x] Look at the ten production drawings of the thirteenth instalment: fine as read (8 Dec).
 - [x] Answer Q109–Q110 (202 mm belt; CNC-parts and boards RFQs): approved 8 Dec 2026, D132–D133.
-- [ ] Answer **Q111** (a broker for P1's few scarce chips, only if no franchised source has them). Recommended: search first, broker for P1 only.
+- [x] Answer Q111 (a broker for the prototypes' few scarce chips, only if no franchised source has them): approved 8 Dec 2026, D134.
+- [ ] Scarce chips (steps in `hardware/bom/p1-scarce-chips.md`, last section): check mouser.pt for TPS25751DREFR and buy or backorder 2; ask Micro Crystal for 5 RV-3028-C7 samples; ask MagnTek and Ineltek for 5 MT6835GT-STD-R samples and set an LCSC stock alert. The MT6835 blocks P0.
+- [ ] Open Destaco's 603-M product page, **CAD** tab, download the STEP and send it to me (the handle's path past the ST-930 upright).
 - [ ] Send the CNC-parts RFQ CAN-RFQ-008 (`hardware/production/rfq/cnc-parts/`, steps in its README) and the boards RFQ CAN-RFQ-009 (`hardware/production/rfq/boards/`, steps in its README).
 - [ ] Send the moulding RFQ CAN-RFQ-006 (`hardware/production/rfq/moulded-parts/`, steps in its README) to Socem, MBB Mold and Ineo.
 - [ ] Send the drive-parts RFQ CAN-RFQ-007 (`hardware/production/rfq/motors-pulleys-belts-clamp/`, steps in its README): motors to StepperOnline and JKONGMOTOR, pulleys to JLCMC, RobotDigg and MISUMI, belts to KeilriemenExpress and Rodavigo, clamp to Sunwayfoto, Leofoto and Fotopro.

@@ -165,3 +165,10 @@ A fresh container needs `pip install --break-system-packages build123d matplotli
 - **Working book Edition 8.**
 
 Firmware and apps not touched. Open: **Q111** (broker for P1's few scarce chips, only if no franchised source has them). Next question **Q112**, next decision **D134**. Next prompt: `docs/prompts/phase-8-continue-16-prompt.md`.
+
+**Update 8 Dec 2026 (fifteenth Claude Code session):** still nothing ordered, measured or quoted; 0.6.0 builds not installed yet; CAN-RFQ-008/-009 and working book Ed. 8 approved as read. Q111 approved → **D134** (a broker may supply the prototypes' scarce chips, only after a franchised search finds nothing; checked on arrival; P2 and production keep D90). Done:
+- **Sourcing search** `hardware/bom/p1-scarce-chips.md`: no franchised stock of TPS25751DREFR (Mouser 12,000 due 15 Jan 2027), MT6835GT-STD-R (samples from MagnTek/Ineltek, broker Win Source; **blocks P0**) or RV-3028-C7 (Micro Crystal free samples). Order plan, Phase 4 doc 8.3, Phase 7 doc S1/S3/S5 + guide B2, bring-up companion broker check updated.
+- **ST-930 rev C** after Destaco's 603-M data sheet (tapped plunger → M8 stud; upright 92, slots ±5; check `clamp_reach`). MISUMI 20T code is GPA20GT2090-A-H5 (no -P5).
+- **Working book Edition 9** (610 pages).
+
+Landed and P2 unchanged. Firmware and apps not touched. Next question **Q112**, next decision **D135**. Next prompt: `docs/prompts/phase-8-continue-17-prompt.md`.

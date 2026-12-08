@@ -39,7 +39,7 @@ import turned_doc as TD  # noqa: E402
 
 WORK = ROOT / "tools/book/_work"
 OUT = ROOT / "docs/book/canopus-working-book.pdf"
-EDITION = "Edition 8"
+EDITION = "Edition 9"
 DATE = datetime.date(2026, 12, 8)
 D = T.DAY
 MM = 72 / 25.4
@@ -117,6 +117,7 @@ BOOK = [
     ]),
     ("7", "Prototype and bench", "P0 and P1: what to build first, how to measure it, the build guide and the bring-up companion.", [
         md("docs/07-prototype.md", "Prototype (Phase 7)"),
+        md("hardware/bom/p1-scarce-chips.md", "Scarce chips for P0/P1: sourcing search"),
         md("docs/measurements/procedures.md", "Measurement procedures M1-M9"),
         html("docs/guides/p0-build-guide.html", "P0 build guide"),
         html("docs/guides/p0-bringup-companion.html", "P0 bring-up companion"),
