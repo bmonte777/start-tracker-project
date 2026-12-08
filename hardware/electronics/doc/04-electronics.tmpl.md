@@ -176,7 +176,7 @@ The three cartridge harness lengths are measured along the cable route in the CA
 7. The next page shows every part drawn on the board. Check that pin 1 dots line up (the red dot on each chip must sit on the board's pin 1 mark); if one is turned, click it and use the rotate arrows.
 8. **Save to cart**, pay. JLCPCB e-mails if anything in the files needs a decision.
 
-### 8.3 Parts JLCPCB cannot place from stock (checked 22–23 November 2026)
+### 8.3 Parts JLCPCB cannot place from stock (checked 22–23 November 2026; scarce chips 8 December 2026)
 
 {{no_stock}}
 

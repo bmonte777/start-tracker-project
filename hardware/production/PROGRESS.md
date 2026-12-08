@@ -4,6 +4,21 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — fifteenth Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; 0.6.0 not installed; CAN-RFQ-008, -009 and working book Ed. 8 read right. **Q111 → D134** (broker for the prototypes' scarce chips, only after a franchised search finds nothing; checked on arrival; P2 and production keep D90).
+- **Repo:** branch `claude/wonderful-davinci-7on8mb` from `main` (after PR 29).
+- **Sourcing search** (`hardware/bom/p1-scarce-chips.md`, read 8 Dec, four research passes; many distributor sites refuse automated reading, each figure says how it was read):
+  - TPS25751DREFR: no franchised stock found; Mouser unreadable (78 on 1 Nov; 12,000 due 15 Jan 2027 = earliest); DigiKey 7 Oct 2027. TPS25751ADREFR fits the pads but needs its own config image (liquid detect on GPIO0/2), no stock. Brokers HS-Electronik, HQ Online.
+  - MT6835GT-STD-R: 0 everywhere, DigiKey no backorders; A10K sold out. Samples: MagnTek form, Ineltek. Broker Win Source 28,430 at USD 1.40–1.80. **Blocks P0** (ST-520 U1): order ST-520 with U1 unticked if needed.
+  - RV-3028-C7: 0 everywhere (DigiKey QA 30 Apr, QC 7 May 2027); Micro Crystal free samples (5 pcs). Order codes QC 203591-MG01, QA 203603-MG01; LCSC QA C3304278.
+- **Applied:** `tools/order_plan.py` lines ST-506/513/521 (supplier, link, stock, date; prices unchanged, totals unchanged), Phase 4 doc 8.3 (`compose_doc.py`, `status.json`, `docs/04-electronics.md`), Phase 7 doc S1/S3/S5 and order guide B2, bring-up companion section "Chips bought from a broker (D134, prototypes only)". P2 sources unchanged (JLCPCB Global sourcing, D90).
+- **Destaco 603-M** checked against data sheet MC-SLA-7/8 and destaco.com: plunger **tapped** M8 × 25.4 (spindle not supplied); handle drops past the flange plane when open. **ST-930 rev C** (`board_jigs_frame.py`): M8 × 65 stud, ST-930-7 bore 8.5 + hex nut pocket, upright 92 high with ±5 slots; new check `clamp_reach` ok (tip 32.5 above coupling, 17 needed; handle clear 9.2; 18 mm in the plunger). Jigs EUR 1,333.66 unchanged. STEP not downloadable automatically (Vercel bot check): Bruno downloads it.
+- **MISUMI:** code list (snippets) shows only GPA20GT2090-A-H4/H5/H6 for 20T; -P5 not listed. CAN-RFQ-007 README updated.
+- **Working book:** Edition 9 (610 pages; adds the sourcing record).
+- **Checks:** board jigs `--check` all ok; order plan rerun (69 lines, wave totals unchanged); bring-up companion 39 checks; book built. Cost model, P2 plan, firmware and apps not touched (no input changed).
+- Next question **Q112**, next decision **D135**. Hand-off prompt: `docs/prompts/phase-8-continue-17-prompt.md`.
+
 ## State (8 Dec 2026 — fourteenth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: nothing sent, ordered, arrived, measured or quoted; no supplier reply; 0.6.0 not installed; CAN-RFQ-006, -007 and working book Ed. 7 read right. **Q109–Q110 → D132–D133** (belt 200 or 202 mm; the CNC and boards RFQs).

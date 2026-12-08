@@ -2,6 +2,11 @@
 
 So a new chat can carry on. Brief: `docs/prompts/phase-7-prompt.md` (Project `claude/phase-7-prompt.md`). Document: `docs/07-prototype.md` (Project copy `claude/08-prototype.md`; Docs version "Phase 7 — Prototype", https://claude.ai/artifact/LVHGbTaGSPDXsHxDAeTkyV). Order plan Sheet: https://claude.ai/artifact/VKiXzXWiCveezhW2ECiHio = `hardware/bom/order-plan-p0-p1.csv` (regenerate with `tools/order_plan.py`, then rewrite the Sheet's rows 9–71).
 
+## Update 8 Dec 2026 (fifteenth Claude Code session, Phase 8 branch)
+
+- **Scarce chips (D134):** no franchised stock of TPS25751DREFR, MT6835GT-STD-R or RV-3028-C7 on 8 Dec (`hardware/bom/p1-scarce-chips.md`). **The MT6835 now blocks P0** (ST-520 U1): samples from MagnTek/Ineltek, LCSC alert, then the broker Win Source; ST-520 can be ordered with U1 unticked. Clock: Micro Crystal free samples. TPS25751: check mouser.pt, buy or backorder (15 Jan 2027).
+- Order plan lines ST-506/513/521, doc rows S1/S3/S5 and order guide B2 updated; bring-up companion gains "Chips bought from a broker".
+
 ## State (24 Nov 2026, later) — round P0, order stage; bring-up and measurement tools done
 
 - **GitHub:** PR 12 was already merged. Branch `phase-7-prototype`, draft PR 13; push access granted by Bruno on 24 Nov (the first attach was refused, then approved).

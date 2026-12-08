@@ -1,4 +1,5 @@
-"""ST-930 press frame for the board jigs ST-931 to ST-933 (Phase 8, deliverable 4; drawn 8 Dec 2026, rev B).
+"""ST-930 press frame for the board jigs ST-931 to ST-933 (Phase 8, deliverable 4; drawn 8 Dec 2026, rev B; rev C the same
+day after Destaco's 603/608 data sheet: stud joint, lower upright).
 
 Every insert set (nest -1, probe plate -2, pressure plate -3) drops into this one frame:
 
@@ -12,8 +13,10 @@ Every insert set (nest -1, probe plate -2, pressure plate -3) drops into this on
   ST-930-6  stop sleeve x2, over each post: the platen's bushing flanges land on them. They are the hard stop: one
             fixed closed height for every jig, because every pressure plate's top face is at Z_PP_TOP (board_jigs.py).
   ST-930-8  clamp upright, 6061: on the bridge; the clamp flange bolts to its face in vertical slots.
-  ST-930-7  plunger coupling, 6061 turned: screwed to the platen; the plunger thread goes into it with a lock nut and
-            a 2 mm polyurethane washer, so the clamp goes over centre with the bushing flanges already on the stops.
+  ST-930-7  plunger coupling, 6061 turned: screwed to the platen. The 603-M plunger is tapped M8 inside (spindle not
+            supplied), so an M8 stud joins them: screwed into the plunger with a jam nut, through the coupling's bore,
+            held by a nut in a hex pocket underneath (lifts the platen) and a nut on top over a 2 mm polyurethane washer
+            (pushes it), so the clamp goes over centre with the bushing flanges already on the stops (rev C, 8 Dec 2026).
 
 Why a push-pull clamp and not the vertical hold-down DE201 of rev A (Q100, approved 8 Dec: D123): the 201-U holds 440 N and
 reaches only 15.9 mm under its bar (Destaco catalogue MC-VHD 11-12), so it cannot drive a platen through the 30+ mm the
@@ -39,10 +42,18 @@ WIRE_BEND = 5.0                    # solder cup + wire bend below a receptacle t
 # https://s3.us-west-2.amazonaws.com/catsy.1004/603_608+Series+-+Catalog+Pages+-+EN+A4+-+3217.pdf): plunger travel
 # 31.8 mm, holding capacity 2,670 N, plunger M8 thread, plunger 11.1 mm, flange 55 x 48 x 4.8 with 4 holes 6.8 mm on
 # 36.6 (along the plunger) x 33.3 mm, plunger axis 24.6 mm above the flange face, overall length 121.2 mm, 0.38 kg.
-# The handle locks the plunger retracted (frame open). The catalogue gives no separate retracted/extended lengths, so
-# the upright has slots for +-8 mm and the coupling takes up the rest on the plunger thread (check with Destaco's STEP).
+# Checked 8 Dec 2026 against the 603/608 data sheet (MC-SLA-7/8, drawing in the extended position: L 121.2, L2 32.5 tip
+# to body front, A6 21 body front to flange front, A1 55, A5 13 flange rear to body rear, A3 8.5 flange front to the
+# front holes, L3 25.4 the plunger's internal M8 thread; https://cdn.shopify.com/s/files/1/0164/8138/6596/files/
+# Destaco_603_608_Series_data_sheet_1.pdf) and https://www.destaco.com/603-M (L 4.77 in, H 3.43 in, M8, travel 1.25 in).
+# The plunger is tapped (spindle 207203-M not supplied): an M8 stud joins it to the coupling ST-930-7. The handle swings
+# 190 deg and drops past the flange plane to lock retracted (frame open), so the upright stops below the body's rear.
+# Destaco's STEP (product page, CAD tab) could not be read automatically: check the handle path in it.
 CLAMP = dict(model="Destaco 603-M", stroke=31.8, force=2670.0, thread="M8", thread_tap=6.8, plunger_d=11.1,
-             flange=(55.0, 48.0, 4.8), holes=(36.6, 33.3), hole_d=6.8, axis_above_flange=24.6, length=121.2)
+             flange=(55.0, 48.0, 4.8), holes=(36.6, 33.3), hole_d=6.8, axis_above_flange=24.6, length=121.2,
+             tip_to_flange_front=53.5, flange_front_to_hole=8.5, flange_rear_to_body_rear=13.0, plunger_tap_depth=25.4)
+STUD = dict(d=8.0, nut_af=13.0, nut_h=6.5, washer_t=2.0, eng_plunger=16.0)   # ISO 4032 M8 nuts, DIN 976-1 M8 stud
+SLOT_TRAVEL = 5.0                  # +-mm of the clamp flange slots in the upright (the stud takes up the rest)
 
 # ------------------------------------------------------------------------------------------------ frame geometry
 POST_X = 100.0                     # posts at (+-POST_X, 0)
@@ -57,6 +68,7 @@ WINDOW = (112.0, 70.0)             # base window under the probe plate (tails an
 FOOT_H = 20.0                      # rubber feet under the base
 SLEEVE_OD = 30.0
 COUPLING = dict(d=40.0, h=16.0)    # plunger coupling on the platen top
+POCKET_H = 8.0                     # hex nut pocket under the coupling (nut 6.5 + 1.5 for the stud end)
 CLEAR_TOP = 3.0                    # bridge underside above the highest moving part, open
 LOAD_GAP_MIN = 15.0                # open: lowest moving point above the tallest back-side part of the board on its pins
 
@@ -148,9 +160,9 @@ def build_platen(Z, screws, dowels):
     return s
 
 
-UPRIGHT = (80.0, 100.0, 12.0)       # clamp upright: width X, height Z, thickness Y; its front face at Y = axis offset
+UPRIGHT = (80.0, 92.0, 12.0)        # clamp upright: width X, height Z, thickness Y; its front face at Y = axis offset
 BRIDGE_Y = (-25.0, 40.0)           # bridge extends to the back under the upright
-Z_CLAMP_ABOVE_BRIDGE = 60.0        # clamp flange centre above the bridge top (slots +-8)
+Z_CLAMP_ABOVE_BRIDGE = 60.0        # centre of the clamp's hole pattern above the bridge top (slots +-SLOT_TRAVEL)
 
 
 def build_bridge(Z):
@@ -194,8 +206,8 @@ def build_upright():
     for sx in (-1, 1):
         for sz in (-1, 1):
             pl = Plane(origin=(sx * hx, y0 - 1, zc + sz * hz), x_dir=(0, 0, 1), z_dir=(0, 1, 0))
-            s -= extrude(pl * SlotCenterToCenter(16.0, 6.6), t + 2)
-    feat("slot", "6.6 x 22.6", (hx, y0, zc + hz), "Y", None, "4x vertical slots, +-8: Destaco 603-M flange, M6 x 16 + nut; "
+            s -= extrude(pl * SlotCenterToCenter(2 * SLOT_TRAVEL, 6.6), t + 2)
+    feat("slot", f"6.6 x {2 * SLOT_TRAVEL + 6.6:.1f}", (hx, y0, zc + hz), "Y", None, f"4x vertical slots, +-{SLOT_TRAVEL:.0f}: Destaco 603-M flange, M6 x 16 + nut; "
          "set so the clamp locks over centre with the flanges on the stop sleeves", 4)
     return s
 
@@ -222,13 +234,17 @@ def build_sleeve(length):
 def build_coupling():
     from stcad.core import cyl, feat
     d, h = COUPLING["d"], COUPLING["h"]
-    s = cyl(d / 2, 6.0, 0, 0, 0) + cyl(9.0, h - 6.0, 0, 0, 6.0)
+    s = cyl(d / 2, 6.0, 0, 0, 0) + cyl(12.0, h - 6.0, 0, 0, 6.0)
     for k in range(4):
         a = math.radians(45 + 90 * k)
         s -= cyl(2.75, 7, 15.0 * math.cos(a), 15.0 * math.sin(a), -0.5)
     feat("thru", "5.5", (10.6, 10.6, 6), "-Z", None, "4x M5 x 10 ISO 4762 to the platen", 4)
-    s -= cyl(CLAMP["thread_tap"] / 2, h - 3.0 + 0.01, 0, 0, 3.0)
-    feat("tap", CLAMP["thread"], (0, 0, h), "-Z", h - 3.0, "plunger thread; lock nut on top; 2 mm PU 90A washer under the plunger shoulder", 1)
+    s -= cyl(4.25, h + 2, 0, 0, -1)
+    feat("thru", "8.5", (0, 0, h), "-Z", None, "M8 stud to the clamp plunger; M8 nut on top over a 2 mm PU 90A washer (push)", 1)
+    from build123d import Pos, RegularPolygon, extrude
+    s -= Pos(0, 0, -0.01) * extrude(RegularPolygon((STUD["nut_af"] + 0.2) / math.sqrt(3), 6), POCKET_H + 0.01)
+    feat("pocket", f"hex {STUD['nut_af'] + 0.2:.1f} AF x {POCKET_H:.1f}", (0, 0, 0), "Z", POCKET_H,
+         "M8 ISO 4032 nut held from turning (lifts the platen); stud end stays 1 mm clear of the platen", 1)
     return s
 
 
@@ -319,6 +335,24 @@ def checks(Z, plans, probes_cls, h_free, stroke_w, board_t, z_press_fn, t_press_
         f_need = max(f_need, f)
     out["clamp"] = dict(ok=CLAMP["force"] >= 3 * f_need and S >= 30.0, model=CLAMP["model"], stroke=S,
                         holding_N=CLAMP["force"], probes_N=round(f_need, 1))
+    # 8 clamp reach (rev C, data sheet 8 Dec 2026): plunger tip, extended = frame closed, sits above the coupling with room
+    #   for the jam nut, the top nut and the washer; the stud is a stock length; the upright stops below the clamp
+    #   body's rear so the handle can drop past the flange plane when it locks open.
+    zc = Z["clamp_axis_mid"]
+    z_tip = zc - (CLAMP["tip_to_flange_front"] + CLAMP["flange_front_to_hole"] + CLAMP["holes"][0] / 2)
+    gap = z_tip - Z["coupling_top_closed"]
+    need = 2 * STUD["nut_h"] + STUD["washer_t"] + 2.0
+    stud_min = STUD["eng_plunger"] + gap + COUPLING["h"] - POCKET_H + STUD["nut_h"]
+    stud = 5 * math.ceil(stud_min / 5.0)
+    eng = STUD["eng_plunger"] + (stud - stud_min)
+    body_rear = zc - CLAMP["flange_front_to_hole"] - CLAMP["holes"][0] / 2 + CLAMP["flange"][0] + CLAMP["flange_rear_to_body_rear"]
+    up_top = Z["bridge_top"] + UPRIGHT[1]
+    slot_top = zc + CLAMP["holes"][0] / 2 + SLOT_TRAVEL + 3.3
+    out["clamp_reach"] = dict(ok=gap - SLOT_TRAVEL >= need and eng <= CLAMP["plunger_tap_depth"] - 1.0
+                              and body_rear - up_top >= 5.0 and up_top - slot_top >= 4.0,
+                              tip_above_coupling_mm=round(gap, 1), needs_mm=need, stud=f"M8 x {stud} DIN 976-1",
+                              stud_in_plunger_mm=round(eng, 1), handle_clear_mm=round(body_rear - up_top, 1),
+                              wall_above_slots_mm=round(up_top - slot_top, 1))
     # 7 posts: the bushings stay on the posts, open
     eng_open = Z["bridge_bot"] - (Z["flange_bot_closed"] + S)
     out["bushing_on_post"] = dict(ok=eng_open >= LMF12["L"], length_left_mm=round(eng_open, 1))

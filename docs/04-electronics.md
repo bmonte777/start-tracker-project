@@ -279,11 +279,11 @@ The three cartridge harness lengths are measured along the cable route in the CA
 7. The next page shows every part drawn on the board. Check that pin 1 dots line up (the red dot on each chip must sit on the board's pin 1 mark); if one is turned, click it and use the rotate arrows.
 8. **Save to cart**, pay. JLCPCB e-mails if anything in the files needs a decision.
 
-### 8.3 Parts JLCPCB cannot place from stock (checked 22–23 November 2026)
+### 8.3 Parts JLCPCB cannot place from stock (checked 22–23 November 2026; scarce chips 8 December 2026)
 
 | Board | Value | Part | How to get it on the board |
 |---|---|---|---|
-| ST-520 | MT6835GT-STD | MT6835GT-STD-R (C2932578) | 850 in stock at LCSC on 24 November (D84; the old number C2984637 now lists the A10K variant) |
+| ST-520 | MT6835GT-STD | MT6835GT-STD-R (C2932578) | 0 at LCSC and DigiKey on 8 Dec 2026 (850 on 24 Nov; DigiKey takes no backorders; A10K C2984637 sold out). Samples from MagnTek, or a broker for the prototypes only (D134); else untick U1 and solder it by hand. See hardware/bom/p1-scarce-chips.md |
 | ST-501 | TMC2209-LA-T | TMC2209-LA-T (C2150710, reel; was C465949, D106) | 11,089 at LCSC on 6 Dec 2026: buy into your JLCPCB parts account before ordering |
 | ST-501 | 0R01 | 0.010 ohm 1 % 1 W current sense | generic: pick a 10 mΩ 1 % 1206 current-sense resistor in the matcher |
 | ST-501 | 0R15 | 0.15 ohm 1 % 0.5 W current sense | generic: pick a 0.15 Ω 1 % 1206 resistor rated 0.5 W or more in the matcher |
@@ -300,8 +300,8 @@ The three cartridge harness lengths are measured along the cable route in the CA
 | ST-501 | MAX-M10S | MAX-M10S-00B | not in the library: Global sourcing, or hand-solder (castellated module) |
 | ST-501 | MS621FE | MS621FE-FL11E | not found: Global sourcing or hand-solder (2 tabs) |
 | ST-501 | PESD24VS1UB | PESD24VS1UB | number not confirmed: pick a 24 V SOD-323 ESD diode in the matcher |
-| ST-501 | RV-3028-C7 | RV-3028-C7 32.768kHz 1ppm TA QC | not in the library: Global sourcing |
-| ST-501 | TPS25751DREFR | TPS25751DREFR | not in JLCPCB's library (the S variant, C22460852, is: different package): buy through Parts Manager → Global sourcing |
+| ST-501 | RV-3028-C7 | RV-3028-C7 32.768kHz 1ppm TA QC | not in stock anywhere on 8 Dec 2026: Micro Crystal free samples (5 pcs), QA grade 203603-MG01 equal; hand-solder, or leave U23 empty (D83) |
+| ST-501 | TPS25751DREFR | TPS25751DREFR | not in JLCPCB's library (the S variant, C22460852, is: different package): buy through Parts Manager → Global sourcing. No franchised stock found on 8 Dec 2026: Mouser 12,000 due 15 Jan 2027, DigiKey 7 Oct 2027 (hardware/bom/p1-scarce-chips.md, D134) |
 | ST-501 | TPS25752ASRSMR | TPS25752ASRSMR | not in the library: Global sourcing |
 | ST-501 | TPS55288RPMR | TPS55288RPMR | not in the library: Global sourcing |
 | ST-602 | ITV4030L0815NR | Littelfuse three-terminal fuse, 2-cell, 15 A | not at LCSC: buy from DigiKey or Mouser, consign it to JLCPCB or fit it by hand with hot air |

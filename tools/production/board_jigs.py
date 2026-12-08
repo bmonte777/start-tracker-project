@@ -7,7 +7,7 @@
           on a hand spindle above the MT6835, at the product's gap.
   ST-933  ST-602 battery board jig: 11 probes from below on the cell tabs, pack pads, SMBus pads and test points;
           the board is located by a pocket (it has no holes).
-  ST-930  The common press frame they drop into (drawn here from rev B: board_jigs_frame.py) and the station controller
+  ST-930  The common press frame they drop into (drawn here from rev B, rev C after the 603-M data sheet: board_jigs_frame.py) and the station controller
           (STATION).
 
 Every probe position is read from the KiCad file (tools/production/board_jigs_pads.py), so a board change moves the
@@ -40,7 +40,8 @@ import board_jigs_pads as BP  # noqa: E402
 from stcad import params as P  # noqa: E402
 
 OUT = os.path.join(ROOT, "hardware", "production", "board-jigs")
-REV = ("B", "2026-12-08")          # rev B: ST-930 frame drawn; pressure plates to one top height
+REV = ("C", "2026-12-08")          # rev B: ST-930 frame drawn; pressure plates to one top height. rev C: 603-M data sheet
+                                   # (tapped plunger: M8 stud and nut pocket in ST-930-7; upright 92 high, slots +-5)
 USD_EUR = round(1 / 1.0801, 4)        # ECB 4 Dec 2026, as the cost model
 EC = os.path.join(ROOT, "hardware", "electronics")
 
@@ -625,7 +626,7 @@ def frame_rows(Z):
         ("ST-930-4/-5 pillars (4), -6 stop sleeves (2), -7 coupling: 6061 turned, JLCCNC", 1, 56.0 * USD_EUR, "est",
          "JLCCNC instant quote to confirm"),
         ("Hex standoffs M4 female-female 30 mm (4) and 25 mm (4), brass; shims 0.1 mm", 1, 8.0, "est", ""),
-        ("Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 lock nut, PU 90A washer, 4 rubber feet M6",
+        ("Screws ISO 10642 / 4762 M4-M6, dowels ISO 8734 6 m6 x 8 (6) and x 20 (2), M8 stud DIN 976-1 (length in the frame check) with three M8 nuts ISO 4032, PU 90A washer, 4 rubber feet M6",
          1, 15.0, "est", ""),
     ]
 

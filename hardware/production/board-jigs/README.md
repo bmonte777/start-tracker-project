@@ -81,7 +81,7 @@ The probe maps are drawn from above with the board face-down, in the jig's frame
 
 ## 3. Frame ST-930 and interface board ST-934
 
-**Frame ST-930 rev B** (drawn 8 Dec 2026; `tools/production/board_jigs_frame.py`, called by `board_jigs.py`; STEP in `step/`, A4 drawings in `drawings/`, picture `iso/ST-930-assembly.png`). No ready-made lever frame for a 100 × 60 mm board with an EU price was found (section 7).
+**Frame ST-930 rev C** (drawn 8 Dec 2026 as rev B; rev C the same day after Destaco's 603/608 data sheet; `tools/production/board_jigs_frame.py`, called by `board_jigs.py`; STEP in `step/`, A4 drawings in `drawings/`, picture `iso/ST-930-assembly.png`). No ready-made lever frame for a 100 × 60 mm board with an EU price was found (section 7).
 
 ![ST-930 open, with the ST-931 set](iso/ST-930-assembly.png)
 
@@ -95,11 +95,11 @@ The probe maps are drawn from above with the board face-down, in the jig's frame
 | ST-930-4 | Lower locating pillar Ø12 × 30 with a 6 g6 spigot (×2): probe plate on the base | 6061 turned |
 | ST-930-5 | Upper locating pillar Ø12 × 25 (×2): pressure plate under the platen | 6061 turned |
 | ST-930-6 | Stop sleeve Ø30 × 84.20 over each post (×2): the hard stop | 6061 turned |
-| ST-930-7 | Plunger coupling: M8 plunger thread, lock nut, 2 mm PU washer | 6061 turned |
-| ST-930-8 | Clamp upright 80 × 100 × 12 with slots (±8 mm) for the clamp flange | 6061, JLCCNC |
+| ST-930-7 | Plunger coupling: 8.5 bore for an M8 × 65 stud (DIN 976-1), hex pocket underneath for the lifting nut, top nut over a 2 mm PU washer | 6061 turned |
+| ST-930-8 | Clamp upright 80 × 92 × 12 with slots (±5 mm) for the clamp flange; its top stays 9.2 mm below the clamp body's rear so the handle can drop past the flange plane when it locks open | 6061, JLCCNC |
 | bought | Destaco 603-M straight-line clamp; 2 × LMF12UU; 2 × shaft 12 h6 × 165, M6 both ends; 4 + 4 M4 hex standoffs 30 / 25 mm; screws, dowels, feet | Partao, DHM, cncshop.at |
 
-**How it works.** The probe plate stands on four 30 mm hex standoffs and two locating pillars (on its 6 mm dowel holes). The pressure plate hangs under the platen on four 25 mm standoffs and two pillars. The plunger of a **Destaco 603-M** straight-line toggle clamp (31.8 mm travel, 2,670 N holding, M8 plunger; Destaco catalogue MC-SLA 5–6; EUR 74.37 excl. VAT at [Partao](https://partao.com/destaco-de603m-clamp-destaco.html), in stock, read 7 Dec 2026) is screwed into the coupling at the platen's centre, so the handle both lowers and lifts the platen: no return springs. Closed, the bushing flanges sit on the two stop sleeves: that is the closed height for every jig. Set the plunger thread once so the handle goes over centre with the flanges on the sleeves (the PU washer gives the preload).
+**How it works.** The probe plate stands on four 30 mm hex standoffs and two locating pillars (on its 6 mm dowel holes). The pressure plate hangs under the platen on four 25 mm standoffs and two pillars. The plunger of a **Destaco 603-M** straight-line toggle clamp (31.8 mm travel, 2,670 N holding; Destaco catalogue MC-SLA 5–6 and data sheet MC-SLA-7/8; EUR 74.37 excl. VAT at [Partao](https://partao.com/destaco-de603m-clamp-destaco.html), in stock, read 7 Dec 2026) is joined to the coupling at the platen's centre, so the handle both lowers and lifts the platen: no return springs. The 603-M plunger is **tapped M8 inside** (25.4 mm deep; Destaco's spindle 207203-M is not supplied), so an M8 × 65 stud is screwed 18 mm into it with a jam nut, passes through the coupling's 8.5 mm bore and is held by a nut in the hex pocket underneath (lifts the platen) and a nut on top over the 2 mm PU washer (pushes it). Closed, the bushing flanges sit on the two stop sleeves: that is the closed height for every jig. Set the stud once so the handle goes over centre with the flanges on the sleeves (the PU washer gives the preload). Checked against the data sheet (8 Dec 2026): extended, the plunger tip stands 32.5 mm above the coupling (17 mm needed for two nuts and the washer). Destaco's STEP sits behind the product page's CAD tab, which could not be read automatically: check the handle's path in it before ordering the upright.
 
 **Why not the DE201 of rev A (Q100, approved 8 Dec: D123).** The DE201 is Destaco's 201-U: 440 N holding, and only 15.9 mm under its bar (catalogue MC-VHD 11–12). It cannot drive a platen through the 30 mm an operator needs to lay a board on the tooling pins; a straight-line clamp can, and its plunger lifts the platen too. Cost +EUR 44.
 
