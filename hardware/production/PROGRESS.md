@@ -4,6 +4,14 @@ So a new chat can carry on. Brief: `docs/prompts/phase-8-prompt.md` (Project `cl
 
 **7 Dec 2026 (seventh session):** documents follow Turned (D118): the four RFQs (HTML + PDF), pack build plan, box dieline and panel label, quick-start card, box label, foam-layer sheets, probe maps and fixture/jig drawings regenerated from their scripts; fonts embedded (base64 WOFF2 in the HTML via `tools/style/turned_doc.py`, TrueType in the PDFs); no content, price or part number changed.
 
+## State (8 Dec 2026 — twenty-first Claude Code session)
+
+- **Still on hold for P0.** Bruno, 8 Dec: nothing yet on any front (mouser.pt, samples, LCSC alert, Destaco STEP, RFQs, orders, replies); working book Ed. 15 approved as read. No new question or decision.
+- **Repo:** branch `claude/focused-mccarthy-8t3v28` from `main` (after PR 36).
+- **Scarce chips, sixth re-check** (LCSC feed 14:11 UTC): all five codes 0, prices unchanged; LM4040B30 / C30 10 each. `hardware/bom/p1-scarce-chips.md`, `tools/order_plan.py` (rerun), Phase 8 doc. Broker step still 22 Dec 2026.
+- Landed EUR 1,488 / 1,246 / 1,117; P2 EUR 17,934 (unchanged). Firmware, apps, CAD not touched.
+- **Working book Edition 16.** Next question **Q114**, next decision **D137**. Hand-off prompt: `docs/prompts/phase-8-continue-23-prompt.md`.
+
 ## State (8 Dec 2026 — twentieth Claude Code session)
 
 - **Still on hold for P0.** Bruno, 8 Dec: nothing yet on any front (mouser.pt, samples, LCSC alert, Destaco STEP, RFQs, orders, replies); working book Ed. 14 approved as read. No new question or decision.
