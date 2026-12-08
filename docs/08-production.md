@@ -821,6 +821,16 @@ Bruno, 8 Dec: Q112 answered **A**; nothing sent, ordered, arrived, measured or q
 
 **Scarce chips, third re-check.** LCSC product data read 11:25 UTC: TPS25751DREFR, MT6835GT-STD-R (and A10K), RV-3028-C7 QC and QA all **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**.
 
+## P1 print plate and a fourth re-check (8 Dec 2026, twentieth instalment)
+
+Bruno, 8 Dec: still nothing sent, ordered, arrived, measured or quoted; no look at mouser.pt, no sample requests, no LCSC stock alert, no Destaco STEP; working book Edition 13 approved as read.
+
+**P1 print plate.** `hardware/fab/print-plates.csv` said the light pipe ST-611 stands 11.0 mm on the plate. That was the long pipe from before D59. The P1 part is the rev C printed PETG pipe (`build_light_pipe`): a 7.0 mm pipe, 0.8 mm finger nub and 0.2 mm boss, printed on its side, so **8.0 mm** tall. The rev D clear PC pipe (`build_light_pipe_prod`) is for moulding only (CAN-RFQ-006, M6) and does not go on the P1 plate. The file is regenerated; plate count, mass and print time do not change (6 plates, 727 g, 44.4 h).
+
+**CNC order files.** Rebuilding `hardware/fab/` also showed that the ten CNC PDFs in `hardware/fab/cnc/` still had the title block from before D118. They now match the drawing set in `hardware/drawings/` page for page (same text, Turned style). No dimension, tolerance or revision changed.
+
+**Scarce chips, fourth re-check.** LCSC product data read 12:36 UTC: TPS25751DREFR, MT6835GT-STD-R (and A10K), RV-3028-C7 QC and QA all **0**, prices unchanged; LM4040B30 and LM4040C30 10 each. The MT6835 broker step stays dated **22 Dec 2026**. The three "today" steps in `hardware/bom/p1-scarce-chips.md` (mouser.pt, Micro Crystal samples, MagnTek/Ineltek samples and the LCSC alert) are still open.
+
 ## Weight and spec budgets (estimate, pending CAD)
 
 With component-set reducers the head alone comes to about 5.11 kg (5.14 kg after ST-313 rev D, see the stack-ups). That is within 10 g of 5.1 kg for the head, but 0.63 kg over D28's 5.1 kg with the wedge: hence Q71.
