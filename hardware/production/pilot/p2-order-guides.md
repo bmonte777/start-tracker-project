@@ -686,7 +686,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 
 ## Order W — Gasket converter chosen from CAN-RFQ-005 (Stokvis Celix, Marian Europe or Dr. Dietrich Müller)
 
-**Wave 1.** The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (Q106), and the pack window overlay ST-613 (Q107). **Lead time:** from the quote: samples about 2-3 weeks (est); added 8 Dec 2026. **Where:** hardware/production/rfq/gaskets/
+**Wave 1.** The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (D129), and the pack window overlay ST-613 (D130). **Lead time:** from the quote: samples about 2-3 weeks (est); added 8 Dec 2026. **Where:** hardware/production/rfq/gaskets/
 
 **Files:**
 
@@ -702,7 +702,7 @@ Waves: **1** at G0, day 0: long lead, scarce or quoted; **2** at G0, once the dr
 |---|---|---|---|---|---|
 | ST-325 | [Gasket, battery door](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 6 | ST-325 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-325-rev-D.dxf) | 4.32 |  |
 | ST-327 | [Gasket, bezel](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 6 | ST-327 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-327-rev-D.dxf) | 6.84 |  |
-| ST-610 | [Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 7 | ST-610 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-610-rev-D.dxf) | 6.30 |  |
+| ST-610 | [Pack seal, die-cut silicone foam HT-800 1.6 (rev D; D129)](https://www.silex.co.uk/shop/sheeting/ht800-flame-retardant-silicone-sponge-sheet/) | 7 | ST-610 rev D, die-cut HT-800 1.6 (CAN-RFQ-005, hardware/production/drawings/ST-610-rev-D.dxf) | 6.30 |  |
 | ST-613 | Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A) | 7 | ST-613 rev A overlay (hardware/production/drawings/ST-613-rev-A.dxf) | 5.04 |  |
 | | **Order W** | | | **22.50** | |
 

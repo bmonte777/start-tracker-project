@@ -4,7 +4,7 @@ Moulded from 500 heads (D107), MJF from the same STEP at 100 (D88). The pack kee
 R2 vertical edges and 0.5 deg draft, never wider than P1), the blade connector position and the ST-602 board ribs (D58).
 The customer swaps the pack but never opens it (D13); the factory can, with a 2.5 mm key.
 
-Seal (Q106, pending): D98's 3.0 mm cord needs a land 7.2 wide (1.5 + 4.2 + 1.5). The pack's long walls are 2.4 thick
+Seal (D129): D98's 3.0 mm cord needs a land 7.2 wide (1.5 + 4.2 + 1.5). The pack's long walls are 2.4 thick
 with the cells 0.65 mm inside them, and any land wider than the wall is an undercut for both shells (it hangs over the
 cells), so the cord would need four 100 mm lifters. The shells are sealed like the bezel and door instead (D126, D128):
 die-cut 1.6 mm closed-cell silicone foam ST-610 rev D on the lower shell's wall top, squeezed to 1.0 by a 0.8 x 1.0
@@ -13,7 +13,7 @@ hard-stop rim on the upper shell's outer edge. The foam seals round the four scr
 The split moves up 2.5 mm (Z 77.5 -> 80.0) so the blade connector sits in a closed window in the lower shell, bonded and
 sealed with neutral-cure RTV silicone; two posts behind it take the mating force.
 
-Light pipe (Q107, pending): rev C's TPU lip printed on a PETG pipe cannot be moulded onto clear PC without a two-shot
+Light pipe (D130): rev C's TPU lip printed on a PETG pipe cannot be moulded onto clear PC without a two-shot
 tool. Rev D: clear PC pipe, no lip; the window is sealed from outside by a die-cut polyester overlay ST-613 (0.15 mm
 hardcoated PET Autotex V150 + 0.06 mm 3M 467MP adhesive) in a 0.3 mm recess, with a clear window over the pipe. The finger presses the
 overlay, the overlay presses the pipe, the pipe presses the gauge button 0.3 mm in (D59 travel unchanged).

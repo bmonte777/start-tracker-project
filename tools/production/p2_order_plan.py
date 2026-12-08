@@ -392,8 +392,8 @@ GUIDE = {
                                        "the ends.", "RTV: one 82.8 ml tube of Momentive RTV162 (ST-614) is enough for every pilot pack."],
                check="2 reels of cord and 1 tube of RTV162; the per-gasket rows are for the cost model only.", send="The confirmation."),
     "gaskets": dict(
-        why="The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (Q106), and the pack "
-            "window overlay ST-613 (Q107).",
+        why="The die-cut silicone foam gaskets: bezel ST-327, door ST-325 (D126, D128) and pack ST-610 (D129), and the pack "
+            "window overlay ST-613 (D130).",
         files=["hardware/production/rfq/gaskets/ (CAN-RFQ-005 and the DXF/STEP files)", "hardware/production/drawings/ST-613-rev-A.pdf"],
         steps=["Gaskets: reply to the CAN-RFQ-005 supplier I recommended after the quotes, ordering 10 sets (line S of the RFQ) "
                "at the quoted price. Ask them to measure the sheet thickness (1.6 +-0.25).",

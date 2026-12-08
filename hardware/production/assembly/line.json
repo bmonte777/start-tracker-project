@@ -1,17 +1,17 @@
 {
- "operator_min_per_head": 131.4,
- "with_allowance_min": 151.1,
+ "operator_min_per_head": 132.7,
+ "with_allowance_min": 152.6,
  "per_station_min": {
-  "S1": 22.4,
+  "S1": 23.2,
   "S2": 50.1,
   "S3": 37.2,
-  "S4": 9.1,
+  "S4": 9.6,
   "S5": 5.6,
   "S6": 7.0
  },
  "per_person_min": {
-  "Bruno": 74.5,
-  "helper": 76.6
+  "Bruno": 75.1,
+  "helper": 77.5
  },
  "eol_machine_min": 42.5,
  "eol_steps_s": {
@@ -51,20 +51,20 @@
   "1000": 0.9
  },
  "labour_hours": {
-  "100": 3.27,
-  "500": 2.52,
-  "1000": 2.27
+  "100": 3.31,
+  "500": 2.54,
+  "1000": 2.29
  },
  "bottleneck": "helper",
  "heads_per_day": {
   "100": 4.2,
-  "500": 5.5,
-  "1000": 6.1
+  "500": 5.4,
+  "1000": 6.0
  },
  "days_per_year_needed": {
   "100": 24.0,
-  "500": 91.0,
-  "1000": 164.0
+  "500": 92.0,
+  "1000": 166.0
  },
  "work_days": 220,
  "eol_limits": 34,
@@ -117,6 +117,14 @@
   "oring": {
    "seconds": 20,
    "basis": "fit one O-ring"
+  },
+  "rtv_bead": {
+   "seconds": 30,
+   "basis": "one bead of neutral-cure RTV silicone round the pack connector window (D129); cures on the rack"
+  },
+  "overlay": {
+   "seconds": 15,
+   "basis": "clean with IPA, peel and stick the window overlay, roller 10 s (D130)"
   },
   "label": {
    "seconds": 20,

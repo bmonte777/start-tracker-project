@@ -431,7 +431,7 @@
   "name": "Pack shell, lower half, production",
   "process": "Injection-moulded, aluminium tool, from 500 heads (D107); family tool for the two halves; MJF PA12 from the same STEP at 100 heads (D88)",
   "dfm": [
-   "Seal (Q106, pending): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to 1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals round the four screws itself, as the bezel's (D126). Area 560 mm2: about 40-90 N to close, which the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).",
+   "Seal (D129): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to 1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals round the four screws itself, as the bezel's (D126). Area 560 mm2: about 40-90 N to close, which the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).",
    "Split raised 2.5 (Z 77.5 -> 80.0), so the blade connector ST-608 sits in a closed window 20.2 x 8.2 with 2.4 of wall above it (rev C: a notch open to the split, unsealed). The connector is bonded and sealed in it with neutral-cure RTV silicone from inside; two posts behind it take the mating force. Its position does not change.",
    "Outline kept: 50 x 103 with R2 vertical edges, side walls drafted 0.5 deg toward the floor, so the shell is never wider than rev C (0.24 less at the floor). Inside walls drafted 0.5 deg: 0.54 left to the cells where they are widest, 0.09 to the cell holders at the floor.",
    "Walls and floor 2.4 (rev C); bosses 7 OD round 3.4, cored from below by the 6 x 3 counterbore; inside corners R1.",
@@ -496,9 +496,9 @@
   "rev": "D",
   "p1_rev": "C",
   "name": "Pack seal, die-cut foam, production",
-  "process": "Die-cut closed-cell silicone foam 1.6 mm (Q106, pending; as D126, D128)",
+  "process": "Die-cut closed-cell silicone foam 1.6 mm (D129; as D126, D128)",
   "dfm": [
-   "Seal (Q106, pending): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to 1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals round the four screws itself, as the bezel's (D126). Area 560 mm2: about 40-90 N to close, which the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).",
+   "Seal (D129): die-cut HT-800 foam ST-610 rev D, 1.6 thick, on the lower shell's wall top, squeezed to 1.0 by the upper shell's 0.8 x 1.0 hard-stop rim (37.5 %; 19-37.5 % with both faces flat to 0.15). It seals round the four screws itself, as the bezel's (D126). Area 560 mm2: about 40-90 N to close, which the four M3 screws hold. D98's 3.0 cord needs a land 7.2 wide; the long walls are 2.4 with the cells 0.65 inside, and a wider land hangs over the cells: an undercut for both halves (four 100 mm lifters).",
    "Replaces the printed TPU gasket 1.0 (rev C), which sat between two flat faces with nothing to stop the squeeze."
   ],
   "mass_g": 0.29,
@@ -524,7 +524,7 @@
   "name": "Pack light pipe and button, production",
   "process": "Injection-moulded clear PC, aluminium tool with polished light faces, from 500 heads (D88); clear resin print at 100",
   "dfm": [
-   "No TPU lip (rev C: 0.5 TPU printed on the flange, which a clear PC moulding cannot carry without a two-shot tool). The window is sealed from outside by the overlay ST-613 (Q107, pending).",
+   "No TPU lip (rev C: 0.5 TPU printed on the flange, which a clear PC moulding cannot carry without a two-shot tool). The window is sealed from outside by the overlay ST-613 (D130).",
    "No finger nub: the front face touches the back of the overlay, which the finger presses; the pipe slides 0.3 to the gauge button as before (D59). The flange seats on a flat pad inside the wall (the wall itself is drafted).",
    "Pipe 29.2 x 7.2 (rev C), end and boss at the same place (2.0 before the board, boss 0.3 over the button).",
    "Clear PC, polished light faces; gate on the flange edge, ejectors on the flange back: no mark on a light face."
@@ -555,9 +555,9 @@
   "name": "Pack shell, upper half, production",
   "process": "Injection-moulded, aluminium tool, from 500 heads (D107); family tool for the two halves; MJF PA12 from the same STEP at 100 heads (D88)",
   "dfm": [
-   "Hard-stop rim 0.8 wide x 1.0 tall on the outer edge of the split face (the rev C gasket's thickness): it stops on the lower shell's land and hides the foam; the foam ST-610 rev D is squeezed 1.6 -> 1.0 inside it (Q106, pending).",
+   "Hard-stop rim 0.8 wide x 1.0 tall on the outer edge of the split face (the rev C gasket's thickness): it stops on the lower shell's land and hides the foam; the foam ST-610 rev D is squeezed 1.6 -> 1.0 inside it (D129).",
    "Split face at Z 81 (rev C 78.5): the shell is 2.5 shorter, the lower one 2.5 taller; the outline does not change. Side walls drafted 0.5 deg toward the top (never wider than rev C), inside walls 0.5 deg.",
-   "Light pipe (Q107, pending): the window 30 x 8 stays; inside it a flat pad 35 x 13.2 is the flange seat (the drafted wall is not flat); outside it a recess 38 x 16 x 0.3 takes the window overlay ST-613, which seals it. Rev C relied on a TPU lip printed on the pipe flange, which a clear PC moulding cannot carry without a two-shot tool.",
+   "Light pipe (D130): the window 30 x 8 stays; inside it a flat pad 35 x 13.2 is the flange seat (the drafted wall is not flat); outside it a recess 38 x 16 x 0.3 takes the window overlay ST-613, which seals it. Rev C relied on a TPU lip printed on the pipe flange, which a clear PC moulding cannot carry without a two-shot tool.",
    "Insert bosses 7 OD round 4.0 x 6 holes: brass M3 inserts, ultrasonic in the moulding, heat-set in MJF.",
    "Board rib (D58) and the 30 x 40 x 0.4 recess on the top unchanged."
   ],
@@ -586,9 +586,9 @@
   "rev": "A",
   "p1_rev": "-",
   "name": "Pack window overlay (new)",
-  "process": "Printed and die-cut graphic overlay: hardcoated polyester 0.15 (Autotex V150) + acrylic PSA 0.06 (3M 467MP) (Q107, pending)",
+  "process": "Printed and die-cut graphic overlay: hardcoated polyester 0.15 (Autotex V150) + acrylic PSA 0.06 (3M 467MP) (D130)",
   "dfm": [
-   "New part (Q107, pending): seals the light-pipe window and is what the finger presses; replaces rev C's TPU lip.",
+   "New part (D130): seals the light-pipe window and is what the finger presses; replaces rev C's TPU lip.",
    "37.6 x 15.6 R1, 0.21 thick in a 0.3 recess, so it sits 0.09 under the face and cannot be peeled by the tray."
   ],
   "mass_g": 0.17,

@@ -1,0 +1,20 @@
+Assunto: Pedido de cotação CAN-RFQ-006 - seis moldes de alumínio e oito peças injetadas, 500-1.000 conjuntos por ano (Canopus)
+
+Bom dia,
+
+Fabricamos em Portugal a Canopus, uma cabeça motorizada para câmaras, de uso exterior. As tampas, a porta e o tabuleiro
+da bateria e os plásticos da bateria são hoje impressos em 3D; a partir de 500 cabeças por ano queremos injetá-los em
+moldes de alumínio.
+
+Podem cotar seis moldes (dois deles moldes de família) e as oito peças para 500 e 1.000 conjuntos por ano, com amostras
+T1 e uma revisão DFM? Os materiais são PC/ABS (ou ASA), PA66-GF30, PC/ABS V-0 e PC transparente. Cada peça tem um
+desenho de duas folhas com as tolerâncias geométricas e o molde que prevemos (linha de junta, ataques, extratores,
+movimentos laterais), e um ficheiro STEP.
+
+O PDF em anexo (em inglês) tem os detalhes e as perguntas, o Excel é para os preços e o zip tem os desenhos e os STEP.
+Compramos como empresa, com número de contribuinte; os primeiros moldes são encomendados quando as vendas passarem as
+500 cabeças por ano.
+
+Resposta até 22 de janeiro de 2027 se possível. Obrigado.
+
+Canopus

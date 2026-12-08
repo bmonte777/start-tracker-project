@@ -5,36 +5,36 @@
    "nickel": 0.73,
    "kit": 28.12,
    "consumables": 0.46,
-   "labour_min": 13.6,
-   "labour": 5.67,
-   "own_total": 53.48,
-   "breakeven_option_a": 25.36,
-   "breakeven_option_b": 6.86
+   "labour_min": 14.7,
+   "labour": 6.14,
+   "own_total": 53.94,
+   "breakeven_option_a": 25.82,
+   "breakeven_option_b": 7.33
   },
   "500": {
    "cells": 17.3,
    "nickel": 0.53,
    "kit": 13.89,
    "consumables": 0.46,
-   "labour_min": 10.5,
-   "labour": 4.19,
-   "own_total": 36.37,
-   "breakeven_option_a": 22.48,
-   "breakeven_option_b": 5.18
+   "labour_min": 11.3,
+   "labour": 4.53,
+   "own_total": 36.72,
+   "breakeven_option_a": 22.83,
+   "breakeven_option_b": 5.52
   },
   "1000": {
    "cells": 16.07,
    "nickel": 0.46,
    "kit": 12.18,
    "consumables": 0.46,
-   "labour_min": 9.4,
-   "labour": 3.45,
-   "own_total": 32.62,
-   "breakeven_option_a": 20.44,
-   "breakeven_option_b": 4.37
+   "labour_min": 10.2,
+   "labour": 3.74,
+   "own_total": 32.91,
+   "breakeven_option_a": 20.73,
+   "breakeven_option_b": 4.66
   }
  },
- "operator_min_raw": 9.1,
+ "operator_min_raw": 9.85,
  "allowance": 0.15,
  "learning": {
   "100": 1.3,

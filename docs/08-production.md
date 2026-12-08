@@ -632,9 +632,9 @@ Pack part masses for the MJF price at 100 heads are taken from the STEPs. ST-301
 
 | # | Question | Answer |
 | --- | --- | --- |
-| **Q106** | **Pack shells: seal them with the bezel's die-cut foam (ST-610 rev D, 1.6 → 1.0 inside a 0.8 × 1.0 hard-stop rim) instead of D98's O-ring cord, with the blade connector in a closed window sealed with RTV?** **Recommended: yes.** The other way: a cord groove on a land 7.2 mm wide, which overhangs the cells and needs four 100 mm lifters in each shell tool, or a pack 10 mm wider in both directions, which changes the tray, the body and the door | **Pending** (drawn this way) |
-| **Q107** | **Pack light pipe: seal its window with a printed polyester overlay ST-613 (0.21 mm, adhesive-backed, in a recess) instead of a TPU lip on the pipe?** **Recommended: yes.** The other way: a two-shot PC + TPE pipe (a second tool and higher piece price), or a fixed pipe with a separate sealed button | **Pending** (drawn this way) |
-| **Q108** | **Every part that does not touch the reducers is now drawn. While nothing arrives, write the next two RFQs from those drawings: CAN-RFQ-006 moulded parts (aluminium tools from 500 heads, piece prices at 500 and 1,000 a year) and CAN-RFQ-007 motors, pulleys, belts and the Arca clamp?** **Recommended: yes.** The moulding quote replaces the USD 24,000 tooling estimate and the moulded piece prices, the largest estimates left outside the reducers | **Pending** |
+| **Q106** | **Pack shells: seal them with the bezel's die-cut foam (ST-610 rev D, 1.6 → 1.0 inside a 0.8 × 1.0 hard-stop rim) instead of D98's O-ring cord, with the blade connector in a closed window sealed with RTV?** **Recommended: yes.** The other way: a cord groove on a land 7.2 mm wide, which overhangs the cells and needs four 100 mm lifters in each shell tool, or a pack 10 mm wider in both directions, which changes the tray, the body and the door | **Approved 8 Dec 2026 (D129).** |
+| **Q107** | **Pack light pipe: seal its window with a printed polyester overlay ST-613 (0.21 mm, adhesive-backed, in a recess) instead of a TPU lip on the pipe?** **Recommended: yes.** The other way: a two-shot PC + TPE pipe (a second tool and higher piece price), or a fixed pipe with a separate sealed button | **Approved 8 Dec 2026 (D130).** |
+| **Q108** | **Every part that does not touch the reducers is now drawn. While nothing arrives, write the next two RFQs from those drawings: CAN-RFQ-006 moulded parts (aluminium tools from 500 heads, piece prices at 500 and 1,000 a year) and CAN-RFQ-007 motors, pulleys, belts and the Arca clamp?** **Recommended: yes.** The moulding quote replaces the USD 24,000 tooling estimate and the moulded piece prices, the largest estimates left outside the reducers | **Approved 8 Dec 2026 (D131).** |
 
 ## Weight and spec budgets (estimate, pending CAD)
 
@@ -756,8 +756,8 @@ The repo is attached and the CAD generator runs here (build123d 0.13, Phase 3 ch
 - [x] Answer Q101–Q104 (handle, top cover seal, bezel seal, door seal): approved 8 Dec 2026, D124–D127.
 - [x] Answer Q105 (door sealed like the bezel): approved 8 Dec 2026, D128.
 - [x] Look at the six production drawings of the twelfth instalment: fine as read (8 Dec).
-- [ ] Answer **Q106** (pack shells sealed with die-cut foam), **Q107** (light-pipe window overlay) and **Q108** (moulding and motor/pulley/belt/clamp RFQs next). Recommended: yes to all three.
-- [ ] Look at the ten new production drawings (`hardware/production/drawings/`, or Part 8 of the working book Edition 6).
+- [x] Answer Q106–Q108 (pack foam seal, light-pipe overlay, the next two RFQs): approved 8 Dec 2026, D129–D131.
+- [x] Look at the ten production drawings of the thirteenth instalment: fine as read (8 Dec).
 - [ ] Send the gasket RFQ CAN-RFQ-005 (`hardware/production/rfq/gaskets/`, steps in its README) to Stokvis Celix, Marian Europe and Dr. Dietrich Müller.
 - [ ] Send the foam RFQ CAN-RFQ-004 (`hardware/production/rfq/foam/`, steps in its README) to Epoli, Polyformes and GWP Protective.
 - [ ] Send the equipment RFQ CAN-RFQ-002 (`hardware/production/rfq/equipment/`, steps in its README) to Bechtle Portugal, Bürklin, RS and keenlab. The pack RFQ CAN-RFQ-003 can wait for the 500-head order.

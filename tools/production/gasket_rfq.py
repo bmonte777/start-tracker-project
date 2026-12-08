@@ -1,4 +1,4 @@
-"""Canopus - Phase 8: RFQ CAN-RFQ-005 for the three die-cut silicone foam gaskets (deliverable 2: D126, D128, Q106).
+"""Canopus - Phase 8: RFQ CAN-RFQ-005 for the three die-cut silicone foam gaskets (deliverable 2: D126, D128, D129).
 
 The packaging converters of CAN-RFQ-004 cut PE foam; these seals are Rogers BISCO HT-800 class silicone foam, which a
 gasket die-cutter converts. Reads the drawings made by dfm_parts.py (hardware/production/drawings/) and writes

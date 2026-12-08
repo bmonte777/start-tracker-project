@@ -65,12 +65,17 @@ _PACK = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
                                     "packaging", "packaging.json")))
 _JIG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
                                    "board-jigs", "board-jigs.json")))
+_MOULD = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "hardware", "production",
+                                     "rfq", "moulded-parts", "rfq.json")))
 # Tooling (EUR or USD), and the first volume it is paid at. Amortised over the volume of the column.
 TOOLING = [
     # name, amount, currency, from volume, label, basis
-    ("Injection moulds, aluminium, 6 tools (bezel, top cover, tray + door, pack shells, roll enclosure, carriers + cell holders + light pipe)",
-     24000.0, "USD", 500, "est", "D88: moulded from aluminium tools; 6 x USD 4,000 (doc section 3). At 500 heads moulding is "
-     "already cheaper than MJF (break-even 407 heads) - D107"),
+    ("Injection moulds, 7 tools: CAN-RFQ-006 M1 top cover, M2 bezel, M3 tray + door, M4 pack shells, M5 cell holders "
+     "(+ carriers later), M6 light pipe; M7 roll enclosure ST-217 with the cartridge parts",
+     float(_MOULD["est_total_usd"]), "USD", 500, "est", "tools/production/moulding_rfq.py (8 Dec 2026): per-tool estimates "
+     "USD 3,000-6,000 (aluminium; steel or steel inserts for PA66-GF30 and the clear pipe), from vendor ranges EUR 500-5,000 "
+     "(Imprimakers) and up to USD 10,000 (Xometry); was 6 x USD 4,000 (doc section 3). The light pipe needs its own tool "
+     "(clear PC cannot share the PA66 holder tool). Moulding from 500 heads - D107"),
     ("Assembly and test fixtures ST-9xx (deliverable 7: cartridge nests, insert-press nests, pack welding nest, test-stand "
      "plates, payload dummy, blade adapter)", _FIX["total_usd"], "USD", 100, "est",
      "tools/production/fixtures.py (7 Dec 2026): MJF parts by weight at the JLC3DP rate, CNC parts estimated; quotes to confirm"),
@@ -122,7 +127,7 @@ MJF_PARTS = {
 }
 TPU_PARTS = {"ST-316": 0.5, "ST-320": 2, "ST-322": 0.2}   # stay printed TPU (D88): JLC3DP TPU, priced as MJF per gram + handling
 CORD_MM = {"ST-323": 360, "ST-324": 390, "ST-328": 280}  # O-ring cord (D98), length est; ST-324 from ST-319 rev D (387 mm)
-# die-cut closed-cell silicone foam HT-800 1.6 mm (D126 bezel, D128 door, Q106 pack, pending): blank area x sheet price
+# die-cut closed-cell silicone foam HT-800 1.6 mm (D126 bezel, D128 door, D129 pack): blank area x sheet price
 # + die-cutting margin. Sheet: Silex UK, HT800 1.6 mm x 915 mm x 1 m, GBP 71.36 ex VAT (8 Dec 2026) = about EUR 90 / m2.
 # Quoted by CAN-RFQ-005 (hardware/production/rfq/gaskets/).
 FOAM_EUR = {"ST-327": (0.95, 0.60, 0.45), "ST-325": (0.60, 0.40, 0.30), "ST-610": (0.75, 0.45, 0.35)}
@@ -218,12 +223,12 @@ def apply_production():
             note=f"about {mm} mm of cord, cut and bonded")
     for pid, p in FOAM_EUR.items():
         put(pid, cur="EUR", p=list(p), make="buy", supplier="die-cutter (Rogers BISCO HT-800 class foam)",
-            process="die-cut closed-cell silicone foam HT-800 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126, D128; pack Q106)",
+            process="die-cut closed-cell silicone foam HT-800 1.6 mm, squeezed to 1.0 on a hard-stop rim (D126, D128; pack D129)",
             label="est: blank area x sheet price (EUR 90 / m2) + die-cutting margin",
             source=FOAM_SRC, date="8 Dec 2026",
             note="quoted by CAN-RFQ-005 (gaskets); thickness 1.6 +-0.25 asked of the converter")
     if "ST-610" in FOAM_EUR:
-        put("ST-610", name="Pack seal, die-cut silicone foam HT-800 1.6 (rev D; Q106 pending)", make="buy")
+        put("ST-610", name="Pack seal, die-cut silicone foam HT-800 1.6 (rev D; D129)", make="buy")
     for pid, q in QTY_PROD.items():
         put(pid, qty=q)
     # deliverable 2, twelfth session (8 Dec 2026): base plate rev D (6 ribs, same set-ups) and turned hinge pin rev D
@@ -250,7 +255,7 @@ def apply_production():
     NEW_LINES.extend([
         dict(id="ST-613", name="Pack light-pipe window overlay, printed polyester 0.21 with adhesive (rev A)",
              group=group_of("ST-613"), qty=1, make="buy", supplier="overlay printer (Autotex V150 + 3M 467MP class)",
-             process="die-cut printed polyester overlay sealing the light-pipe window (Q107 pending)", cur="EUR",
+             process="die-cut printed polyester overlay sealing the light-pipe window (D130)", cur="EUR",
              p=[0.60, 0.30, 0.20], label="est: small printed overlay, set-up heavy at 100", case="all", date="8 Dec 2026",
              source="no quote yet", note="37.6 x 15.6 mm; quote it with the label printer (box label, D112)"),
         dict(id="ST-614", name="Neutral-cure RTV silicone round the pack connector ST-608 (Momentive RTV162 class), per pack",

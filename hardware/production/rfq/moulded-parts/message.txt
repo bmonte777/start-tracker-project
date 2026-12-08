@@ -1,0 +1,17 @@
+Subject: RFQ CAN-RFQ-006 - six aluminium injection moulds and eight parts, 500-1,000 sets a year (Canopus)
+
+Hello,
+
+We make Canopus, an outdoor motorised camera head, in Portugal. Its covers, battery door and tray and the battery-pack
+plastics are 3D-printed today; from 500 heads a year we want them injection-moulded in aluminium tools.
+
+Could you quote six tools (two of them family tools) and the eight parts at 500 and 1,000 sets a year, with T1 samples
+and a DFM review? Materials are PC/ABS (or ASA), PA66-GF30, PC/ABS V-0 and clear PC. Each part has a two-sheet drawing
+with tolerance frames and the tool we expect (parting line, gates, ejectors, side actions), and a STEP file.
+
+The attached PDF gives the details and questions, the Excel form is for your prices, and the zip holds the drawings and
+STEP files. We buy as a business with an EU VAT number; the first tools are ordered when sales pass 500 heads a year.
+
+Reply by 22 January 2027 if possible. Thank you.
+
+Canopus
